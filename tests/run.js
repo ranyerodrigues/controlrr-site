@@ -92,6 +92,8 @@ function confere(ok, msg) { console.log((ok ? 'OK    ' : 'FALHOU') + '  ' + msg)
   confere(Math.round(mg / fat * 100) === 41 && /41%/.test(rows[2].v + rows[4].c), 'início: margem de 41% bate com a conta');
   confere(Math.floor(fx / (mg / fat) / 1000) === 39 && /R\$ 39 mil/.test(rows[4].v), 'início: ponto de equilíbrio (R$ 39 mil) bate com a conta');
   confere(fx / ((fat - partes[0]) / fat) === 32000 && /R\$ 32 mil/.test(conta), 'início: erro comum citado (R$ 32 mil) bate com a conta');
+  const empresaObrig = await q.evaluate(() => document.querySelector('input[name=empresa]').required);
+  confere(!empresaObrig, 'formulário: empresa e segmento é opcional (menos atrito)');
   const links = await q.evaluate(() => [...document.querySelectorAll('a[href="#simulador"]')].length);
   confere(links === 0, 'início: nenhum link aponta para um simulador que não está mais na página');
   const secoes = await q.evaluate(() => [...document.querySelectorAll('section')].map(x => x.id).join(','));
@@ -107,6 +109,10 @@ function confere(ok, msg) { console.log((ok ? 'OK    ' : 'FALHOU') + '  ' + msg)
     await m.goto(BASE + '/' + pg); await m.waitForTimeout(800);
     const sw = await m.evaluate(() => document.documentElement.scrollWidth);
     confere(sw <= w, pg + ' no celular ' + w + ' px: sem rolagem lateral (largura ' + sw + ')');
+    if (w === 390) {
+      const hh = await m.evaluate(() => Math.round(document.querySelector('header').getBoundingClientRect().height));
+      confere(hh <= 100, pg + ' no celular: cabeçalho compacto, um só botão de agendar na tela (' + hh + ' px)');
+    }
     if (w === 390) await m.screenshot({ path: path.join(OUT, 'celular-' + pg.replace('.html', '') + '.png'), fullPage: true });
     await m.close();
   }

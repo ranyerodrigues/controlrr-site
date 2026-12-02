@@ -196,6 +196,7 @@ header .btn-v:focus-visible,#topo .btn-v:focus-visible,#contato .btn-v:focus-vis
 #sobre details[open] summary::before{background:#047857;color:#FFFFFF}
 #sobre details summary:focus-visible{outline:2px solid #047857;outline-offset:4px;border-radius:6px}
 @media (prefers-reduced-motion:reduce){#sobre details,#sobre details:hover{transform:none;transition:none}}
+@media (max-width:760px){header .btn-v{display:none!important}}
 </style>
 
 <style>[hidden]{display:none!important}html{scroll-behavior:smooth}section,form{scroll-margin-top:16px}@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}</style>
@@ -281,7 +282,7 @@ header .btn-v:focus-visible,#topo .btn-v:focus-visible,#contato .btn-v:focus-vis
 </div>
 <form id="form-contato" name="contato" method="POST" action="/obrigado.html" data-netlify="true" netlify-honeypot="bot-field" style="flex: 1 1 420px; min-width: 0; background: #FFFFFF; color: #14181A; border: 1px solid #E2E8F0; border-radius: 24px; padding: 30px; display: flex; flex-direction: column; gap: 14px; box-sizing: border-box; box-shadow: 0 2px 6px rgba(14,17,19,0.10), 0 28px 56px -20px rgba(14,17,19,0.42)">
 <input type="hidden" name="form-name" value="contato"><p hidden><label>Não preencha<input name="bot-field"></label></p><label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600">Seu nome<input class="fin" type="text" name="nome" autocomplete="name" maxlength="80" required></label>
-<label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600">Empresa e segmento<input class="fin" type="text" name="empresa" placeholder="Ex.: loja de materiais de construção" maxlength="120" required></label>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600">Empresa e segmento (opcional)<input class="fin" type="text" name="empresa" placeholder="Ex.: loja de materiais de construção" maxlength="120"></label>
 <label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600">WhatsApp<input class="fin" type="tel" name="whatsapp" autocomplete="tel" inputmode="tel" placeholder="(31) 9 0000-0000" pattern="[0-9()+ .-]{10,20}" title="Telefone com DDD, só números e sinais" maxlength="20" required></label>
 <label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600">O que mais preocupa hoje no negócio?<textarea class="fin" name="mensagem" rows="3" maxlength="1000"></textarea></label>
 <label style="display: flex; gap: 10px; align-items: flex-start; font-size: 14px; line-height: 1.45; color: #475569"><input type="checkbox" name="consentimento" value="sim" required style="margin-top: 3px; width: 18px; height: 18px; accent-color: #14181A"><span>Autorizo o uso destes dados só para responder ao meu contato. <a href="privacidade.html" style="color: #14181A">Política de privacidade</a></span></label>

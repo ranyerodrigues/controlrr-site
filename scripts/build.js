@@ -25,7 +25,7 @@ R('<form style="', '<form id="form-contato" name="contato" method="POST" action=
 R('<label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600">Seu nome',
   '<input type="hidden" name="form-name" value="contato"><p hidden><label>Não preencha<input name="bot-field"></label></p><label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600">Seu nome');
 R('<input class="fin" type="text" autocomplete="name">', '<input class="fin" type="text" name="nome" autocomplete="name" maxlength="80" required>');
-R('<input class="fin" type="text" placeholder="Ex.: loja de materiais de construção">', '<input class="fin" type="text" name="empresa" placeholder="Ex.: loja de materiais de construção" maxlength="120" required>');
+R('<input class="fin" type="text" placeholder="Ex.: loja de materiais de construção">', '<input class="fin" type="text" name="empresa" placeholder="Ex.: loja de materiais de construção" maxlength="120">');
 R('<input class="fin" type="tel" placeholder="(31) 9 0000-0000">', '<input class="fin" type="tel" name="whatsapp" autocomplete="tel" inputmode="tel" placeholder="(31) 9 0000-0000" pattern="[0-9()+ .-]{10,20}" title="Telefone com DDD, só números e sinais" maxlength="20" required>');
 R('<textarea class="fin" rows="3"></textarea>', '<textarea class="fin" name="mensagem" rows="3" maxlength="1000"></textarea>');
 R('<input type="checkbox" style="', '<input type="checkbox" name="consentimento" value="sim" required style="');
