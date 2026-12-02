@@ -1,0 +1,49 @@
+name: Publicar no GitHub Pages
+
+# Roda depois dos testes, sempre a partir da main (exigência do GitHub Pages).
+# Raiz: site da main. /previa/<branch>/: cada branch aberta, para conferir antes do merge.
+on:
+  workflow_run:
+    workflows: ["Testes do site"]
+    types: [completed]
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  publicar:
+    if: github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - name: Montar site oficial e prévias
+        run: |
+          mkdir -p _pages/previa
+          cp -r site/. _pages/
+          lista=""
+          for b in $(git branch -r --format='%(refname:short)' | grep -v -e '^origin/main$' -e '^origin/HEAD$' -e '^origin$'); do
+            n="${b#origin/}"; d="${n//\//-}"
+            git ls-tree -d "$b" site >/dev/null 2>&1 || continue
+            mkdir -p "_tmp/$d" "_pages/previa/$d"
+            git archive "$b" site | tar -x -C "_tmp/$d"
+            cp -r "_tmp/$d/site/." "_pages/previa/$d/"
+            lista="$lista<li><a href=\"$d/\">$n</a></li>"
+          done
+          printf '<!doctype html><html lang="pt-BR"><meta charset="utf-8"><meta name="robots" content="noindex"><title>Prévias da ControlRR</title><body style="font-family:system-ui;max-width:640px;margin:48px auto;padding:0 24px"><h1>Prévias em análise</h1><ul>%s</ul><p><a href="../">Site atual (main)</a></p></body></html>' "${lista:-<li>Nenhuma prévia aberta.</li>}" > _pages/previa/index.html
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _pages
+      - id: deploy
+        uses: actions/deploy-pages@v4

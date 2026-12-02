@@ -8,7 +8,9 @@
 5. `tests/run.js`: testes automáticos.
 
 ## Ver o site funcionando
-1. GitHub Pages: https://ranyerodrigues.github.io/controlrr-site/ (atualiza sozinho quando a main passa nos testes).
+1. Site atual (main): https://ranyerodrigues.github.io/controlrr-site/
+1a. Prévias em análise (uma por branch): https://ranyerodrigues.github.io/controlrr-site/previa/
+1b. Tudo atualiza sozinho depois que os testes passam.
 2. Fica visível para quem tiver o link; o noindex mantém fora do Google.
 
 ## Fluxo para publicar
