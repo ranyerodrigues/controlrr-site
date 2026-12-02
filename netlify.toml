@@ -1,0 +1,5 @@
+# O Netlify publica a pasta site/ como está (o build e os testes rodam no GitHub).
+# Branch main = domínio oficial. Pull requests ganham um endereço de prévia.
+[build]
+  publish = "site"
+  command = ""

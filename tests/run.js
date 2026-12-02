@@ -1,0 +1,103 @@
+// Testes do site da ControlRR. Sobe um servidor local com a pasta site/,
+// abre as páginas no Chromium e reprova (exit 1) se algo sair do esperado.
+// Capturas de tela ficam em test-results/ para conferência visual.
+const http = require('http');
+const fs = require('fs');
+const path = require('path');
+const { chromium } = require('playwright');
+
+const SITE = path.join(__dirname, '..', 'site');
+const OUT = path.join(__dirname, '..', 'test-results');
+fs.mkdirSync(OUT, { recursive: true });
+const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.png': 'image/png', '.woff2': 'font/woff2', '.txt': 'text/plain' };
+
+const server = http.createServer((req, res) => {
+  let f = path.join(SITE, decodeURIComponent(req.url.split('?')[0]));
+  if (!f.startsWith(SITE)) { res.writeHead(403); return res.end(); }
+  if (fs.existsSync(f) && fs.statSync(f).isDirectory()) f = path.join(f, 'index.html');
+  if (!fs.existsSync(f)) { res.writeHead(404); return res.end(); }
+  res.writeHead(200, { 'content-type': TYPES[path.extname(f)] || 'application/octet-stream' });
+  fs.createReadStream(f).pipe(res);
+});
+
+const falhas = [];
+const avisos = [];
+function confere(ok, msg) { console.log((ok ? 'OK    ' : 'FALHOU') + '  ' + msg); if (!ok) falhas.push(msg); }
+
+(async () => {
+  await new Promise(r => server.listen(0, r));
+  const BASE = 'http://localhost:' + server.address().port;
+  const CSP = fs.readFileSync(path.join(SITE, '_headers'), 'utf8').match(/Content-Security-Policy: (.*)/)[1].replace(' upgrade-insecure-requests', '');
+  const b = await chromium.launch();
+
+  // 1. Segurança e erros em todas as páginas (CSP aplicada como no Netlify)
+  for (const page of ['index.html', 'privacidade.html', 'obrigado.html', '404.html']) {
+    const ctx = await b.newContext({ viewport: { width: 1440, height: 900 } });
+    const p = await ctx.newPage();
+    const csp = [], errs = [], ext = [];
+    await p.route('**/*', async r => {
+      const u = r.request().url();
+      if (!u.startsWith(BASE)) { ext.push(u); return r.abort(); }
+      const resp = await r.fetch();
+      await r.fulfill({ response: resp, headers: { ...resp.headers(), 'content-security-policy': CSP } });
+    });
+    p.on('console', m => { if (/Content Security Policy|Refused/.test(m.text())) csp.push(m.text().slice(0, 160)); });
+    p.on('pageerror', e => errs.push(e.message));
+    await p.goto(BASE + '/' + page); await p.waitForTimeout(1200);
+    if (page === 'index.html') {
+      await p.evaluate(() => document.getElementById('simulador').scrollIntoView()); await p.waitForTimeout(800);
+      await p.fill('[data-on-input="setFixos"]', '12000'); await p.dispatchEvent('[data-on-input="setFixos"]', 'change');
+      await p.click('[data-on-click="vt1"]'); await p.click('[data-on-click="pt3"]');
+      const fonts = await p.evaluate(async () => { await document.fonts.ready; return [...document.fonts].filter(f => f.status === 'loaded').map(f => f.family.replace(/"/g, '')); });
+      confere(fonts.includes('Manrope') && fonts.includes('Inter'), 'fontes Manrope e Inter carregadas');
+      const robots = await p.evaluate(() => (document.querySelector('meta[name=robots]') || {}).content || '');
+      if (/noindex/.test(robots)) avisos.push('O site está com noindex: o Google não vai indexar até isso ser retirado.');
+    }
+    confere(errs.length === 0, page + ': sem erros de JavaScript' + (errs.length ? ' (' + errs[0] + ')' : ''));
+    confere(csp.length === 0, page + ': sem bloqueios da política de segurança' + (csp.length ? ' (' + csp[0] + ')' : ''));
+    confere(ext.length === 0, page + ': nenhuma chamada para sites externos' + (ext.length ? ' (' + ext[0] + ')' : ''));
+    await ctx.close();
+  }
+
+  // 2. Conta do simulador (valores conferidos à mão)
+  const p = await b.newPage({ viewport: { width: 1440, height: 1000 } });
+  await p.goto(BASE + '/index.html');
+  await p.evaluate(() => document.getElementById('simulador').scrollIntoView()); await p.waitForTimeout(1500);
+  const txt = () => p.evaluate(() => document.querySelector('#simulador').innerText);
+  confere(/Resultado do negócio\s*R\$ 4\.400/.test(await txt()), 'simulador: exemplo padrão dá R$ 4.400');
+  await p.fill('[data-on-input="setFat"]', '75000'); await p.dispatchEvent('[data-on-input="setFat"]', 'change'); await p.waitForTimeout(300);
+  confere(/Resultado do negócio\s*−R\$ 10\.000/.test(await txt()), 'simulador: faturamento de R$ 75.000 dá −R$ 10.000');
+  await p.focus('.rng');
+  await p.evaluate(() => { const r = document.querySelector('.rng'); r.value = '90000'; r.dispatchEvent(new Event('input', { bubbles: true })); }); await p.waitForTimeout(150);
+  confere(/Resultado do negócio\s*−R\$ 5\.200/.test(await txt()) && await p.evaluate(() => document.querySelector('[data-on-input="setFat"]').value) === '90000', 'simulador: régua em R$ 90.000 dá −R$ 5.200 e atualiza o campo');
+  await p.reload(); await p.evaluate(() => document.getElementById('simulador').scrollIntoView()); await p.waitForTimeout(800);
+  await p.click('[data-on-click="vt1"]'); await p.waitForTimeout(200);
+  confere(await p.evaluate(() => document.querySelectorAll('.barfill').length) === 12, 'simulador: visão mensal mostra 12 meses');
+  await p.click('#simulador [data-on-click="months.0.pick"]');
+  // conta: 120.000 x 0,82 (sazonalidade de janeiro) x 32% (sobra após gastos variáveis) - 34.000 de fixos = -2.512
+  confere(/Resultado em janeiro\s*−R\$ 2\.512/.test(await txt()), 'simulador: janeiro no exemplo padrão dá −R$ 2.512');
+  await p.close();
+
+  // 3. Composição do preço no celular do topo fecha em 100%
+  const q = await b.newPage({ viewport: { width: 1440, height: 1000 } });
+  await q.goto(BASE + '/index.html'); await q.waitForTimeout(800);
+  const comp = await q.evaluate(() => document.querySelector('#topo').innerText);
+  confere(/Preço de venda\s*100% · R\$ 18,43/.test(comp), 'topo: composição termina em 100% · R$ 18,43');
+  await q.screenshot({ path: path.join(OUT, 'computador.png'), fullPage: true });
+  await q.close();
+
+  // 4. Celular: nada vaza para os lados
+  for (const w of [375, 390]) {
+    const m = await b.newPage({ viewport: { width: w, height: 844 } });
+    await m.goto(BASE + '/index.html'); await m.waitForTimeout(800);
+    const sw = await m.evaluate(() => document.documentElement.scrollWidth);
+    confere(sw <= w, 'celular ' + w + ' px: sem rolagem lateral (largura ' + sw + ')');
+    if (w === 390) await m.screenshot({ path: path.join(OUT, 'celular.png'), fullPage: true });
+    await m.close();
+  }
+
+  await b.close(); server.close();
+  avisos.forEach(a => console.log('AVISO   ' + a));
+  console.log(falhas.length ? '\n' + falhas.length + ' teste(s) falharam.' : '\nTodos os testes passaram.');
+  process.exit(falhas.length ? 1 : 0);
+})().catch(e => { console.error(e); process.exit(1); });
