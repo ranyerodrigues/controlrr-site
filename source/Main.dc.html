@@ -185,6 +185,19 @@ header .btn-v:focus-visible,#topo .btn-v:focus-visible,#contato .btn-v:focus-vis
 #sobre details[open] summary::before{background:#047857;color:#FFFFFF}
 #sobre details summary:focus-visible{outline:2px solid #047857;outline-offset:4px;border-radius:6px}
 @media (prefers-reduced-motion:reduce){#sobre details,#sobre details:hover{transform:none;transition:none}}
+/* v29: bloco Entenda em 1 minuto */
+.cl{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:14px 0;border-bottom:1px solid #EDF0F3}
+.cl b{font-family:Manrope,Inter,sans-serif;font-weight:800;font-size:20px;color:#14181A;white-space:nowrap}
+.cl-t{display:flex;flex-direction:column;gap:3px;font-weight:700;font-size:17px;color:#14181A}
+.cl-t small{font-weight:400;font-size:14.5px;line-height:1.45;color:#475569}
+.cl-s{border-top:1.5px solid #14181A}
+.cl-r{border-bottom:0}
+.cl-r b{color:#047857;font-size:24px}
+@media (max-width:760px){.cl b{font-size:18px}.cl-r b{font-size:21px}.cl-t{font-size:16px}}
+.ct-wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);grid-template-areas:"a b" "c b";grid-template-rows:auto 1fr;column-gap:48px;row-gap:22px;align-items:start}
+.ct-a{grid-area:a}.ct-b{grid-area:b}.ct-c{grid-area:c}
+@media (max-width:900px){.ct-wrap{grid-template-columns:minmax(0,1fr);grid-template-areas:"a" "b" "c"}}
+.cl:has(+ .cl-s){border-bottom:0}
 </style>
 </helmet>
 <div style="font-family: Inter, 'Segoe UI', Arial, sans-serif; color: #111827; background: #FFFFFF; width: 100%">
@@ -194,7 +207,7 @@ header .btn-v:focus-visible,#topo .btn-v:focus-visible,#contato .btn-v:focus-vis
 <a href="#topo" style="display: block; line-height: 0"><img src="/_blob/24c467417c48468e616e6dea6b0b7657" alt="ControlRR · Gestão e Controle" style="height: 42px; width: auto"></a>
 <nav aria-label="Seções" style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px 28px; font-size: 15px; font-weight: 500">
 <a href="#como" class="nl" style="color: #111827; text-decoration: none">Como funciona</a>
-<a href="#simulador" class="nl" style="color: #111827; text-decoration: none">Simulador</a>
+<a href="simulador.html" class="nl" style="color: #111827; text-decoration: none">Simulador</a>
 <a href="#sobre" class="nl" style="color: #111827; text-decoration: none">Sobre</a>
 <a class="btn-v" href="#contato" style="background: #14181A; color: #F6F7F8; text-decoration: none; font-weight: 700; padding: 12px 20px; border-radius: 10px; min-height: 44px; box-sizing: border-box; display: inline-flex; align-items: center">Agendar conversa grátis</a>
 </nav>
@@ -208,7 +221,7 @@ header .btn-v:focus-visible,#topo .btn-v:focus-visible,#contato .btn-v:focus-vis
 <h1 style="margin: 0; max-width: 900px; font-family: Manrope, Inter, sans-serif; font-weight: 800; font-size: clamp(40px, 5vw, 66px); line-height: 1.04; letter-spacing: -0.03em; text-wrap: balance">Você vende bem. Mas sabe quanto sobra?</h1>
 <div style="display: flex; flex-wrap: wrap; gap: 12px">
 <a class="btn-v" href="#contato" style="background: #14181A; color: #F6F7F8; text-decoration: none; font-weight: 700; font-size: 17px; padding: 16px 26px; border-radius: 12px; min-height: 54px; box-sizing: border-box; display: inline-flex; align-items: center">Agendar conversa grátis</a>
-<a class="btn-o2" href="#simulador" style="border: 1.5px solid #14181A; color: #14181A; text-decoration: none; font-weight: 600; font-size: 17px; padding: 16px 26px; border-radius: 12px; min-height: 54px; box-sizing: border-box; display: inline-flex; align-items: center">Fazer a conta</a>
+<a class="btn-o2" href="#conta" style="border: 1.5px solid #14181A; color: #14181A; text-decoration: none; font-weight: 600; font-size: 17px; padding: 16px 26px; border-radius: 12px; min-height: 54px; box-sizing: border-box; display: inline-flex; align-items: center">Fazer a conta</a>
 </div>
 <p style="margin: -10px 0 0; font-size: 14px; color: #475569">Primeira conversa sem custo · 100% online · dados em sigilo</p>
 <div class="hchips"><span class="hch-t">Alguns exemplos do que você recebe:</span><div class="hch-row" role="group" aria-label="Escolha o que ver no celular de exemplo"><button type="button" class="hch" onClick="{{ pt2 }}" aria-pressed="{{ pp2 }}">Para onde vai o dinheiro</button><button type="button" class="hch" onClick="{{ pt1 }}" aria-pressed="{{ pp1 }}">Custo e preço</button><button type="button" class="hch" onClick="{{ pt3 }}" aria-pressed="{{ pp3 }}">Estoque e compras</button><button type="button" class="hch" onClick="{{ pt0 }}" aria-pressed="{{ pp0 }}">Relatório do mês</button></div></div>
@@ -218,85 +231,35 @@ header .btn-v:focus-visible,#topo .btn-v:focus-visible,#contato .btn-v:focus-vis
 </section>
 
 
-<section id="simulador" class="sg" style="background: #E8EFEB">
-<div style="max-width: 1200px; margin: 0 auto; padding: 96px 24px; display: flex; flex-direction: column; gap: 32px">
-<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px 48px">
-<div style="flex: 1 1 560px; display: flex; flex-direction: column; gap: 12px">
-<p style="margin: 0; font-size: 14px; font-weight: 700; letter-spacing: 0.04em; color: #047857">Simulador grátis</p>
-<h2 style="margin: 0; font-family: Manrope, Inter, sans-serif; font-weight: 800; font-size: clamp(30px, 3.3vw, 44px); line-height: 1.08; letter-spacing: -0.02em; color: #14181A; text-wrap: balance">Quanto sua empresa precisa faturar para não ter prejuízo?</h2>
+<section id="conta" style="background: #E8EFEB">
+<div class="ct-wrap" style="max-width: 1200px; margin: 0 auto; padding: 96px 24px">
+<div class="ct-a" style="display: flex; flex-direction: column; gap: 18px">
+<p style="margin: 0; font-size: 14px; font-weight: 700; color: #047857">Entenda em 1 minuto</p>
+<h2 style="margin: 0; font-family: Manrope, Inter, sans-serif; font-weight: 800; font-size: clamp(30px, 3.3vw, 44px); line-height: 1.08; letter-spacing: -0.02em; color: #14181A; text-wrap: balance">A conta que mostra quanto sobra</h2>
+<p style="margin: 0; font-size: 18px; line-height: 1.6; color: #334155">A maioria dos donos não sabe quanto sobra no fim do mês. Não é falta de esforço: é que ninguém sentou para fazer a conta junto. Ela tem só quatro linhas.</p>
+</div>
+<div class="ct-c" style="display: flex; flex-direction: column; gap: 18px">
+<div style="background: #FFFFFF; border: 1px solid #D5DBE1; border-left: 4px solid #047857; border-radius: 14px; padding: 18px 20px; display: flex; flex-direction: column; gap: 6px">
+<span style="font-size: 14px; font-weight: 700; color: #047857">Em resumo</span>
+<span style="font-size: 17px; line-height: 1.5; font-weight: 600; color: #14181A">Você só lucra depois que a margem paga todos os gastos fixos. Neste exemplo, isso acontece a partir de R$ 39 mil de faturamento por mês.</span>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 12px; margin-top: 4px">
+<a class="btn-v" href="simulador.html" style="background: #14181A; color: #F6F7F8; text-decoration: none; font-weight: 700; font-size: 17px; padding: 16px 26px; border-radius: 12px; min-height: 54px; box-sizing: border-box; display: inline-flex; align-items: center">Fazer a conta com os meus números</a>
 </div>
 </div>
-<div style="display: flex; flex-direction: column; gap: 28px">
-<div class="sim-grid">
-<div class="sim-left">
-<div class="sim-strip">
-<label class="sim-f"><span><span aria-hidden="true" style="display: inline-block; width: 12px; height: 12px; border-radius: 3px; background: #14181A; margin-right: 8px; vertical-align: -1px"></span>Faturamento médio por mês (R$)</span><span class="sim-h">Use a média dos últimos meses</span><input class="sim-in" type="number" min="0" step="1000" value="{{ fat }}" onChange="{{ setFat }}"></label>
-<label class="sim-f"><span><span aria-hidden="true" style="display: inline-block; width: 12px; height: 12px; border-radius: 3px; background: #64748B; margin-right: 8px; vertical-align: -1px"></span>Gasto a cada R$ 100 faturados</span><span class="sim-h">Mercadoria, imposto, taxa do cartão e comissão</span><input class="sim-in" type="number" min="0" max="99" step="1" value="{{ gasto }}" onChange="{{ setGasto }}"></label>
-<label class="sim-f"><span><span aria-hidden="true" style="display: inline-block; width: 12px; height: 12px; border-radius: 3px; background: #A8B4C2; margin-right: 8px; vertical-align: -1px"></span>Gastos fixos por mês (R$)</span><span class="sim-h">Aluguel, salários, contador, energia e sistemas</span><input class="sim-in" type="number" min="0" step="500" value="{{ fixos }}" onChange="{{ setFixos }}"></label>
-</div>
-<div class="sim-res">
-<div style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 14px; font-weight: 600; color: #14181A">Faturamento mínimo por mês</span><span style="font-family: Manrope, Inter, sans-serif; font-weight: 800; font-size: 44px; line-height: 1.05; color: #047857; font-variant-numeric: tabular-nums" class="cnt">{{ pe }}</span><span style="font-size: 13px; line-height: 1.45; color: #475569">É o ponto de equilíbrio: abaixo dele, <b style="color: #BE123C">prejuízo</b>; acima, <b style="color: #047857">lucro</b>.</span></div>
-<div class="sim-stats"><div><span>Margem a cada R$ 100</span><b>{{ sobra }}</b><small>O que sobra para pagar os fixos</small></div><div><span>{{ resLabel }}</span><b style="color: {{ resColor }}">{{ resVal }}</b><small>{{ resSub }}</small></div></div>
-</div>
-</div>
-<div class="sim-right">
-<div class="vtabs lt" role="group" aria-label="Tipo de gráfico"><button type="button" class="vtab" onClick="{{ vt0 }}" aria-pressed="{{ vp0 }}">Resultado do mês</button><button type="button" class="vtab" onClick="{{ vt1 }}" aria-pressed="{{ vp1 }}">Mês a mês</button></div>
-<div class="mon sim-panel">
-<sc-if value="{{ cvpOn }}" hint-placeholder="true">
-<div class="meta">
-<div class="meta-track"><div class="meta-fill" style="width: {{ mtW }}; background: {{ mtC }}"></div><div class="meta-mk" style="left: {{ mtP }}"><span>Faturamento mínimo</span></div></div>
-<span class="meta-t" style="color: {{ mtC }}">{{ mtTxt }}</span>
-</div>
-<div class="wf" role="img" aria-label="{{ wfLabel }}"><sc-for list="{{ wf }}" as="b" hint-placeholder-count="4"><div class="wf-col"><div class="wf-area"><div class="wf-zero" style="top: {{ b.zt }}"></div><div class="wf-bar" style="top: {{ b.top }}; height: {{ b.h }}; background: {{ b.c }}"></div><span class="wf-v" style="top: {{ b.vt }}; transform: {{ b.vtr }}; color: {{ b.vc }}">{{ b.v }}</span><div class="wf-c" style="top: {{ b.ct }}; display: {{ b.cd }}"></div></div><span class="wf-n">{{ b.n }}</span></div></sc-for></div>
-<label style="display: block"><input class="rng" type="range" min="0" max="{{ xmaxV }}" step="1000" value="{{ fat }}" onChange="{{ setFat }}" aria-label="Faturamento do mês, em reais"></label>
-</sc-if>
-<sc-if value="{{ monOn }}" hint-placeholder="false">
-<div style="display: flex; flex-wrap: wrap; gap: 8px 20px; font-size: 13px; color: #475569; margin-top: 14px">
-<span style="display: flex; align-items: center; gap: 8px"><span style="width: 22px; height: 0; border-top: 3px dashed #14181A"></span>Faturamento mínimo</span>
-</div>
-<div class="mes-wrap" role="group" aria-label="{{ chartLabel }}" style="position: relative; flex: 1 1 auto; min-height: 300px; display: flex; gap: 10px; margin-top: 14px">
-<div style="position: relative; width: 52px; flex: none; font-size: 12px; color: #475569">
-<span style="position: absolute; right: 0; top: -22px; font-size: 11px">R$ mil</span>
-<sc-for list="{{ ticks }}" as="t" hint-placeholder-count="4">
-<span style="position: absolute; right: 0; bottom: {{ t.b }}; transform: translateY(50%)">{{ t.l }}</span>
-</sc-for>
-</div>
-<div style="position: relative; flex: 1 1 auto; min-width: 0">
-<sc-for list="{{ ticks }}" as="t" hint-placeholder-count="4">
-<div style="position: absolute; left: 0; right: 0; bottom: {{ t.b }}; border-top: 1px solid rgba(20,24,26,0.08)"></div>
-</sc-for>
-<div style="position: absolute; left: 0; right: 0; bottom: 0; height: {{ peH }}; background: rgba(251,113,133,0.12)"></div>
-<div style="position: absolute; inset: 0; display: flex; align-items: flex-end; gap: 6px">
-<sc-for list="{{ months }}" as="m" hint-placeholder-count="12">
-<button type="button" class="bar" onClick="{{ m.pick }}" aria-pressed="{{ m.on }}" aria-label="{{ m.lab }}" style="flex: 1 1 0; min-width: 0; height: 100%; padding: 0; border: 0; background: none; cursor: pointer; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; gap: 4px; opacity: {{ m.op }}">
-<span class="mv" style="--i: {{ m.k }}; font-size: 11px; font-weight: 700; color: #14181A; white-space: nowrap">{{ m.v }}</span>
-<span class="barfill" style="--i: {{ m.k }}; display: block; width: 100%; height: {{ m.h }}; border-radius: 5px 5px 0 0; background: {{ m.c }}; box-shadow: {{ m.sh }}"></span>
-</button>
-</sc-for>
-</div>
-<div style="position: absolute; left: 0; right: 0; bottom: {{ peH }}; border-top: 3px dashed #14181A; pointer-events: none"></div>
-</div>
-</div>
-<div style="display: flex; gap: 10px">
-<div style="width: 52px; flex: none"></div>
-<div style="flex: 1 1 auto; min-width: 0; display: flex; gap: 6px; font-size: 12px; color: #475569">
-<sc-for list="{{ months }}" as="m" hint-placeholder-count="12">
-<span class="mn" style="flex: 1 1 0; min-width: 0; text-align: center; overflow: hidden"><span class="mf">{{ m.n }}</span><span class="mi">{{ m.i }}</span></span>
-</sc-for>
-</div>
-</div>
-</sc-if>
-</div>
-<div class="sim-act">
-<span style="font-size: 13px; line-height: 1.45; color: #475569">{{ hint }}</span>
-<div style="display: flex; flex-direction: column; align-items: flex-start; gap: 6px"><a class="btn-v" href="#contato" style="background: #047857; color: #FFFFFF; text-decoration: none; font-weight: 700; font-size: 16px; padding: 14px 22px; border-radius: 12px; min-height: 50px; box-sizing: border-box; display: inline-flex; align-items: center">Fazer a conta com meus números</a></div>
-</div>
-
-</div>
-</div>
+<div class="ct-b" style="background: #FFFFFF; border: 1px solid #D5DBE1; border-radius: 14px; padding: 24px 24px 20px; display: flex; flex-direction: column; gap: 4px">
+<span style="font-size: 14px; font-weight: 700; color: #14181A">Exemplo: uma loja em um mês</span>
+<div class="cl"><span class="cl-t"><span>Faturamento</span><small>Tudo o que entrou de vendas no mês.</small></span><b class="tn">R$ 50.000</b></div>
+<div class="cl"><span class="cl-t"><span>− Custos variáveis</span><small>O que só existe porque você vendeu: mercadoria, imposto e taxa do cartão.</small></span><b class="tn">R$ 29.500</b></div>
+<div class="cl cl-s"><span class="cl-t"><span>= Margem</span><small>O que sobra das vendas para pagar o resto. Aqui, R$ 41 de cada R$ 100.</small></span><b class="tn">R$ 20.500</b></div>
+<div class="cl"><span class="cl-t"><span>− Gastos fixos</span><small>O que você paga mesmo sem vender nada: aluguel, salários, contas.</small></span><b class="tn">R$ 16.000</b></div>
+<div class="cl cl-s cl-r"><span class="cl-t"><span>= Resultado do mês</span><small>O que de fato sobrou.</small></span><b class="tn">R$ 4.500</b></div>
+<p style="margin: 12px 0 0; padding: 12px 14px; background: #F3F6F4; border-radius: 10px; font-size: 14.5px; line-height: 1.5; color: #334155">Quem conta só a mercadoria e esquece imposto e cartão acha que lucra a partir de R$ 32 mil. A diferença de R$ 7 mil por mês é onde muita gente se engana.</p>
+<span style="font-size: 12px; color: #475569; text-align: center; margin-top: 8px">Exemplo com dados ilustrativos.</span>
 </div>
 </div>
 </section>
+
 
 
 
@@ -395,7 +358,7 @@ header .btn-v:focus-visible,#topo .btn-v:focus-visible,#contato .btn-v:focus-vis
 
 <footer class="ft" style="background: #0E1113; color: #CBD5E1">
 <div style="max-width: 1200px; margin: 0 auto; padding: 56px 24px 32px; display: flex; flex-direction: column; gap: 32px">
-<div style="display: flex; flex-wrap: wrap; gap: 32px 48px"><div style="flex: 2 1 280px; display: flex; flex-direction: column; gap: 12px"><img src="/_blob/4c652dffb3ae1dfcbd0c1537fd2f0731" alt="ControlRR" style="height: 36px; width: auto; align-self: flex-start"><p style="margin: 0; font-size: 14px; line-height: 1.55; max-width: 340px">Diagnóstico de custos e preços para pequenas e médias empresas. Porque custa caro não gerenciar.</p></div><div class="fcol" style="flex: 1 1 160px; display: flex; flex-direction: column; gap: 8px; font-size: 14px"><span style="font-size: 13px; font-weight: 700; color: #10B981">Serviços</span><a href="#como" style="color: #CBD5E1; text-decoration: none">Diagnóstico de custos</a><a href="#como" style="color: #CBD5E1; text-decoration: none">Acompanhamento mensal</a><a href="#simulador" style="color: #CBD5E1; text-decoration: none">Simulador grátis</a></div><div class="fcol" style="flex: 1 1 160px; display: flex; flex-direction: column; gap: 8px; font-size: 14px"><span style="font-size: 13px; font-weight: 700; color: #10B981">A ControlRR</span><a href="#como" style="color: #CBD5E1; text-decoration: none">Como funciona</a><a href="#sobre" style="color: #CBD5E1; text-decoration: none">Quem conduz</a><a href="privacidade.html" style="color: #CBD5E1; text-decoration: none">Política de privacidade</a></div><div style="flex: 1 1 160px; display: flex; flex-direction: column; gap: 8px; font-size: 14px"><span style="font-size: 13px; font-weight: 700; color: #10B981">Atendimento</span><span>Online, em todo o Brasil</span><span>Resposta em até 2 dias úteis</span><span>Instagram @controlrr.consultoria</span></div></div>
+<div style="display: flex; flex-wrap: wrap; gap: 32px 48px"><div style="flex: 2 1 280px; display: flex; flex-direction: column; gap: 12px"><img src="/_blob/4c652dffb3ae1dfcbd0c1537fd2f0731" alt="ControlRR" style="height: 36px; width: auto; align-self: flex-start"><p style="margin: 0; font-size: 14px; line-height: 1.55; max-width: 340px">Diagnóstico de custos e preços para pequenas e médias empresas. Porque custa caro não gerenciar.</p></div><div class="fcol" style="flex: 1 1 160px; display: flex; flex-direction: column; gap: 8px; font-size: 14px"><span style="font-size: 13px; font-weight: 700; color: #10B981">Serviços</span><a href="#como" style="color: #CBD5E1; text-decoration: none">Diagnóstico de custos</a><a href="#como" style="color: #CBD5E1; text-decoration: none">Acompanhamento mensal</a><a href="simulador.html" style="color: #CBD5E1; text-decoration: none">Simulador grátis</a></div><div class="fcol" style="flex: 1 1 160px; display: flex; flex-direction: column; gap: 8px; font-size: 14px"><span style="font-size: 13px; font-weight: 700; color: #10B981">A ControlRR</span><a href="#como" style="color: #CBD5E1; text-decoration: none">Como funciona</a><a href="#sobre" style="color: #CBD5E1; text-decoration: none">Quem conduz</a><a href="privacidade.html" style="color: #CBD5E1; text-decoration: none">Política de privacidade</a></div><div style="flex: 1 1 160px; display: flex; flex-direction: column; gap: 8px; font-size: 14px"><span style="font-size: 13px; font-weight: 700; color: #10B981">Atendimento</span><span>Online, em todo o Brasil</span><span>Resposta em até 2 dias úteis</span><span>Instagram @controlrr.consultoria</span></div></div>
 <div style="border-top: 1px solid rgba(246,247,248,0.12); padding-top: 20px; font-size: 13px; color: #94A3B8">© 2026 ControlRR</div>
 </div>
 </footer>
@@ -404,7 +367,7 @@ header .btn-v:focus-visible,#topo .btn-v:focus-visible,#contato .btn-v:focus-vis
 
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":5800}}'>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":4100}}'>
 class Component extends DCLogic {
 constructor(p){super(p);this.state={view:0,etab:0,fat:120000,gasto:68,fixos:34000,preset:0,sel:-1,ind:0.5,imp:6,tax:4,luc:20};}
 renderVals() {

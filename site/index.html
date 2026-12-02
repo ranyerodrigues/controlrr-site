@@ -196,6 +196,19 @@ header .btn-v:focus-visible,#topo .btn-v:focus-visible,#contato .btn-v:focus-vis
 #sobre details[open] summary::before{background:#047857;color:#FFFFFF}
 #sobre details summary:focus-visible{outline:2px solid #047857;outline-offset:4px;border-radius:6px}
 @media (prefers-reduced-motion:reduce){#sobre details,#sobre details:hover{transform:none;transition:none}}
+/* v29: bloco Entenda em 1 minuto */
+.cl{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:14px 0;border-bottom:1px solid #EDF0F3}
+.cl b{font-family:Manrope,Inter,sans-serif;font-weight:800;font-size:20px;color:#14181A;white-space:nowrap}
+.cl-t{display:flex;flex-direction:column;gap:3px;font-weight:700;font-size:17px;color:#14181A}
+.cl-t small{font-weight:400;font-size:14.5px;line-height:1.45;color:#475569}
+.cl-s{border-top:1.5px solid #14181A}
+.cl-r{border-bottom:0}
+.cl-r b{color:#047857;font-size:24px}
+@media (max-width:760px){.cl b{font-size:18px}.cl-r b{font-size:21px}.cl-t{font-size:16px}}
+.ct-wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);grid-template-areas:"a b" "c b";grid-template-rows:auto 1fr;column-gap:48px;row-gap:22px;align-items:start}
+.ct-a{grid-area:a}.ct-b{grid-area:b}.ct-c{grid-area:c}
+@media (max-width:900px){.ct-wrap{grid-template-columns:minmax(0,1fr);grid-template-areas:"a" "b" "c"}}
+.cl:has(+ .cl-s){border-bottom:0}
 </style>
 
 <style>[hidden]{display:none!important}html{scroll-behavior:smooth}section,form{scroll-margin-top:16px}@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}</style>
@@ -210,7 +223,7 @@ header .btn-v:focus-visible,#topo .btn-v:focus-visible,#contato .btn-v:focus-vis
 <a href="#topo" style="display: block; line-height: 0"><img src="assets/logo-controlrr.svg" alt="ControlRR · Gestão e Controle" style="height: 42px; width: auto"></a>
 <nav aria-label="Seções" style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px 28px; font-size: 15px; font-weight: 500">
 <a href="#como" class="nl" style="color: #111827; text-decoration: none">Como funciona</a>
-<a href="#simulador" class="nl" style="color: #111827; text-decoration: none">Simulador</a>
+<a href="simulador.html" class="nl" style="color: #111827; text-decoration: none">Simulador</a>
 <a href="#sobre" class="nl" style="color: #111827; text-decoration: none">Sobre</a>
 <a class="btn-v" href="#contato" style="background: #14181A; color: #F6F7F8; text-decoration: none; font-weight: 700; padding: 12px 20px; border-radius: 10px; min-height: 44px; box-sizing: border-box; display: inline-flex; align-items: center">Agendar conversa grátis</a>
 </nav>
@@ -224,7 +237,7 @@ header .btn-v:focus-visible,#topo .btn-v:focus-visible,#contato .btn-v:focus-vis
 <h1 style="margin: 0; max-width: 900px; font-family: Manrope, Inter, sans-serif; font-weight: 800; font-size: clamp(40px, 5vw, 66px); line-height: 1.04; letter-spacing: -0.03em; text-wrap: balance">Você vende bem. Mas sabe quanto sobra?</h1>
 <div style="display: flex; flex-wrap: wrap; gap: 12px">
 <a class="btn-v" href="#contato" style="background: #14181A; color: #F6F7F8; text-decoration: none; font-weight: 700; font-size: 17px; padding: 16px 26px; border-radius: 12px; min-height: 54px; box-sizing: border-box; display: inline-flex; align-items: center">Agendar conversa grátis</a>
-<a class="btn-o2" href="#simulador" style="border: 1.5px solid #14181A; color: #14181A; text-decoration: none; font-weight: 600; font-size: 17px; padding: 16px 26px; border-radius: 12px; min-height: 54px; box-sizing: border-box; display: inline-flex; align-items: center">Fazer a conta</a>
+<a class="btn-o2" href="#conta" style="border: 1.5px solid #14181A; color: #14181A; text-decoration: none; font-weight: 600; font-size: 17px; padding: 16px 26px; border-radius: 12px; min-height: 54px; box-sizing: border-box; display: inline-flex; align-items: center">Fazer a conta</a>
 </div>
 <p style="margin: -10px 0 0; font-size: 14px; color: #475569">Primeira conversa sem custo · 100% online · dados em sigilo</p>
 <div class="hchips"><span class="hch-t">Alguns exemplos do que você recebe:</span><div class="hch-row" role="group" aria-label="Escolha o que ver no celular de exemplo"><button type="button" class="hch" data-on-click="pt2" aria-pressed="true">Para onde vai o dinheiro</button><button type="button" class="hch" data-on-click="pt1" aria-pressed="false">Custo e preço</button><button type="button" class="hch" data-on-click="pt3" aria-pressed="false">Estoque e compras</button><button type="button" class="hch" data-on-click="pt0" aria-pressed="false">Relatório do mês</button></div></div>
@@ -234,50 +247,35 @@ header .btn-v:focus-visible,#topo .btn-v:focus-visible,#contato .btn-v:focus-vis
 </section>
 
 
-<section id="simulador" class="sg" style="background: #E8EFEB">
-<div style="max-width: 1200px; margin: 0 auto; padding: 96px 24px; display: flex; flex-direction: column; gap: 32px">
-<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px 48px">
-<div style="flex: 1 1 560px; display: flex; flex-direction: column; gap: 12px">
-<p style="margin: 0; font-size: 14px; font-weight: 700; letter-spacing: 0.04em; color: #047857">Simulador grátis</p>
-<h2 style="margin: 0; font-family: Manrope, Inter, sans-serif; font-weight: 800; font-size: clamp(30px, 3.3vw, 44px); line-height: 1.08; letter-spacing: -0.02em; color: #14181A; text-wrap: balance">Quanto sua empresa precisa faturar para não ter prejuízo?</h2>
+<section id="conta" style="background: #E8EFEB">
+<div class="ct-wrap" style="max-width: 1200px; margin: 0 auto; padding: 96px 24px">
+<div class="ct-a" style="display: flex; flex-direction: column; gap: 18px">
+<p style="margin: 0; font-size: 14px; font-weight: 700; color: #047857">Entenda em 1 minuto</p>
+<h2 style="margin: 0; font-family: Manrope, Inter, sans-serif; font-weight: 800; font-size: clamp(30px, 3.3vw, 44px); line-height: 1.08; letter-spacing: -0.02em; color: #14181A; text-wrap: balance">A conta que mostra quanto sobra</h2>
+<p style="margin: 0; font-size: 18px; line-height: 1.6; color: #334155">A maioria dos donos não sabe quanto sobra no fim do mês. Não é falta de esforço: é que ninguém sentou para fazer a conta junto. Ela tem só quatro linhas.</p>
+</div>
+<div class="ct-c" style="display: flex; flex-direction: column; gap: 18px">
+<div style="background: #FFFFFF; border: 1px solid #D5DBE1; border-left: 4px solid #047857; border-radius: 14px; padding: 18px 20px; display: flex; flex-direction: column; gap: 6px">
+<span style="font-size: 14px; font-weight: 700; color: #047857">Em resumo</span>
+<span style="font-size: 17px; line-height: 1.5; font-weight: 600; color: #14181A">Você só lucra depois que a margem paga todos os gastos fixos. Neste exemplo, isso acontece a partir de R$ 39 mil de faturamento por mês.</span>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 12px; margin-top: 4px">
+<a class="btn-v" href="simulador.html" style="background: #14181A; color: #F6F7F8; text-decoration: none; font-weight: 700; font-size: 17px; padding: 16px 26px; border-radius: 12px; min-height: 54px; box-sizing: border-box; display: inline-flex; align-items: center">Fazer a conta com os meus números</a>
 </div>
 </div>
-<div style="display: flex; flex-direction: column; gap: 28px">
-<div class="sim-grid">
-<div class="sim-left">
-<div class="sim-strip">
-<label class="sim-f"><span><span aria-hidden="true" style="display: inline-block; width: 12px; height: 12px; border-radius: 3px; background: #14181A; margin-right: 8px; vertical-align: -1px"></span>Faturamento médio por mês (R$)</span><span class="sim-h">Use a média dos últimos meses</span><input class="sim-in" type="number" min="0" step="1000" value="120000" data-on-input="setFat"></label>
-<label class="sim-f"><span><span aria-hidden="true" style="display: inline-block; width: 12px; height: 12px; border-radius: 3px; background: #64748B; margin-right: 8px; vertical-align: -1px"></span>Gasto a cada R$ 100 faturados</span><span class="sim-h">Mercadoria, imposto, taxa do cartão e comissão</span><input class="sim-in" type="number" min="0" max="99" step="1" value="68" data-on-input="setGasto"></label>
-<label class="sim-f"><span><span aria-hidden="true" style="display: inline-block; width: 12px; height: 12px; border-radius: 3px; background: #A8B4C2; margin-right: 8px; vertical-align: -1px"></span>Gastos fixos por mês (R$)</span><span class="sim-h">Aluguel, salários, contador, energia e sistemas</span><input class="sim-in" type="number" min="0" step="500" value="34000" data-on-input="setFixos"></label>
-</div>
-<div class="sim-res">
-<div style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 14px; font-weight: 600; color: #14181A">Faturamento mínimo por mês</span><span style="font-family: Manrope, Inter, sans-serif; font-weight: 800; font-size: 44px; line-height: 1.05; color: #047857; font-variant-numeric: tabular-nums" class="cnt">R$ 106.250</span><span style="font-size: 13px; line-height: 1.45; color: #475569">É o ponto de equilíbrio: abaixo dele, <b style="color: #BE123C">prejuízo</b>; acima, <b style="color: #047857">lucro</b>.</span></div>
-<div class="sim-stats"><div><span>Margem a cada R$ 100</span><b>R$ 32</b><small>O que sobra para pagar os fixos</small></div><div><span>Resultado do negócio</span><b style="color: #14181A">R$ 4.400</b><small>É daqui que sai a sua retirada.</small></div></div>
-</div>
-</div>
-<div class="sim-right">
-<div class="vtabs lt" role="group" aria-label="Tipo de gráfico"><button type="button" class="vtab" data-on-click="vt0" aria-pressed="true">Resultado do mês</button><button type="button" class="vtab" data-on-click="vt1" aria-pressed="false">Mês a mês</button></div>
-<div class="mon sim-panel">
-
-<div class="meta">
-<div class="meta-track"><div class="meta-fill" style="width: 83.3%; background: #047857"></div><div class="meta-mk" style="left: 73.8%"><span>Faturamento mínimo</span></div></div>
-<span class="meta-t" style="color: #047857">R$ 13,8 mil acima do faturamento mínimo</span>
-</div>
-<div class="wf" role="img" aria-label="Faturamento de R$ 120.000, menos R$ 81.600 de custos variáveis e R$ 34.000 de gastos fixos: lucro de R$ 4.400."><div class="wf-col"><div class="wf-area"><div class="wf-zero" style="top: 100%"></div><div class="wf-bar" style="top: 0%; height: max(3px, 100%); background: #14181A"></div><span class="wf-v" style="top: 0%; transform: translateY(calc(-100% - 6px)); color: #14181A">R$ 120 mil</span><div class="wf-c" style="top: 0%; display: block"></div></div><span class="wf-n">Faturamento</span></div><div class="wf-col"><div class="wf-area"><div class="wf-zero" style="top: 100%"></div><div class="wf-bar" style="top: 0%; height: max(3px, 68%); background: #64748B"></div><span class="wf-v" style="top: 0%; transform: translateY(calc(-100% - 6px)); color: #475569">−R$ 81,6 mil</span><div class="wf-c" style="top: 68%; display: block"></div></div><span class="wf-n">Custos variáveis</span></div><div class="wf-col"><div class="wf-area"><div class="wf-zero" style="top: 100%"></div><div class="wf-bar" style="top: 68%; height: max(3px, 28.33%); background: #A8B4C2"></div><span class="wf-v" style="top: 68%; transform: translateY(calc(-100% - 6px)); color: #475569">−R$ 34 mil</span><div class="wf-c" style="top: 96.33%; display: block"></div></div><span class="wf-n">Gastos fixos</span></div><div class="wf-col"><div class="wf-area"><div class="wf-zero" style="top: 100%"></div><div class="wf-bar" style="top: 96.33%; height: max(3px, 3.67%); background: #047857"></div><span class="wf-v" style="top: 96.33%; transform: translateY(calc(-100% - 6px)); color: #047857">R$ 4,4 mil</span><div class="wf-c" style="top: 0%; display: none"></div></div><span class="wf-n">Lucro</span></div></div>
-<label style="display: block"><input class="rng" type="range" min="0" max="250000" step="1000" value="120000" data-on-input="setFat" aria-label="Faturamento do mês, em reais"></label>
-
-
-</div>
-<div class="sim-act">
-<span style="font-size: 13px; line-height: 1.45; color: #475569">Arraste a barra para testar outro faturamento.</span>
-<div style="display: flex; flex-direction: column; align-items: flex-start; gap: 6px"><a class="btn-v" href="#contato" style="background: #047857; color: #FFFFFF; text-decoration: none; font-weight: 700; font-size: 16px; padding: 14px 22px; border-radius: 12px; min-height: 50px; box-sizing: border-box; display: inline-flex; align-items: center">Fazer a conta com meus números</a></div>
-</div>
-
-</div>
-</div>
+<div class="ct-b" style="background: #FFFFFF; border: 1px solid #D5DBE1; border-radius: 14px; padding: 24px 24px 20px; display: flex; flex-direction: column; gap: 4px">
+<span style="font-size: 14px; font-weight: 700; color: #14181A">Exemplo: uma loja em um mês</span>
+<div class="cl"><span class="cl-t"><span>Faturamento</span><small>Tudo o que entrou de vendas no mês.</small></span><b class="tn">R$ 50.000</b></div>
+<div class="cl"><span class="cl-t"><span>− Custos variáveis</span><small>O que só existe porque você vendeu: mercadoria, imposto e taxa do cartão.</small></span><b class="tn">R$ 29.500</b></div>
+<div class="cl cl-s"><span class="cl-t"><span>= Margem</span><small>O que sobra das vendas para pagar o resto. Aqui, R$ 41 de cada R$ 100.</small></span><b class="tn">R$ 20.500</b></div>
+<div class="cl"><span class="cl-t"><span>− Gastos fixos</span><small>O que você paga mesmo sem vender nada: aluguel, salários, contas.</small></span><b class="tn">R$ 16.000</b></div>
+<div class="cl cl-s cl-r"><span class="cl-t"><span>= Resultado do mês</span><small>O que de fato sobrou.</small></span><b class="tn">R$ 4.500</b></div>
+<p style="margin: 12px 0 0; padding: 12px 14px; background: #F3F6F4; border-radius: 10px; font-size: 14.5px; line-height: 1.5; color: #334155">Quem conta só a mercadoria e esquece imposto e cartão acha que lucra a partir de R$ 32 mil. A diferença de R$ 7 mil por mês é onde muita gente se engana.</p>
+<span style="font-size: 12px; color: #475569; text-align: center; margin-top: 8px">Exemplo com dados ilustrativos.</span>
 </div>
 </div>
 </section>
+
 
 
 
@@ -396,7 +394,7 @@ header .btn-v:focus-visible,#topo .btn-v:focus-visible,#contato .btn-v:focus-vis
 
 <footer class="ft" style="background: #0E1113; color: #CBD5E1">
 <div style="max-width: 1200px; margin: 0 auto; padding: 56px 24px 32px; display: flex; flex-direction: column; gap: 32px">
-<div style="display: flex; flex-wrap: wrap; gap: 32px 48px"><div style="flex: 2 1 280px; display: flex; flex-direction: column; gap: 12px"><img src="assets/logo-controlrr-negativo.svg" alt="ControlRR" style="height: 36px; width: auto; align-self: flex-start"><p style="margin: 0; font-size: 14px; line-height: 1.55; max-width: 340px">Diagnóstico de custos e preços para pequenas e médias empresas. Porque custa caro não gerenciar.</p></div><div class="fcol" style="flex: 1 1 160px; display: flex; flex-direction: column; gap: 8px; font-size: 14px"><span style="font-size: 13px; font-weight: 700; color: #10B981">Serviços</span><a href="#como" style="color: #CBD5E1; text-decoration: none">Diagnóstico de custos</a><a href="#como" style="color: #CBD5E1; text-decoration: none">Acompanhamento mensal</a><a href="#simulador" style="color: #CBD5E1; text-decoration: none">Simulador grátis</a></div><div class="fcol" style="flex: 1 1 160px; display: flex; flex-direction: column; gap: 8px; font-size: 14px"><span style="font-size: 13px; font-weight: 700; color: #10B981">A ControlRR</span><a href="#como" style="color: #CBD5E1; text-decoration: none">Como funciona</a><a href="#sobre" style="color: #CBD5E1; text-decoration: none">Quem conduz</a><a href="privacidade.html" style="color: #CBD5E1; text-decoration: none">Política de privacidade</a></div><div style="flex: 1 1 160px; display: flex; flex-direction: column; gap: 8px; font-size: 14px"><span style="font-size: 13px; font-weight: 700; color: #10B981">Atendimento</span><span>Online, em todo o Brasil</span><span>Resposta em até 2 dias úteis</span><span>Instagram @controlrr.consultoria</span></div></div>
+<div style="display: flex; flex-wrap: wrap; gap: 32px 48px"><div style="flex: 2 1 280px; display: flex; flex-direction: column; gap: 12px"><img src="assets/logo-controlrr-negativo.svg" alt="ControlRR" style="height: 36px; width: auto; align-self: flex-start"><p style="margin: 0; font-size: 14px; line-height: 1.55; max-width: 340px">Diagnóstico de custos e preços para pequenas e médias empresas. Porque custa caro não gerenciar.</p></div><div class="fcol" style="flex: 1 1 160px; display: flex; flex-direction: column; gap: 8px; font-size: 14px"><span style="font-size: 13px; font-weight: 700; color: #10B981">Serviços</span><a href="#como" style="color: #CBD5E1; text-decoration: none">Diagnóstico de custos</a><a href="#como" style="color: #CBD5E1; text-decoration: none">Acompanhamento mensal</a><a href="simulador.html" style="color: #CBD5E1; text-decoration: none">Simulador grátis</a></div><div class="fcol" style="flex: 1 1 160px; display: flex; flex-direction: column; gap: 8px; font-size: 14px"><span style="font-size: 13px; font-weight: 700; color: #10B981">A ControlRR</span><a href="#como" style="color: #CBD5E1; text-decoration: none">Como funciona</a><a href="#sobre" style="color: #CBD5E1; text-decoration: none">Quem conduz</a><a href="privacidade.html" style="color: #CBD5E1; text-decoration: none">Política de privacidade</a></div><div style="flex: 1 1 160px; display: flex; flex-direction: column; gap: 8px; font-size: 14px"><span style="font-size: 13px; font-weight: 700; color: #10B981">Atendimento</span><span>Online, em todo o Brasil</span><span>Resposta em até 2 dias úteis</span><span>Instagram @controlrr.consultoria</span></div></div>
 <div style="border-top: 1px solid rgba(246,247,248,0.12); padding-top: 20px; font-size: 13px; color: #94A3B8">© 2026 ControlRR</div>
 </div>
 </footer>

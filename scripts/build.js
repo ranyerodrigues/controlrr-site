@@ -55,6 +55,7 @@ const DYN = ['topo', 'simulador'];
 const tpls = {};
 for (const id of DYN) {
   const start = body.indexOf('<section id="' + id + '"');
+  if (start < 0) continue; // seção não existe nesta página
   const open = body.indexOf('>', start) + 1;
   const end = body.indexOf('</section>', open);
   tpls[id] = body.slice(open, end);
@@ -64,21 +65,27 @@ if (/\{\{|<sc-/.test(staticBody)) throw new Error('template residue');
 
 const path = require('path');
 const DIR = path.dirname(OUT);
+// cada página tem o seu script: index.html -> app.js; simulador.html -> app-simulador.js
+const PAGE = path.basename(OUT, '.html');
+const APP = PAGE === 'index' ? 'app.js' : 'app-' + PAGE + '.js';
+const META = PAGE === 'simulador'
+  ? { t: 'Simulador de faturamento mínimo · ControlRR', d: 'Descubra quanto sua empresa precisa faturar para não ter prejuízo. Três números aproximados, nada é enviado.', u: 'https://controlrr.com.br/simulador.html' }
+  : { t: 'ControlRR · Gestão de custos para pequenas e médias empresas', d: 'Descubra quanto sobra de cada venda. Diagnóstico de custos e preços para pequenas e médias empresas, 100% online.', u: 'https://controlrr.com.br/' };
 const FONTFACE = `@font-face{font-family:'Manrope';font-style:normal;font-weight:200 800;font-display:swap;src:url(assets/fonts/manrope-latin-wght-normal.woff2) format('woff2')}
 @font-face{font-family:'Inter';font-style:normal;font-weight:100 900;font-display:swap;src:url(assets/fonts/inter-latin-wght-normal.woff2) format('woff2')}`;
 const helmetLocal = helmet.replace(/<link[^>]*fonts\.googleapis[^>]*>/g, '');
 if (/https?:\/\//.test(helmetLocal.replace(/xmlns="[^"]*"/g,''))) throw new Error('external url in helmet');
 const head = `<meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ControlRR · Gestão de custos para pequenas e médias empresas</title>
-<meta name="description" content="Descubra quanto sobra de cada venda. Diagnóstico de custos e preços para pequenas e médias empresas, 100% online.">
+<title>${META.t}</title>
+<meta name="description" content="${META.d}">
 <meta name="robots" content="noindex, nofollow">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="theme-color" content="#14181A">
 <meta property="og:title" content="ControlRR · Gestão de custos">
 <meta property="og:description" content="Você vende bem. Mas sabe quanto sobra? Diagnóstico de custos e preços para pequenas e médias empresas.">
 <meta property="og:image" content="https://controlrr.com.br/assets/og-image.png">
-<meta property="og:url" content="https://controlrr.com.br/">
+<meta property="og:url" content="${META.u}">
 <link rel="icon" href="assets/simbolo.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="preload" href="assets/fonts/manrope-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -124,8 +131,8 @@ if(/^https:\\/\\//.test(a)){var g=document.getElementById('c-ag');if(g){g.href=a
 var fw=document.getElementById('f-wa'),ct=document.getElementById('contato');if(w&&fw&&ct&&'IntersectionObserver' in window){new IntersectionObserver(function(es){fw.hidden=es[0].isIntersecting}).observe(ct)}})();
 `;
 fs.mkdirSync(path.join(DIR,'assets'),{recursive:true});
-fs.writeFileSync(path.join(DIR,'assets','app.js'), APP_JS);
+fs.writeFileSync(path.join(DIR,'assets',APP), APP_JS);
 fs.writeFileSync(path.join(DIR,'assets','contato.js'), CFG_JS);
-const scripts = `<script src="assets/app.js"></script>\n<script src="assets/contato.js"></script>`;
+const scripts = `<script src="assets/${APP}"></script>\n<script src="assets/contato.js"></script>`;
 fs.writeFileSync(OUT, `<!doctype html>\n<html lang="pt-BR">\n<head>\n${head}\n</head>\n<body>\n${staticBody}\n${scripts}\n</body>\n</html>\n`);
 console.log('ok', fs.statSync(OUT).size);

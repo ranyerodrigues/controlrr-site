@@ -3,7 +3,7 @@
   "private": true,
   "description": "Site da ControlRR: fonte do canvas, build e testes",
   "scripts": {
-    "build": "node scripts/build.js source/Main.dc.html site/index.html",
+    "build": "node scripts/build.js source/Main.dc.html site/index.html && node scripts/build.js source/Simulador.dc.html site/simulador.html",
     "test": "node tests/run.js"
   },
   "devDependencies": {

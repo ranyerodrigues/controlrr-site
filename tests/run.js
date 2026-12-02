@@ -31,7 +31,7 @@ function confere(ok, msg) { console.log((ok ? 'OK    ' : 'FALHOU') + '  ' + msg)
   const b = await chromium.launch();
 
   // 1. Segurança e erros em todas as páginas (CSP aplicada como no Netlify)
-  for (const page of ['index.html', 'privacidade.html', 'obrigado.html', '404.html']) {
+  for (const page of ['index.html', 'simulador.html', 'privacidade.html', 'obrigado.html', '404.html']) {
     const ctx = await b.newContext({ viewport: { width: 1440, height: 900 } });
     const p = await ctx.newPage();
     const csp = [], errs = [], ext = [];
@@ -44,10 +44,13 @@ function confere(ok, msg) { console.log((ok ? 'OK    ' : 'FALHOU') + '  ' + msg)
     p.on('console', m => { if (/Content Security Policy|Refused/.test(m.text())) csp.push(m.text().slice(0, 160)); });
     p.on('pageerror', e => errs.push(e.message));
     await p.goto(BASE + '/' + page); await p.waitForTimeout(1200);
-    if (page === 'index.html') {
+    if (page === 'simulador.html') {
       await p.evaluate(() => document.getElementById('simulador').scrollIntoView()); await p.waitForTimeout(800);
       await p.fill('[data-on-input="setFixos"]', '12000'); await p.dispatchEvent('[data-on-input="setFixos"]', 'change');
-      await p.click('[data-on-click="vt1"]'); await p.click('[data-on-click="pt3"]');
+      await p.click('[data-on-click="vt1"]');
+    }
+    if (page === 'index.html') {
+      await p.click('[data-on-click="pt3"]');
       const fonts = await p.evaluate(async () => { await document.fonts.ready; return [...document.fonts].filter(f => f.status === 'loaded').map(f => f.family.replace(/"/g, '')); });
       confere(fonts.includes('Manrope') && fonts.includes('Inter'), 'fontes Manrope e Inter carregadas');
       const robots = await p.evaluate(() => (document.querySelector('meta[name=robots]') || {}).content || '');
@@ -59,9 +62,9 @@ function confere(ok, msg) { console.log((ok ? 'OK    ' : 'FALHOU') + '  ' + msg)
     await ctx.close();
   }
 
-  // 2. Conta do simulador (valores conferidos à mão)
+  // 2. Conta do simulador, na página própria (valores conferidos à mão)
   const p = await b.newPage({ viewport: { width: 1440, height: 1000 } });
-  await p.goto(BASE + '/index.html');
+  await p.goto(BASE + '/simulador.html');
   await p.evaluate(() => document.getElementById('simulador').scrollIntoView()); await p.waitForTimeout(1500);
   const txt = () => p.evaluate(() => document.querySelector('#simulador').innerText);
   confere(/Resultado do negócio\s*R\$ 4\.400/.test(await txt()), 'simulador: exemplo padrão dá R$ 4.400');
@@ -78,21 +81,29 @@ function confere(ok, msg) { console.log((ok ? 'OK    ' : 'FALHOU') + '  ' + msg)
   confere(/Resultado em janeiro\s*−R\$ 2\.512/.test(await txt()), 'simulador: janeiro no exemplo padrão dá −R$ 2.512');
   await p.close();
 
-  // 3. Composição do preço no celular do topo fecha em 100%
+  // 3. Página inicial: composição do preço fecha em 100% e a conta do bloco "Entenda em 1 minuto" bate
   const q = await b.newPage({ viewport: { width: 1440, height: 1000 } });
   await q.goto(BASE + '/index.html'); await q.waitForTimeout(800);
+  const conta = await q.evaluate(() => { const el = document.querySelector('#conta'); return el ? el.innerText : ''; });
+  const val = rot => { const m = conta.match(new RegExp(rot + '[\\s\\S]*?R\\$ (\\d{1,3}\\.\\d{3})')); return m ? Number(m[1].replace(/\./g, '')) : NaN; };
+  const [fat, cv, mg, fx, res] = ['Faturamento', 'Custos variáveis', 'Margem', 'Gastos fixos', 'Resultado do mês'].map(val);
+  confere(fat - cv === mg && mg - fx === res, 'início: a conta do exemplo fecha (' + [fat, cv, mg, fx, res].join(' / ') + ')');
+  confere(Math.floor(fx / (mg / fat) / 1000) === 39 && /R\$ 39 mil/.test(conta), 'início: equilíbrio citado (R$ 39 mil) bate com a conta');
+  confere(fx / ((fat - 25000) / fat) === 32000 && /R\$ 32 mil/.test(conta), 'início: erro comum citado (R$ 32 mil) bate com a conta');
+  const links = await q.evaluate(() => [...document.querySelectorAll('a[href="#simulador"]')].length);
+  confere(links === 0, 'início: nenhum link aponta para um simulador que não está mais na página');
   const comp = await q.evaluate(() => document.querySelector('#topo').innerText);
   confere(/Preço de venda\s*100% · R\$ 18,43/.test(comp), 'topo: composição termina em 100% · R$ 18,43');
   await q.screenshot({ path: path.join(OUT, 'computador.png'), fullPage: true });
   await q.close();
 
   // 4. Celular: nada vaza para os lados
-  for (const w of [375, 390]) {
+  for (const pg of ['index.html', 'simulador.html']) for (const w of [375, 390]) {
     const m = await b.newPage({ viewport: { width: w, height: 844 } });
-    await m.goto(BASE + '/index.html'); await m.waitForTimeout(800);
+    await m.goto(BASE + '/' + pg); await m.waitForTimeout(800);
     const sw = await m.evaluate(() => document.documentElement.scrollWidth);
-    confere(sw <= w, 'celular ' + w + ' px: sem rolagem lateral (largura ' + sw + ')');
-    if (w === 390) await m.screenshot({ path: path.join(OUT, 'celular.png'), fullPage: true });
+    confere(sw <= w, pg + ' no celular ' + w + ' px: sem rolagem lateral (largura ' + sw + ')');
+    if (w === 390) await m.screenshot({ path: path.join(OUT, 'celular-' + pg.replace('.html', '') + '.png'), fullPage: true });
     await m.close();
   }
 
