@@ -185,19 +185,78 @@ header .btn-v:focus-visible,#topo .btn-v:focus-visible,#contato .btn-v:focus-vis
 #sobre details[open] summary::before{background:#047857;color:#FFFFFF}
 #sobre details summary:focus-visible{outline:2px solid #047857;outline-offset:4px;border-radius:6px}
 @media (prefers-reduced-motion:reduce){#sobre details,#sobre details:hover{transform:none;transition:none}}
-/* v29: bloco Entenda em 1 minuto */
-.cl{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:14px 0;border-bottom:1px solid #EDF0F3}
-.cl b{font-family:Manrope,Inter,sans-serif;font-weight:800;font-size:20px;color:#14181A;white-space:nowrap}
-.cl-t{display:flex;flex-direction:column;gap:3px;font-weight:700;font-size:17px;color:#14181A}
-.cl-t small{font-weight:400;font-size:14.5px;line-height:1.45;color:#475569}
-.cl-s{border-top:1.5px solid #14181A}
-.cl-r{border-bottom:0}
-.cl-r b{color:#047857;font-size:24px}
-@media (max-width:760px){.cl b{font-size:18px}.cl-r b{font-size:21px}.cl-t{font-size:16px}}
-.ct-wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);grid-template-areas:"a b" "c b";grid-template-rows:auto 1fr;column-gap:48px;row-gap:22px;align-items:start}
-.ct-a{grid-area:a}.ct-b{grid-area:b}.ct-c{grid-area:c}
-@media (max-width:900px){.ct-wrap{grid-template-columns:minmax(0,1fr);grid-template-areas:"a" "b" "c"}}
-.cl:has(+ .cl-s){border-bottom:0}
+/* v30: guia de uma página */
+.h2{margin:0;font-family:Manrope,Inter,sans-serif;font-weight:800;font-size:clamp(30px,3.4vw,46px);line-height:1.08;letter-spacing:-0.02em;color:#14181A;text-wrap:balance}
+.tp{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:56px;align-items:center}
+.ck{background:#FFFFFF;border:1px solid #D5DBE1;border-radius:14px;padding:26px 26px 14px;display:flex;flex-direction:column}
+.ck-t{font-family:Manrope,Inter,sans-serif;font-weight:800;font-size:19px;color:#14181A;margin-bottom:8px}
+.ck-i{display:flex;align-items:center;gap:14px;padding:13px 0;border-top:1px solid #EDF0F3;font-size:17px;font-weight:600;color:#14181A;line-height:1.35}
+.ck-i:first-of-type{border-top:0}
+.ck-v{flex:none;position:relative;width:26px;height:26px;border-radius:50%;background:#14181A}
+.ck-v::after{content:"";position:absolute;left:9px;top:5px;width:6px;height:11px;border:solid #FFFFFF;border-width:0 2.5px 2.5px 0;transform:rotate(45deg)}
+.esc{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;align-items:end}
+.esc li{border:1px solid #D5DBE1;border-radius:14px;padding:18px 16px 20px;display:flex;flex-direction:column;gap:12px;background:#F3F6F4;font-size:17px;line-height:1.3;color:#14181A}
+.esc .d1{min-height:96px}.esc .d2{min-height:130px}.esc .d3{min-height:164px;background:#E8EFEB}.esc .d4{min-height:198px;background:#DCE9E2}.esc .d5{min-height:232px;background:#047857;border-color:#047857;color:#FFFFFF}
+.esc-n{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:10px;background:#14181A;color:#FFFFFF;font-family:Manrope,Inter,sans-serif;font-weight:800;font-size:16px}
+.esc .d5 .esc-n{background:#FFFFFF;color:#047857}
+.esc-msg{margin:0;font-size:18px;line-height:1.55;color:#334155;max-width:760px}
+.esc-msg b{color:#047857}
+.pc{box-sizing:border-box;width:100%;max-width:100%;background:#FFFFFF;border:1px solid #D5DBE1;border-radius:14px;padding:6px 24px}
+.pc-r{display:grid;grid-template-columns:44px minmax(0,1.3fr) minmax(0,1fr) minmax(150px,auto);gap:18px;align-items:center;padding:18px 0;border-top:1px solid #EDF0F3}
+.pc-r:first-child{border-top:0}
+.pc-n{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:50%;border:1.5px solid #14181A;font-family:Manrope,Inter,sans-serif;font-weight:800;font-size:15px;color:#14181A}
+.pc-t{display:flex;flex-direction:column;gap:3px}
+.pc-t b{font-family:Manrope,Inter,sans-serif;font-size:19px;color:#14181A}
+.pc-t small{font-size:15px;line-height:1.45;color:#475569}
+.pc-c{font-size:15px;color:#475569;font-variant-numeric:tabular-nums}
+.pc-v{justify-self:end;display:flex;flex-direction:column;align-items:flex-end;gap:2px;font-family:Manrope,Inter,sans-serif;font-weight:800;font-size:20px;color:#FFFFFF;background:#14181A;border-radius:999px;padding:8px 16px;white-space:nowrap}
+.pc-v em{font-style:normal;font-family:Inter,sans-serif;font-weight:500;font-size:12px;color:#CBD5E1}
+.pc-f .pc-n{background:#047857;border-color:#047857;color:#FFFFFF}
+.pc-f .pc-v{background:#047857}
+.pc-s{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.pc-sig,.pc-err{border-radius:14px;padding:16px 18px;font-size:16px;line-height:1.5;color:#14181A}
+.pc-sig{background:#FFFFFF;border:1px solid #D5DBE1;border-left:4px solid #047857}
+.pc-err{background:#FFF7ED;border:1px solid #FED7AA;border-left:4px solid #B45309}
+.en{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.en-c{border:1px solid #D5DBE1;border-radius:14px;padding:22px;display:flex;flex-direction:column;gap:10px;background:#FFFFFF}
+.en-c h3{margin:0;font-family:Manrope,Inter,sans-serif;font-weight:800;font-size:19px;color:#14181A}
+.en-c p{margin:0;font-size:15px;line-height:1.45;color:#475569}
+.en-n{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:9px;background:#E8EFEB;color:#047857;font-family:Manrope,Inter,sans-serif;font-weight:800;font-size:14px}
+.mv{margin-top:auto;background:#F3F6F4;border-radius:12px;padding:12px 14px;display:flex;flex-direction:column;gap:6px;font-size:13.5px;color:#334155}
+.mv-bar{display:flex;height:14px;border-radius:7px;overflow:hidden}
+.mv-bar i{display:block}
+.mv-l{display:flex;justify-content:space-between;gap:6px;font-size:12px}
+.mv-l b{color:#047857}
+.mv-row{display:flex;justify-content:space-between;gap:10px;padding:3px 0}
+.mv-row b{color:#14181A;font-variant-numeric:tabular-nums}
+.mv-do{background:#14181A;color:#F6F7F8;border-radius:10px;padding:10px 12px;font-weight:600;line-height:1.4}
+.cf{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;counter-reset:cf}
+.cf li{position:relative;background:#FFFFFF;border:1px solid #D5DBE1;border-radius:14px;padding:22px;display:flex;flex-direction:column;gap:8px}
+.cf-n{font-size:14px;font-weight:700;color:#047857}
+.cf li b{font-family:Manrope,Inter,sans-serif;font-size:20px;color:#14181A}
+.cf li p{margin:0;font-size:16px;line-height:1.5;color:#475569}
+.cf li:not(:last-child)::after{content:"";position:absolute;right:-13px;top:50%;width:10px;height:10px;border:solid #94A3B8;border-width:2px 2px 0 0;transform:translateY(-50%) rotate(45deg)}
+.rs{background:rgba(255,255,255,.75);border:1px solid #D5DBE1;border-radius:14px;padding:18px 20px 8px}
+.rs-t{font-size:14px;font-weight:700;color:#047857}
+#sobre > div{padding-top:72px!important;padding-bottom:72px!important}
+@media (max-width:980px){.tp{grid-template-columns:minmax(0,1fr);gap:36px}.en{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:760px){
+.esc{grid-template-columns:minmax(0,1fr);gap:8px}
+.esc li{min-height:0!important;flex-direction:row;align-items:center;gap:14px;padding:14px 16px}
+.esc .d2{margin-left:12px}.esc .d3{margin-left:24px}.esc .d4{margin-left:36px}.esc .d5{margin-left:48px}
+.pc{padding:4px 16px}
+.pc-r{grid-template-columns:30px minmax(0,1fr) auto;gap:4px 10px;padding:14px 0;align-items:start}
+.pc-n{width:28px;height:28px;font-size:13px}
+.pc-t b{font-size:17px}.pc-t small{font-size:14px}
+.pc-c{grid-column:2/4;font-size:13.5px}
+.pc-v{grid-column:3;grid-row:1;font-size:15px;padding:6px 11px}
+.pc-v em{display:none}
+.pc-s{grid-template-columns:minmax(0,1fr)}
+.en{grid-template-columns:minmax(0,1fr)}
+.cf{grid-template-columns:minmax(0,1fr)}
+.cf li:not(:last-child)::after{right:50%;top:auto;bottom:-12px;transform:translateX(50%) rotate(135deg)}
+.ck{padding:20px 20px 10px}.ck-i{font-size:16px}
+}
 </style>
 </helmet>
 <div style="font-family: Inter, 'Segoe UI', Arial, sans-serif; color: #111827; background: #FFFFFF; width: 100%">
@@ -214,104 +273,103 @@ header .btn-v:focus-visible,#topo .btn-v:focus-visible,#contato .btn-v:focus-vis
 </div>
 </header>
 
-<section id="topo" class="grid-bg" style="background: radial-gradient(circle at 80% 32%, rgba(16,185,129,0.16) 0%, rgba(16,185,129,0) 38%), linear-gradient(160deg, #F7F9F8 0%, #EDF2EF 55%, #E1EBE5 100%); color: #14181A">
-<div style="max-width: 1200px; margin: 0 auto; padding: 64px 24px 88px; display: flex; flex-wrap: wrap; align-items: center; gap: 48px">
-<div style="flex: 1 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 26px">
+<section id="topo" style="background: radial-gradient(circle at 85% 20%, rgba(16,185,129,0.14) 0%, rgba(16,185,129,0) 40%), linear-gradient(160deg, #F7F9F8 0%, #EDF2EF 60%, #E4ECE7 100%); color: #14181A">
+<div class="tp" style="max-width: 1200px; margin: 0 auto; padding: 72px 24px 88px">
+<div style="display: flex; flex-direction: column; gap: 24px">
 <p style="margin: 0; font-size: 15px; font-weight: 700; color: #047857">Gestão de custos para pequenas e médias empresas</p>
-<h1 style="margin: 0; max-width: 900px; font-family: Manrope, Inter, sans-serif; font-weight: 800; font-size: clamp(40px, 5vw, 66px); line-height: 1.04; letter-spacing: -0.03em; text-wrap: balance">Você vende bem. Mas sabe quanto sobra?</h1>
+<h1 style="margin: 0; font-family: Manrope, Inter, sans-serif; font-weight: 800; font-size: clamp(42px, 5.4vw, 72px); line-height: 1.02; letter-spacing: -0.03em; text-wrap: balance">Eu faço a conta do seu negócio.</h1>
+<p style="margin: 0; font-size: 19px; line-height: 1.55; color: #334155; max-width: 520px">Você continua cuidando das vendas. Eu organizo os números que você já tem e mostro, em linguagem simples, o que fazer com eles.</p>
 <div style="display: flex; flex-wrap: wrap; gap: 12px">
 <a class="btn-v" href="#contato" style="background: #14181A; color: #F6F7F8; text-decoration: none; font-weight: 700; font-size: 17px; padding: 16px 26px; border-radius: 12px; min-height: 54px; box-sizing: border-box; display: inline-flex; align-items: center">Agendar conversa grátis</a>
-<a class="btn-o2" href="#conta" style="border: 1.5px solid #14181A; color: #14181A; text-decoration: none; font-weight: 600; font-size: 17px; padding: 16px 26px; border-radius: 12px; min-height: 54px; box-sizing: border-box; display: inline-flex; align-items: center">Fazer a conta</a>
+<a class="btn-o2" href="#conta" style="border: 1.5px solid #14181A; color: #14181A; text-decoration: none; font-weight: 600; font-size: 17px; padding: 16px 26px; border-radius: 12px; min-height: 54px; box-sizing: border-box; display: inline-flex; align-items: center">Ver como é a conta</a>
 </div>
-<p style="margin: -10px 0 0; font-size: 14px; color: #475569">Primeira conversa sem custo · 100% online · dados em sigilo</p>
-<div class="hchips"><span class="hch-t">Alguns exemplos do que você recebe:</span><div class="hch-row" role="group" aria-label="Escolha o que ver no celular de exemplo"><button type="button" class="hch" onClick="{{ pt2 }}" aria-pressed="{{ pp2 }}">Para onde vai o dinheiro</button><button type="button" class="hch" onClick="{{ pt1 }}" aria-pressed="{{ pp1 }}">Custo e preço</button><button type="button" class="hch" onClick="{{ pt3 }}" aria-pressed="{{ pp3 }}">Estoque e compras</button><button type="button" class="hch" onClick="{{ pt0 }}" aria-pressed="{{ pp0 }}">Relatório do mês</button></div></div>
+<p style="margin: -8px 0 0; font-size: 14px; color: #475569">Primeira conversa sem custo · 100% online · dados em sigilo</p>
 </div>
-<div style="flex: 0 1 360px; min-width: 0; margin: 0 auto"><div style="background: #0E1113; border: 1px solid rgba(246,247,248,0.18); border-radius: 36px; padding: 12px; box-shadow: 0 30px 60px -24px rgba(14,17,19,0.45)"><div style="background: #EFF3F1; color: #111827; border-radius: 26px; padding: 18px 16px 20px; display: flex; flex-direction: column; gap: 12px"><div style="display: flex; justify-content: space-between; align-items: center"><span style="display: flex; flex-direction: column"><span style="font-size: 11px; font-weight: 700; color: #047857">{{ phK }}</span><span style="font-family: Manrope, Inter, sans-serif; font-weight: 800; font-size: 16px; color: #14181A">{{ phT }}</span></span><span style="width: 32px; height: 32px; border-radius: 50%; background: #14181A; color: #10B981; font-family: Manrope, Inter, sans-serif; font-weight: 800; font-size: 12px; display: flex; align-items: center; justify-content: center">RR</span></div><div class="phv"><div class="php {{ pc0 }}"><div style="background: #FFFFFF; border-radius: 16px; padding: 14px; display: flex; flex-direction: column; gap: 2px; box-shadow: 0 1px 2px rgba(20,24,26,0.05), 0 8px 24px -14px rgba(20,24,26,0.18)"><span style="font-size: 12px; color: #475569">Resultado do mês</span><span style="font-family: Manrope, Inter, sans-serif; font-weight: 800; font-size: 28px; color: #14181A" class="tn cnt">R$ 4.400</span><span style="font-size: 12px; color: #047857; font-weight: 600">Acima do faturamento mínimo de R$ 106 mil</span></div><div style="background: #FFFFFF; border-radius: 16px; padding: 12px 14px; box-shadow: 0 1px 2px rgba(20,24,26,0.05), 0 8px 24px -14px rgba(20,24,26,0.18)"><span style="font-size: 12px; font-weight: 700; color: #14181A">A cada R$ 100 faturados</span><div class="ph-bar" style="display: flex; height: 12px; border-radius: 6px; overflow: hidden; margin: 8px 0 6px"><div style="width: 68%; background: #14181A"></div><div style="width: 28%; background: #D5DBE1"></div><div style="width: 4%; background: #047857"></div></div><div style="display: flex; justify-content: space-between; font-size: 11.5px; color: #475569"><span>Custos variáveis R$ 68</span><span>Fixos R$ 28</span><b style="color: #047857">Lucro R$ 4</b></div></div><div style="background: #FFFFFF; border-radius: 16px; padding: 8px 14px; box-shadow: 0 1px 2px rgba(20,24,26,0.05), 0 8px 24px -14px rgba(20,24,26,0.18)"><div style="display: flex; justify-content: space-between; gap: 12px; font-size: 14px; padding: 7px 0; border-bottom: 1px solid #EDF0F3"><span style="color: #475569">Faturamento</span><b style="color: #14181A" class="tn">R$ 120 mil</b></div><div style="display: flex; justify-content: space-between; gap: 12px; font-size: 14px; padding: 7px 0"><span style="color: #475569">Promoção</span><b style="color: #BE123C">Abaixo do custo</b></div></div><div class="ph-act" style="background: linear-gradient(135deg, #14181A 0%, #1E2427 100%); border-radius: 16px; padding: 14px; display: flex; flex-direction: column; gap: 6px; box-shadow: 0 10px 24px -14px rgba(14,17,19,0.7)"><span style="display: flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 700; color: #10B981"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>Fazer primeiro</span><span style="font-size: 14px; line-height: 1.4; font-weight: 600; color: #F6F7F8">Rever o preço da promoção do Produto B: cada venda dá prejuízo de R$ 1,20.</span><span style="font-size: 12px; color: #CBD5E1">Impacto estimado: R$ 900 a mais por mês</span></div></div><div class="php {{ pc1 }}"><div style="background: #FFFFFF; border-radius: 16px; box-shadow: 0 1px 2px rgba(20,24,26,0.05), 0 8px 24px -14px rgba(20,24,26,0.18); padding: 14px; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 12px; color: #475569">Custo do Produto A</span><span style="font-family: Manrope, Inter, sans-serif; font-weight: 800; font-size: 26px; color: #14181A" class="tn">{{ ctot }}</span><span style="font-size: 12px; color: #475569">Material, embalagem, mão de obra e rateios</span></div><div style="background: #FFFFFF; border-radius: 16px; box-shadow: 0 1px 2px rgba(20,24,26,0.05), 0 8px 24px -14px rgba(20,24,26,0.18); padding: 4px 14px"><div class="phr"><span>Impostos</span><span class="phin"><input class="tin" type="number" min="0" step="0.5" value="{{ imp }}" onChange="{{ setImp }}" aria-label="Impostos, em percentual da venda">%</span><b class="tn">{{ impR }}</b></div><div class="phr"><span>Taxas</span><span class="phin"><input class="tin" type="number" min="0" step="0.5" value="{{ tax }}" onChange="{{ setTax }}" aria-label="Taxas de cartão, app e comissão, em percentual da venda">%</span><b class="tn">{{ taxR }}</b></div><div class="phr"><span><b style="color: #047857">Lucro</b></span><span class="phin"><input class="tin" type="number" min="0" step="0.5" value="{{ luc }}" onChange="{{ setLuc }}" aria-label="Lucro desejado, em percentual da venda">%</span><b class="tn">{{ lucR }}</b></div></div><div class="ph-act" style="background: linear-gradient(135deg, #14181A 0%, #1E2427 100%); border-radius: 16px; padding: 14px; display: flex; justify-content: space-between; align-items: baseline; gap: 8px"><span style="font-size: 13px; font-weight: 700; color: #10B981">Preço sugerido</span><span style="font-family: Manrope, Inter, sans-serif; font-weight: 800; font-size: 24px; color: #F6F7F8" class="tn">{{ preco }}</span></div><span style="font-size: 12px; color: #475569; text-align: center">Mude os percentuais e veja o preço mudar.</span></div><div class="php {{ pc2 }}"><div style="background: #FFFFFF; border-radius: 16px; box-shadow: 0 1px 2px rgba(20,24,26,0.05), 0 8px 24px -14px rgba(20,24,26,0.18); padding: 14px"><span style="font-size: 13px; font-weight: 700; color: #14181A">Composição do preço do Produto A</span><div role="img" aria-label="{{ barLabel }}" style="display: flex; height: 22px; border-radius: 8px; overflow: hidden; margin: 10px 0 6px"><div style="width: {{ w1 }}; background: #14181A"></div><div style="width: {{ w2 }}; background: #334155"></div><div style="width: {{ w3 }}; background: #D5DBE1"></div><div style="width: {{ w4 }}; background: #94A3B8"></div><div style="width: {{ w5 }}; background: #047857"></div></div><div class="phr"><span style="display: flex; align-items: center; gap: 8px"><span style="width: 10px; height: 10px; border-radius: 3px; background: #14181A"></span>Produtos e insumos</span><b class="tn">{{ k1 }}</b></div><div class="phr"><span style="display: flex; align-items: center; gap: 8px"><span style="width: 10px; height: 10px; border-radius: 3px; background: #334155"></span>Mão de obra</span><b class="tn">{{ k2 }}</b></div><div class="phr"><span style="display: flex; align-items: center; gap: 8px"><span style="width: 10px; height: 10px; border-radius: 3px; background: #D5DBE1;outline: 1px solid #94A3B8"></span>Fixos e indiretas</span><b class="tn">{{ k3 }}</b></div><div class="phr phs"><span><b style="color: #14181A">Custo do produto</b></span><b class="tn">{{ kc }}</b></div><div class="phr"><span style="display: flex; align-items: center; gap: 8px"><span style="width: 10px; height: 10px; border-radius: 3px; background: #94A3B8"></span>Impostos e taxas</span><b class="tn">{{ k4 }}</b></div><div class="phr"><span style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap"><span style="width: 10px; height: 10px; border-radius: 3px; background: #047857"></span><b style="color: #047857">Lucro</b></span><b class="tn">{{ k5 }}</b></div><div class="phr phs phf"><span><b style="color: #14181A">Preço de venda</b></span><b class="tn">{{ kp }}</b></div></div><span style="font-size: 12px; line-height: 1.45; color: #475569; text-align: center">{{ barTxt }}</span></div><div class="php {{ pc3 }}"><div style="background: #FFFFFF; border-radius: 16px; box-shadow: 0 1px 2px rgba(20,24,26,0.05), 0 8px 24px -14px rgba(20,24,26,0.18); padding: 6px 14px"><div class="phr phh"><span>Item</span><span>Dura</span><span>Comprar</span></div><div class="phr pht"><span>Material A</span><span class="tn">15 dias</span><b style="color: #14181A">Em 8 dias</b></div><div class="phr pht"><span>Material B</span><span class="tn">2,5 dias</span><b style="color: #BE123C">Hoje</b></div><div class="phr pht"><span>Material C</span><span class="tn">45 dias</span><b style="color: #B45309">Sobrando</b></div></div><div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px"><div style="background: #FFFFFF; border-radius: 16px; box-shadow: 0 1px 2px rgba(20,24,26,0.05), 0 8px 24px -14px rgba(20,24,26,0.18); padding: 12px"><span style="font-size: 12px; color: #475569">Estoque gira em</span><br><b style="font-family: Manrope, Inter, sans-serif; font-size: 20px; color: #14181A">18 dias</b></div><div style="background: #FFFFFF; border-radius: 16px; box-shadow: 0 1px 2px rgba(20,24,26,0.05), 0 8px 24px -14px rgba(20,24,26,0.18); padding: 12px"><span style="font-size: 12px; color: #475569">Fornecedor recebe em</span><br><b style="font-family: Manrope, Inter, sans-serif; font-size: 20px; color: #14181A">28 dias</b></div></div><div class="ph-act" style="background: linear-gradient(135deg, #14181A 0%, #1E2427 100%); border-radius: 16px; padding: 14px; font-size: 13.5px; line-height: 1.4; font-weight: 600; color: #F6F7F8">A venda paga a compra antes do vencimento. O Material B acaba primeiro e pesa mais nas compras: é onde vale negociar preço.</div></div></div><span style="font-size: 11px; color: #475569; text-align: center">Exemplo com dados ilustrativos.</span></div></div></div>
+<div class="ck">
+<span class="ck-t">Com os seus números, você fica sabendo:</span>
+<div class="ck-i"><span class="ck-v" aria-hidden="true"></span>Quanto sobra de cada venda</div>
+<div class="ck-i"><span class="ck-v" aria-hidden="true"></span>Quanto precisa faturar para não ter prejuízo</div>
+<div class="ck-i"><span class="ck-v" aria-hidden="true"></span>Qual produto dá lucro e qual dá prejuízo</div>
+<div class="ck-i"><span class="ck-v" aria-hidden="true"></span>Por quanto vender cada produto</div>
+<div class="ck-i"><span class="ck-v" aria-hidden="true"></span>O que mudar primeiro</div>
+</div>
 </div>
 </section>
 
+<section id="degraus" style="background: #FFFFFF">
+<div style="max-width: 1200px; margin: 0 auto; padding: 72px 24px; display: flex; flex-direction: column; gap: 36px">
+<div style="display: flex; flex-direction: column; gap: 12px; max-width: 720px">
+<h2 class="h2">Em que degrau você está?</h2>
+<p style="margin: 0; font-size: 18px; line-height: 1.55; color: #334155">Cada degrau é uma pergunta que você consegue responder sobre o seu negócio.</p>
+</div>
+<ol class="esc">
+<li class="d1"><span class="esc-n">1</span><b>Sei quanto vendi.</b></li>
+<li class="d2"><span class="esc-n">2</span><b>Sei quanto gastei.</b></li>
+<li class="d3"><span class="esc-n">3</span><b>Sei quanto sobra de cada venda.</b></li>
+<li class="d4"><span class="esc-n">4</span><b>Sei quanto preciso vender para não ter prejuízo.</b></li>
+<li class="d5"><span class="esc-n">5</span><b>Decido preço, compra e promoção pelos números.</b></li>
+</ol>
+<p class="esc-msg">É comum parar no degrau 2. Não é falta de esforço: é que ninguém fez a conta junto com você. <b>Eu te levo até o 5.</b></p>
+</div>
+</section>
 
 <section id="conta" style="background: #E8EFEB">
-<div class="ct-wrap" style="max-width: 1200px; margin: 0 auto; padding: 96px 24px">
-<div class="ct-a" style="display: flex; flex-direction: column; gap: 18px">
-<p style="margin: 0; font-size: 14px; font-weight: 700; color: #047857">Entenda em 1 minuto</p>
-<h2 style="margin: 0; font-family: Manrope, Inter, sans-serif; font-weight: 800; font-size: clamp(30px, 3.3vw, 44px); line-height: 1.08; letter-spacing: -0.02em; color: #14181A; text-wrap: balance">A conta que mostra quanto sobra</h2>
-<p style="margin: 0; font-size: 18px; line-height: 1.6; color: #334155">A maioria dos donos não sabe quanto sobra no fim do mês. Não é falta de esforço: é que ninguém sentou para fazer a conta junto. Ela tem só quatro linhas.</p>
+<div style="max-width: 1200px; margin: 0 auto; padding: 72px 24px; display: flex; flex-direction: column; gap: 32px">
+<div style="display: flex; flex-direction: column; gap: 12px; max-width: 760px">
+<h2 class="h2">A conta, em 5 passos</h2>
+<p style="margin: 0; font-size: 18px; line-height: 1.55; color: #334155">Exemplo de uma loja em um mês. É a mesma conta que faço com os seus números.</p>
 </div>
-<div class="ct-c" style="display: flex; flex-direction: column; gap: 18px">
-<div style="background: #FFFFFF; border: 1px solid #D5DBE1; border-left: 4px solid #047857; border-radius: 14px; padding: 18px 20px; display: flex; flex-direction: column; gap: 6px">
-<span style="font-size: 14px; font-weight: 700; color: #047857">Em resumo</span>
-<span style="font-size: 17px; line-height: 1.5; font-weight: 600; color: #14181A">Você só lucra depois que a margem paga todos os gastos fixos. Neste exemplo, isso acontece a partir de R$ 39 mil de faturamento por mês.</span>
+<div class="pc">
+<div class="pc-r"><span class="pc-n">1</span><span class="pc-t"><b>Faturamento</b><small>Tudo o que entrou de vendas no mês.</small></span><span class="pc-c"></span><span class="pc-v">R$ 50.000</span></div>
+<div class="pc-r"><span class="pc-n">2</span><span class="pc-t"><b>Custos variáveis</b><small>O que só existe porque você vendeu.</small></span><span class="pc-c">mercadoria 25.000 + imposto 3.000 + cartão 1.500</span><span class="pc-v">R$ 29.500</span></div>
+<div class="pc-r"><span class="pc-n">3</span><span class="pc-t"><b>Margem</b><small>Faturamento menos custos variáveis.</small></span><span class="pc-c">50.000 − 29.500</span><span class="pc-v">R$ 20.500<em>41% do faturamento</em></span></div>
+<div class="pc-r"><span class="pc-n">4</span><span class="pc-t"><b>Resultado do mês</b><small>Margem menos gastos fixos (aluguel, salários, contas).</small></span><span class="pc-c">20.500 − 16.000</span><span class="pc-v">R$ 4.500</span></div>
+<div class="pc-r pc-f"><span class="pc-n">5</span><span class="pc-t"><b>Ponto de equilíbrio</b><small>Gastos fixos divididos pela margem.</small></span><span class="pc-c">16.000 ÷ 41%</span><span class="pc-v">R$ 39 mil</span></div>
 </div>
-<div style="display: flex; flex-wrap: wrap; gap: 12px; margin-top: 4px">
+<div class="pc-s">
+<div class="pc-sig"><b>Isso significa:</b> abaixo de R$ 39 mil por mês, a loja tem prejuízo. Acima disso, começa a lucrar.</div>
+<div class="pc-err"><b>Erro comum:</b> contar só a mercadoria e esquecer imposto e cartão. A conta fica em R$ 32 mil, R$ 7 mil abaixo do valor real.</div>
+</div>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px">
 <a class="btn-v" href="simulador.html" style="background: #14181A; color: #F6F7F8; text-decoration: none; font-weight: 700; font-size: 17px; padding: 16px 26px; border-radius: 12px; min-height: 54px; box-sizing: border-box; display: inline-flex; align-items: center">Fazer a conta com os meus números</a>
-</div>
-</div>
-<div class="ct-b" style="background: #FFFFFF; border: 1px solid #D5DBE1; border-radius: 14px; padding: 24px 24px 20px; display: flex; flex-direction: column; gap: 4px">
-<span style="font-size: 14px; font-weight: 700; color: #14181A">Exemplo: uma loja em um mês</span>
-<div class="cl"><span class="cl-t"><span>Faturamento</span><small>Tudo o que entrou de vendas no mês.</small></span><b class="tn">R$ 50.000</b></div>
-<div class="cl"><span class="cl-t"><span>− Custos variáveis</span><small>O que só existe porque você vendeu: mercadoria, imposto e taxa do cartão.</small></span><b class="tn">R$ 29.500</b></div>
-<div class="cl cl-s"><span class="cl-t"><span>= Margem</span><small>O que sobra das vendas para pagar o resto. Aqui, R$ 41 de cada R$ 100.</small></span><b class="tn">R$ 20.500</b></div>
-<div class="cl"><span class="cl-t"><span>− Gastos fixos</span><small>O que você paga mesmo sem vender nada: aluguel, salários, contas.</small></span><b class="tn">R$ 16.000</b></div>
-<div class="cl cl-s cl-r"><span class="cl-t"><span>= Resultado do mês</span><small>O que de fato sobrou.</small></span><b class="tn">R$ 4.500</b></div>
-<p style="margin: 12px 0 0; padding: 12px 14px; background: #F3F6F4; border-radius: 10px; font-size: 14.5px; line-height: 1.5; color: #334155">Quem conta só a mercadoria e esquece imposto e cartão acha que lucra a partir de R$ 32 mil. A diferença de R$ 7 mil por mês é onde muita gente se engana.</p>
-<span style="font-size: 12px; color: #475569; text-align: center; margin-top: 8px">Exemplo com dados ilustrativos.</span>
+<span style="font-size: 13px; color: #475569">Exemplo com dados ilustrativos.</span>
 </div>
 </div>
 </section>
 
-
-
-
-
-<section id="como" style="background: #FFFFFF; border-top: 1px solid #EDF0F3">
-<div style="max-width: 1200px; margin: 0 auto; padding: 96px 24px; display: flex; flex-direction: column; gap: 40px">
+<section id="entregas" style="background: #FFFFFF">
+<div style="max-width: 1200px; margin: 0 auto; padding: 72px 24px; display: flex; flex-direction: column; gap: 32px">
 <div style="display: flex; flex-direction: column; gap: 12px; max-width: 720px">
-<p style="margin: 0; font-size: 14px; font-weight: 700; letter-spacing: 0.04em; color: #047857">Como funciona</p>
-<h2 style="margin: 0; font-family: Manrope, Inter, sans-serif; font-weight: 800; font-size: clamp(30px, 3.3vw, 44px); line-height: 1.08; letter-spacing: -0.02em; color: #14181A; text-wrap: balance">Diagnóstico em três semanas, com pouco do seu tempo</h2>
+<h2 class="h2">O que você recebe</h2>
+<p style="margin: 0; font-size: 18px; line-height: 1.55; color: #334155">Quatro respostas, cada uma numa página simples. Valores de exemplo.</p>
 </div>
-<ol style="margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px">
-<li style="border-top: 3px solid #14181A; padding: 22px 4px 0; display: flex; flex-direction: column; gap: 10px">
-<div style="display: flex; justify-content: space-between; align-items: center">
-<span style="font-family: Manrope, Inter, sans-serif; font-weight: 800; font-size: 40px; line-height: 1; color: #047857">01</span>
-<div style="width: 44px; height: 44px; border-radius: 12px; background: #EFF3F1; display: flex; align-items: center; justify-content: center"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#14181A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4V5z"></path><path d="M8 9h8"></path><path d="M8 12h5"></path></svg></div>
+<div class="en">
+<article class="en-c"><span class="en-n">1</span><h3>Para onde vai o dinheiro</h3><p>Cada parte do preço, em porcentagem e em reais.</p>
+<div class="mv" role="img" aria-label="Exemplo: de um preço de R$ 18,43, 52% são produtos e insumos, 28% outros custos e impostos e 20% lucro"><div class="mv-bar"><i style="width: 52%; background: #14181A"></i><i style="width: 28%; background: #94A3B8"></i><i style="width: 20%; background: #047857"></i></div><div class="mv-l"><span>Insumos 52%</span><span>Outros 28%</span><b>Lucro 20%</b></div></div></article>
+<article class="en-c"><span class="en-n">2</span><h3>Custo e preço</h3><p>Quanto custa cada produto e por quanto vender.</p>
+<div class="mv"><div class="mv-row"><span>Custo do produto</span><b>R$ 12,90</b></div><div class="mv-row"><span>Preço de venda</span><b style="color: #047857">R$ 18,43</b></div></div></article>
+<article class="en-c"><span class="en-n">3</span><h3>Estoque e compras</h3><p>O que comprar agora e o que está parado.</p>
+<div class="mv"><div class="mv-row"><span>Material B</span><b style="color: #BE123C">Comprar hoje</b></div><div class="mv-row"><span>Material A</span><b>Em 8 dias</b></div><div class="mv-row"><span>Material C</span><b style="color: #B45309">Sobrando</b></div></div></article>
+<article class="en-c"><span class="en-n">4</span><h3>Relatório do mês</h3><p>O resultado e a primeira coisa a fazer.</p>
+<div class="mv"><div class="mv-row"><span>Resultado do mês</span><b>R$ 4.500</b></div><div class="mv-do">Fazer primeiro: rever a promoção do Produto B, que vende abaixo do custo.</div></div></article>
 </div>
-<span style="font-size: 14px; font-weight: 700; color: #047857">Semana 1</span>
-<h3 style="margin: 0; font-family: Manrope, Inter, sans-serif; font-weight: 700; font-size: 21px; letter-spacing: -0.01em; color: #14181A">Conversa e dados</h3>
-<p style="margin: 0; font-size: 16px; line-height: 1.5; color: #475569">Primeiro, uma conversa sobre o seu negócio. Depois, você me envia os extratos, notas e planilhas que já tem, ou vai registrando tudo num grupo de WhatsApp.</p>
-</li>
-<li style="border-top: 3px solid #14181A; padding: 22px 4px 0; display: flex; flex-direction: column; gap: 10px">
-<div style="display: flex; justify-content: space-between; align-items: center">
-<span style="font-family: Manrope, Inter, sans-serif; font-weight: 800; font-size: 40px; line-height: 1; color: #047857">02</span>
-<div style="width: 44px; height: 44px; border-radius: 12px; background: #EFF3F1; display: flex; align-items: center; justify-content: center"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#14181A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"></circle><path d="M15.5 15.5L21 21"></path><path d="M8 12v-2"></path><path d="M10.5 12V8"></path><path d="M13 12v-3"></path></svg></div>
-</div>
-<span style="font-size: 14px; font-weight: 700; color: #047857">Semana 2</span>
-<h3 style="margin: 0; font-family: Manrope, Inter, sans-serif; font-weight: 700; font-size: 21px; letter-spacing: -0.01em; color: #14181A">Análise</h3>
-<p style="margin: 0; font-size: 16px; line-height: 1.5; color: #475569">Eu analiso os números e monto os indicadores: tendências, consumo e custo por produto. Você só responde alguma dúvida pontual.</p>
-</li>
-<li style="border-top: 3px solid #14181A; padding: 22px 4px 0; display: flex; flex-direction: column; gap: 10px">
-<div style="display: flex; justify-content: space-between; align-items: center">
-<span style="font-family: Manrope, Inter, sans-serif; font-weight: 800; font-size: 40px; line-height: 1; color: #047857">03</span>
-<div style="width: 44px; height: 44px; border-radius: 12px; background: #EFF3F1; display: flex; align-items: center; justify-content: center"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#14181A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h18v12H3z"></path><path d="M12 16v4"></path><path d="M8 20h8"></path><path d="M7 12l3-3 3 2 4-4"></path></svg></div>
-</div>
-<span style="font-size: 14px; font-weight: 700; color: #047857">Semana 3</span>
-<h3 style="margin: 0; font-family: Manrope, Inter, sans-serif; font-weight: 700; font-size: 21px; letter-spacing: -0.01em; color: #14181A">Apresentação</h3>
-<p style="margin: 0; font-size: 16px; line-height: 1.5; color: #475569">Numa reunião online, mostro os resultados e você decide por onde começar.</p>
-</li>
-<li style="border-top: 3px solid #14181A; padding: 22px 4px 0; display: flex; flex-direction: column; gap: 10px">
-<div style="display: flex; justify-content: space-between; align-items: center">
-<span style="font-family: Manrope, Inter, sans-serif; font-weight: 800; font-size: 40px; line-height: 1; color: #047857">04</span>
-<div style="width: 44px; height: 44px; border-radius: 12px; background: #EFF3F1; display: flex; align-items: center; justify-content: center"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#14181A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"></rect><path d="M3 10h18"></path><path d="M8 3v4"></path><path d="M16 3v4"></path><path d="M9 15l2 2 4-4"></path></svg></div>
-</div>
-<span style="font-size: 14px; font-weight: 700; color: #047857">Depois</span>
-<h3 style="margin: 0; font-family: Manrope, Inter, sans-serif; font-weight: 700; font-size: 21px; letter-spacing: -0.01em; color: #14181A">Acompanhamento</h3>
-<p style="margin: 0; font-size: 16px; line-height: 1.5; color: #475569">Opcional: se o diagnóstico fizer sentido e houver números para seguir, uma reunião por mês para acompanhar os indicadores.</p>
-</li>
-</ol>
 </div>
 </section>
 
-
+<section id="como" style="background: #F3F6F4">
+<div style="max-width: 1200px; margin: 0 auto; padding: 72px 24px; display: flex; flex-direction: column; gap: 32px">
+<div style="display: flex; flex-direction: column; gap: 12px; max-width: 720px">
+<h2 class="h2">Como funciona</h2>
+<p style="margin: 0; font-size: 18px; line-height: 1.55; color: #334155">Três semanas, com pouco do seu tempo.</p>
+</div>
+<ol class="cf">
+<li><span class="cf-n">Semana 1</span><b>Conversa e dados</b><p>Uma conversa sobre o seu negócio. Depois, você me envia extratos, notas e planilhas que já tem, ou vai mandando por um grupo de WhatsApp.</p></li>
+<li><span class="cf-n">Semana 2</span><b>Análise</b><p>Eu faço as contas. Você só responde alguma dúvida pontual.</p></li>
+<li><span class="cf-n">Semana 3</span><b>Apresentação</b><p>Numa reunião online, mostro os resultados e você decide por onde começar.</p></li>
+</ol>
+<p style="margin: 0; font-size: 16px; line-height: 1.55; color: #334155"><b style="color: #14181A">Depois, se quiser:</b> uma reunião por mês para acompanhar os números. É opcional.</p>
+</div>
+</section>
 
 
 <section id="sobre" style="background: #FFFFFF">
@@ -338,12 +396,15 @@ header .btn-v:focus-visible,#topo .btn-v:focus-visible,#contato .btn-v:focus-vis
 <div style="max-width: 1200px; margin: 0 auto; padding: 96px 24px; display: flex; flex-wrap: wrap; gap: 48px; align-items: flex-start">
 <div style="flex: 1 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 18px">
 <h2 style="margin: 0; font-family: Manrope, Inter, sans-serif; font-weight: 800; font-size: clamp(34px, 4vw, 54px); line-height: 1.04; letter-spacing: -0.025em; text-wrap: balance">Descubra quanto realmente sobra de cada venda.</h2>
-<p style="margin: 0; font-size: 18px; line-height: 1.55; color: #334155">Me conte como está o seu negócio. Na primeira conversa, sem custo, você já sai sabendo o que olhar primeiro.</p>
+<div class="rs"><span class="rs-t">Em resumo</span>
+<div class="ck-i"><span class="ck-v" aria-hidden="true"></span>A primeira conversa não tem custo e é online.</div>
+<div class="ck-i"><span class="ck-v" aria-hidden="true"></span>Se eu não enxergar ganho para o seu negócio, digo que não vale contratar.</div>
+<div class="ck-i"><span class="ck-v" aria-hidden="true"></span>Se fizer sentido, em três semanas você tem as quatro respostas.</div>
+</div>
 <div style="display: flex; flex-wrap: wrap; gap: 12px">
 <a class="btn-v" href="#contato" style="background: #14181A; color: #F6F7F8; text-decoration: none; font-weight: 700; padding: 14px 22px; border-radius: 12px; min-height: 50px; box-sizing: border-box; display: inline-flex; align-items: center">Falar no WhatsApp</a>
 <a class="btn-o2" href="#contato" style="border: 1.5px solid #14181A; color: #14181A; text-decoration: none; font-weight: 600; padding: 14px 22px; border-radius: 12px; min-height: 50px; box-sizing: border-box; display: inline-flex; align-items: center">Agendar conversa grátis</a>
 </div>
-<p style="margin: 0; font-size: 15px; line-height: 1.55; color: #334155; background: rgba(255,255,255,0.7); border: 1px solid #D7E3DD; border-radius: 12px; padding: 14px 16px">Se eu não enxergar ganho para o seu negócio na primeira conversa, digo que não vale contratar.</p>
 </div>
 <form style="flex: 1 1 420px; min-width: 0; background: #FFFFFF; color: #14181A; border: 1px solid #E2E8F0; border-radius: 24px; padding: 30px; display: flex; flex-direction: column; gap: 14px; box-sizing: border-box; box-shadow: 0 2px 6px rgba(14,17,19,0.10), 0 28px 56px -20px rgba(14,17,19,0.42)">
 <label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600">Seu nome<input class="fin" type="text" autocomplete="name"></label>
@@ -367,7 +428,7 @@ header .btn-v:focus-visible,#topo .btn-v:focus-visible,#contato .btn-v:focus-vis
 
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":4100}}'>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":5200}}'>
 class Component extends DCLogic {
 constructor(p){super(p);this.state={view:0,etab:0,fat:120000,gasto:68,fixos:34000,preset:0,sel:-1,ind:0.5,imp:6,tax:4,luc:20};}
 renderVals() {

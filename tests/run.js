@@ -50,7 +50,6 @@ function confere(ok, msg) { console.log((ok ? 'OK    ' : 'FALHOU') + '  ' + msg)
       await p.click('[data-on-click="vt1"]');
     }
     if (page === 'index.html') {
-      await p.click('[data-on-click="pt3"]');
       const fonts = await p.evaluate(async () => { await document.fonts.ready; return [...document.fonts].filter(f => f.status === 'loaded').map(f => f.family.replace(/"/g, '')); });
       confere(fonts.includes('Manrope') && fonts.includes('Inter'), 'fontes Manrope e Inter carregadas');
       const robots = await p.evaluate(() => (document.querySelector('meta[name=robots]') || {}).content || '');
@@ -81,19 +80,24 @@ function confere(ok, msg) { console.log((ok ? 'OK    ' : 'FALHOU') + '  ' + msg)
   confere(/Resultado em janeiro\s*−R\$ 2\.512/.test(await txt()), 'simulador: janeiro no exemplo padrão dá −R$ 2.512');
   await p.close();
 
-  // 3. Página inicial: composição do preço fecha em 100% e a conta do bloco "Entenda em 1 minuto" bate
+  // 3. Página inicial: blocos na ordem e a conta em 5 passos fecha
   const q = await b.newPage({ viewport: { width: 1440, height: 1000 } });
   await q.goto(BASE + '/index.html'); await q.waitForTimeout(800);
-  const conta = await q.evaluate(() => { const el = document.querySelector('#conta'); return el ? el.innerText : ''; });
-  const val = rot => { const m = conta.match(new RegExp(rot + '[\\s\\S]*?R\\$ (\\d{1,3}\\.\\d{3})')); return m ? Number(m[1].replace(/\./g, '')) : NaN; };
-  const [fat, cv, mg, fx, res] = ['Faturamento', 'Custos variáveis', 'Margem', 'Gastos fixos', 'Resultado do mês'].map(val);
-  confere(fat - cv === mg && mg - fx === res, 'início: a conta do exemplo fecha (' + [fat, cv, mg, fx, res].join(' / ') + ')');
-  confere(Math.floor(fx / (mg / fat) / 1000) === 39 && /R\$ 39 mil/.test(conta), 'início: equilíbrio citado (R$ 39 mil) bate com a conta');
-  confere(fx / ((fat - 25000) / fat) === 32000 && /R\$ 32 mil/.test(conta), 'início: erro comum citado (R$ 32 mil) bate com a conta');
+  const rows = await q.evaluate(() => [...document.querySelectorAll('#conta .pc-r')].map(r => ({ c: r.querySelector('.pc-c').innerText, v: r.querySelector('.pc-v').innerText })));
+  const conta = await q.evaluate(() => document.querySelector('#conta').innerText);
+  const num = t => (t.match(/\d{1,3}(?:\.\d{3})+/g) || []).map(x => Number(x.replace(/\./g, '')));
+  const [fat] = num(rows[0].v), [cv] = num(rows[1].v), [mg] = num(rows[2].v), [res] = num(rows[3].v);
+  const partes = num(rows[1].c), fx = num(rows[3].c)[1];
+  confere(partes.reduce((x, y) => x + y, 0) === cv && fat - cv === mg && mg - fx === res, 'início: a conta em 5 passos fecha (' + [fat, cv, mg, fx, res].join(' / ') + ')');
+  confere(Math.round(mg / fat * 100) === 41 && /41%/.test(rows[2].v + rows[4].c), 'início: margem de 41% bate com a conta');
+  confere(Math.floor(fx / (mg / fat) / 1000) === 39 && /R\$ 39 mil/.test(rows[4].v), 'início: ponto de equilíbrio (R$ 39 mil) bate com a conta');
+  confere(fx / ((fat - partes[0]) / fat) === 32000 && /R\$ 32 mil/.test(conta), 'início: erro comum citado (R$ 32 mil) bate com a conta');
   const links = await q.evaluate(() => [...document.querySelectorAll('a[href="#simulador"]')].length);
   confere(links === 0, 'início: nenhum link aponta para um simulador que não está mais na página');
-  const comp = await q.evaluate(() => document.querySelector('#topo').innerText);
-  confere(/Preço de venda\s*100% · R\$ 18,43/.test(comp), 'topo: composição termina em 100% · R$ 18,43');
+  const secoes = await q.evaluate(() => [...document.querySelectorAll('section')].map(x => x.id).join(','));
+  confere(secoes === 'topo,degraus,conta,entregas,como,sobre,contato', 'início: blocos na ordem do guia (' + secoes + ')');
+  const degraus = await q.evaluate(() => document.querySelectorAll('#degraus .esc li').length);
+  confere(degraus === 5, 'início: escada com 5 degraus');
   await q.screenshot({ path: path.join(OUT, 'computador.png'), fullPage: true });
   await q.close();
 
