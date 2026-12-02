@@ -7,6 +7,10 @@
 4. `scripts/build.js`: gera `site/index.html`, `site/assets/app.js` e `site/assets/contato.js`.
 5. `tests/run.js`: testes automáticos.
 
+## Ver o site funcionando
+1. GitHub Pages: https://ranyerodrigues.github.io/controlrr-site/ (atualiza sozinho quando a main passa nos testes).
+2. Fica visível para quem tiver o link; o noindex mantém fora do Google.
+
 ## Fluxo para publicar
 1. Toda mudança entra numa branch nova e vira um pull request.
 2. O GitHub roda os testes sozinho (aba Actions). As capturas de tela ficam no item "capturas" de cada execução.
