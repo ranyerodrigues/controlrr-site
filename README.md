@@ -7,17 +7,11 @@
 4. `scripts/build.js`: gera `site/index.html`, `site/assets/app.js` e `site/assets/contato.js`.
 5. `tests/run.js`: testes automáticos.
 
-## Ver o site funcionando
-1. Site atual (main): https://ranyerodrigues.github.io/controlrr-site/
-1a. Prévias em análise (uma por branch): https://ranyerodrigues.github.io/controlrr-site/previa/
-1b. Tudo atualiza sozinho depois que os testes passam.
-2. Fica visível para quem tiver o link; o noindex mantém fora do Google.
-
-## Fluxo para publicar
-1. Toda mudança entra numa branch nova e vira um pull request.
-2. O GitHub roda os testes sozinho (aba Actions). As capturas de tela ficam no item "capturas" de cada execução.
-3. O Netlify cria um endereço de prévia para o pull request. Conferir no computador e no celular.
-4. Testes verdes e prévia aprovada: fazer o merge na main. A main publica no domínio oficial.
+## Ver o site
+1. Endereço único, sempre a versão mais recente: https://ranyerodrigues.github.io/controlrr-site/
+2. O que mudou em cada versão: https://github.com/ranyerodrigues/controlrr-site/commits/main (clique numa linha para ver o que saiu em vermelho e o que entrou em verde).
+3. Toda mudança vai direto para a main. Só é publicada se os testes passarem; se falhar, o endereço continua com a versão anterior.
+4. Para desfazer uma mudança: abrir a mudança no histórico e reverter.
 
 ## O que os testes conferem
 1. Nenhum erro de JavaScript nas quatro páginas.
