@@ -239,7 +239,8 @@ header .btn-v:focus-visible,#topo .btn-v:focus-visible,#contato .btn-v:focus-vis
 .ev-l{display:flex;justify-content:space-between;gap:6px;font-size:12px}
 .ev-l b{color:#047857}
 .ev-row{display:flex;justify-content:space-between;gap:10px;padding:3px 0}
-.ev-row b{color:#14181A;font-variant-numeric:tabular-nums}
+.ev-row b{color:#14181A;font-variant-numeric:tabular-nums;white-space:nowrap}
+@media (max-width:1100px){.en{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .ev-do{background:#14181A;color:#F6F7F8;border-radius:10px;padding:10px 12px;font-weight:600;line-height:1.4}
 .cf{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;counter-reset:cf}
 .cf li{position:relative;background:#FFFFFF;border:1px solid #D5DBE1;border-radius:14px;padding:22px;display:flex;flex-direction:column;gap:8px}
@@ -250,11 +251,9 @@ header .btn-v:focus-visible,#topo .btn-v:focus-visible,#contato .btn-v:focus-vis
 .rs{background:rgba(255,255,255,.75);border:1px solid #D5DBE1;border-radius:14px;padding:18px 20px 8px}
 .rs-t{font-size:14px;font-weight:700;color:#047857}
 #sobre > div{padding-top:72px!important;padding-bottom:72px!important}
+@media (max-width:900px){.esc{grid-template-columns:minmax(0,1fr);gap:8px}.esc li{min-height:0!important;flex-direction:row;align-items:center;gap:14px;padding:14px 16px}.esc .d2{margin-left:12px}.esc .d3{margin-left:24px}.esc .d4{margin-left:36px}.esc .d5{margin-left:48px}}
 @media (max-width:980px){.tp{grid-template-columns:minmax(0,1fr);gap:36px}.en{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:760px){
-.esc{grid-template-columns:minmax(0,1fr);gap:8px}
-.esc li{min-height:0!important;flex-direction:row;align-items:center;gap:14px;padding:14px 16px}
-.esc .d2{margin-left:12px}.esc .d3{margin-left:24px}.esc .d4{margin-left:36px}.esc .d5{margin-left:48px}
 .pc{padding:4px 16px}
 .pc-r{grid-template-columns:30px minmax(0,1fr) auto;gap:4px 10px;padding:14px 0;align-items:start}
 .pc-n{width:28px;height:28px;font-size:13px}
@@ -361,13 +360,13 @@ header .btn-v:focus-visible,#topo .btn-v:focus-visible,#contato .btn-v:focus-vis
 <p style="margin: 0; font-size: 18px; line-height: 1.55; color: #334155">Quatro respostas, cada uma numa página simples. Valores de exemplo.</p>
 </div>
 <div class="en">
-<article class="en-c"><span class="en-n">1</span><h3>Para onde vai o dinheiro</h3><p>Cada parte do preço, em porcentagem e em reais.</p>
+<article class="en-c"><h3>Para onde vai o dinheiro</h3><p>Cada parte do preço, em porcentagem e em reais.</p>
 <div class="ev" role="img" aria-label="Exemplo: de um preço de R$ 18,43, 52% são produtos e insumos, 28% outros custos e impostos e 20% lucro"><div class="ev-bar"><i style="width: 52%; background: #14181A"></i><i style="width: 28%; background: #94A3B8"></i><i style="width: 20%; background: #047857"></i></div><div class="ev-l"><span>Insumos 52%</span><span>Outros 28%</span><b>Lucro 20%</b></div></div></article>
-<article class="en-c"><span class="en-n">2</span><h3>Custo e preço</h3><p>Quanto custa cada produto e por quanto vender.</p>
+<article class="en-c"><h3>Custo e preço</h3><p>Quanto custa cada produto e por quanto vender.</p>
 <div class="ev"><div class="ev-row"><span>Custo do produto</span><b>R$ 12,90</b></div><div class="ev-row"><span>Preço de venda</span><b style="color: #047857">R$ 18,43</b></div></div></article>
-<article class="en-c"><span class="en-n">3</span><h3>Estoque e compras</h3><p>O que comprar agora e o que está parado.</p>
+<article class="en-c"><h3>Estoque e compras</h3><p>O que comprar agora e o que está parado.</p>
 <div class="ev"><div class="ev-row"><span>Material B</span><b style="color: #BE123C">Comprar hoje</b></div><div class="ev-row"><span>Material A</span><b>Em 8 dias</b></div><div class="ev-row"><span>Material C</span><b style="color: #B45309">Sobrando</b></div></div></article>
-<article class="en-c"><span class="en-n">4</span><h3>Relatório do mês</h3><p>O resultado e a primeira coisa a fazer.</p>
+<article class="en-c"><h3>Relatório do mês</h3><p>O resultado e a primeira coisa a fazer.</p>
 <div class="ev"><div class="ev-row"><span>Resultado do mês</span><b>R$ 4.500</b></div><div class="ev-do">Fazer primeiro: rever a promoção do Produto B, que vende abaixo do custo.</div></div></article>
 </div>
 </div>
