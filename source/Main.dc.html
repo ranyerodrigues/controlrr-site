@@ -628,50 +628,6 @@ circle.c-p{stroke:var(--g9)}circle.c-e{stroke:var(--g3)}circle.c-i{stroke:var(--
 </div>
 </section>
 
-<section id="conta">
-<div class="wrap pn rv">
-<div class="sh">
-<h2 class="h2">A conta, em 5 passos</h2>
-<p>Exemplo de uma loja em um mês. Troque os números pelos do seu negócio e veja a conta mudar na hora.</p>
-</div>
-<div class="ct" id="ct">
-<div class="ct-r"><span class="pc-n">1</span><span class="pc-t"><b>Faturamento</b><small>Tudo o que entrou de vendas no mês.</small></span><label class="ct-in"><span>R$</span><input type="text" inputmode="numeric" data-k="fat" value="50.000" aria-label="Faturamento do mês, em reais"></label></div>
-
-<div class="ct-r"><span class="pc-n">2</span><span class="pc-t"><b>Custos variáveis</b><small>O que só existe porque você vendeu. Em ordem do maior (A) para o menor (C).</small></span><span class="pc-v" data-o="cv">R$ 29.500<em data-o="cvp">59% do faturamento</em></span></div>
-<div class="ct-s"><span class="abc" data-o="va">A</span><span class="ct-sn">Mercadoria ou insumos</span><label class="ct-in ct-p"><input type="text" inputmode="decimal" data-k="v1" value="50" aria-label="Mercadoria ou insumos, em porcentagem do faturamento"><span>%</span></label><span class="ct-sv" data-o="v1r">R$ 25.000</span></div>
-<div class="ct-s"><span class="abc" data-o="vb">B</span><span class="ct-sn">Impostos</span><label class="ct-in ct-p"><input type="text" inputmode="decimal" data-k="v2" value="6" aria-label="Impostos, em porcentagem do faturamento"><span>%</span></label><span class="ct-sv" data-o="v2r">R$ 3.000</span></div>
-<div class="ct-s"><span class="abc" data-o="vc">C</span><span class="ct-sn">Taxa do cartão</span><label class="ct-in ct-p"><input type="text" inputmode="decimal" data-k="v3" value="3" aria-label="Taxa do cartão, em porcentagem do faturamento"><span>%</span></label><span class="ct-sv" data-o="v3r">R$ 1.500</span></div>
-<div class="ct-t"><span>= Margem: o que sobra para pagar os gastos fixos</span><b data-o="mg">R$ 20.500 · 41%</b></div>
-
-<div class="ct-r"><span class="pc-n">3</span><span class="pc-t"><b>Gastos fixos</b><small>O que você paga mesmo sem vender nada.</small></span><span class="pc-v" data-o="fx">R$ 16.000<em data-o="fxp">32% do faturamento</em></span></div>
-<div class="ct-s"><span class="abc" data-o="fa">A</span><span class="ct-sn">Salários e encargos</span><label class="ct-in"><span>R$</span><input type="text" inputmode="numeric" data-k="f1" value="9.000" aria-label="Salários e encargos, em reais"></label><span class="ct-sv" data-o="f1r">18% do faturamento</span></div>
-<div class="ct-s"><span class="abc" data-o="fb">B</span><span class="ct-sn">Aluguel</span><label class="ct-in"><span>R$</span><input type="text" inputmode="numeric" data-k="f2" value="4.500" aria-label="Aluguel, em reais"></label><span class="ct-sv" data-o="f2r">9% do faturamento</span></div>
-<div class="ct-s"><span class="abc" data-o="fc">C</span><span class="ct-sn">Contas e sistemas</span><label class="ct-in"><span>R$</span><input type="text" inputmode="numeric" data-k="f3" value="2.500" aria-label="Contas e sistemas, em reais"></label><span class="ct-sv" data-o="f3r">5% do faturamento</span></div>
-
-<div class="ct-r"><span class="pc-n">4</span><span class="pc-t"><b>Ponto de equilíbrio</b><small>Faturamento mínimo para não ter prejuízo: gastos fixos divididos pela margem.</small></span><span class="pc-v" data-o="pe">R$ 39.024</span></div>
-<div class="ct-t ct-cmp" data-o="cmpbox"><span data-o="cmp">Seu faturamento está R$ 10.976 acima do mínimo.</span></div>
-
-<div class="ct-r ct-fim"><span class="pc-n">5</span><span class="pc-t"><b>Resultado do mês</b><small>Margem menos gastos fixos. É o que de fato sobrou.</small></span><span class="pc-v" data-o="res">R$ 4.500<em data-o="resp">9% do faturamento</em></span></div>
-</div>
-
-<div class="c100" aria-live="polite">
-<div class="c100-h"><b>A cada R$ 100 vendidos</b><span data-o="c100t">R$ 59 vão para custos variáveis, R$ 32 para gastos fixos e sobram R$ 9.</span></div>
-<div class="c100-b"><i class="s-v" data-o="b1" style="width: 59%"><span>R$ 59</span></i><i class="s-f" data-o="b2" style="width: 32%"><span>R$ 32</span></i><i class="s-r" data-o="b3" style="width: 9%"><span>R$ 9</span></i></div>
-<div class="c100-l"><span><i class="s-v"></i>Custos variáveis</span><span><i class="s-f"></i>Gastos fixos</span><span><i class="s-r"></i>Resultado</span></div>
-</div>
-
-<div class="pc-s">
-<div class="pc-sig" data-o="sig"><b>Isso significa:</b> abaixo de R$ 39.024 por mês, o negócio tem prejuízo. Acima disso, começa a lucrar.</div>
-<div class="pc-err" data-o="err"><b>Erro comum:</b> contar só a mercadoria e esquecer imposto e cartão. A conta daria R$ 32.000, R$ 7.024 abaixo do valor real.</div>
-</div>
-<div class="pc-cta">
-<button type="button" class="btn-o2" data-o="reset">Voltar ao exemplo</button>
-<span>Nada é enviado nem guardado: a conta é feita no seu navegador.</span>
-</div>
-</div>
-</section>
-
-
 <section id="entregas">
 <div class="wrap">
 <div class="sh sh-out rv">
@@ -772,6 +728,50 @@ circle.c-p{stroke:var(--g9)}circle.c-e{stroke:var(--g3)}circle.c-i{stroke:var(--
 </div>
 </article>
 
+</div>
+</div>
+</section>
+
+
+<section id="conta">
+<div class="wrap pn rv">
+<div class="sh">
+<h2 class="h2">A conta, em 5 passos</h2>
+<p>Exemplo de uma loja em um mês. Troque os números pelos do seu negócio e veja a conta mudar na hora.</p>
+</div>
+<div class="ct" id="ct">
+<div class="ct-r"><span class="pc-n">1</span><span class="pc-t"><b>Faturamento</b><small>Tudo o que entrou de vendas no mês.</small></span><label class="ct-in"><span>R$</span><input type="text" inputmode="numeric" data-k="fat" value="50.000" aria-label="Faturamento do mês, em reais"></label></div>
+
+<div class="ct-r"><span class="pc-n">2</span><span class="pc-t"><b>Custos variáveis</b><small>O que só existe porque você vendeu. Em ordem do maior (A) para o menor (C).</small></span><span class="pc-v" data-o="cv">R$ 29.500<em data-o="cvp">59% do faturamento</em></span></div>
+<div class="ct-s"><span class="abc" data-o="va">A</span><span class="ct-sn">Mercadoria ou insumos</span><label class="ct-in ct-p"><input type="text" inputmode="decimal" data-k="v1" value="50" aria-label="Mercadoria ou insumos, em porcentagem do faturamento"><span>%</span></label><span class="ct-sv" data-o="v1r">R$ 25.000</span></div>
+<div class="ct-s"><span class="abc" data-o="vb">B</span><span class="ct-sn">Impostos</span><label class="ct-in ct-p"><input type="text" inputmode="decimal" data-k="v2" value="6" aria-label="Impostos, em porcentagem do faturamento"><span>%</span></label><span class="ct-sv" data-o="v2r">R$ 3.000</span></div>
+<div class="ct-s"><span class="abc" data-o="vc">C</span><span class="ct-sn">Taxa do cartão</span><label class="ct-in ct-p"><input type="text" inputmode="decimal" data-k="v3" value="3" aria-label="Taxa do cartão, em porcentagem do faturamento"><span>%</span></label><span class="ct-sv" data-o="v3r">R$ 1.500</span></div>
+<div class="ct-t"><span>= Margem: o que sobra para pagar os gastos fixos</span><b data-o="mg">R$ 20.500 · 41%</b></div>
+
+<div class="ct-r"><span class="pc-n">3</span><span class="pc-t"><b>Gastos fixos</b><small>O que você paga mesmo sem vender nada.</small></span><span class="pc-v" data-o="fx">R$ 16.000<em data-o="fxp">32% do faturamento</em></span></div>
+<div class="ct-s"><span class="abc" data-o="fa">A</span><span class="ct-sn">Salários e encargos</span><label class="ct-in"><span>R$</span><input type="text" inputmode="numeric" data-k="f1" value="9.000" aria-label="Salários e encargos, em reais"></label><span class="ct-sv" data-o="f1r">18% do faturamento</span></div>
+<div class="ct-s"><span class="abc" data-o="fb">B</span><span class="ct-sn">Aluguel</span><label class="ct-in"><span>R$</span><input type="text" inputmode="numeric" data-k="f2" value="4.500" aria-label="Aluguel, em reais"></label><span class="ct-sv" data-o="f2r">9% do faturamento</span></div>
+<div class="ct-s"><span class="abc" data-o="fc">C</span><span class="ct-sn">Contas e sistemas</span><label class="ct-in"><span>R$</span><input type="text" inputmode="numeric" data-k="f3" value="2.500" aria-label="Contas e sistemas, em reais"></label><span class="ct-sv" data-o="f3r">5% do faturamento</span></div>
+
+<div class="ct-r"><span class="pc-n">4</span><span class="pc-t"><b>Ponto de equilíbrio</b><small>Faturamento mínimo para não ter prejuízo: gastos fixos divididos pela margem.</small></span><span class="pc-v" data-o="pe">R$ 39.024</span></div>
+<div class="ct-t ct-cmp" data-o="cmpbox"><span data-o="cmp">Seu faturamento está R$ 10.976 acima do mínimo.</span></div>
+
+<div class="ct-r ct-fim"><span class="pc-n">5</span><span class="pc-t"><b>Resultado do mês</b><small>Margem menos gastos fixos. É o que de fato sobrou.</small></span><span class="pc-v" data-o="res">R$ 4.500<em data-o="resp">9% do faturamento</em></span></div>
+</div>
+
+<div class="c100" aria-live="polite">
+<div class="c100-h"><b>A cada R$ 100 vendidos</b><span data-o="c100t">R$ 59 vão para custos variáveis, R$ 32 para gastos fixos e sobram R$ 9.</span></div>
+<div class="c100-b"><i class="s-v" data-o="b1" style="width: 59%"><span>R$ 59</span></i><i class="s-f" data-o="b2" style="width: 32%"><span>R$ 32</span></i><i class="s-r" data-o="b3" style="width: 9%"><span>R$ 9</span></i></div>
+<div class="c100-l"><span><i class="s-v"></i>Custos variáveis</span><span><i class="s-f"></i>Gastos fixos</span><span><i class="s-r"></i>Resultado</span></div>
+</div>
+
+<div class="pc-s">
+<div class="pc-sig" data-o="sig"><b>Isso significa:</b> abaixo de R$ 39.024 por mês, o negócio tem prejuízo. Acima disso, começa a lucrar.</div>
+<div class="pc-err" data-o="err"><b>Erro comum:</b> contar só a mercadoria e esquecer imposto e cartão. A conta daria R$ 32.000, R$ 7.024 abaixo do valor real.</div>
+</div>
+<div class="pc-cta">
+<button type="button" class="btn-o2" data-o="reset">Voltar ao exemplo</button>
+<span>Nada é enviado nem guardado: a conta é feita no seu navegador.</span>
 </div>
 </div>
 </section>
