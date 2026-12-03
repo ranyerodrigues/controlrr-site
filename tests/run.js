@@ -83,15 +83,21 @@ function confere(ok, msg) { console.log((ok ? 'OK    ' : 'FALHOU') + '  ' + msg)
   // 3. Página inicial: blocos na ordem e a conta em 5 passos fecha
   const q = await b.newPage({ reducedMotion: 'reduce', viewport: { width: 1440, height: 1000 } });
   await q.goto(BASE + '/index.html'); await q.waitForTimeout(800);
-  const rows = await q.evaluate(() => [...document.querySelectorAll('#conta .pc-r')].map(r => ({ c: r.querySelector('.pc-c').innerText, v: r.querySelector('.pc-v').innerText })));
-  const conta = await q.evaluate(() => document.querySelector('#conta').innerText);
-  const num = t => (t.match(/\d{1,3}(?:\.\d{3})+/g) || []).map(x => Number(x.replace(/\./g, '')));
-  const [fat] = num(rows[0].v), [cv] = num(rows[1].v), [mg] = num(rows[2].v), [res] = num(rows[3].v);
-  const partes = num(rows[1].c), fx = num(rows[3].c)[1];
-  confere(partes.reduce((x, y) => x + y, 0) === cv && fat - cv === mg && mg - fx === res, 'início: a conta em 5 passos fecha (' + [fat, cv, mg, fx, res].join(' / ') + ')');
-  confere(Math.round(mg / fat * 100) === 41 && /41%/.test(rows[2].v + rows[4].c), 'início: margem de 41% bate com a conta');
-  confere(Math.floor(fx / (mg / fat) / 1000) === 39 && /R\$ 39 mil/.test(rows[4].v), 'início: ponto de equilíbrio (R$ 39 mil) bate com a conta');
-  confere(fx / ((fat - partes[0]) / fat) === 32000 && /R\$ 32 mil/.test(conta), 'início: erro comum citado (R$ 32 mil) bate com a conta');
+  // conta interativa: valores do exemplo, conferidos à mão
+  const o = async k => q.evaluate(k => { const el = document.querySelector('#conta [data-o="' + k + '"]'); return el ? el.innerText.replace(/\s+/g, ' ').trim() : ''; }, k);
+  confere((await o('cv')).startsWith('R$ 29.500') && (await o('mg')) === 'R$ 20.500 · 41%' && (await o('fx')).startsWith('R$ 16.000'), 'conta: custos variáveis R$ 29.500, margem R$ 20.500 (41%), fixos R$ 16.000');
+  confere((await o('pe')) === 'R$ 39.024' && (await o('res')).startsWith('R$ 4.500') && /10\.976 acima/.test(await o('cmp')), 'conta: equilíbrio R$ 39.024 (16.000 ÷ 41%), resultado R$ 4.500, R$ 10.976 acima do mínimo');
+  confere(/R\$ 32\.000, R\$ 7\.024/.test(await o('err')), 'conta: erro comum (16.000 ÷ 50% = R$ 32.000) bate');
+  const c100 = await q.evaluate(() => ['b1', 'b2', 'b3'].map(k => parseFloat(document.querySelector('#conta [data-o="' + k + '"]').style.width)));
+  confere(c100.join() === '59,32,9', 'conta: a cada R$ 100, R$ 59 + R$ 32 + R$ 9 = R$ 100');
+  await q.fill('#conta [data-k="fat"]', '30000'); await q.waitForTimeout(100);
+  confere((await o('res')).startsWith('−R$ 3.700') && /abaixo do mínimo/.test(await o('cmp')), 'conta: com R$ 30.000 de faturamento o resultado vira −R$ 3.700 (30.000 × 41% − 16.000)');
+  await q.fill('#conta [data-k="v2"]', '60'); await q.waitForTimeout(100);
+  confere((await o('va')) === 'B' && (await o('vb')) === 'A', 'conta: a classificação ABC se reordena pelo valor');
+  await q.click('#conta [data-o="reset"]'); await q.waitForTimeout(100);
+  confere((await o('res')).startsWith('R$ 4.500'), 'conta: "Voltar ao exemplo" restaura os valores');
+  const rel = await q.evaluate(() => document.querySelector('#entregas .rl').innerText);
+  confere(/R\$ 39\.024/.test(rel) && /R\$ 61\.538/.test(rel) && /R\$ 4\.500/.test(rel), 'relatório: mesmos números da conta (equilíbrio R$ 39.024; 15% de resultado pede R$ 61.538)');
   const empresaObrig = await q.evaluate(() => document.querySelector('input[name=empresa]').required);
   confere(!empresaObrig, 'formulário: empresa e segmento é opcional (menos atrito)');
   const links = await q.evaluate(() => [...document.querySelectorAll('a[href="#simulador"]')].length);
