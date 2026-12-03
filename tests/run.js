@@ -88,9 +88,9 @@ function confere(ok, msg) { console.log((ok ? 'OK    ' : 'FALHOU') + '  ' + msg)
   const links = await q.evaluate(() => [...document.querySelectorAll('a[href="#simulador"], a[href="simulador.html"]')].length);
   confere(links === 0, 'início: nenhum link aponta para um simulador que não está mais na página');
   const secoes = await q.evaluate(() => [...document.querySelectorAll('section')].map(x => x.id).join(','));
-  confere(secoes === 'topo,degraus,entregas,conta,como,sobre,contato', 'início: blocos na ordem do guia (' + secoes + ')');
-  const degraus = await q.evaluate(() => document.querySelectorAll('#degraus .esc li').length);
-  confere(degraus === 5, 'início: escada com 5 degraus');
+  confere(secoes === 'topo,entregas,conta,como,sobre,contato', 'início: blocos na ordem do guia (' + secoes + ')');
+  const degraus = await q.evaluate(() => document.querySelectorAll('#topo .esc li').length);
+  confere(degraus === 5, 'início: escada com 5 degraus no topo');
   await q.screenshot({ path: path.join(OUT, 'computador.png'), fullPage: true });
   await q.close();
 

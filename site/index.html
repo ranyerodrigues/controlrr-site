@@ -560,6 +560,22 @@ circle.c-p{stroke:var(--g9)}circle.c-e{stroke:var(--g3)}circle.c-i{stroke:var(--
 
 .rl-sel{max-width:100%;flex-wrap:wrap}.rl-sel select{max-width:100%;min-width:0}
 @media (max-width:760px){.rl-sel{width:100%}.rl-sel select{width:100%}}
+
+/* v35: escada no topo */
+.tp-esc{background:var(--card);border-radius:28px;padding:28px 28px 24px;display:flex;flex-direction:column;gap:18px;box-shadow:0 24px 48px -36px rgba(16,25,20,.35)}
+.tp-esc-h h2{margin:0;font-family:Manrope,Inter,sans-serif;font-weight:700;font-size:24px;letter-spacing:-0.01em;color:var(--ink)}
+.tp-esc-h p{margin:6px 0 0;font-size:15px;line-height:1.45;color:var(--mut)}
+.tp-esc .esc{gap:8px}
+.tp-esc .esc li{font-size:14.5px;padding:14px 12px 16px;gap:10px;border-radius:18px}
+.tp-esc .esc .d1{min-height:84px}.tp-esc .esc .d2{min-height:112px}.tp-esc .esc .d3{min-height:140px}.tp-esc .esc .d4{min-height:168px}.tp-esc .esc .d5{min-height:196px}
+.tp-esc .esc-n{width:30px;height:30px;font-size:14px}
+.tp-esc .esc-msg{font-size:15.5px}
+@media (max-width:900px){.tp-esc .esc li{min-height:0!important}.tp-esc{padding:22px 18px}}
+
+.tp-esc .esc{grid-template-columns:minmax(0,1fr)!important;gap:8px}
+.tp-esc .esc li{min-height:0!important;flex-direction:row;align-items:center;gap:14px;padding:13px 16px;font-size:16px}
+.tp-esc .esc .d2{margin-left:18px}.tp-esc .esc .d3{margin-left:36px}.tp-esc .esc .d4{margin-left:54px}.tp-esc .esc .d5{margin-left:72px}
+@media (max-width:900px){.tp-esc .esc .d2{margin-left:12px}.tp-esc .esc .d3{margin-left:24px}.tp-esc .esc .d4{margin-left:36px}.tp-esc .esc .d5{margin-left:48px}}
 </style>
 
 <style>[hidden]{display:none!important}html{scroll-behavior:smooth}section,form{scroll-margin-top:16px}@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}</style>
@@ -598,41 +614,8 @@ circle.c-p{stroke:var(--g9)}circle.c-e{stroke:var(--g3)}circle.c-i{stroke:var(--
 <li>Dados em sigilo</li>
 </ul>
 </div>
-<div class="dash rv" role="img" aria-label="Exemplo de painel: resultado de abril de R$ 4.500, faturamento mínimo de R$ 39 mil e faturamento de janeiro a junho, com janeiro e março abaixo do mínimo">
-<div class="dash-k dk-g">
-<span class="dk-l">Resultado de abril</span>
-<b class="dk-v" data-count="4500" data-pre="R$ ">R$ 4.500</b>
-<span class="dk-s">Sobram R$ 9 de cada R$ 100 vendidos</span>
-</div>
-<div class="dash-k">
-<span class="dk-l">Faturamento mínimo</span>
-<b class="dk-v dk-d">R$ 39 mil</b>
-<span class="dk-s dk-m">Abaixo disso, prejuízo</span>
-</div>
-<div class="dash-c">
-<div class="dc-h"><span>Faturamento por mês</span><span class="dc-tag">mil R$</span></div>
-<div class="gr">
-<div class="gr-line" style="bottom: 65%"><span>mínimo 39</span></div>
-<div class="gc"><i class="gb gb-r" style="height: 60%; transition-delay: .05s"></i><span>jan</span></div>
-<div class="gc"><i class="gb" style="height: 70%; transition-delay: .12s"></i><span>fev</span></div>
-<div class="gc"><i class="gb gb-r" style="height: 63.3%; transition-delay: .19s"></i><span>mar</span></div>
-<div class="gc gc-a"><i class="gb gb-a" style="height: 83.3%; transition-delay: .26s"></i><span>abr</span></div>
-<div class="gc"><i class="gb" style="height: 73.3%; transition-delay: .33s"></i><span>mai</span></div>
-<div class="gc"><i class="gb" style="height: 78.3%; transition-delay: .4s"></i><span>jun</span></div>
-</div>
-<div class="dc-f"><span class="lg lg-r"></span>Meses abaixo do mínimo deram prejuízo</div>
-</div>
-<span class="dash-ex">Exemplo ilustrativo</span>
-</div>
-</div>
-</section>
-
-<section id="degraus">
-<div class="wrap pn rv">
-<div class="sh">
-<h2 class="h2">Em que degrau você está?</h2>
-<p>Cada degrau é uma pergunta que você consegue responder sobre o seu negócio.</p>
-</div>
+<div class="tp-esc rv">
+<div class="tp-esc-h"><h2>Em que degrau você está?</h2><p>Cada degrau é uma pergunta que você consegue responder sobre o seu negócio.</p></div>
 <ol class="esc">
 <li class="d1"><span class="esc-n">1</span><b>Sei quanto vendi.</b></li>
 <li class="d2"><span class="esc-n">2</span><b>Sei quanto gastei.</b></li>
@@ -641,6 +624,7 @@ circle.c-p{stroke:var(--g9)}circle.c-e{stroke:var(--g3)}circle.c-i{stroke:var(--
 <li class="d5"><span class="esc-n">5</span><b>Decido preço, compra e promoção pelos números.</b></li>
 </ol>
 <p class="esc-msg">É comum parar no degrau 2. Não é falta de esforço: é que ninguém fez a conta junto com você. <b>Eu te levo até o 5.</b></p>
+</div>
 </div>
 </section>
 
