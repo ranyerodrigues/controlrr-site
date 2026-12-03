@@ -29,3 +29,18 @@
   }, { threshold: 0.15, rootMargin: '0px 0px -40px 0px' });
   Array.prototype.forEach.call(document.querySelectorAll('.rv'), function (el) { io.observe(el); });
 })();
+
+// Esferas do topo: movimento leve ao rolar (paralaxe), só com movimento permitido.
+(function () {
+  if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var obs = Array.prototype.slice.call(document.querySelectorAll('.orbs .ob'));
+  if (!obs.length) return;
+  var pedido = false;
+  function mexe() {
+    pedido = false;
+    var y = window.scrollY || 0;
+    if (y > 1200) return;
+    obs.forEach(function (o) { o.style.transform = 'translate3d(0,' + (y * Number(o.getAttribute('data-px') || 0)).toFixed(1) + 'px,0)'; });
+  }
+  window.addEventListener('scroll', function () { if (!pedido) { pedido = true; requestAnimationFrame(mexe); } }, { passive: true });
+})();
