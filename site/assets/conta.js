@@ -16,7 +16,7 @@
   }
   function brl(n) { return 'R$ ' + Math.round(n).toLocaleString('pt-BR'); }
   function sinal(n) { return (n < 0 ? '−' : '') + brl(Math.abs(n)); }
-  function p0(n) { return Math.round(n).toLocaleString('pt-BR') + '%'; }
+  function p0(n) { return n > 999 ? 'mais de 999%' : Math.round(n).toLocaleString('pt-BR') + '%'; }
   function txt(k, s) { if (outs[k]) outs[k].textContent = s; }
   function html(k, s) { if (outs[k]) outs[k].innerHTML = s; }
   function abc(chaves, val, saida) {
