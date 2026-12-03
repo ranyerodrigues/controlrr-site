@@ -78,6 +78,11 @@ function confere(ok, msg) { console.log((ok ? 'OK    ' : 'FALHOU') + '  ' + msg)
   confere((await o('res')).startsWith('R$ 4.500'), 'conta: "Voltar ao exemplo" restaura os valores');
   const rel = await q.evaluate(() => document.querySelector('#entregas .rl').innerText);
   confere(/R\$ 39\.024/.test(rel) && /R\$ 61\.538/.test(rel) && /R\$ 4\.500/.test(rel), 'relatório: mesmos números da conta (equilíbrio R$ 39.024; 15% de resultado pede R$ 61.538)');
+  const opcoes = [];
+  for (const v of ['res', 'fat', 'cv', 'fx']) { await q.selectOption('[data-rl="sel"]', v); opcoes.push(await q.evaluate(() => document.querySelectorAll('[data-rl="box"] .rb').length)); }
+  await q.selectOption('[data-rl="sel"]', 'fat');
+  const linha = await q.evaluate(() => document.querySelectorAll('[data-rl="box"] .rl-pe').length);
+  confere(opcoes.join() === '6,6,6,6' && linha === 1, 'relatório: a lista troca o gráfico (resultado, faturamento com o mínimo, custos variáveis, gastos fixos)');
   const empresaObrig = await q.evaluate(() => document.querySelector('input[name=empresa]').required);
   confere(!empresaObrig, 'formulário: empresa e segmento é opcional (menos atrito)');
   const links = await q.evaluate(() => [...document.querySelectorAll('a[href="#simulador"], a[href="simulador.html"]')].length);

@@ -541,6 +541,22 @@ circle.c-p{stroke:var(--g9)}circle.c-e{stroke:var(--g3)}circle.c-i{stroke:var(--
 .fx .rv.in .pl{opacity:1;transform:none;transition:transform .7s cubic-bezier(.3,1.25,.5,1) var(--d),opacity .25s ease var(--d)}
 .fx .rv .pt-lb{opacity:0;transition:opacity .4s ease 1s}
 .fx .rv.in .pt-lb{opacity:1}
+/* v34: lista do relatório */
+.rl-ch{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 12px;margin-bottom:6px}
+.rl-sel{display:inline-flex;align-items:center;gap:8px;font-size:12px;color:var(--mut)}
+.rl-sel select{font:600 14px Inter,sans-serif;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:999px;padding:7px 30px 7px 12px;appearance:none;-webkit-appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--ink) 50%),linear-gradient(135deg,var(--ink) 50%,transparent 50%);background-position:calc(100% - 15px) 50%,calc(100% - 10px) 50%;background-size:5px 5px;background-repeat:no-repeat;cursor:pointer}
+.rl-sel select:focus-visible{outline:2px solid var(--g7);outline-offset:2px}
+.rl-svg{width:100%;height:auto;display:block;max-width:560px;margin:4px auto 0}
+.rl-z{stroke:#D5DED9;stroke-width:1}
+.rb{transition:height .4s ease,y .4s ease}
+.b-pos{fill:var(--g3)}.b-neg{fill:var(--cr2)}.b-top{fill:var(--g7)}.b-cv{fill:var(--g9)}.b-fx{fill:var(--g3)}
+.rl-tv{font:700 9px Inter,sans-serif;fill:var(--ink)}.rl-tm{font:500 9px Inter,sans-serif;fill:var(--mut)}
+.rl-pe{stroke:var(--cr);stroke-width:1.5;stroke-dasharray:5 4}.rl-pet{font:700 9px Inter,sans-serif;fill:var(--cr)}
+.rl-nt{margin:8px 0 0;font-size:13px;line-height:1.45;color:var(--mut)}
+
+.pt-n{font:700 13px Inter,sans-serif;fill:#101914}.pt-n .pt-v{font:500 12.5px Inter,sans-serif;fill:#5B6760}.pt-s{font:400 11px Inter,sans-serif;fill:#5B6760}.pt-lu .pt-n,.pt-lu .pt-v{fill:#0C7A4C;font-weight:700}
+
+.rl-tvi{fill:#FFFFFF}.rl-tvd{fill:#101914}
 </style>
 
 <style>[hidden]{display:none!important}html{scroll-behavior:smooth}section,form{scroll-margin-top:16px}@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}</style>
@@ -680,21 +696,21 @@ circle.c-p{stroke:var(--g9)}circle.c-e{stroke:var(--g3)}circle.c-i{stroke:var(--
 <article class="wg rv">
 <div class="wg-h"><span class="wg-i" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 9 9h-9z"/><path d="M15 3.5A9 9 0 0 1 20.5 9H15z"/></svg></span><div><h3>Para onde vai o dinheiro</h3><p>O preço é um pote: cada custo ocupa uma camada, e o que sobra no alto é o lucro.</p></div></div>
 <div class="wg-b pote-w">
-<svg class="pote" viewBox="0 0 420 300" role="img" aria-label="Pote do preço de R$ 18,43 do Produto A, enchido em camadas: mercadoria ou insumos 52%, mão de obra 10%, estrutura 8%, impostos 10% e lucro 20%. Juntas, chegam a 100% do preço.">
+<svg class="pote" viewBox="0 0 430 300" role="img" aria-label="Pote do preço de R$ 18,43 do Produto A, em quatro camadas: produto 62%, estrutura 8%, impostos 10% e lucro 20%, somando 100% do preço.">
 <defs><clipPath id="pote-in"><path d="M60 50 V270 A70 12 0 0 0 200 270 V50 Z"/></clipPath>
 <linearGradient id="pote-vidro" x1="0" x2="1"><stop offset="0" stop-color="#FFFFFF" stop-opacity=".55"/><stop offset=".18" stop-color="#FFFFFF" stop-opacity="0"/><stop offset=".82" stop-color="#FFFFFF" stop-opacity="0"/><stop offset="1" stop-color="#FFFFFF" stop-opacity=".35"/></linearGradient></defs>
 <ellipse cx="130" cy="284" rx="86" ry="10" fill="#101914" opacity=".08"/>
 <path d="M60 50 V270 A70 12 0 0 0 200 270 V50" fill="#FFFFFF" opacity=".7"/>
-<g clip-path="url(#pote-in)"><g class="pl" style="--d:0.00s"><ellipse cx="130" cy="270.0" rx="70" ry="12" fill="#0B3D2C"/><rect x="60" y="155.4" width="140" height="115.2" fill="#0B3D2C"/><ellipse cx="130" cy="155.4" rx="70" ry="12" fill="#1E5A44"/></g><g class="pl" style="--d:0.16s"><ellipse cx="130" cy="155.4" rx="70" ry="12" fill="#1F6B4E"/><rect x="60" y="132.7" width="140" height="23.3" fill="#1F6B4E"/><ellipse cx="130" cy="132.7" rx="70" ry="12" fill="#3A8566"/></g><g class="pl" style="--d:0.32s"><ellipse cx="130" cy="132.7" rx="70" ry="12" fill="#7FBF9C"/><rect x="60" y="116.0" width="140" height="17.3" fill="#7FBF9C"/><ellipse cx="130" cy="116.0" rx="70" ry="12" fill="#A6D6BC"/></g><g class="pl" style="--d:0.48s"><ellipse cx="130" cy="116.0" rx="70" ry="12" fill="#BFC9C4"/><rect x="60" y="93.9" width="140" height="22.7" fill="#BFC9C4"/><ellipse cx="130" cy="93.9" rx="70" ry="12" fill="#D9E0DC"/></g><g class="pl" style="--d:0.64s"><ellipse cx="130" cy="93.9" rx="70" ry="12" fill="#1DA86A"/><rect x="60" y="50.0" width="140" height="44.5" fill="#1DA86A"/><ellipse cx="130" cy="50.0" rx="70" ry="12" fill="#5FD39A"/></g></g>
+<g clip-path="url(#pote-in)"><g class="pl" style="--d:0.00s"><ellipse cx="130" cy="270.0" rx="70" ry="12" fill="#0B3D2C"/><rect x="60" y="132.7" width="140" height="137.9" fill="#0B3D2C"/><ellipse cx="130" cy="132.7" rx="70" ry="12" fill="#1E5A44"/></g><g class="pl" style="--d:0.18s"><ellipse cx="130" cy="132.7" rx="70" ry="12" fill="#7FBF9C"/><rect x="60" y="116.0" width="140" height="17.3" fill="#7FBF9C"/><ellipse cx="130" cy="116.0" rx="70" ry="12" fill="#A6D6BC"/></g><g class="pl" style="--d:0.36s"><ellipse cx="130" cy="116.0" rx="70" ry="12" fill="#BFC9C4"/><rect x="60" y="93.9" width="140" height="22.7" fill="#BFC9C4"/><ellipse cx="130" cy="93.9" rx="70" ry="12" fill="#D9E0DC"/></g><g class="pl" style="--d:0.54s"><ellipse cx="130" cy="93.9" rx="70" ry="12" fill="#1DA86A"/><rect x="60" y="50.0" width="140" height="44.5" fill="#1DA86A"/><ellipse cx="130" cy="50.0" rx="70" ry="12" fill="#5FD39A"/></g></g>
 <path d="M60 50 V270 A70 12 0 0 0 200 270 V50 Z" fill="url(#pote-vidro)"/>
 <path d="M60 50 V270 A70 12 0 0 0 200 270 V50" fill="none" stroke="#9AA6A0" stroke-width="2"/>
 <ellipse cx="130" cy="50" rx="70" ry="12" fill="none" stroke="#9AA6A0" stroke-width="2"/>
 <rect x="72" y="66" width="7" height="190" rx="3.5" fill="#FFFFFF" opacity=".35"/>
-<line x1="40" y1="50" x2="214" y2="50" stroke="#E5603F" stroke-width="1.5" stroke-dasharray="5 4"/>
+<line x1="40" y1="50" x2="214" y2="50" stroke="#E8573A" stroke-width="1.5" stroke-dasharray="5 4"/>
 <text x="130" y="28" text-anchor="middle" class="pt-top">Preço R$ 18,43 = 100%</text>
-<g class="pt-lb "><path d="M204 212.7 L222 213.0 L232 213.0" fill="none" stroke="#9AA6A0" stroke-width="1"/><circle cx="204" cy="212.7" r="2.5" fill="#0B3D2C"/><text x="238" y="211.0" class="pt-n">Mercadoria ou insumos</text><text x="238" y="225.0" class="pt-v">52% · R$ 9,60</text></g><g class="pt-lb "><path d="M204 144.1 L222 160.0 L232 160.0" fill="none" stroke="#9AA6A0" stroke-width="1"/><circle cx="204" cy="144.1" r="2.5" fill="#1F6B4E"/><text x="238" y="158.0" class="pt-n">Mão de obra</text><text x="238" y="172.0" class="pt-v">10% · R$ 1,90</text></g><g class="pt-lb "><path d="M204 124.4 L222 128.0 L232 128.0" fill="none" stroke="#9AA6A0" stroke-width="1"/><circle cx="204" cy="124.4" r="2.5" fill="#7FBF9C"/><text x="238" y="126.0" class="pt-n">Estrutura (gastos fixos)</text><text x="238" y="140.0" class="pt-v">8% · R$ 1,40</text></g><g class="pt-lb "><path d="M204 105.0 L222 96.0 L232 96.0" fill="none" stroke="#9AA6A0" stroke-width="1"/><circle cx="204" cy="105.0" r="2.5" fill="#BFC9C4"/><text x="238" y="94.0" class="pt-n">Impostos</text><text x="238" y="108.0" class="pt-v">10% · R$ 1,85</text></g><g class="pt-lb pt-lu"><path d="M204 72.0 L222 62.0 L232 62.0" fill="none" stroke="#9AA6A0" stroke-width="1"/><circle cx="204" cy="72.0" r="2.5" fill="#1DA86A"/><text x="238" y="60.0" class="pt-n">Lucro</text><text x="238" y="74.0" class="pt-v">20% · R$ 3,68</text></g>
+<g class="pt-lb"><path d="M204 201.4 L222 201 L232 201" fill="none" stroke="#9AA6A0" stroke-width="1"/><circle cx="204" cy="201.4" r="2.5" fill="#0B3D2C"/><text x="238" y="205" class="pt-n">Produto <tspan class="pt-v">62% · R$ 11,50</tspan></text><text x="238" y="220" class="pt-s">mercadoria ou insumos + mão de obra</text></g><g class="pt-lb"><path d="M204 124.4 L222 134 L232 134" fill="none" stroke="#9AA6A0" stroke-width="1"/><circle cx="204" cy="124.4" r="2.5" fill="#7FBF9C"/><text x="238" y="138" class="pt-n">Estrutura <tspan class="pt-v">8% · R$ 1,40</tspan></text><text x="238" y="153" class="pt-s">parte do aluguel, salários e contas</text></g><g class="pt-lb"><path d="M204 105.0 L222 103 L232 103" fill="none" stroke="#9AA6A0" stroke-width="1"/><circle cx="204" cy="105.0" r="2.5" fill="#BFC9C4"/><text x="238" y="107" class="pt-n">Impostos <tspan class="pt-v">10% · R$ 1,85</tspan></text></g><g class="pt-lb pt-lu"><path d="M204 72.0 L222 66 L232 66" fill="none" stroke="#9AA6A0" stroke-width="1"/><circle cx="204" cy="72.0" r="2.5" fill="#1DA86A"/><text x="238" y="70" class="pt-n">Lucro <tspan class="pt-v">20% · R$ 3,68</tspan></text></g>
 </svg>
-<div class="pote-g"><span><i class="c-p"></i>Produto 62%</span><span><i class="c-e"></i>Estrutura 8%</span><span><i class="c-i"></i>Impostos 10%</span><span><i class="c-l"></i>Lucro 20%</span></div>
+
 </div>
 </article>
 
@@ -744,7 +760,13 @@ circle.c-p{stroke:var(--g9)}circle.c-e{stroke:var(--g3)}circle.c-i{stroke:var(--
 <div class="rl-k"><span>Para ter 15% de resultado</span><b>R$ 61.538</b><small>faturamento necessário</small></div>
 </div>
 <div class="rl-c">
-<span class="rl-ct">Resultado mês a mês (mil R$)</span>
+<div class="rl-ch"><label class="rl-sel"><span>Mostrar no gráfico</span><select data-rl="sel" aria-label="O que mostrar no gráfico do relatório">
+<option value="res">Resultado</option>
+<option value="fat">Faturamento e ponto de equilíbrio</option>
+<option value="cv">Custos variáveis</option>
+<option value="fx">Gastos fixos</option>
+</select></label><span class="rl-ct" data-rl="tit">Resultado mês a mês (mil R$)</span></div>
+<div data-rl="box">
 <svg class="ln" viewBox="0 0 300 96" role="img" aria-label="Resultado de janeiro a junho: prejuízo em janeiro e março; melhor mês em abril, com R$ 4,5 mil">
 <line x1="0" y1="52" x2="300" y2="52" class="ln-zl" stroke-dasharray="4 4"/>
 <text x="296" y="47" text-anchor="end" class="ln-z">zero</text>
@@ -752,7 +774,8 @@ circle.c-p{stroke:var(--g9)}circle.c-e{stroke:var(--g3)}circle.c-i{stroke:var(--
 <circle cx="10" cy="63" r="4" class="pt-r"/><circle cx="118" cy="56" r="4" class="pt-r"/><circle cx="172" cy="12" r="5" class="pt-g"/>
 <text x="10" y="78" text-anchor="middle" class="ln-v">−1,2</text><text x="64" y="34" text-anchor="middle" class="ln-v">1,2</text><text x="118" y="70" text-anchor="middle" class="ln-v">−0,4</text><text x="172" y="6" text-anchor="middle" class="ln-v ln-vb">4,5</text><text x="226" y="27" text-anchor="middle" class="ln-v">2,0</text><text x="280" y="16" text-anchor="middle" class="ln-v">3,3</text>
 <text x="10" y="93" text-anchor="middle" class="ln-m">jan</text><text x="64" y="93" text-anchor="middle" class="ln-m">fev</text><text x="118" y="93" text-anchor="middle" class="ln-m">mar</text><text x="172" y="93" text-anchor="middle" class="ln-m">abr</text><text x="226" y="93" text-anchor="middle" class="ln-m">mai</text><text x="280" y="93" text-anchor="middle" class="ln-m">jun</text>
-</svg>
+</svg></div>
+<p class="rl-nt" data-rl="nt">Janeiro e março ficaram no prejuízo; abril foi o melhor mês.</p>
 </div>
 <div class="rl-bm">
 <div class="rl-b"><span class="rl-bt">O que foi bom</span><ul><li>Abril teve o melhor resultado do semestre: R$ 4.500.</li><li>Produto C deixa 23% de lucro por unidade.</li></ul></div>
