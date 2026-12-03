@@ -507,6 +507,29 @@ circle.c-p{stroke:var(--g9)}circle.c-e{stroke:var(--g3)}circle.c-i{stroke:var(--
 }
 
 @media (max-width:760px){.ct-r .pc-n{justify-self:start;width:28px!important;height:28px!important}.ct-s .ct-in input{width:72px}}
+/* v33: cores com mais vida e o pote do preço */
+:root{--bg:#F2F5F3;--g9:#083B2A;--g7:#0C7A4C;--g5:#1DA86A;--g3:#7FBF9C;--g2:#C8EDD7;--g1:#E8F7EE;--cr:#E8573A;--cr2:#F4AE9C;--cr1:#FDE7E0}
+.btn-v,.fwa{background:linear-gradient(135deg,#0C7A4C 0%,#0A6842 100%)!important}
+.btn-v:hover,.fwa:hover{background:linear-gradient(135deg,#0A6842 0%,#083B2A 100%)!important}
+.dk-g{background:radial-gradient(120% 140% at 100% 0%,#14805A 0%,#0B4A33 45%,#083B2A 100%)}
+.esc .d5{background:linear-gradient(160deg,#14905C,#0C7A4C)}
+.gb{background:linear-gradient(180deg,#9AD4B4,#7FBF9C)}.gb-a{background:linear-gradient(180deg,#14905C,#0C7A4C)}.gb-r{background:linear-gradient(180deg,#F7C3B5,#F4AE9C)}
+.ct-fim .pc-v,.pc-f .pc-v{background:linear-gradient(135deg,#14905C,#0C7A4C)}
+.rl .rl-do,.rl-do{background:radial-gradient(120% 160% at 100% 0%,#0F5A3D 0%,#083B2A 60%)}
+.wg-i{background:linear-gradient(145deg,#E8F7EE,#C8EDD7)}
+.c100-b .s-r{background:linear-gradient(90deg,#1DA86A,#34C27F)}
+.pote-w{display:flex;flex-direction:column;gap:12px;align-items:center}
+.pote{width:100%;max-width:470px;height:auto;display:block;overflow:visible}
+.pt-top{font:700 13px Manrope,Inter,sans-serif;fill:#E8573A}
+.pt-n{font:600 12.5px Inter,sans-serif;fill:#101914}
+.pt-v{font:500 11.5px Inter,sans-serif;fill:#5B6760}
+.pt-lu .pt-n,.pt-lu .pt-v{fill:#0C7A4C;font-weight:700}
+.pote-g{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 14px;font-size:12px;color:var(--mut)}
+.pote-g span{display:inline-flex;align-items:center;gap:6px}.pote-g i{display:inline-block;width:10px;height:10px;border-radius:3px}
+.fx .rv .pl{opacity:0;transform:translateY(-70px)}
+.fx .rv.in .pl{opacity:1;transform:none;transition:transform .7s cubic-bezier(.3,1.25,.5,1) var(--d),opacity .25s ease var(--d)}
+.fx .rv .pt-lb{opacity:0;transition:opacity .4s ease 1s}
+.fx .rv.in .pt-lb{opacity:1}
 </style>
 </helmet>
 <div style="font-family: Inter, 'Segoe UI', Arial, sans-serif; color: #111A15; background: #EEF1EF; width: 100%">
@@ -517,7 +540,7 @@ circle.c-p{stroke:var(--g9)}circle.c-e{stroke:var(--g3)}circle.c-i{stroke:var(--
 <nav aria-label="Seções" class="hd-nav">
 <a href="#entregas" class="nl">O que você recebe</a>
 <a href="#como" class="nl">Como funciona</a>
-<a href="simulador.html" class="nl">Simulador</a>
+<a href="#conta" class="nl">Simular</a>
 <a href="#sobre" class="nl">Sobre</a>
 </nav>
 <a class="btn-v hd-cta" href="#contato">Agendar conversa grátis</a>
@@ -624,7 +647,6 @@ circle.c-p{stroke:var(--g9)}circle.c-e{stroke:var(--g3)}circle.c-i{stroke:var(--
 </div>
 <div class="pc-cta">
 <button type="button" class="btn-o2" data-o="reset">Voltar ao exemplo</button>
-<a class="lk" href="simulador.html">Ver mês a mês no simulador completo</a>
 <span>Nada é enviado nem guardado: a conta é feita no seu navegador.</span>
 </div>
 </div>
@@ -640,23 +662,23 @@ circle.c-p{stroke:var(--g9)}circle.c-e{stroke:var(--g3)}circle.c-i{stroke:var(--
 <div class="en">
 
 <article class="wg rv">
-<div class="wg-h"><span class="wg-i" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 9 9h-9z"/><path d="M15 3.5A9 9 0 0 1 20.5 9H15z"/></svg></span><div><h3>Para onde vai o dinheiro</h3><p>Cada parte do preço, em quatro grupos, em porcentagem e em reais.</p></div></div>
-<div class="wg-b dn-w">
-<svg class="dn" viewBox="0 0 42 42" role="img" aria-label="Preço de R$ 18,43 do Produto A: produto 62%, estrutura 8%, impostos 10% e lucro 20%">
-<circle cx="21" cy="21" r="15.915" fill="none" class="dn-bg" stroke-width="6"/>
-<circle class="dn-s c-p" cx="21" cy="21" r="15.915" fill="none" stroke-width="6" style="--v: 62.4; --o: 25"/>
-<circle class="dn-s c-e" cx="21" cy="21" r="15.915" fill="none" stroke-width="6" style="--v: 7.6; --o: 62.6"/>
-<circle class="dn-s c-i" cx="21" cy="21" r="15.915" fill="none" stroke-width="6" style="--v: 10; --o: 55"/>
-<circle class="dn-s c-l" cx="21" cy="21" r="15.915" fill="none" stroke-width="6" style="--v: 20; --o: 45"/>
-<text x="21" y="20" text-anchor="middle" class="dn-t1">R$ 18,43</text>
-<text x="21" y="25.5" text-anchor="middle" class="dn-t2">preço do Produto A</text>
+<div class="wg-h"><span class="wg-i" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 9 9h-9z"/><path d="M15 3.5A9 9 0 0 1 20.5 9H15z"/></svg></span><div><h3>Para onde vai o dinheiro</h3><p>O preço é um pote: cada custo ocupa uma camada, e o que sobra no alto é o lucro.</p></div></div>
+<div class="wg-b pote-w">
+<svg class="pote" viewBox="0 0 420 300" role="img" aria-label="Pote do preço de R$ 18,43 do Produto A, enchido em camadas: mercadoria ou insumos 52%, mão de obra 10%, estrutura 8%, impostos 10% e lucro 20%. Juntas, chegam a 100% do preço.">
+<defs><clipPath id="pote-in"><path d="M60 50 V270 A70 12 0 0 0 200 270 V50 Z"/></clipPath>
+<linearGradient id="pote-vidro" x1="0" x2="1"><stop offset="0" stop-color="#FFFFFF" stop-opacity=".55"/><stop offset=".18" stop-color="#FFFFFF" stop-opacity="0"/><stop offset=".82" stop-color="#FFFFFF" stop-opacity="0"/><stop offset="1" stop-color="#FFFFFF" stop-opacity=".35"/></linearGradient></defs>
+<ellipse cx="130" cy="284" rx="86" ry="10" fill="#101914" opacity=".08"/>
+<path d="M60 50 V270 A70 12 0 0 0 200 270 V50" fill="#FFFFFF" opacity=".7"/>
+<g clip-path="url(#pote-in)"><g class="pl" style="--d:0.00s"><ellipse cx="130" cy="270.0" rx="70" ry="12" fill="#0B3D2C"/><rect x="60" y="155.4" width="140" height="115.2" fill="#0B3D2C"/><ellipse cx="130" cy="155.4" rx="70" ry="12" fill="#1E5A44"/></g><g class="pl" style="--d:0.16s"><ellipse cx="130" cy="155.4" rx="70" ry="12" fill="#1F6B4E"/><rect x="60" y="132.7" width="140" height="23.3" fill="#1F6B4E"/><ellipse cx="130" cy="132.7" rx="70" ry="12" fill="#3A8566"/></g><g class="pl" style="--d:0.32s"><ellipse cx="130" cy="132.7" rx="70" ry="12" fill="#7FBF9C"/><rect x="60" y="116.0" width="140" height="17.3" fill="#7FBF9C"/><ellipse cx="130" cy="116.0" rx="70" ry="12" fill="#A6D6BC"/></g><g class="pl" style="--d:0.48s"><ellipse cx="130" cy="116.0" rx="70" ry="12" fill="#BFC9C4"/><rect x="60" y="93.9" width="140" height="22.7" fill="#BFC9C4"/><ellipse cx="130" cy="93.9" rx="70" ry="12" fill="#D9E0DC"/></g><g class="pl" style="--d:0.64s"><ellipse cx="130" cy="93.9" rx="70" ry="12" fill="#1DA86A"/><rect x="60" y="50.0" width="140" height="44.5" fill="#1DA86A"/><ellipse cx="130" cy="50.0" rx="70" ry="12" fill="#5FD39A"/></g></g>
+<path d="M60 50 V270 A70 12 0 0 0 200 270 V50 Z" fill="url(#pote-vidro)"/>
+<path d="M60 50 V270 A70 12 0 0 0 200 270 V50" fill="none" stroke="#9AA6A0" stroke-width="2"/>
+<ellipse cx="130" cy="50" rx="70" ry="12" fill="none" stroke="#9AA6A0" stroke-width="2"/>
+<rect x="72" y="66" width="7" height="190" rx="3.5" fill="#FFFFFF" opacity=".35"/>
+<line x1="40" y1="50" x2="214" y2="50" stroke="#E5603F" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="130" y="28" text-anchor="middle" class="pt-top">Preço R$ 18,43 = 100%</text>
+<g class="pt-lb "><path d="M204 212.7 L222 213.0 L232 213.0" fill="none" stroke="#9AA6A0" stroke-width="1"/><circle cx="204" cy="212.7" r="2.5" fill="#0B3D2C"/><text x="238" y="211.0" class="pt-n">Mercadoria ou insumos</text><text x="238" y="225.0" class="pt-v">52% · R$ 9,60</text></g><g class="pt-lb "><path d="M204 144.1 L222 160.0 L232 160.0" fill="none" stroke="#9AA6A0" stroke-width="1"/><circle cx="204" cy="144.1" r="2.5" fill="#1F6B4E"/><text x="238" y="158.0" class="pt-n">Mão de obra</text><text x="238" y="172.0" class="pt-v">10% · R$ 1,90</text></g><g class="pt-lb "><path d="M204 124.4 L222 128.0 L232 128.0" fill="none" stroke="#9AA6A0" stroke-width="1"/><circle cx="204" cy="124.4" r="2.5" fill="#7FBF9C"/><text x="238" y="126.0" class="pt-n">Estrutura (gastos fixos)</text><text x="238" y="140.0" class="pt-v">8% · R$ 1,40</text></g><g class="pt-lb "><path d="M204 105.0 L222 96.0 L232 96.0" fill="none" stroke="#9AA6A0" stroke-width="1"/><circle cx="204" cy="105.0" r="2.5" fill="#BFC9C4"/><text x="238" y="94.0" class="pt-n">Impostos</text><text x="238" y="108.0" class="pt-v">10% · R$ 1,85</text></g><g class="pt-lb pt-lu"><path d="M204 72.0 L222 62.0 L232 62.0" fill="none" stroke="#9AA6A0" stroke-width="1"/><circle cx="204" cy="72.0" r="2.5" fill="#1DA86A"/><text x="238" y="60.0" class="pt-n">Lucro</text><text x="238" y="74.0" class="pt-v">20% · R$ 3,68</text></g>
 </svg>
-<ul class="dn-l">
-<li><i class="c-p"></i><span>Produto<small>mercadoria ou insumos R$ 9,60 + mão de obra R$ 1,90</small></span><b>62% · R$ 11,50</b></li>
-<li><i class="c-e"></i><span>Estrutura<small>parte dos gastos fixos (aluguel, salários, contas)</small></span><b>8% · R$ 1,40</b></li>
-<li><i class="c-i"></i><span>Impostos<small>sobre a venda</small></span><b>10% · R$ 1,85</b></li>
-<li class="dn-lu"><i class="c-l"></i><span>Lucro<small>o que fica para o negócio</small></span><b>20% · R$ 3,68</b></li>
-</ul>
+<div class="pote-g"><span><i class="c-p"></i>Produto 62%</span><span><i class="c-e"></i>Estrutura 8%</span><span><i class="c-i"></i>Impostos 10%</span><span><i class="c-l"></i>Lucro 20%</span></div>
 </div>
 </article>
 
@@ -792,7 +814,7 @@ circle.c-p{stroke:var(--g9)}circle.c-e{stroke:var(--g3)}circle.c-i{stroke:var(--
 
 <footer class="ft" style="background: #0E1113; color: #CBD5E1">
 <div style="max-width: 1200px; margin: 0 auto; padding: 56px 24px 32px; display: flex; flex-direction: column; gap: 32px">
-<div style="display: flex; flex-wrap: wrap; gap: 32px 48px"><div style="flex: 2 1 280px; display: flex; flex-direction: column; gap: 12px"><img src="/_blob/4c652dffb3ae1dfcbd0c1537fd2f0731" alt="ControlRR" style="height: 36px; width: auto; align-self: flex-start"><p style="margin: 0; font-size: 14px; line-height: 1.55; max-width: 340px">Diagnóstico de custos e preços para pequenas e médias empresas. Porque custa caro não gerenciar.</p></div><div class="fcol" style="flex: 1 1 160px; display: flex; flex-direction: column; gap: 8px; font-size: 14px"><span style="font-size: 13px; font-weight: 700; color: #22A06B">Serviços</span><a href="#como" style="color: #CBD5E1; text-decoration: none">Diagnóstico de custos</a><a href="#como" style="color: #CBD5E1; text-decoration: none">Acompanhamento mensal</a><a href="simulador.html" style="color: #CBD5E1; text-decoration: none">Simulador grátis</a></div><div class="fcol" style="flex: 1 1 160px; display: flex; flex-direction: column; gap: 8px; font-size: 14px"><span style="font-size: 13px; font-weight: 700; color: #22A06B">A ControlRR</span><a href="#como" style="color: #CBD5E1; text-decoration: none">Como funciona</a><a href="#sobre" style="color: #CBD5E1; text-decoration: none">Quem conduz</a><a href="privacidade.html" style="color: #CBD5E1; text-decoration: none">Política de privacidade</a></div><div style="flex: 1 1 160px; display: flex; flex-direction: column; gap: 8px; font-size: 14px"><span style="font-size: 13px; font-weight: 700; color: #22A06B">Atendimento</span><span>Online, em todo o Brasil</span><span>Resposta em até 1 dia útil</span><span>Instagram @controlrr.consultoria</span></div></div>
+<div style="display: flex; flex-wrap: wrap; gap: 32px 48px"><div style="flex: 2 1 280px; display: flex; flex-direction: column; gap: 12px"><img src="/_blob/4c652dffb3ae1dfcbd0c1537fd2f0731" alt="ControlRR" style="height: 36px; width: auto; align-self: flex-start"><p style="margin: 0; font-size: 14px; line-height: 1.55; max-width: 340px">Diagnóstico de custos e preços para pequenas e médias empresas. Porque custa caro não gerenciar.</p></div><div class="fcol" style="flex: 1 1 160px; display: flex; flex-direction: column; gap: 8px; font-size: 14px"><span style="font-size: 13px; font-weight: 700; color: #22A06B">Serviços</span><a href="#como" style="color: #CBD5E1; text-decoration: none">Diagnóstico de custos</a><a href="#como" style="color: #CBD5E1; text-decoration: none">Acompanhamento mensal</a><a href="#conta" style="color: #CBD5E1; text-decoration: none">Simule a sua conta</a></div><div class="fcol" style="flex: 1 1 160px; display: flex; flex-direction: column; gap: 8px; font-size: 14px"><span style="font-size: 13px; font-weight: 700; color: #22A06B">A ControlRR</span><a href="#como" style="color: #CBD5E1; text-decoration: none">Como funciona</a><a href="#sobre" style="color: #CBD5E1; text-decoration: none">Quem conduz</a><a href="privacidade.html" style="color: #CBD5E1; text-decoration: none">Política de privacidade</a></div><div style="flex: 1 1 160px; display: flex; flex-direction: column; gap: 8px; font-size: 14px"><span style="font-size: 13px; font-weight: 700; color: #22A06B">Atendimento</span><span>Online, em todo o Brasil</span><span>Resposta em até 1 dia útil</span><span>Instagram @controlrr.consultoria</span></div></div>
 <div style="border-top: 1px solid rgba(246,247,248,0.12); padding-top: 20px; font-size: 13px; color: #94A3B8">© 2026 ControlRR</div>
 </div>
 </footer>
