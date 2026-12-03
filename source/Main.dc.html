@@ -565,6 +565,37 @@ circle.c-p{stroke:var(--g9)}circle.c-e{stroke:var(--g3)}circle.c-i{stroke:var(--
 .tp-esc .esc li{min-height:0!important;flex-direction:row;align-items:center;gap:14px;padding:13px 16px;font-size:16px}
 .tp-esc .esc .d2{margin-left:18px}.tp-esc .esc .d3{margin-left:36px}.tp-esc .esc .d4{margin-left:54px}.tp-esc .esc .d5{margin-left:72px}
 @media (max-width:900px){.tp-esc .esc .d2{margin-left:12px}.tp-esc .esc .d3{margin-left:24px}.tp-esc .esc .d4{margin-left:36px}.tp-esc .esc .d5{margin-left:48px}}
+
+/* v36: escada que compõe o resultado */
+.tp-esc .esc li{padding:0!important;background:transparent!important;display:block}
+.esc-b{all:unset;box-sizing:border-box;width:100%;display:grid;grid-template-columns:30px minmax(0,1fr) auto;align-items:center;gap:12px;padding:12px 14px;border-radius:16px;cursor:pointer;background:var(--bg);color:var(--ink);font:600 15px/1.3 Inter,sans-serif;box-shadow:0 5px 0 #DCE3DF;transition:transform .15s ease,box-shadow .15s ease,background-color .25s ease,opacity .25s ease}
+.esc-b:hover{transform:translateY(-2px);box-shadow:0 7px 0 #DCE3DF}
+.esc-b:focus-visible{outline:2px solid var(--g7);outline-offset:3px}
+.esc .d3 .esc-b{background:var(--g1);box-shadow:0 5px 0 #CFE3D7}
+.esc .d4 .esc-b{background:var(--g2);box-shadow:0 5px 0 #A9D3BB}
+.esc .d5 .esc-b{background:linear-gradient(160deg,#14905C,#0C7A4C);color:#FFFFFF;box-shadow:0 5px 0 #075234}
+.esc-b b{font-weight:600}
+.esc-v{display:flex;flex-direction:column;align-items:flex-end;font:800 16px Manrope,Inter,sans-serif;white-space:nowrap}
+.esc-v small{font:500 11px Inter,sans-serif;color:var(--mut)}
+.esc .d5 .esc-v small{color:rgba(255,255,255,.8)}
+.tp-esc .esc{gap:12px!important}
+.esc.sel .esc-b{opacity:.5;background:var(--card);box-shadow:0 5px 0 #E6EAE8;color:var(--mut)}
+.esc.sel .esc-b .esc-v{visibility:hidden}
+.esc.sel li.sabe .esc-b{opacity:1;background:var(--g1);color:var(--ink);box-shadow:0 5px 0 #CFE3D7}
+.esc.sel li.sabe .esc-b .esc-v{visibility:visible}
+.esc.sel li.sabe .esc-n{background:var(--g7);color:#FFFFFF}
+.esc.sel li.aqui .esc-b{background:linear-gradient(160deg,#14905C,#0C7A4C);color:#FFFFFF;box-shadow:0 5px 0 #075234}
+.esc.sel li.aqui .esc-v small{color:rgba(255,255,255,.8)}
+.esc.sel li.aqui .esc-n{background:#FFFFFF;color:var(--g7)}
+.esc-out{min-height:48px}
+.esc-out .esc-msg{margin:0}
+.esc-out a{color:var(--g7);font-weight:700}
+.esc-ex{margin:0;font-size:12px;color:var(--mut)}
+@media (max-width:760px){.esc-b{grid-template-columns:26px minmax(0,1fr);row-gap:4px;font-size:14px}.esc-v{grid-column:2;align-items:flex-start;flex-direction:row;gap:6px;align-items:baseline}}
+
+.esc.sel .esc-b .esc-v{visibility:visible;display:none}
+.esc.sel li.sabe .esc-b .esc-v,.esc.sel li.aqui .esc-b .esc-v{display:flex}
+.esc.sel li.aqui .esc-b{opacity:1}
 </style>
 </helmet>
 <div style="font-family: Inter, 'Segoe UI', Arial, sans-serif; color: #111A15; background: #EEF1EF; width: 100%">
@@ -599,15 +630,16 @@ circle.c-p{stroke:var(--g9)}circle.c-e{stroke:var(--g3)}circle.c-i{stroke:var(--
 </ul>
 </div>
 <div class="tp-esc rv">
-<div class="tp-esc-h"><h2>Em que degrau você está?</h2><p>Cada degrau é uma pergunta que você consegue responder sobre o seu negócio.</p></div>
+<div class="tp-esc-h"><h2>Em que degrau você está?</h2><p>Cada degrau revela um número da sua empresa. Toque no degrau que você já domina.</p></div>
 <ol class="esc">
-<li class="d1"><span class="esc-n">1</span><b>Sei quanto vendi.</b></li>
-<li class="d2"><span class="esc-n">2</span><b>Sei quanto gastei.</b></li>
-<li class="d3"><span class="esc-n">3</span><b>Sei quanto sobra de cada venda.</b></li>
-<li class="d4"><span class="esc-n">4</span><b>Sei quanto preciso vender para não ter prejuízo.</b></li>
-<li class="d5"><span class="esc-n">5</span><b>Decido preço, compra e promoção pelos números.</b></li>
+<li class="d1"><button type="button" class="esc-b" data-esc="1" aria-pressed="false"><span class="esc-n">1</span><b>Sei quanto vendi.</b><span class="esc-v">R$ 50.000<small>faturamento do mês</small></span></button></li>
+<li class="d2"><button type="button" class="esc-b" data-esc="2" aria-pressed="false"><span class="esc-n">2</span><b>Sei quanto gastei.</b><span class="esc-v">R$ 45.500<small>custos variáveis + fixos</small></span></button></li>
+<li class="d3"><button type="button" class="esc-b" data-esc="3" aria-pressed="false"><span class="esc-n">3</span><b>Sei quanto sobra de cada venda.</b><span class="esc-v">R$ 41<small>de cada R$ 100 (margem)</small></span></button></li>
+<li class="d4"><button type="button" class="esc-b" data-esc="4" aria-pressed="false"><span class="esc-n">4</span><b>Sei quanto preciso vender para não ter prejuízo.</b><span class="esc-v">R$ 39 mil<small>faturamento mínimo</small></span></button></li>
+<li class="d5"><button type="button" class="esc-b" data-esc="5" aria-pressed="false"><span class="esc-n">5</span><b>Decido preço, compra e promoção pelos números.</b><span class="esc-v">R$ 4.500<small>de resultado no mês</small></span></button></li>
 </ol>
-<p class="esc-msg">É comum parar no degrau 2. Não é falta de esforço: é que ninguém fez a conta junto com você. <b>Eu te levo até o 5.</b></p>
+<div class="esc-out" data-esc="out" aria-live="polite"><p class="esc-msg">É comum parar no degrau 2. Não é falta de esforço: é que ninguém fez a conta junto com você. <b>Eu te levo até o 5.</b></p></div>
+<p class="esc-ex">Números do exemplo de uma loja, os mesmos da conta abaixo.</p>
 </div>
 </div>
 </section>

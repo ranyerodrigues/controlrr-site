@@ -117,3 +117,27 @@
   sel.addEventListener('change', function () { desenha(sel.value); });
   desenha(sel.value);
 })();
+
+// Escada do topo: a pessoa toca no degrau que domina e vê o que já sabe e o que falta.
+(function () {
+  var esc = document.querySelector('#topo .esc'), out = document.querySelector('[data-esc="out"]');
+  if (!esc || !out) return;
+  var msgs = {
+    1: 'Você sabe quanto vende. <b>Falta saber para onde vai o dinheiro</b>: quanto gasta com cada coisa.',
+    2: 'Você sabe quanto vende e quanto gasta. <b>Falta saber quanto sobra de cada venda</b>: é aí que a conta costuma esconder o prejuízo.',
+    3: 'Você conhece a sua margem. <b>Falta transformar isso no faturamento mínimo</b> que o mês precisa para não dar prejuízo.',
+    4: 'Você sabe o seu mínimo. <b>Falta usar os números para decidir</b> preço, compra e promoção, e ver o resultado aparecer.',
+    5: 'Você já decide pelos números. <b>O acompanhamento mensal ajuda a manter assim</b>, mês a mês.'
+  };
+  var itens = Array.prototype.slice.call(esc.querySelectorAll('li'));
+  esc.addEventListener('click', function (ev) {
+    var b = ev.target.closest('[data-esc]'); if (!b) return;
+    var n = Number(b.getAttribute('data-esc'));
+    esc.classList.add('sel');
+    itens.forEach(function (li, i) {
+      li.classList.toggle('sabe', i + 1 < n); li.classList.toggle('aqui', i + 1 === n);
+      li.querySelector('button').setAttribute('aria-pressed', String(i + 1 === n));
+    });
+    out.innerHTML = '<p class="esc-msg">' + msgs[n] + (n < 5 ? ' <a href="#contato">Eu te levo até o 5.</a>' : ' <a href="#contato">Quero o acompanhamento.</a>') + '</p>';
+  });
+})();

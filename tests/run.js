@@ -83,6 +83,11 @@ function confere(ok, msg) { console.log((ok ? 'OK    ' : 'FALHOU') + '  ' + msg)
   await q.selectOption('[data-rl="sel"]', 'fat');
   const linha = await q.evaluate(() => document.querySelectorAll('[data-rl="box"] .rl-pe').length);
   confere(opcoes.join() === '6,6,6,6' && linha === 1, 'relatório: a lista troca o gráfico (resultado, faturamento com o mínimo, custos variáveis, gastos fixos)');
+  await q.click('#topo [data-esc="2"]'); await q.waitForTimeout(100);
+  const esc = await q.evaluate(() => ({ cls: [...document.querySelectorAll('#topo .esc li')].map(li => li.className.replace(/d\d\s?/, '').trim()), msg: document.querySelector('[data-esc="out"]').innerText }));
+  confere(esc.cls.join(',') === 'sabe,aqui,,,' && /quanto sobra de cada venda/.test(esc.msg), 'topo: tocar no degrau 2 mostra o que já sabe e o que falta');
+  const escv = await q.evaluate(() => [...document.querySelectorAll('#topo .esc-v')].map(v => v.firstChild.textContent.trim()));
+  confere(escv.join('|') === 'R$ 50.000|R$ 45.500|R$ 41|R$ 39 mil|R$ 4.500' && 50000 - 45500 === 4500, 'topo: os números da escada batem com a conta (50.000 − 45.500 = 4.500)');
   const empresaObrig = await q.evaluate(() => document.querySelector('input[name=empresa]').required);
   confere(!empresaObrig, 'formulário: empresa e segmento é opcional (menos atrito)');
   const links = await q.evaluate(() => [...document.querySelectorAll('a[href="#simulador"], a[href="simulador.html"]')].length);
