@@ -32,7 +32,7 @@ function confere(ok, msg) { console.log((ok ? 'OK    ' : 'FALHOU') + '  ' + msg)
 
   // 1. Segurança e erros em todas as páginas (CSP aplicada como no Netlify)
   for (const page of ['index.html', 'simulador.html', 'privacidade.html', 'obrigado.html', '404.html']) {
-    const ctx = await b.newContext({ viewport: { width: 1440, height: 900 } });
+    const ctx = await b.newContext({ viewport: { width: 1440, height: 900 }, reducedMotion: 'reduce' });
     const p = await ctx.newPage();
     const csp = [], errs = [], ext = [];
     await p.route('**/*', async r => {
@@ -62,7 +62,7 @@ function confere(ok, msg) { console.log((ok ? 'OK    ' : 'FALHOU') + '  ' + msg)
   }
 
   // 2. Conta do simulador, na página própria (valores conferidos à mão)
-  const p = await b.newPage({ viewport: { width: 1440, height: 1000 } });
+  const p = await b.newPage({ reducedMotion: 'reduce', viewport: { width: 1440, height: 1000 } });
   await p.goto(BASE + '/simulador.html');
   await p.evaluate(() => document.getElementById('simulador').scrollIntoView()); await p.waitForTimeout(1500);
   const txt = () => p.evaluate(() => document.querySelector('#simulador').innerText);
@@ -81,7 +81,7 @@ function confere(ok, msg) { console.log((ok ? 'OK    ' : 'FALHOU') + '  ' + msg)
   await p.close();
 
   // 3. Página inicial: blocos na ordem e a conta em 5 passos fecha
-  const q = await b.newPage({ viewport: { width: 1440, height: 1000 } });
+  const q = await b.newPage({ reducedMotion: 'reduce', viewport: { width: 1440, height: 1000 } });
   await q.goto(BASE + '/index.html'); await q.waitForTimeout(800);
   const rows = await q.evaluate(() => [...document.querySelectorAll('#conta .pc-r')].map(r => ({ c: r.querySelector('.pc-c').innerText, v: r.querySelector('.pc-v').innerText })));
   const conta = await q.evaluate(() => document.querySelector('#conta').innerText);
@@ -105,7 +105,7 @@ function confere(ok, msg) { console.log((ok ? 'OK    ' : 'FALHOU') + '  ' + msg)
 
   // 4. Celular: nada vaza para os lados
   for (const pg of ['index.html', 'simulador.html']) for (const w of [375, 390]) {
-    const m = await b.newPage({ viewport: { width: w, height: 844 } });
+    const m = await b.newPage({ reducedMotion: 'reduce', viewport: { width: w, height: 844 } });
     await m.goto(BASE + '/' + pg); await m.waitForTimeout(800);
     const sw = await m.evaluate(() => document.documentElement.scrollWidth);
     confere(sw <= w, pg + ' no celular ' + w + ' px: sem rolagem lateral (largura ' + sw + ')');
@@ -116,6 +116,19 @@ function confere(ok, msg) { console.log((ok ? 'OK    ' : 'FALHOU') + '  ' + msg)
     if (w === 390) await m.screenshot({ path: path.join(OUT, 'celular-' + pg.replace('.html', '') + '.png'), fullPage: true });
     await m.close();
   }
+
+  // 5. Efeitos de rolagem: rodam com movimento e ficam desligados para quem pediu menos movimento
+  const fxp = await b.newPage({ viewport: { width: 1440, height: 900 } });
+  await fxp.goto(BASE + '/index.html'); await fxp.waitForTimeout(300);
+  const antes = await fxp.evaluate(() => [document.documentElement.classList.contains('fx'), document.querySelectorAll('#entregas .wg.in').length]);
+  await fxp.evaluate(() => document.getElementById('entregas').scrollIntoView()); await fxp.waitForTimeout(1600);
+  const depois = await fxp.evaluate(() => [document.querySelectorAll('#entregas .wg.in').length, getComputedStyle(document.querySelector('.dn-s')).strokeDasharray]);
+  confere(antes[0] && antes[1] === 0 && depois[0] >= 2 && !/^0(px)?,? /.test(depois[1]), 'efeitos: painéis aparecem e gráficos se montam ao rolar (' + depois[0] + ' painéis, rosca ' + depois[1] + ')');
+  await fxp.close();
+  const rm = await b.newPage({ reducedMotion: 'reduce', viewport: { width: 1440, height: 900 } });
+  await rm.goto(BASE + '/index.html'); await rm.waitForTimeout(300);
+  confere(!(await rm.evaluate(() => document.documentElement.classList.contains('fx'))), 'efeitos: desligados para quem pediu menos movimento');
+  await rm.close();
 
   await b.close(); server.close();
   avisos.forEach(a => console.log('AVISO   ' + a));

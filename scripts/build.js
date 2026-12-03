@@ -29,12 +29,12 @@ R('<input class="fin" type="text" placeholder="Ex.: loja de materiais de constru
 R('<input class="fin" type="tel" placeholder="(31) 9 0000-0000">', '<input class="fin" type="tel" name="whatsapp" autocomplete="tel" inputmode="tel" placeholder="(31) 9 0000-0000" pattern="[0-9()+ .-]{10,20}" title="Telefone com DDD, só números e sinais" maxlength="20" required>');
 R('<textarea class="fin" rows="3"></textarea>', '<textarea class="fin" name="mensagem" rows="3" maxlength="1000"></textarea>');
 R('<input type="checkbox" style="', '<input type="checkbox" name="consentimento" value="sim" required style="');
-R('<button class="btn-v" type="button" style="background: #14181A; color: #F6F7F8; border: 0;', '<button class="btn-v" type="submit" style="background: #14181A; color: #F6F7F8; border: 0;');
+R('<button class="btn-v" type="button" style="background: #111A15; color: #F6F7F8; border: 0;', '<button class="btn-v" type="submit" style="background: #111A15; color: #F6F7F8; border: 0;');
 // contato: WhatsApp escondido até configurar; agendar leva ao formulário
-R('<a class="btn-v" href="#contato" style="background: #14181A; color: #F6F7F8; text-decoration: none; font-weight: 700; padding: 14px 22px; border-radius: 12px; min-height: 50px; box-sizing: border-box; display: inline-flex; align-items: center">Falar no WhatsApp</a>',
-  '<a class="btn-v" id="c-wa" hidden href="#contato" target="_blank" rel="noopener noreferrer" style="background: #14181A; color: #F6F7F8; text-decoration: none; font-weight: 700; padding: 14px 22px; border-radius: 12px; min-height: 50px; box-sizing: border-box; display: inline-flex; align-items: center">Falar no WhatsApp</a>');
-R('<a class="btn-o2" href="#contato" style="border: 1.5px solid #14181A; color: #14181A; text-decoration: none; font-weight: 600; padding: 14px 22px;',
-  '<a class="btn-v" id="c-ag" href="#form-contato" style="background: #14181A; border: 1.5px solid #14181A; color: #F6F7F8; text-decoration: none; font-weight: 700; padding: 14px 22px;');
+R('<a class="btn-v" href="#contato" style="background: #111A15; color: #F6F7F8; text-decoration: none; font-weight: 700; padding: 14px 22px; border-radius: 12px; min-height: 50px; box-sizing: border-box; display: inline-flex; align-items: center">Falar no WhatsApp</a>',
+  '<a class="btn-v" id="c-wa" hidden href="#contato" target="_blank" rel="noopener noreferrer" style="background: #111A15; color: #F6F7F8; text-decoration: none; font-weight: 700; padding: 14px 22px; border-radius: 12px; min-height: 50px; box-sizing: border-box; display: inline-flex; align-items: center">Falar no WhatsApp</a>');
+R('<a class="btn-o2" href="#contato" style="border: 1.5px solid #111A15; color: #111A15; text-decoration: none; font-weight: 600; padding: 14px 22px;',
+  '<a class="btn-v" id="c-ag" href="#form-contato" style="background: #111A15; border: 1.5px solid #111A15; color: #F6F7F8; text-decoration: none; font-weight: 700; padding: 14px 22px;');
 R('<a class="fwa" href="#contato"', '<a class="fwa" id="f-wa" hidden target="_blank" rel="noopener noreferrer" href="#contato"');
 
 // 3. motor de template (o mesmo no Node e no navegador)
@@ -81,7 +81,7 @@ const head = `<meta charset="utf-8">
 <meta name="description" content="${META.d}">
 <meta name="robots" content="noindex, nofollow">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<meta name="theme-color" content="#14181A">
+<meta name="theme-color" content="#111A15">
 <meta property="og:title" content="ControlRR · Gestão de custos">
 <meta property="og:description" content="Você vende bem. Mas sabe quanto sobra? Diagnóstico de custos e preços para pequenas e médias empresas.">
 <meta property="og:image" content="https://controlrr.com.br/assets/og-image.png">
@@ -126,13 +126,13 @@ const CFG_JS = `/* CONFIGURAÇÃO DE CONTATO DA CONTROLRR
 /* CONFIGURAÇÃO DE CONTATO: preencha e publique. Vazio = botão escondido. */
 var CRR_CONTATO=${JSON.stringify(CONTATO)};
 (function(){var w=String(CRR_CONTATO.whatsapp).replace(/\\D/g,''),a=String(CRR_CONTATO.agenda);
-if(w){var u='https://wa.me/'+w+'?text='+encodeURIComponent('Olá! Vim pelo site da ControlRR e quero entender melhor os números do meu negócio.');['c-wa','f-wa'].forEach(function(id){var e=document.getElementById(id);if(e){e.href=u;e.hidden=false}});var g0=document.getElementById('c-ag');if(g0){g0.classList.remove('btn-v');g0.classList.add('btn-o2');g0.style.background='transparent';g0.style.borderColor='#14181A';g0.style.color='#14181A';g0.style.fontWeight='600'}}
+if(w){var u='https://wa.me/'+w+'?text='+encodeURIComponent('Olá! Vim pelo site da ControlRR e quero entender melhor os números do meu negócio.');['c-wa','f-wa'].forEach(function(id){var e=document.getElementById(id);if(e){e.href=u;e.hidden=false}});var g0=document.getElementById('c-ag');if(g0){g0.classList.remove('btn-v');g0.classList.add('btn-o2');g0.style.background='transparent';g0.style.borderColor='#111A15';g0.style.color='#111A15';g0.style.fontWeight='600'}}
 if(/^https:\\/\\//.test(a)){var g=document.getElementById('c-ag');if(g){g.href=a;g.target='_blank';g.rel='noopener noreferrer'}}
 var fw=document.getElementById('f-wa'),ct=document.getElementById('contato');if(w&&fw&&ct&&'IntersectionObserver' in window){new IntersectionObserver(function(es){fw.hidden=es[0].isIntersecting}).observe(ct)}})();
 `;
 fs.mkdirSync(path.join(DIR,'assets'),{recursive:true});
 fs.writeFileSync(path.join(DIR,'assets',APP), APP_JS);
 fs.writeFileSync(path.join(DIR,'assets','contato.js'), CFG_JS);
-const scripts = `<script src="assets/${APP}"></script>\n<script src="assets/contato.js"></script>`;
+const scripts = `<script src="assets/${APP}"></script>\n<script src="assets/contato.js"></script>\n<script src="assets/efeitos.js"></script>`;
 fs.writeFileSync(OUT, `<!doctype html>\n<html lang="pt-BR">\n<head>\n${head}\n</head>\n<body>\n${staticBody}\n${scripts}\n</body>\n</html>\n`);
 console.log('ok', fs.statSync(OUT).size);
