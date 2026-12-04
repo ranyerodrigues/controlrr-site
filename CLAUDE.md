@@ -1,0 +1,48 @@
+# ControlRR · site
+
+Site de uma página da ControlRR, consultoria de gestão de custos para pequenas e médias empresas, conduzida só pelo Ranye. Responda em português, direto, sem emojis, listas numeradas (nunca hífen como marcador).
+
+## Fluxo (versão única)
+1. Um só endereço: https://ranyerodrigues.github.io/controlrr-site/ . Mudança aprovada vai direto para `main`; sem branches nem prévias.
+2. Fonte: `source/Main.dc.html` (computador) e `source/Mobile.dc.html` (importa o Main). CSS novo entra nos dois arquivos, no fim do `<style>`, com marcador `/* vNN: descrição */`.
+3. Build: `npm run build` gera `site/index.html`. O build recusa endereço externo (http/https) no cabeçalho.
+4. Testes: `npm test` (Playwright). Nunca faça commit com falha: rode os testes e só faça commit se não houver nenhum `FALHOU`.
+5. CI: `testes.yml` roda a cada push; `publicar.yml` publica `site/` no GitHub Pages quando os testes passam. O Pages leva até 10 minutos; peça Ctrl+Shift+R.
+6. Antes de publicar mudança visual, mostre imagem ou vídeo de antes e depois e espere aprovação.
+7. Toda decisão final vai para o vault do Obsidian do Ranye (Registro de decisões e Site ControlRR). Se o vault não estiver acessível nesta sessão, entregue o texto da decisão pronto para colar.
+
+## Técnico
+1. CSP só permite scripts do próprio site: biblioteca de terceiros fica em `site/assets` (ex.: `lenis.min.js`, MIT).
+2. `site/assets/efeitos.js`: revelação na rolagem (classe `fx` no html, `.in` nos `.rv`), números que contam, títulos por palavra, rolagem suave só com ponteiro fino, pote e escada ligados à rolagem. Tudo desligado com `prefers-reduced-motion`; o conteúdo nunca depende da animação.
+3. `site/assets/conta.js`: conta em 5 passos (`data-k` entradas, `data-o` saídas), lista do relatório (`data-rl`), escada clicável (`data-esc`) e estoque dinâmico (`#ek`, `data-es`). Nada é enviado; tudo roda no navegador.
+4. Contato (WhatsApp e agenda) em `config/contato.json`.
+
+## Exemplo (os números precisam bater em todo o site)
+1. Faturamento R$ 50.000; variáveis 50% + 6% + 3% = R$ 29.500 (59%); margem R$ 20.500 (41%).
+2. Fixos 9.000 + 4.500 + 2.500 = R$ 16.000; ponto de equilíbrio R$ 39.024; erro comum R$ 32.000; resultado R$ 4.500 (9%); a cada R$ 100: 59 / 32 / 9.
+3. Meta 15% de resultado: R$ 61.538. Meses (mil): 36, 42, 38, 50, 44, 47; resultado = f × 0,41 − 16.
+4. Produto A R$ 18,43 (produto 11,50; estrutura 1,40; impostos 1,85; lucro 3,68 = 20%). B custa 9,95 e vende 9,50 (prejuízo 5%). C R$ 31,50, lucro 7,35 (23%).
+5. Estoque: B 40 ÷ 20 = 2 dias, entrega 5; A 240 ÷ 30 = 8 dias, entrega 6; C 900 ÷ 20 = 45 dias, entrega 4.
+6. Escada: R$ 50.000 / R$ 45.500 / R$ 41 / R$ 39 mil / R$ 4.500.
+
+## Visual
+1. Paleta verde e clara (fechada): fundo #F2F5F3, cartão #FFF, verdes #083B2A #0C7A4C #1DA86A #7FBF9C #C8EDD7 #E8F7EE; coral #E8573A para ruim; âmbar #C98A12 para atenção; texto #101914 e #5B6760. Manrope nos títulos, Inter no texto.
+2. Sem fotos de banco de imagem, sem emojis, sem copiar design de outras empresas.
+
+## Regras de conteúdo
+1. Sempre no singular (Ranye atende sozinho). Só o primeiro nome: "Ranye, fundador da ControlRR".
+2. Nada de promessa de resultado; nada de depoimento ou número de cliente inventado.
+3. Nunca citar empregador, projetos ou clientes do trabalho do Ranye. "Sobre" fala de método de grandes projetos, de forma genérica.
+4. Dado de cliente só com autorização por escrito, anonimizado.
+5. A ControlRR não faz contabilidade: tema fiscal é "sinalizo e encaminho ao seu contador".
+
+## Segurança e permissões
+1. Nunca faça login, crie conta ou digite senha.
+2. Merge, apagar branch, publicar no Netlify ou mudar configuração do repositório só com permissão explícita.
+3. O repositório é público: nada de dado pessoal, de cliente ou do empregador em arquivo versionado.
+
+## Pendências
+1. Número do WhatsApp em `config/contato.json`.
+2. Responsável (nome ou CNPJ) e retenção de 12 meses na política de privacidade.
+3. Netlify ligado ao repositório e ao domínio controlrr.com.br; depois tirar o noindex.
+4. Apagar a branch antiga `v29-nova-direcao`.
