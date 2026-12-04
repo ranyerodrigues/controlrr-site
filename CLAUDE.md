@@ -42,7 +42,6 @@ Site de uma página da ControlRR, consultoria de gestão de custos para pequenas
 3. O repositório é público: nada de dado pessoal, de cliente ou do empregador em arquivo versionado.
 
 ## Pendências
-1. Número do WhatsApp em `config/contato.json`.
-2. Responsável (nome ou CNPJ) e retenção de 12 meses na política de privacidade.
-3. Netlify ligado ao repositório e ao domínio controlrr.com.br; depois tirar o noindex.
-4. Apagar a branch antiga `v29-nova-direcao`.
+1. Responsável (nome ou CNPJ) e retenção de 12 meses na política de privacidade.
+2. Netlify ligado ao repositório e ao domínio controlrr.com.br; depois tirar o noindex.
+3. Apagar a branch antiga `v29-nova-direcao`.

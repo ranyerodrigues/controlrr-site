@@ -119,9 +119,19 @@ function confere(ok, msg) { console.log((ok ? 'OK    ' : 'FALHOU') + '  ' + msg)
   let postou = false; ghp.on('request', r => { if (r.method() === 'POST') postou = true; });
   await ghp.goto('https://teste.github.io/controlrr-site/index.html');
   await ghp.fill('input[name=nome]', 'Teste'); await ghp.fill('input[name=whatsapp]', '31900000000'); await ghp.check('input[name=consentimento]');
-  await ghp.click('#form-contato button[type=submit]'); await ghp.waitForTimeout(300);
-  const aviso = await ghp.evaluate(() => { const a = document.getElementById('form-aviso'); return a ? a.textContent : ''; });
-  confere(!postou && /ainda não está ativo/.test(aviso) && /@controlrr\.consultoria/.test(aviso), 'formulário no GitHub Pages: não envia para o nada, avisa e mostra outro canal');
+  const WA = String(JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'config', 'contato.json'), 'utf8')).whatsapp || '').replace(/\D/g, '');
+  if (WA) {
+    await gh.route('https://wa.me/**', r => r.fulfill({ status: 200, contentType: 'text/plain', body: 'ok' }));
+    const [pop] = await Promise.all([ghp.waitForEvent('popup', { timeout: 3000 }).catch(() => null), ghp.click('#form-contato button[type=submit]')]);
+    const u = pop ? decodeURIComponent(pop.url()) : '';
+    confere(!postou && u.indexOf('https://wa.me/' + WA) === 0 && /Nome: Teste/.test(u), 'formulário no GitHub Pages: vira mensagem de WhatsApp para ' + WA + ' com o nome preenchido');
+    const wa = await ghp.evaluate(() => [document.getElementById('c-wa'), document.getElementById('f-wa')].map((e, i) => e && (i === 1 || !e.hidden) && e.href).join('|'));
+    confere(wa.split('|').every(h => h && h.indexOf('https://wa.me/' + WA) === 0), 'contato: botão de WhatsApp visível e os dois apontando para o número configurado');
+  } else {
+    await ghp.click('#form-contato button[type=submit]'); await ghp.waitForTimeout(300);
+    const aviso = await ghp.evaluate(() => { const a = document.getElementById('form-aviso'); return a ? a.textContent : ''; });
+    confere(!postou && /ainda não está ativo/.test(aviso) && /@controlrr\.consultoria/.test(aviso), 'formulário no GitHub Pages: não envia para o nada, avisa e mostra outro canal');
+  }
   await gh.close();
 
   // 4. Celular: nada vaza para os lados
