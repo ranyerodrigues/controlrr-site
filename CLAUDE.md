@@ -18,7 +18,7 @@ Site de uma página da ControlRR, consultoria de gestão de custos para pequenas
 4. Contato (WhatsApp e agenda) em `config/contato.json`. O GitHub Pages não recebe formulário: lá o envio vira mensagem de WhatsApp (se o número estiver configurado) ou mostra um aviso com o Instagram. Sem agenda configurada, os botões dizem "Pedir conversa grátis"; com agenda, o botão do contato vira "Agendar conversa grátis". O endereço usado na prévia de compartilhamento fica em `SITE_URL`, no `scripts/build.js`.
 
 ## Estrutura da página (v46)
-1. Topo (frase, botão, relatório de exemplo) · Problema (escada estática) · Seu mínimo (3 perguntas, 1 resposta) · O que você recebe (4 abas) · A conta em 5 passos · chamada · Como funciona (diagnóstico, acompanhamento, valor) · Quem conduz e perguntas · Contato.
+1. Topo (frase, botão, relatório de exemplo) · Problema (escada estática) · Seu mínimo (3 perguntas, 1 resposta) · O que você recebe (4 abas) · chamada · Como funciona (diagnóstico, acompanhamento, valor) · Quem conduz e perguntas · Contato.
 2. Cada número e promessa aparece uma vez no lugar certo; o relatório do topo é um recorte do relatório da aba.
 
 ## Exemplo (os números precisam bater em todo o site)
