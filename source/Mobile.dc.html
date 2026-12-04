@@ -798,6 +798,27 @@ main{display:block}
 .mn-p{margin:0;font-size:13px;color:var(--mut)}
 @media (max-width:900px){.mn{grid-template-columns:minmax(0,1fr);gap:22px}.mn-r{padding:22px}.mn .mn-in{width:100%}.mn-r .mn-b{align-self:stretch;justify-content:center;text-align:center}}
 /* v47: marca com as cores da paleta, logo do menu sem a frase, ícone simplificado e nova imagem de compartilhamento */
+/* v48: custo e preço em etiquetas (três produtos, o preço da promoção do B num controle deslizante) */
+.et-g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.et-t{position:relative;display:flex;flex-direction:column;gap:10px;background:var(--card);border:1.5px solid var(--line);border-radius:18px;padding:22px 20px 18px;transition:background-color .3s ease,border-color .3s ease}
+.et-t::before{content:"";position:absolute;top:16px;right:18px;width:12px;height:12px;border-radius:50%;border:1.5px solid var(--line);background:var(--bg)}
+.et-n{font-size:14px;font-weight:600;color:var(--mut)}
+.et-n small{font-size:13px;font-weight:700;color:#B23E22}
+.et-p{font-family:Manrope,Inter,sans-serif;font-size:32px;line-height:1;color:var(--ink);font-variant-numeric:tabular-nums}
+.et-r{margin:0;font-size:16px;font-weight:600;color:var(--g7)}
+.et-r b{font-size:18px}
+.et-m{font-size:13px;color:var(--mut)}
+.et-t.no{background:#FCE9E4;border-color:#E8573A}
+.et-t.no::before{border-color:#E8573A}
+.et-t.no .et-r{color:#B23E22}
+.et .cp-lg{margin-top:14px}
+.et-sl{display:flex;flex-direction:column;gap:8px;margin-top:22px;max-width:560px}
+.et-sl-t{font-size:16px;font-weight:600;color:var(--ink)}
+.et-min{margin:6px 0 0;font-size:14px;color:var(--mut)}
+.et-min b{color:var(--ink)}
+.et-tot{margin:16px 0 0;font-size:16px;line-height:1.5;color:var(--ink);font-variant-numeric:tabular-nums}
+.et .cm-regra{margin:8px 0 0}
+@media (max-width:900px){.et-g{grid-template-columns:minmax(0,1fr);gap:12px}.et-t{padding:18px 16px 14px}.et-p{font-size:24px}}
 </style>
 </helmet>
 <div style="width: 390px; font-family: Inter, 'Segoe UI', Arial, sans-serif">

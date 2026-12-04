@@ -172,18 +172,18 @@ function confere(ok, msg) { console.log((ok ? 'OK    ' : 'FALHOU') + '  ' + msg)
   confere(ek2 === '2 dias', 'estoque: voltar ao exemplo restaura os números');
   await ek.close();
 
-  // 4c. Custo e preço: os produtos somam as vendas e o resultado da conta
+  // 4c. Custo e preço em etiquetas: os produtos somam o resultado do exemplo
   const cp = await b.newPage({ reducedMotion: 'reduce', viewport: { width: 1440, height: 900 } });
   await cp.goto(BASE + '/index.html'); await cp.click('#tb-2');
-  const cpLe = () => cp.evaluate(() => [...document.querySelectorAll('#cpr [data-cp="r"]')].map(r => r.querySelector('[data-cp="lu"]').textContent + '|' + r.querySelector('[data-cp="acao"] b').textContent + '|' + r.querySelector('[data-cp="acao"] small').textContent).join(';') + '#' + document.querySelector('[data-cp="tot"]').textContent + '#' + document.querySelector('[data-cp="est"]').textContent);
-  const cp0 = await cpLe();
-  confere(cp0 === 'R$ 15,00|Manter|Deixa R$ 3.000 no mês.;−R$ 16,80|Rever o preço|Perde R$ 2.100 no mês.;R$ 36,00|Manter|Deixa R$ 3.600 no mês.#No mês: vendas de R$ 50.000 e lucro de R$ 4.500 (9%).#32%', 'custo e preço: A R$ 15, B −R$ 16,80, C R$ 36; vendas R$ 50.000 e lucro R$ 4.500 como na conta (' + cp0 + ')');
-  await cp.locator('#cpr [data-cp="r"]').nth(1).locator('[data-cp="pr"]').fill('110');
-  const cp1 = await cpLe();
-  // vendas 53.750; estrutura 16.000 ÷ 53.750 = 29,77%; B: 110 − 64 − 9,90 − 32,74 = 3,36 × 125 = R$ 419; A: 100 − 44 − 9 − 29,77 = 17,23
-  confere(/^R\$ 17,23\|Manter.*;R\$ 3,36\|Atenção\|Sobra pouco: R\$ 419 no mês\./.test(cp1) && /vendas de R\$ 53\.750/.test(cp1) && /#30%$/.test(cp1), 'custo e preço: B a R$ 110 sai do prejuízo, sobra pouco (R$ 3,36) e a estrutura cai para 30% (' + cp1 + ')');
-  await cp.click('#entregas [data-cp="reset"]');
-  confere((await cpLe()) === cp0, 'custo e preço: voltar ao exemplo restaura os números');
+  const etLe = () => cp.evaluate(() => [...document.querySelectorAll('#et [data-et="t"]')].map(t => (t.classList.contains('no') ? 'no|' : 'ok|') + t.querySelector('[data-et="r"]').textContent + '|' + t.querySelector('[data-et="m"]').textContent).join(';') + '#' + document.querySelector('[data-et="tot"]').textContent);
+  const et0 = await etLe();
+  confere(et0 === 'ok|Sobra R$ 15 por venda|200 vendas no mês: R$ 3.000;no|Perde R$ 16,80 por venda|125 vendas no mês: −R$ 2.100;ok|Sobra R$ 36 por venda|100 vendas no mês: R$ 3.600#No mês: R$ 3.000 − R$ 2.100 + R$ 3.600 = R$ 4.500 de lucro.', 'custo e preço: A sobra R$ 15, B perde R$ 16,80, C sobra R$ 36; no mês R$ 4.500, como no exemplo (' + et0 + ')');
+  await cp.locator('#et [data-et="pb"]').fill('108');
+  const et1 = await etLe();
+  await cp.locator('#et [data-et="pb"]').fill('109');
+  const et2 = await etLe();
+  // 108 × 0,59 − 64 = −0,28; 109 × 0,59 − 64 = 0,31 (mínimo 64 ÷ 0,59 = 108,47)
+  confere(/;no\|Perde R\$ 0,28 por venda/.test(et1) && /;ok\|Sobra R\$ 0,31 por venda\|125 vendas no mês: R\$ 39;/.test(et2) && /= R\$ 6\.639 de lucro\.$/.test(et2), 'custo e preço: a promoção do B a R$ 108 ainda perde; a R$ 109 já sobra (mínimo R$ 108,47)');
   const pote = await cp.evaluate(() => document.querySelector('.pote').getAttribute('aria-label'));
   confere(/R\$ 100/.test(pote) && /44%/.test(pote) && /32%/.test(pote) && /9%/.test(pote) && /15%/.test(pote) && 44 + 32 + 9 + 15 === 100, 'pote: Produto A de R$ 100 = 44 + 32 + 9 + 15');
   await cp.close();

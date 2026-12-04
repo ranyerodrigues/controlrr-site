@@ -94,58 +94,42 @@
   linhas.forEach(refaz);
 })();
 
-// Custo e preço: preço, custo e vendas por produto. Impostos e cartão 9% (6% + 3% da conta);
-// estrutura = gastos fixos (R$ 16.000) ÷ vendas do mês. Lucro total = o resultado da conta.
+// Custo e preço em etiquetas: o que sobra de cada venda. Impostos e cartão 9%; estrutura 32% do preço (como no pote).
+// O controle muda o preço da promoção do Produto B; abaixo de R$ 108,47 cada venda dá prejuízo (64 ÷ 0,59).
 (function () {
-  var raiz = document.getElementById('cpr');
+  var raiz = document.getElementById('et');
   if (!raiz) return;
-  var FIXOS = 16000, IMP = 0.09;
-  var linhas = Array.prototype.slice.call(raiz.querySelectorAll('[data-cp="r"]'));
-  var ins = Array.prototype.slice.call(raiz.querySelectorAll('input[data-cp]'));
-  var padrao = ins.map(function (i) { return i.value; });
-  var caixa = raiz.parentNode;
-  function v(r, k) {
-    var t = String(r.querySelector('[data-cp="' + k + '"]').value).replace(/[^\d,.]/g, '');
-    if (t.indexOf(',') >= 0) t = t.replace(/\./g, '').replace(',', '.');
-    return Math.max(0, Number(t) || 0);
+  var IMP = 0.09, EST = 0.32;
+  var tags = Array.prototype.slice.call(raiz.querySelectorAll('[data-et="t"]'));
+  var sl = raiz.querySelector('[data-et="pb"]'), slo = raiz.querySelector('[data-et="pbo"]'), tot = raiz.querySelector('[data-et="tot"]');
+  function rs(n) {
+    var a = Math.abs(n), s = Math.round(a * 100) % 100 === 0 ? a.toLocaleString('pt-BR', { maximumFractionDigits: 0 }) : a.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    return (n < 0 ? '−' : '') + 'R$ ' + s;
   }
-  function rs(n, dec) { return (n < 0 ? '−' : '') + 'R$ ' + Math.abs(n).toLocaleString('pt-BR', { minimumFractionDigits: dec, maximumFractionDigits: dec }); }
-  function pc(n) { return (n < 0 ? '−' : '') + Math.round(Math.abs(n)).toLocaleString('pt-BR') + '%'; }
   function w(x) { return (Math.round(x * 100) / 100) + '%'; }
+  function q(t, k) { return t.querySelector('[data-et="' + k + '"]'); }
   function refaz() {
-    var d = linhas.map(function (r) { return { r: r, p: v(r, 'pr'), c: v(r, 'cu'), q: v(r, 've') }; });
-    var vendas = d.reduce(function (a, x) { return a + x.p * x.q; }, 0);
-    var est = vendas > 0 ? FIXOS / vendas : 0;
-    var total = 0;
-    d.forEach(function (x) {
-      var r = x.r, im = x.p * IMP, es = x.p * est, lu = x.p - x.c - im - es, mes = lu * x.q, cls, a, m;
-      total += x.p * x.q - x.c * x.q - im * x.q;
-      var lu$ = r.querySelector('[data-cp="lu"]'), lp = r.querySelector('[data-cp="lp"]');
-      if (!x.p) { cls = 'cm-3'; a = 'Informe o preço'; m = 'Sem preço não há conta.'; lu$.textContent = '—'; lp.textContent = ''; }
-      else {
-        var pct = lu / x.p * 100;
-        lu$.textContent = rs(lu, 2); lp.textContent = pc(pct) + ' do preço';
-        if (lu < 0) { cls = 'cm-1'; a = 'Rever o preço'; m = x.q ? 'Perde ' + rs(-mes, 0) + ' no mês.' : 'Perde ' + rs(-lu, 2) + ' por unidade.'; }
-        else if (pct < 10) { cls = 'cm-3'; a = 'Atenção'; m = 'Sobra pouco: ' + rs(mes, 0) + ' no mês.'; }
-        else { cls = 'cm-2'; a = 'Manter'; m = 'Deixa ' + rs(mes, 0) + ' no mês.'; }
-      }
-      r.classList.remove('cm-1', 'cm-2', 'cm-3'); r.classList.add(cls);
-      var ac = r.querySelector('[data-cp="acao"]'); ac.querySelector('b').textContent = a; ac.querySelector('small').textContent = m;
-      // barra: produto, estrutura, impostos e lucro; a marca mostra onde fica o preço
-      var custo = x.c + es + im, esc = Math.max(x.p, custo) || 1;
-      var h = '<i class="hb c-p" style="width: ' + w(x.c / esc * 100) + '"></i><i class="hb c-e" style="width: ' + w(es / esc * 100) + '"></i><i class="hb c-i" style="width: ' + w(im / esc * 100) + '"></i>';
+    var meses = [];
+    tags.forEach(function (t) {
+      var p = t.hasAttribute('data-b') ? Number(sl.value) : Number(t.getAttribute('data-p'));
+      var c = Number(t.getAttribute('data-c')), n = Number(t.getAttribute('data-q'));
+      var im = p * IMP, es = p * EST, lu = Math.round((p - c - im - es) * 100) / 100, mes = Math.round(lu * n);
+      meses.push(mes);
+      t.classList.toggle('no', lu < 0);
+      q(t, 'p').textContent = rs(p);
+      q(t, 'r').innerHTML = (lu >= 0 ? 'Sobra ' : 'Perde ') + '<b>' + rs(Math.abs(lu)) + '</b> por venda';
+      q(t, 'm').textContent = n + ' vendas no mês: ' + rs(mes);
+      var esc = Math.max(p, c + es + im) || 1;
+      var h = '<i class="hb c-p" style="width: ' + w(c / esc * 100) + '"></i><i class="hb c-e" style="width: ' + w(es / esc * 100) + '"></i><i class="hb c-i" style="width: ' + w(im / esc * 100) + '"></i>';
       if (lu > 0) h += '<i class="hb c-l" style="width: ' + w(lu / esc * 100) + '"></i>';
-      h += '<span class="cp-mk' + (lu < 0 ? ' cp-mk-r' : '') + '" style="left: ' + w(x.p / esc * 100) + '"></span>';
-      r.querySelector('[data-cp="bar"]').innerHTML = h;
+      h += '<span class="cp-mk' + (lu < 0 ? ' cp-mk-r' : '') + '" style="left: ' + w(p / esc * 100) + '"></span>';
+      q(t, 'bar').innerHTML = h;
     });
-    var res = total - FIXOS;
-    var tot = caixa.querySelector('[data-cp="tot"]');
-    if (tot) tot.innerHTML = 'No mês: vendas de <b>' + rs(vendas, 0) + '</b> e ' + (res < 0 ? 'prejuízo' : 'lucro') + ' de <b>' + rs(Math.abs(res), 0) + '</b> (' + (vendas ? pc(Math.abs(res) / vendas * 100) : '—') + ')' + '.';
-    var e = caixa.querySelector('[data-cp="est"]'); if (e) e.textContent = vendas ? pc(est * 100) : '—';
+    var soma = meses.reduce(function (a, b) { return a + b; }, 0);
+    tot.innerHTML = 'No mês: ' + rs(meses[0]) + meses.slice(1).map(function (m) { return (m < 0 ? ' − ' : ' + ') + rs(Math.abs(m)); }).join('') + ' = <b>' + rs(Math.abs(soma)) + '</b> de ' + (soma < 0 ? 'prejuízo.' : 'lucro.');
+    slo.textContent = rs(Number(sl.value)); sl.setAttribute('aria-valuetext', rs(Number(sl.value)));
   }
-  ins.forEach(function (i) { i.addEventListener('input', refaz); });
-  var bt = caixa.querySelector('[data-cp="reset"]');
-  if (bt) bt.addEventListener('click', function () { ins.forEach(function (i, k) { i.value = padrao[k]; }); refaz(); });
+  sl.addEventListener('input', refaz);
   refaz();
 })();
 
