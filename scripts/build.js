@@ -29,12 +29,12 @@ R('<input class="fin" type="text" placeholder="Ex.: loja de materiais">', '<inpu
 R('<input class="fin" type="tel" placeholder="(31) 9 0000-0000">', '<input class="fin" type="tel" name="whatsapp" autocomplete="tel" inputmode="tel" placeholder="(31) 9 0000-0000" pattern="[0-9()+ .-]{10,20}" title="Telefone com DDD, só números e sinais" maxlength="20" required>');
 R('<textarea class="fin" rows="3"></textarea>', '<textarea class="fin" name="mensagem" rows="3" maxlength="1000"></textarea>');
 R('<input type="checkbox" style="', '<input type="checkbox" name="consentimento" value="sim" required style="');
-R('<button class="btn-v" type="button" style="background: #111A15; color: #F6F7F8; border: 0;', '<button class="btn-v" type="submit" style="background: #111A15; color: #F6F7F8; border: 0;');
+R('<button class="btn-v" type="button" style="background: #101914; color: #F2F5F3; border: 0;', '<button class="btn-v" type="submit" style="background: #101914; color: #F2F5F3; border: 0;');
 // contato: WhatsApp escondido até configurar; agendar leva ao formulário
-R('<a class="btn-v" href="#contato" style="background: #111A15; color: #F6F7F8; text-decoration: none; font-weight: 700; padding: 14px 22px; border-radius: 12px; min-height: 50px; box-sizing: border-box; display: inline-flex; align-items: center">Falar no WhatsApp</a>',
-  '<a class="btn-v" id="c-wa" hidden href="#contato" target="_blank" rel="noopener noreferrer" style="background: #111A15; color: #F6F7F8; text-decoration: none; font-weight: 700; padding: 14px 22px; border-radius: 12px; min-height: 50px; box-sizing: border-box; display: inline-flex; align-items: center">Falar no WhatsApp</a>');
-R('<a class="btn-o2" href="#contato" style="border: 1.5px solid #111A15; color: #111A15; text-decoration: none; font-weight: 600; padding: 14px 22px;',
-  '<a class="btn-v" id="c-ag" href="#form-contato" style="background: #111A15; border: 1.5px solid #111A15; color: #F6F7F8; text-decoration: none; font-weight: 700; padding: 14px 22px;');
+R('<a class="btn-v" href="#contato" style="background: #101914; color: #F2F5F3; text-decoration: none; font-weight: 700; padding: 14px 22px; border-radius: 12px; min-height: 50px; box-sizing: border-box; display: inline-flex; align-items: center">Falar no WhatsApp</a>',
+  '<a class="btn-v" id="c-wa" hidden href="#contato" target="_blank" rel="noopener noreferrer" style="background: #101914; color: #F2F5F3; text-decoration: none; font-weight: 700; padding: 14px 22px; border-radius: 12px; min-height: 50px; box-sizing: border-box; display: inline-flex; align-items: center">Falar no WhatsApp</a>');
+R('<a class="btn-o2" href="#contato" style="border: 1.5px solid #101914; color: #101914; text-decoration: none; font-weight: 600; padding: 14px 22px;',
+  '<a class="btn-v" id="c-ag" href="#form-contato" style="background: #101914; border: 1.5px solid #101914; color: #F2F5F3; text-decoration: none; font-weight: 700; padding: 14px 22px;');
 R('<a class="fwa" href="#contato"', '<a class="fwa" id="f-wa" hidden target="_blank" rel="noopener noreferrer" href="#contato"');
 
 // 3. motor de template (o mesmo no Node e no navegador)
@@ -88,7 +88,7 @@ const head = `<meta charset="utf-8">
 <meta name="description" content="${META.d}">
 <meta name="robots" content="noindex, nofollow">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<meta name="theme-color" content="#111A15">
+<meta name="theme-color" content="#083B2A">
 <meta property="og:title" content="ControlRR · Gestão de custos">
 <meta property="og:description" content="Você vende bem. Mas sabe quanto sobra? Diagnóstico de custos e preços para pequenas e médias empresas.">
 <meta property="og:image" content="${SITE_URL}assets/og-image.png">
@@ -138,13 +138,13 @@ if(/^https:\\/\\//.test(a)){var g=document.getElementById('c-ag');if(g){g.href=a
 // O GitHub Pages não recebe formulário (só o Netlify). Lá, o envio vira mensagem de WhatsApp ou um aviso com outro canal.
 var fm=document.getElementById('form-contato');if(fm&&/(^|\\.)github\\.io$/.test(location.hostname)){fm.addEventListener('submit',function(e){e.preventDefault();var d=new FormData(fm);
 if(w){var t='Olá! Vim pelo site da ControlRR.\\nNome: '+d.get('nome')+(d.get('empresa')?'\\nEmpresa: '+d.get('empresa'):'')+(d.get('mensagem')?'\\nO que mais preocupa: '+d.get('mensagem'):'');window.open('https://wa.me/'+w+'?text='+encodeURIComponent(t),'_blank','noopener');return}
-var av=document.getElementById('form-aviso');if(!av){av=document.createElement('p');av.id='form-aviso';av.setAttribute('role','status');av.style.cssText='margin:0;padding:14px 16px;border-radius:12px;background:#FDF3E1;color:#101914;font-size:15px;line-height:1.5;border:1px solid #C98A12';
+var av=document.getElementById('form-aviso');if(!av){av=document.createElement('p');av.id='form-aviso';av.setAttribute('role','status');av.style.cssText='margin:0;padding:14px 16px;border-radius:12px;background:#FAF0DC;color:#101914;font-size:15px;line-height:1.5;border:1px solid #C98A12';
 av.appendChild(document.createTextNode('O envio por este formulário ainda não está ativo. Enquanto isso, fale comigo pelo Instagram: '));var l=document.createElement('a');l.href='https://www.instagram.com/controlrr.consultoria/';l.target='_blank';l.rel='noopener noreferrer';l.textContent='@controlrr.consultoria';l.style.color='#083B2A';l.style.fontWeight='700';av.appendChild(l);fm.appendChild(av)}av.scrollIntoView({block:'nearest'})})}
 var fw=document.getElementById('f-wa'),ct=document.getElementById('contato');if(w&&fw&&ct&&'IntersectionObserver' in window){new IntersectionObserver(function(es){fw.hidden=es[0].isIntersecting}).observe(ct)}})();
 `;
 fs.mkdirSync(path.join(DIR,'assets'),{recursive:true});
 fs.writeFileSync(path.join(DIR,'assets',APP), APP_JS);
 fs.writeFileSync(path.join(DIR,'assets','contato.js'), CFG_JS);
-const scripts = `<script src="assets/${APP}"></script>\n<script src="assets/contato.js"></script>\n<script src="assets/lenis.min.js"></script>\n<script src="assets/efeitos.js"></script>\n<script src="assets/conta.js"></script>`;
+const scripts = `<script src="assets/${APP}"></script>\n<script src="assets/contato.js"></script>\n<script src="assets/efeitos.js"></script>\n<script src="assets/conta.js"></script>`;
 fs.writeFileSync(OUT, `<!doctype html>\n<html lang="pt-BR">\n<head>\n${head}\n</head>\n<body>\n${staticBody}\n${scripts}\n</body>\n</html>\n`);
 console.log('ok', fs.statSync(OUT).size);

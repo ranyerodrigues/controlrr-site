@@ -23,7 +23,8 @@
 7. Links e formulário relativos e política de segurança por `<meta>` (o site roda dentro de /controlrr-site/ no GitHub Pages).
 8. No GitHub Pages, o formulário não envia para o nada: avisa e mostra outro canal.
 9. "Pular para o conteúdo", chamada no meio da página e Instagram como link.
-10. Aviso (não reprova) enquanto o site estiver com noindex.
+10. Entregas em abas (clique e teclado), escada estática, relatório no topo e só cores da paleta.
+11. Aviso (não reprova) enquanto o site estiver com noindex.
 
 ## Rodar no computador
 `npm install`, `npx playwright install chromium`, `npm run build`, `npm test`.

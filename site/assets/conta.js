@@ -19,21 +19,14 @@
   function p0(n) { return n > 999 ? 'mais de 999%' : Math.round(n).toLocaleString('pt-BR') + '%'; }
   function txt(k, s) { if (outs[k]) outs[k].textContent = s; }
   function html(k, s) { if (outs[k]) outs[k].innerHTML = s; }
-  function abc(chaves, val, saida) {
-    var ord = chaves.slice().sort(function (a, b) { return val[b] - val[a]; });
-    ord.forEach(function (k, i) { txt(saida[chaves.indexOf(k)], 'ABC'.charAt(i)); });
-  }
 
   function conta() {
     var fat = num('fat'), v = { v1: num('v1'), v2: num('v2'), v3: num('v3') }, f = { f1: num('f1'), f2: num('f2'), f3: num('f3') };
     var vp = v.v1 + v.v2 + v.v3, cv = fat * vp / 100, mg = fat - cv, mgp = 100 - vp, fx = f.f1 + f.f2 + f.f3, res = mg - fx;
     var pe = mgp > 0 ? fx / (mgp / 100) : Infinity;
     html('cv', brl(cv) + '<em>' + p0(vp) + ' do faturamento</em>');
-    txt('v1r', brl(fat * v.v1 / 100)); txt('v2r', brl(fat * v.v2 / 100)); txt('v3r', brl(fat * v.v3 / 100));
     txt('mg', sinal(mg) + ' · ' + p0(mgp));
     html('fx', brl(fx) + '<em>' + (fat ? p0(fx / fat * 100) + ' do faturamento' : '') + '</em>');
-    ['f1', 'f2', 'f3'].forEach(function (k) { txt(k + 'r', fat ? p0(f[k] / fat * 100) + ' do faturamento' : ''); });
-    abc(['v1', 'v2', 'v3'], v, ['va', 'vb', 'vc']); abc(['f1', 'f2', 'f3'], f, ['fa', 'fb', 'fc']);
     html('res', sinal(res) + '<em>' + (fat ? p0(res / fat * 100) + ' do faturamento' : '') + '</em>');
     outs.res.classList.toggle('neg', res < 0);
     var box = outs.cmpbox;
@@ -42,12 +35,10 @@
       var d = fat - pe;
       txt('cmp', d >= 0 ? 'Seu faturamento está ' + brl(d) + ' acima do mínimo.' : 'Seu faturamento está ' + brl(-d) + ' abaixo do mínimo: o mês fecha no prejuízo.');
       box.classList.toggle('no', d < 0); box.classList.toggle('ok', d >= 0);
-      html('sig', '<b>Isso significa:</b> abaixo de ' + brl(pe) + ' por mês, o negócio tem prejuízo. Acima disso, começa a lucrar.');
     } else {
       txt('pe', 'sem mínimo');
       txt('cmp', 'Os custos variáveis comem todo o faturamento: não há venda que pague os gastos fixos.');
       box.classList.add('no'); box.classList.remove('ok');
-      html('sig', '<b>Isso significa:</b> do jeito que está, quanto mais vende, mais perde. O preço ou os custos variáveis precisam mudar.');
     }
     var peMerc = v.v1 < 100 ? fx / (1 - v.v1 / 100) : Infinity;
     if (isFinite(pe) && isFinite(peMerc) && v.v2 + v.v3 > 0) {
@@ -63,13 +54,11 @@
         c100.classList.remove('neg');
         b1.style.width = a + '%'; b2.style.width = b + '%'; b3.style.width = r + '%';
         b1.firstChild.textContent = 'R$ ' + a; b2.firstChild.textContent = 'R$ ' + b; b3.firstChild.textContent = 'R$ ' + r;
-        txt('c100t', 'R$ ' + a + ' vão para custos variáveis, R$ ' + b + ' para gastos fixos e sobram R$ ' + r + '.');
       } else {
         c100.classList.add('neg');
         var t = a + b;
         b1.style.width = (a / t * 100) + '%'; b2.style.width = (b / t * 100) + '%'; b3.style.width = '0%';
         b1.firstChild.textContent = 'R$ ' + a; b2.firstChild.textContent = 'R$ ' + b; b3.firstChild.textContent = '';
-        txt('c100t', 'Os custos somam R$ ' + t + ': faltam R$ ' + (-r) + ' em cada R$ 100 vendidos.');
       }
     }
   }
@@ -116,30 +105,6 @@
   }
   sel.addEventListener('change', function () { desenha(sel.value); });
   desenha(sel.value);
-})();
-
-// Escada do topo: a pessoa toca no degrau que domina e vê o que já sabe e o que falta.
-(function () {
-  var esc = document.querySelector('#topo .esc'), out = document.querySelector('[data-esc="out"]');
-  if (!esc || !out) return;
-  var msgs = {
-    1: 'Você sabe quanto vende. <b>Falta saber para onde vai o dinheiro</b>: quanto gasta com cada coisa.',
-    2: 'Você sabe quanto vende e quanto gasta. <b>Falta saber quanto sobra de cada venda</b>: é aí que a conta costuma esconder o prejuízo.',
-    3: 'Você conhece a sua margem. <b>Falta transformar isso no faturamento mínimo</b> que o mês precisa para não dar prejuízo.',
-    4: 'Você sabe o seu mínimo. <b>Falta usar os números para decidir</b> preço, compra e promoção, e ver o resultado aparecer.',
-    5: 'Você já decide pelos números. <b>O acompanhamento mensal ajuda a manter assim</b>, mês a mês.'
-  };
-  var itens = Array.prototype.slice.call(esc.querySelectorAll('li'));
-  esc.addEventListener('click', function (ev) {
-    var b = ev.target.closest('[data-esc]'); if (!b) return;
-    var n = Number(b.getAttribute('data-esc'));
-    esc.classList.add('sel');
-    itens.forEach(function (li, i) {
-      li.classList.toggle('sabe', i + 1 < n); li.classList.toggle('aqui', i + 1 === n);
-      li.querySelector('button').setAttribute('aria-pressed', String(i + 1 === n));
-    });
-    out.innerHTML = '<p class="esc-msg">' + msgs[n] + (n < 5 ? ' <a href="#contato">Eu te levo até o 5.</a>' : ' <a href="#contato">Quero o acompanhamento.</a>') + '</p>';
-  });
 })();
 
 // Estoque e compras: dias de saldo e o que fazer, refeitos quando a pessoa troca os números. Nada é enviado.
@@ -225,4 +190,30 @@
   var bt = caixa.querySelector('[data-cp="reset"]');
   if (bt) bt.addEventListener('click', function () { ins.forEach(function (i, k) { i.value = padrao[k]; }); refaz(); });
   refaz();
+})();
+
+// Entregas em abas: uma resposta por vez. Sem JavaScript, as quatro aparecem uma embaixo da outra.
+(function () {
+  var lista = document.querySelector('#entregas [role="tablist"]');
+  if (!lista) return;
+  var abas = Array.prototype.slice.call(lista.querySelectorAll('[role="tab"]'));
+  var paineis = abas.map(function (a) { return document.getElementById(a.getAttribute('aria-controls')); });
+  function abre(i, foco) {
+    abas.forEach(function (a, k) {
+      var on = k === i;
+      a.setAttribute('aria-selected', on ? 'true' : 'false');
+      a.tabIndex = on ? 0 : -1;
+      if (paineis[k]) paineis[k].hidden = !on;
+    });
+    if (foco) abas[i].focus();
+  }
+  lista.addEventListener('click', function (e) { var b = e.target.closest('[role="tab"]'); if (b) abre(abas.indexOf(b)); });
+  lista.addEventListener('keydown', function (e) {
+    var i = abas.indexOf(document.activeElement); if (i < 0) return;
+    var n = { ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: abas.length - 1 }[e.key];
+    if (n === undefined) return;
+    e.preventDefault(); abre((n + abas.length) % abas.length, true);
+  });
+  document.documentElement.classList.add('tabs-on');
+  abre(0);
 })();
