@@ -20,7 +20,10 @@
 4. Contas do simulador com valores conferidos à mão (R$ 4.400; −R$ 10.000; −R$ 5.200; janeiro −R$ 2.512).
 5. Composição do preço no topo fechando em 100% · R$ 18,43.
 6. Celular de 375 e 390 px sem rolagem lateral.
-7. Aviso (não reprova) enquanto o site estiver com noindex.
+7. Links e formulário relativos e política de segurança por `<meta>` (o site roda dentro de /controlrr-site/ no GitHub Pages).
+8. No GitHub Pages, o formulário não envia para o nada: avisa e mostra outro canal.
+9. "Pular para o conteúdo", chamada no meio da página e Instagram como link.
+10. Aviso (não reprova) enquanto o site estiver com noindex.
 
 ## Rodar no computador
 `npm install`, `npx playwright install chromium`, `npm run build`, `npm test`.

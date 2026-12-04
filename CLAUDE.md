@@ -12,10 +12,10 @@ Site de uma página da ControlRR, consultoria de gestão de custos para pequenas
 7. Toda decisão final vai para o vault do Obsidian do Ranye (Registro de decisões e Site ControlRR). Se o vault não estiver acessível nesta sessão, entregue o texto da decisão pronto para colar.
 
 ## Técnico
-1. CSP só permite scripts do próprio site: biblioteca de terceiros fica em `site/assets` (ex.: `lenis.min.js`, MIT).
+1. CSP só permite scripts do próprio site: biblioteca de terceiros fica em `site/assets` (ex.: `lenis.min.js`, MIT). O GitHub Pages ignora `site/_headers`; por isso o build copia a mesma política para um `<meta>` em cada página (sem `frame-ancestors`).
 2. `site/assets/efeitos.js`: revelação na rolagem (classe `fx` no html, `.in` nos `.rv`), números que contam, títulos por palavra, rolagem suave só com ponteiro fino, pote e escada ligados à rolagem. Tudo desligado com `prefers-reduced-motion`; o conteúdo nunca depende da animação.
 3. `site/assets/conta.js`: conta em 5 passos (`data-k` entradas, `data-o` saídas), lista do relatório (`data-rl`), escada clicável (`data-esc`) e estoque dinâmico (`#ek`, `data-es`). Nada é enviado; tudo roda no navegador.
-4. Contato (WhatsApp e agenda) em `config/contato.json`.
+4. Contato (WhatsApp e agenda) em `config/contato.json`. O GitHub Pages não recebe formulário: lá o envio vira mensagem de WhatsApp (se o número estiver configurado) ou mostra um aviso com o Instagram. Sem agenda configurada, os botões dizem "Pedir conversa grátis"; com agenda, o botão do contato vira "Agendar conversa grátis". O endereço usado na prévia de compartilhamento fica em `SITE_URL`, no `scripts/build.js`.
 
 ## Exemplo (os números precisam bater em todo o site)
 1. Faturamento R$ 50.000; variáveis 50% + 6% + 3% = R$ 29.500 (59%); margem R$ 20.500 (41%).
