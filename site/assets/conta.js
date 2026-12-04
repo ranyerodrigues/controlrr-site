@@ -19,21 +19,14 @@
   function p0(n) { return n > 999 ? 'mais de 999%' : Math.round(n).toLocaleString('pt-BR') + '%'; }
   function txt(k, s) { if (outs[k]) outs[k].textContent = s; }
   function html(k, s) { if (outs[k]) outs[k].innerHTML = s; }
-  function abc(chaves, val, saida) {
-    var ord = chaves.slice().sort(function (a, b) { return val[b] - val[a]; });
-    ord.forEach(function (k, i) { txt(saida[chaves.indexOf(k)], 'ABC'.charAt(i)); });
-  }
 
   function conta() {
     var fat = num('fat'), v = { v1: num('v1'), v2: num('v2'), v3: num('v3') }, f = { f1: num('f1'), f2: num('f2'), f3: num('f3') };
     var vp = v.v1 + v.v2 + v.v3, cv = fat * vp / 100, mg = fat - cv, mgp = 100 - vp, fx = f.f1 + f.f2 + f.f3, res = mg - fx;
     var pe = mgp > 0 ? fx / (mgp / 100) : Infinity;
     html('cv', brl(cv) + '<em>' + p0(vp) + ' do faturamento</em>');
-    txt('v1r', brl(fat * v.v1 / 100)); txt('v2r', brl(fat * v.v2 / 100)); txt('v3r', brl(fat * v.v3 / 100));
     txt('mg', sinal(mg) + ' · ' + p0(mgp));
     html('fx', brl(fx) + '<em>' + (fat ? p0(fx / fat * 100) + ' do faturamento' : '') + '</em>');
-    ['f1', 'f2', 'f3'].forEach(function (k) { txt(k + 'r', fat ? p0(f[k] / fat * 100) + ' do faturamento' : ''); });
-    abc(['v1', 'v2', 'v3'], v, ['va', 'vb', 'vc']); abc(['f1', 'f2', 'f3'], f, ['fa', 'fb', 'fc']);
     html('res', sinal(res) + '<em>' + (fat ? p0(res / fat * 100) + ' do faturamento' : '') + '</em>');
     outs.res.classList.toggle('neg', res < 0);
     var box = outs.cmpbox;
@@ -42,12 +35,10 @@
       var d = fat - pe;
       txt('cmp', d >= 0 ? 'Seu faturamento está ' + brl(d) + ' acima do mínimo.' : 'Seu faturamento está ' + brl(-d) + ' abaixo do mínimo: o mês fecha no prejuízo.');
       box.classList.toggle('no', d < 0); box.classList.toggle('ok', d >= 0);
-      html('sig', '<b>Isso significa:</b> abaixo de ' + brl(pe) + ' por mês, o negócio tem prejuízo. Acima disso, começa a lucrar.');
     } else {
       txt('pe', 'sem mínimo');
       txt('cmp', 'Os custos variáveis comem todo o faturamento: não há venda que pague os gastos fixos.');
       box.classList.add('no'); box.classList.remove('ok');
-      html('sig', '<b>Isso significa:</b> do jeito que está, quanto mais vende, mais perde. O preço ou os custos variáveis precisam mudar.');
     }
     var peMerc = v.v1 < 100 ? fx / (1 - v.v1 / 100) : Infinity;
     if (isFinite(pe) && isFinite(peMerc) && v.v2 + v.v3 > 0) {
@@ -63,13 +54,11 @@
         c100.classList.remove('neg');
         b1.style.width = a + '%'; b2.style.width = b + '%'; b3.style.width = r + '%';
         b1.firstChild.textContent = 'R$ ' + a; b2.firstChild.textContent = 'R$ ' + b; b3.firstChild.textContent = 'R$ ' + r;
-        txt('c100t', 'R$ ' + a + ' vão para custos variáveis, R$ ' + b + ' para gastos fixos e sobram R$ ' + r + '.');
       } else {
         c100.classList.add('neg');
         var t = a + b;
         b1.style.width = (a / t * 100) + '%'; b2.style.width = (b / t * 100) + '%'; b3.style.width = '0%';
         b1.firstChild.textContent = 'R$ ' + a; b2.firstChild.textContent = 'R$ ' + b; b3.firstChild.textContent = '';
-        txt('c100t', 'Os custos somam R$ ' + t + ': faltam R$ ' + (-r) + ' em cada R$ 100 vendidos.');
       }
     }
   }

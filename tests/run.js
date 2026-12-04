@@ -73,7 +73,7 @@ function confere(ok, msg) { console.log((ok ? 'OK    ' : 'FALHOU') + '  ' + msg)
   await q.fill('#conta [data-k="fat"]', '30000'); await q.waitForTimeout(100);
   confere((await o('res')).startsWith('−R$ 3.700') && /abaixo do mínimo/.test(await o('cmp')), 'conta: com R$ 30.000 de faturamento o resultado vira −R$ 3.700 (30.000 × 41% − 16.000)');
   await q.fill('#conta [data-k="v2"]', '60'); await q.waitForTimeout(100);
-  confere((await o('va')) === 'B' && (await o('vb')) === 'A', 'conta: a classificação ABC se reordena pelo valor');
+  confere((await o('cmp')).length > 0 && await q.evaluate(() => !document.querySelector('#conta .abc, #conta [data-o="sig"], #conta [data-o="c100t"]')), 'conta: enxuta, sem letras ABC, sem quadro "Isso significa" e sem texto repetido na barra');
   await q.click('#conta [data-o="reset"]'); await q.waitForTimeout(100);
   confere((await o('res')).startsWith('R$ 4.500'), 'conta: "Voltar ao exemplo" restaura os valores');
   // entregas em abas: uma aberta por vez, troca por clique e pelas setas do teclado
