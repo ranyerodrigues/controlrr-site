@@ -637,6 +637,24 @@ div[style*="background: #EEF1EF; width: 100%"]{background:transparent!important}
 #contato form{border:0!important}
 @media (max-width:760px){.ob-g1{width:90px;height:90px;right:-20px;top:auto;bottom:2%}.ob-g2{width:40px;height:40px;left:auto;right:10%;top:3%}.ob-w{width:70px;height:70px}.ob-disc{width:180px;height:180px;right:-80px;top:-60px}.ob-ring{display:none}.rl .rl-k b{font-size:22px!important}}
 @media (prefers-reduced-motion:reduce){.ob{transform:none!important}}
+
+/* v38: movimento imersivo (rolagem suave, títulos por palavra, números, pote e escada ligados à rolagem) */
+html.lenis,html.lenis body{height:auto}
+html.lenis.lenis-smooth{scroll-behavior:auto!important}
+.lenis.lenis-stopped{overflow:clip}
+.esc-v,.rl-k b{font-variant-numeric:tabular-nums}
+.fx .wd{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.12em;margin-bottom:-.12em}
+.fx .wd>span{display:inline-block;transform:translateY(110%);transition:transform .85s cubic-bezier(.2,.75,.2,1) calc(var(--i,0)*60ms)}
+.fx .ws-in .wd>span{transform:none}
+.fx.sc .rv.in .pote .pl{opacity:0;transform:translateY(-70px);transition:transform .7s cubic-bezier(.3,1.25,.5,1),opacity .25s ease}
+.fx.sc .rv.in .pote .pl.on{opacity:1;transform:none}
+.fx.sc .rv.in .pote .pt-lb{opacity:0;transition:opacity .4s ease .5s}
+.fx.sc .rv.in .pote.cheio .pt-lb{opacity:1}
+.fx.sc .tp-esc .esc:not(.sel) li .esc-b{transition:transform .45s cubic-bezier(.3,1.3,.5,1),box-shadow .45s ease,background-color .25s ease,opacity .25s ease}
+.fx.sc .tp-esc .esc:not(.sel) li.sobe .esc-b{transform:translateY(-4px);box-shadow:0 9px 0 #DCE3DF}
+.fx.sc .tp-esc .esc:not(.sel) li.d3.sobe .esc-b{box-shadow:0 9px 0 #CFE3D7}
+.fx.sc .tp-esc .esc:not(.sel) li.d4.sobe .esc-b{box-shadow:0 9px 0 #A9D3BB}
+.fx.sc .tp-esc .esc:not(.sel) li.d5.sobe .esc-b{box-shadow:0 9px 0 #075234}
 </style>
 </helmet>
 <div style="font-family: Inter, 'Segoe UI', Arial, sans-serif; color: #111A15; background: #EEF1EF; width: 100%">

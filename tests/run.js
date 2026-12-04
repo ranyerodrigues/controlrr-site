@@ -120,10 +120,15 @@ function confere(ok, msg) { console.log((ok ? 'OK    ' : 'FALHOU') + '  ' + msg)
   await fxp.evaluate(() => document.getElementById('entregas').scrollIntoView()); await fxp.waitForTimeout(1600);
   const depois = await fxp.evaluate(() => [document.querySelectorAll('#entregas .wg.in').length, getComputedStyle(document.querySelector('.pote .pl:last-child')).opacity]);
   confere(antes[0] && antes[1] === 0 && depois[0] >= 2 && depois[1] === '1', 'efeitos: painéis aparecem e o pote enche ao rolar (' + depois[0] + ' painéis)');
+  const imersivo = await fxp.evaluate(() => [!!window.Lenis, document.querySelectorAll('h1 .wd').length, document.querySelector('h1').textContent.replace(/\s+/g, ' ').trim(), document.querySelectorAll('.pote .pl.on').length]);
+  confere(imersivo[0] && imersivo[1] >= 3 && imersivo[2] === 'Eu faço a conta do seu negócio.' && imersivo[3] === 4, 'efeitos: rolagem suave, título por palavra sem mudar o texto e pote cheio ao rolar');
+  await fxp.evaluate(() => document.querySelector('.rl-k').scrollIntoView({ block: 'center' })); await fxp.waitForTimeout(1500);
+  const kpis = await fxp.evaluate(() => Array.from(document.querySelectorAll('.rl-k b')).map(b => b.textContent).join('|'));
+  confere(kpis.indexOf('R$ 50.000') >= 0 && kpis.indexOf('R$ 39.024') >= 0, 'efeitos: números do relatório terminam no valor certo (' + kpis + ')');
   await fxp.close();
   const rm = await b.newPage({ reducedMotion: 'reduce', viewport: { width: 1440, height: 900 } });
   await rm.goto(BASE + '/index.html'); await rm.waitForTimeout(300);
-  confere(!(await rm.evaluate(() => document.documentElement.classList.contains('fx'))), 'efeitos: desligados para quem pediu menos movimento');
+  confere(!(await rm.evaluate(() => document.documentElement.classList.contains('fx') || document.querySelectorAll('.wd').length > 0 || document.documentElement.classList.contains('lenis'))), 'efeitos: desligados para quem pediu menos movimento');
   await rm.close();
 
   await b.close(); server.close();

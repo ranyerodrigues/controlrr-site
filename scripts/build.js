@@ -133,6 +133,6 @@ var fw=document.getElementById('f-wa'),ct=document.getElementById('contato');if(
 fs.mkdirSync(path.join(DIR,'assets'),{recursive:true});
 fs.writeFileSync(path.join(DIR,'assets',APP), APP_JS);
 fs.writeFileSync(path.join(DIR,'assets','contato.js'), CFG_JS);
-const scripts = `<script src="assets/${APP}"></script>\n<script src="assets/contato.js"></script>\n<script src="assets/efeitos.js"></script>\n<script src="assets/conta.js"></script>`;
+const scripts = `<script src="assets/${APP}"></script>\n<script src="assets/contato.js"></script>\n<script src="assets/lenis.min.js"></script>\n<script src="assets/efeitos.js"></script>\n<script src="assets/conta.js"></script>`;
 fs.writeFileSync(OUT, `<!doctype html>\n<html lang="pt-BR">\n<head>\n${head}\n</head>\n<body>\n${staticBody}\n${scripts}\n</body>\n</html>\n`);
 console.log('ok', fs.statSync(OUT).size);
