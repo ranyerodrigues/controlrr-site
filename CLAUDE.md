@@ -14,10 +14,10 @@ Site de uma página da ControlRR, consultoria de gestão de custos para pequenas
 ## Técnico
 1. CSP só permite scripts do próprio site: se um dia entrar biblioteca de terceiros, ela fica em `site/assets`. Hoje não há nenhuma. O GitHub Pages ignora `site/_headers`; por isso o build copia a mesma política para um `<meta>` em cada página (sem `frame-ancestors`).
 2. `site/assets/efeitos.js`: revelação na rolagem (classe `fx` no html, `.in` nos `.rv`), números que contam e pote que enche ao rolar. Sem rolagem forçada, sem títulos por palavra, sem paralaxe. Tudo desligado com `prefers-reduced-motion`; o conteúdo nunca depende da animação.
-3. `site/assets/conta.js`: conta em 5 passos (`data-k` entradas, `data-o` saídas), lista do relatório (`data-rl`), entregas em abas (`#tb-1..4` e `#en-1..4`, setas do teclado), estoque dinâmico (`#ek`, `data-es`) e custo e preço dinâmico (`#cpr`, `data-cp`). Nada é enviado; tudo roda no navegador.
+3. `site/assets/conta.js`: lista do relatório (`data-rl`), entregas em abas (`#tb-1..4` e `#en-1..4`, setas do teclado), estoque dinâmico (`#ek`, `data-es`) e custo e preço dinâmico (`#cpr`, `data-cp`). Nada é enviado; tudo roda no navegador.
 4. Contato (WhatsApp e agenda) em `config/contato.json`. O GitHub Pages não recebe formulário: lá o envio vira mensagem de WhatsApp (se o número estiver configurado) ou mostra um aviso com o Instagram. Sem agenda configurada, os botões dizem "Pedir conversa grátis"; com agenda, o botão do contato vira "Agendar conversa grátis". O endereço usado na prévia de compartilhamento fica em `SITE_URL`, no `scripts/build.js`.
 
-## Estrutura da página (v43)
+## Estrutura da página (v45)
 1. Topo (frase, botão, relatório de exemplo) · Problema (escada estática) · O que você recebe (4 abas) · A conta em 5 passos · chamada · Como funciona (diagnóstico, acompanhamento, valor) · Quem conduz e perguntas · Contato.
 2. Cada número e promessa aparece uma vez no lugar certo; o relatório do topo é um recorte do relatório da aba.
 

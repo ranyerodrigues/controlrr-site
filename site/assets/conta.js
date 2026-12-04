@@ -1,75 +1,3 @@
-// Conta em 5 passos da ControlRR: refaz a conta no navegador quando a pessoa troca os números. Nada é enviado.
-(function () {
-  var raiz = document.getElementById('ct');
-  if (!raiz) return;
-  var sec = raiz.closest('section') || document;
-  var ins = {}, outs = {};
-  Array.prototype.forEach.call(sec.querySelectorAll('[data-k]'), function (el) { ins[el.getAttribute('data-k')] = el; });
-  Array.prototype.forEach.call(sec.querySelectorAll('[data-o]'), function (el) { outs[el.getAttribute('data-o')] = el; });
-  var padrao = {}; Object.keys(ins).forEach(function (k) { padrao[k] = ins[k].value; });
-  var pct = { v1: 1, v2: 1, v3: 1 };
-
-  function num(k) {
-    var t = String(ins[k].value || '');
-    if (pct[k]) return Math.max(0, parseFloat(t.replace(/[^\d,.]/g, '').replace(',', '.')) || 0);
-    return Math.max(0, Number(t.replace(/\D/g, '')) || 0);
-  }
-  function brl(n) { return 'R$ ' + Math.round(n).toLocaleString('pt-BR'); }
-  function sinal(n) { return (n < 0 ? '−' : '') + brl(Math.abs(n)); }
-  function p0(n) { return n > 999 ? 'mais de 999%' : Math.round(n).toLocaleString('pt-BR') + '%'; }
-  function txt(k, s) { if (outs[k]) outs[k].textContent = s; }
-  function html(k, s) { if (outs[k]) outs[k].innerHTML = s; }
-
-  function conta() {
-    var fat = num('fat'), v = { v1: num('v1'), v2: num('v2'), v3: num('v3') }, f = { f1: num('f1'), f2: num('f2'), f3: num('f3') };
-    var vp = v.v1 + v.v2 + v.v3, cv = fat * vp / 100, mg = fat - cv, mgp = 100 - vp, fx = f.f1 + f.f2 + f.f3, res = mg - fx;
-    var pe = mgp > 0 ? fx / (mgp / 100) : Infinity;
-    html('cv', brl(cv) + '<em>' + p0(vp) + ' do faturamento</em>');
-    txt('mg', sinal(mg) + ' · ' + p0(mgp));
-    html('fx', brl(fx) + '<em>' + (fat ? p0(fx / fat * 100) + ' do faturamento' : '') + '</em>');
-    html('res', sinal(res) + '<em>' + (fat ? p0(res / fat * 100) + ' do faturamento' : '') + '</em>');
-    outs.res.classList.toggle('neg', res < 0);
-    var box = outs.cmpbox;
-    if (isFinite(pe)) {
-      txt('pe', brl(pe));
-      var d = fat - pe;
-      txt('cmp', d >= 0 ? 'Seu faturamento está ' + brl(d) + ' acima do mínimo.' : 'Seu faturamento está ' + brl(-d) + ' abaixo do mínimo: o mês fecha no prejuízo.');
-      box.classList.toggle('no', d < 0); box.classList.toggle('ok', d >= 0);
-    } else {
-      txt('pe', 'sem mínimo');
-      txt('cmp', 'Os custos variáveis comem todo o faturamento: não há venda que pague os gastos fixos.');
-      box.classList.add('no'); box.classList.remove('ok');
-    }
-    var peMerc = v.v1 < 100 ? fx / (1 - v.v1 / 100) : Infinity;
-    if (isFinite(pe) && isFinite(peMerc) && v.v2 + v.v3 > 0) {
-      html('err', '<b>Erro comum:</b> contar só a mercadoria e esquecer imposto e cartão. A conta daria ' + brl(peMerc) + ', ' + brl(pe - peMerc) + ' abaixo do valor real.');
-    } else {
-      html('err', '<b>Erro comum:</b> contar só a mercadoria e esquecer imposto e cartão. Isso faz o mínimo parecer menor do que é.');
-    }
-    // a cada R$ 100
-    var b1 = outs.b1, b2 = outs.b2, b3 = outs.b3, c100 = b1.parentNode;
-    if (fat > 0) {
-      var a = Math.round(cv / fat * 100), b = Math.round(fx / fat * 100), r = 100 - a - b;
-      if (r >= 0) {
-        c100.classList.remove('neg');
-        b1.style.width = a + '%'; b2.style.width = b + '%'; b3.style.width = r + '%';
-        b1.firstChild.textContent = 'R$ ' + a; b2.firstChild.textContent = 'R$ ' + b; b3.firstChild.textContent = 'R$ ' + r;
-      } else {
-        c100.classList.add('neg');
-        var t = a + b;
-        b1.style.width = (a / t * 100) + '%'; b2.style.width = (b / t * 100) + '%'; b3.style.width = '0%';
-        b1.firstChild.textContent = 'R$ ' + a; b2.firstChild.textContent = 'R$ ' + b; b3.firstChild.textContent = '';
-      }
-    }
-  }
-  Object.keys(ins).forEach(function (k) {
-    ins[k].addEventListener('input', conta);
-    ins[k].addEventListener('blur', function () { if (!pct[k]) ins[k].value = num(k).toLocaleString('pt-BR'); });
-  });
-  if (outs.reset) outs.reset.addEventListener('click', function () { Object.keys(ins).forEach(function (k) { ins[k].value = padrao[k]; }); conta(); });
-  conta();
-})();
-
 // Relatório do mês: troca o que o gráfico mostra (resultado, faturamento e mínimo, custos variáveis, gastos fixos).
 (function () {
   var sel = document.querySelector('[data-rl="sel"]'), box = document.querySelector('[data-rl="box"]');
@@ -183,7 +111,7 @@
     });
     var res = total - FIXOS;
     var tot = caixa.querySelector('[data-cp="tot"]');
-    if (tot) tot.innerHTML = 'No mês: vendas de <b>' + rs(vendas, 0) + '</b> e ' + (res < 0 ? 'prejuízo' : 'lucro') + ' de <b>' + rs(Math.abs(res), 0) + '</b> (' + (vendas ? pc(Math.abs(res) / vendas * 100) : '—') + ')' + (Math.round(vendas) === 50000 && Math.round(res) === 4500 ? ', os mesmos números da conta em 5 passos.' : '.');
+    if (tot) tot.innerHTML = 'No mês: vendas de <b>' + rs(vendas, 0) + '</b> e ' + (res < 0 ? 'prejuízo' : 'lucro') + ' de <b>' + rs(Math.abs(res), 0) + '</b> (' + (vendas ? pc(Math.abs(res) / vendas * 100) : '—') + ')' + '.';
     var e = caixa.querySelector('[data-cp="est"]'); if (e) e.textContent = vendas ? pc(est * 100) : '—';
   }
   ins.forEach(function (i) { i.addEventListener('input', refaz); });

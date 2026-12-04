@@ -786,44 +786,7 @@ main{display:block}
 #como .of-p .cf li p{font-size:16px;line-height:1.45}
 @media (max-width:760px){.of-p .cf{grid-template-columns:minmax(0,1fr)}#como .of-p .cf li{padding:14px 16px!important}}
 .c100-b .s-r span{color:#083B2A}
-/* v44: conta em 5 passos enxuta (itens em linha, sem letras ABC, uma conclusão só, barra sem texto repetido) */
-#ct .ct-g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:0 0 14px 62px}
-#ct .ct-c{display:flex;flex-direction:column;justify-content:flex-end;gap:4px;min-width:0}
-#ct .ct-c .ct-sn{font-size:14px;color:var(--mut)}
-#ct .ct-c .ct-in{justify-self:stretch;display:flex;width:auto}
-#ct .ct-c .ct-in input{width:100%;min-width:0;flex:1}
-#ct .ct-r{padding:14px 0 10px}
-#ct .ct-t{margin:0 0 12px 62px;padding:8px 14px}
-#ct small.ct-cmp,#ct small.ct-cmp.ok,#ct small.ct-cmp.no{background:none;padding:0;font-size:14px}
-#ct small.ct-cmp.ok{color:var(--g7)}
-#ct small.ct-cmp.no{color:#B23E22}
-.c100{gap:10px;padding:16px 24px}
-.c100-h{justify-content:space-between}
-.c100-h .c100-l{font-size:13px}
-.ct-nota{margin:0;font-size:14px;line-height:1.5;color:var(--mut)}
-.ct-nota b{color:#B23E22}
-@media (max-width:760px){
-#ct .ct-r{grid-template-columns:28px minmax(0,1fr) auto;gap:2px 10px;padding:12px 0 8px}
-#ct .ct-r .pc-t{grid-column:2;grid-row:1}
-#ct .ct-r .pc-v,#ct .ct-r .ct-in{grid-column:3!important;grid-row:1!important;justify-self:end;align-self:start;align-items:flex-end}
-#ct .ct-r .pc-t small{font-size:13px;line-height:1.4}
-#ct .ct-r > .ct-in input{width:72px}
-#ct .ct-g{margin-left:0;gap:8px}
-#ct .ct-c .ct-sn{font-size:13px}
-#ct .ct-c .ct-in{padding:4px 8px}
-#ct .ct-c .ct-in input{font-size:16px}
-#ct .ct-t{margin-left:0;flex-direction:row;align-items:center}
-#ct .ct-t span{font-size:14px}
-.c100{padding:14px 16px}
-#ct span{padding-left:0!important;padding-right:0!important}
-#ct .ct-in{padding:4px 10px}
-#ct .ct-r .pc-n{flex:none;width:28px!important;height:28px!important}
-#ct .ct-r:first-child > .ct-in{grid-column:2/4!important;grid-row:2!important;justify-self:start}
-#ct .ct-c .ct-in > span:first-child{display:none}
-#ct .ct-r .pc-v{padding:6px 12px!important}
-#ct .ct-fim .pc-v{font-size:18px;padding:8px 14px!important}
-.c100 .c100-h .c100-l,.c100 .c100-h .c100-l span{font-size:13px;gap:4px 12px}
-}
+/* v45: conta em 5 passos removida (CSS da v44 retirado) */
 </style>
 
 <style>[hidden]{display:none!important}html{scroll-behavior:smooth}section,form{scroll-margin-top:16px}@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}</style>
@@ -840,7 +803,6 @@ main{display:block}
 <nav aria-label="Seções" class="hd-nav">
 <a href="#entregas" class="nl">O que você recebe</a>
 <a href="#como" class="nl">Como funciona</a>
-<a href="#conta" class="nl">Simular</a>
 <a href="#sobre" class="nl">Sobre</a>
 </nav>
 <a class="btn-v hd-cta" href="#contato">Pedir conversa grátis</a>
@@ -856,7 +818,7 @@ main{display:block}
 <p class="lead">Você continua cuidando das vendas. Eu organizo os números que você já tem e mostro, num painel simples, quanto sobra e o que fazer.</p>
 <div class="tp-btn">
 <a class="btn-v" href="#contato">Pedir conversa grátis</a>
-<a class="btn-o2" href="#conta">Ver como é a conta</a>
+<a class="btn-o2" href="#entregas">Ver o que você recebe</a>
 </div>
 <ul class="tp-ok">
 <li>Primeira conversa sem custo</li>
@@ -922,7 +884,7 @@ main{display:block}
 <div class="cpr-r cm-2" data-cp="r"><b class="ek-n">Produto C</b><label class="ek-c"><span class="ek-l">Preço</span><span class="ek-in"><span>R$</span><input type="text" inputmode="decimal" data-cp="pr" value="200" aria-label="Preço do Produto C"></span></label><label class="ek-c"><span class="ek-l">Custo do produto</span><span class="ek-in"><span>R$</span><input type="text" inputmode="decimal" data-cp="cu" value="82" aria-label="Custo do Produto C"></span></label><label class="ek-c"><span class="ek-l">Vendas no mês</span><span class="ek-in"><input type="text" inputmode="numeric" data-cp="ve" value="100" aria-label="Vendas no mês do Produto C"><span>un</span></span></label><div class="ek-c"><span class="ek-l">Lucro por unidade</span><output class="ek-s" data-cp="lu">R$ 36,00</output><small class="cpr-p" data-cp="lp">18% do preço</small></div><div class="ek-a" data-cp="acao" aria-live="polite"><b>Manter</b><small>Deixa R$ 3.600 no mês.</small></div><div class="cp-bar cpr-bar" data-cp="bar" aria-hidden="true"><i class="hb c-p" style="width: 41%"></i><i class="hb c-e" style="width: 32%"></i><i class="hb c-i" style="width: 9%"></i><i class="hb c-l" style="width: 18%"></i><span class="cp-mk" style="left: 100%"></span></div></div>
 </div>
 <div class="cp-lg"><span><i class="c-p"></i>Produto</span><span><i class="c-e"></i>Estrutura</span><span><i class="c-i"></i>Impostos e cartão</span><span><i class="c-l"></i>Lucro</span><span><i class="lg-mk"></i>Preço</span></div>
-<p class="cpr-tot" data-cp="tot" aria-live="polite">No mês: vendas de <b>R$ 50.000</b> e lucro de <b>R$ 4.500</b> (9%), os mesmos números da conta em 5 passos.</p>
+<p class="cpr-tot" data-cp="tot" aria-live="polite">No mês: vendas de <b>R$ 50.000</b> e lucro de <b>R$ 4.500</b> (9%).</p>
 <div class="ek-p"><p class="cm-regra"><b>A conta:</b> preço − custo do produto − impostos e cartão (9%) − estrutura = lucro. A estrutura são os R$ 16.000 de gastos fixos divididos pelas vendas do mês: hoje, <b data-cp="est">32%</b> do preço.</p><button type="button" class="btn-o2" data-cp="reset">Voltar ao exemplo</button></div>
 </div>
 </article>
@@ -980,41 +942,7 @@ main{display:block}
 </section>
 
 
-<section id="conta">
-<div class="wrap pn rv">
-<div class="sh">
-<h2 class="h2">A conta, em 5 passos</h2>
-<p>Exemplo de uma loja em um mês. Troque os números pelos do seu negócio e veja a conta mudar na hora.</p>
-</div>
-<div class="ct" id="ct">
-<div class="ct-r"><span class="pc-n">1</span><span class="pc-t"><b>Faturamento</b><small>Vendas do mês.</small></span><label class="ct-in"><span>R$</span><input type="text" inputmode="numeric" data-k="fat" value="50.000" aria-label="Faturamento do mês, em reais"></label></div>
-
-<div class="ct-r"><span class="pc-n">2</span><span class="pc-t"><b>Custos variáveis</b><small>Só existem porque você vendeu.</small></span><span class="pc-v" data-o="cv">R$ 29.500<em data-o="cvp">59% do faturamento</em></span></div>
-<div class="ct-g"><label class="ct-c"><span class="ct-sn">Mercadoria ou insumos</span><span class="ct-in ct-p"><input type="text" inputmode="decimal" data-k="v1" value="50" aria-label="Mercadoria ou insumos, em porcentagem do faturamento"><span>%</span></span></label><label class="ct-c"><span class="ct-sn">Impostos</span><span class="ct-in ct-p"><input type="text" inputmode="decimal" data-k="v2" value="6" aria-label="Impostos, em porcentagem do faturamento"><span>%</span></span></label><label class="ct-c"><span class="ct-sn">Taxa do cartão</span><span class="ct-in ct-p"><input type="text" inputmode="decimal" data-k="v3" value="3" aria-label="Taxa do cartão, em porcentagem do faturamento"><span>%</span></span></label></div>
-<div class="ct-t"><span>= Margem para pagar os fixos</span><b data-o="mg">R$ 20.500 · 41%</b></div>
-
-<div class="ct-r"><span class="pc-n">3</span><span class="pc-t"><b>Gastos fixos</b><small>Pagos mesmo sem vender.</small></span><span class="pc-v" data-o="fx">R$ 16.000<em data-o="fxp">32% do faturamento</em></span></div>
-<div class="ct-g"><label class="ct-c"><span class="ct-sn">Salários e encargos</span><span class="ct-in"><span>R$</span><input type="text" inputmode="numeric" data-k="f1" value="9.000" aria-label="Salários e encargos, em reais"></span></label><label class="ct-c"><span class="ct-sn">Aluguel</span><span class="ct-in"><span>R$</span><input type="text" inputmode="numeric" data-k="f2" value="4.500" aria-label="Aluguel, em reais"></span></label><label class="ct-c"><span class="ct-sn">Contas e sistemas</span><span class="ct-in"><span>R$</span><input type="text" inputmode="numeric" data-k="f3" value="2.500" aria-label="Contas e sistemas, em reais"></span></label></div>
-
-<div class="ct-r"><span class="pc-n">4</span><span class="pc-t"><b>Ponto de equilíbrio</b><small class="ct-cmp" data-o="cmpbox"><span data-o="cmp">Seu faturamento está R$ 10.976 acima do mínimo.</span></small></span><span class="pc-v" data-o="pe">R$ 39.024</span></div>
-
-<div class="ct-r ct-fim"><span class="pc-n">5</span><span class="pc-t"><b>Resultado do mês</b><small>Margem menos gastos fixos.</small></span><span class="pc-v" data-o="res">R$ 4.500<em data-o="resp">9% do faturamento</em></span></div>
-</div>
-
-<div class="c100" aria-live="polite">
-<div class="c100-h"><b>A cada R$ 100 vendidos</b><span class="c100-l"><span><i class="s-v"></i>Custos variáveis</span><span><i class="s-f"></i>Gastos fixos</span><span><i class="s-r"></i>Resultado</span></span></div>
-<div class="c100-b"><i class="s-v" data-o="b1" style="width: 59%"><span>R$ 59</span></i><i class="s-f" data-o="b2" style="width: 32%"><span>R$ 32</span></i><i class="s-r" data-o="b3" style="width: 9%"><span>R$ 9</span></i></div>
-</div>
-
-<p class="ct-nota" data-o="err"><b>Erro comum:</b> contar só a mercadoria e esquecer imposto e cartão. A conta daria R$ 32.000, R$ 7.024 abaixo do valor real.</p>
-<div class="pc-cta">
-<button type="button" class="btn-o2" data-o="reset">Voltar ao exemplo</button>
-<span>Nada é enviado nem guardado: a conta é feita no seu navegador.</span>
-</div>
-</div>
-</section>
-
-<div class="cta-meio rv"><div class="cta-meio-in"><div class="cta-meio-x"><p class="cta-meio-t">Quer essa conta com os números da sua empresa?</p><p class="cta-meio-s">Primeira conversa online e sem custo. Respondo em até 1 dia útil.</p></div><a class="btn-v" href="#contato">Pedir conversa grátis</a></div></div>
+<div class="cta-meio rv"><div class="cta-meio-in"><div class="cta-meio-x"><p class="cta-meio-t">Quer esse relatório com os números da sua empresa?</p><p class="cta-meio-s">Primeira conversa online e sem custo. Respondo em até 1 dia útil.</p></div><a class="btn-v" href="#contato">Pedir conversa grátis</a></div></div>
 
 <section id="como">
 <div class="wrap pn rv">
@@ -1067,7 +995,7 @@ main{display:block}
 
 <details style="background: #FFFFFF; border: 1px solid #DDE4E0; border-radius: 14px; padding: 18px 20px">
 <summary style="cursor: pointer; font-family: Manrope, Inter, sans-serif; font-weight: 700; font-size: 18px; color: #101914; min-height: 28px">Como se calcula o ponto de equilíbrio?</summary>
-<p style="margin: 10px 0 0; font-size: 16px; line-height: 1.55; color: #5B6760">Divido os gastos fixos pela margem. No exemplo da conta em 5 passos: R$ 16.000 ÷ 41% = R$ 39.024. Abaixo disso o mês fecha no prejuízo; acima, começa o lucro.</p>
+<p style="margin: 10px 0 0; font-size: 16px; line-height: 1.55; color: #5B6760">Divido os gastos fixos pela margem. Exemplo: R$ 16.000 de gastos fixos ÷ 41% de margem = R$ 39.024. Abaixo disso o mês fecha no prejuízo; acima, começa o lucro.</p>
 </details>
 
 <details style="background: #FFFFFF; border: 1px solid #DDE4E0; border-radius: 14px; padding: 18px 20px">
@@ -1108,7 +1036,7 @@ main{display:block}
 
 <footer class="ft" style="background: #101914; color: #DDE4E0">
 <div style="max-width: 1200px; margin: 0 auto; padding: 56px 24px 32px; display: flex; flex-direction: column; gap: 32px">
-<div style="display: flex; flex-wrap: wrap; gap: 32px 48px"><div style="flex: 2 1 280px; display: flex; flex-direction: column; gap: 12px"><img src="assets/logo-controlrr-negativo.svg" alt="ControlRR" style="height: 36px; width: auto; align-self: flex-start"><p style="margin: 0; font-size: 14px; line-height: 1.55; max-width: 340px">Diagnóstico de custos e preços para pequenas e médias empresas. Porque custa caro não gerenciar.</p></div><div class="fcol" style="flex: 1 1 160px; display: flex; flex-direction: column; gap: 8px; font-size: 14px"><span style="font-size: 13px; font-weight: 700; color: #1DA86A">Serviços</span><a href="#como" style="color: #DDE4E0; text-decoration: none">Diagnóstico de custos</a><a href="#como" style="color: #DDE4E0; text-decoration: none">Acompanhamento mensal</a><a href="#conta" style="color: #DDE4E0; text-decoration: none">Simule a sua conta</a></div><div class="fcol" style="flex: 1 1 160px; display: flex; flex-direction: column; gap: 8px; font-size: 14px"><span style="font-size: 13px; font-weight: 700; color: #1DA86A">A ControlRR</span><a href="#como" style="color: #DDE4E0; text-decoration: none">Como funciona</a><a href="#sobre" style="color: #DDE4E0; text-decoration: none">Quem conduz</a><a href="privacidade.html" style="color: #DDE4E0; text-decoration: none">Política de privacidade</a></div><div style="flex: 1 1 160px; display: flex; flex-direction: column; gap: 8px; font-size: 14px"><span style="font-size: 13px; font-weight: 700; color: #1DA86A">Atendimento</span><span>Online, em todo o Brasil</span><span>Resposta em até 1 dia útil</span><a class="ft-ig" href="https://www.instagram.com/controlrr.consultoria/" target="_blank" rel="noopener noreferrer">Instagram @controlrr.consultoria</a></div></div>
+<div style="display: flex; flex-wrap: wrap; gap: 32px 48px"><div style="flex: 2 1 280px; display: flex; flex-direction: column; gap: 12px"><img src="assets/logo-controlrr-negativo.svg" alt="ControlRR" style="height: 36px; width: auto; align-self: flex-start"><p style="margin: 0; font-size: 14px; line-height: 1.55; max-width: 340px">Diagnóstico de custos e preços para pequenas e médias empresas. Porque custa caro não gerenciar.</p></div><div class="fcol" style="flex: 1 1 160px; display: flex; flex-direction: column; gap: 8px; font-size: 14px"><span style="font-size: 13px; font-weight: 700; color: #1DA86A">Serviços</span><a href="#como" style="color: #DDE4E0; text-decoration: none">Diagnóstico de custos</a><a href="#como" style="color: #DDE4E0; text-decoration: none">Acompanhamento mensal</a></div><div class="fcol" style="flex: 1 1 160px; display: flex; flex-direction: column; gap: 8px; font-size: 14px"><span style="font-size: 13px; font-weight: 700; color: #1DA86A">A ControlRR</span><a href="#como" style="color: #DDE4E0; text-decoration: none">Como funciona</a><a href="#sobre" style="color: #DDE4E0; text-decoration: none">Quem conduz</a><a href="privacidade.html" style="color: #DDE4E0; text-decoration: none">Política de privacidade</a></div><div style="flex: 1 1 160px; display: flex; flex-direction: column; gap: 8px; font-size: 14px"><span style="font-size: 13px; font-weight: 700; color: #1DA86A">Atendimento</span><span>Online, em todo o Brasil</span><span>Resposta em até 1 dia útil</span><a class="ft-ig" href="https://www.instagram.com/controlrr.consultoria/" target="_blank" rel="noopener noreferrer">Instagram @controlrr.consultoria</a></div></div>
 <div style="border-top: 1px solid rgba(242,245,243,0.12); padding-top: 20px; font-size: 13px; color: #BFC9C4">© 2026 ControlRR</div>
 </div>
 </footer>

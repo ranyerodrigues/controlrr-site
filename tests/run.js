@@ -56,26 +56,14 @@ function confere(ok, msg) { console.log((ok ? 'OK    ' : 'FALHOU') + '  ' + msg)
     await ctx.close();
   }
 
-  // 2. A página antiga do simulador leva para a conta da página inicial
+  // 2. A página antiga do simulador leva para o que você recebe
   const sim = fs.readFileSync(path.join(SITE, 'simulador.html'), 'utf8');
-  confere(/url=index\.html#conta/.test(sim), 'simulador.html antigo redireciona para a conta da página inicial');
+  confere(/url=index\.html#entregas/.test(sim), 'simulador.html antigo redireciona para o que você recebe');
 
-  // 3. Página inicial: blocos na ordem e a conta em 5 passos fecha
+  // 3. Página inicial: blocos na ordem
   const q = await b.newPage({ reducedMotion: 'reduce', viewport: { width: 1440, height: 1000 } });
   await q.goto(BASE + '/index.html'); await q.waitForTimeout(800);
-  // conta interativa: valores do exemplo, conferidos à mão
-  const o = async k => q.evaluate(k => { const el = document.querySelector('#conta [data-o="' + k + '"]'); return el ? el.innerText.replace(/\s+/g, ' ').trim() : ''; }, k);
-  confere((await o('cv')).startsWith('R$ 29.500') && (await o('mg')) === 'R$ 20.500 · 41%' && (await o('fx')).startsWith('R$ 16.000'), 'conta: custos variáveis R$ 29.500, margem R$ 20.500 (41%), fixos R$ 16.000');
-  confere((await o('pe')) === 'R$ 39.024' && (await o('res')).startsWith('R$ 4.500') && /10\.976 acima/.test(await o('cmp')), 'conta: equilíbrio R$ 39.024 (16.000 ÷ 41%), resultado R$ 4.500, R$ 10.976 acima do mínimo');
-  confere(/R\$ 32\.000, R\$ 7\.024/.test(await o('err')), 'conta: erro comum (16.000 ÷ 50% = R$ 32.000) bate');
-  const c100 = await q.evaluate(() => ['b1', 'b2', 'b3'].map(k => parseFloat(document.querySelector('#conta [data-o="' + k + '"]').style.width)));
-  confere(c100.join() === '59,32,9', 'conta: a cada R$ 100, R$ 59 + R$ 32 + R$ 9 = R$ 100');
-  await q.fill('#conta [data-k="fat"]', '30000'); await q.waitForTimeout(100);
-  confere((await o('res')).startsWith('−R$ 3.700') && /abaixo do mínimo/.test(await o('cmp')), 'conta: com R$ 30.000 de faturamento o resultado vira −R$ 3.700 (30.000 × 41% − 16.000)');
-  await q.fill('#conta [data-k="v2"]', '60'); await q.waitForTimeout(100);
-  confere((await o('cmp')).length > 0 && await q.evaluate(() => !document.querySelector('#conta .abc, #conta [data-o="sig"], #conta [data-o="c100t"]')), 'conta: enxuta, sem letras ABC, sem quadro "Isso significa" e sem texto repetido na barra');
-  await q.click('#conta [data-o="reset"]'); await q.waitForTimeout(100);
-  confere((await o('res')).startsWith('R$ 4.500'), 'conta: "Voltar ao exemplo" restaura os valores');
+  confere(await q.evaluate(() => !document.querySelector('#conta, a[href="#conta"]')), 'início: sem a conta em 5 passos e sem links para ela');
   // entregas em abas: uma aberta por vez, troca por clique e pelas setas do teclado
   const ab0 = await q.evaluate(() => [...document.querySelectorAll('#entregas [role="tabpanel"]')].map(p => p.hidden ? 0 : 1).join(''));
   await q.click('#tb-4');
@@ -104,7 +92,7 @@ function confere(ok, msg) { console.log((ok ? 'OK    ' : 'FALHOU') + '  ' + msg)
   const links = await q.evaluate(() => [...document.querySelectorAll('a[href="#simulador"], a[href="simulador.html"]')].length);
   confere(links === 0, 'início: nenhum link aponta para um simulador que não está mais na página');
   const secoes = await q.evaluate(() => [...document.querySelectorAll('section')].map(x => x.id).join(','));
-  confere(secoes === 'topo,problema,entregas,conta,como,sobre,contato', 'início: blocos na ordem do guia (' + secoes + ')');
+  confere(secoes === 'topo,problema,entregas,como,sobre,contato', 'início: blocos na ordem do guia (' + secoes + ')');
   const degraus = await q.evaluate(() => document.querySelectorAll('#problema .pb-esc li').length);
   confere(degraus === 5, 'início: escada com 5 degraus no bloco do problema');
   await q.screenshot({ path: path.join(OUT, 'computador.png'), fullPage: true });
@@ -120,7 +108,7 @@ function confere(ok, msg) { console.log((ok ? 'OK    ' : 'FALHOU') + '  ' + msg)
   await a11y.goto(BASE + '/index.html');
   const est = await a11y.evaluate(() => ({ skip: (document.querySelector('a.skip') || {}).getAttribute && document.querySelector('a.skip').getAttribute('href'), main: !!document.querySelector('main#conteudo #topo'), meio: !!document.querySelector('.cta-meio a[href="#contato"]'), ig: !!document.querySelector('footer a[href^="https://www.instagram.com/controlrr.consultoria"]'), agendar: [...document.querySelectorAll('a')].filter(a => !a.hidden && /Agendar/.test(a.textContent)).length }));
   confere(est.skip === '#conteudo' && est.main, 'acessibilidade: "Pular para o conteúdo" leva ao <main>');
-  confere(est.meio, 'início: chamada para conversa no meio da página, depois da conta');
+  confere(est.meio, 'início: chamada para conversa no meio da página, depois das entregas');
   confere(est.ig, 'rodapé: Instagram é um link');
   confere(est.agendar === 0, 'contato: sem agenda configurada, nenhum botão promete "Agendar" (' + est.agendar + ')');
   await a11y.close();
@@ -177,7 +165,7 @@ function confere(ok, msg) { console.log((ok ? 'OK    ' : 'FALHOU') + '  ' + msg)
   await cp.goto(BASE + '/index.html'); await cp.click('#tb-2');
   const cpLe = () => cp.evaluate(() => [...document.querySelectorAll('#cpr [data-cp="r"]')].map(r => r.querySelector('[data-cp="lu"]').textContent + '|' + r.querySelector('[data-cp="acao"] b').textContent + '|' + r.querySelector('[data-cp="acao"] small').textContent).join(';') + '#' + document.querySelector('[data-cp="tot"]').textContent + '#' + document.querySelector('[data-cp="est"]').textContent);
   const cp0 = await cpLe();
-  confere(cp0 === 'R$ 15,00|Manter|Deixa R$ 3.000 no mês.;−R$ 16,80|Rever o preço|Perde R$ 2.100 no mês.;R$ 36,00|Manter|Deixa R$ 3.600 no mês.#No mês: vendas de R$ 50.000 e lucro de R$ 4.500 (9%), os mesmos números da conta em 5 passos.#32%', 'custo e preço: A R$ 15, B −R$ 16,80, C R$ 36; vendas R$ 50.000 e lucro R$ 4.500 como na conta (' + cp0 + ')');
+  confere(cp0 === 'R$ 15,00|Manter|Deixa R$ 3.000 no mês.;−R$ 16,80|Rever o preço|Perde R$ 2.100 no mês.;R$ 36,00|Manter|Deixa R$ 3.600 no mês.#No mês: vendas de R$ 50.000 e lucro de R$ 4.500 (9%).#32%', 'custo e preço: A R$ 15, B −R$ 16,80, C R$ 36; vendas R$ 50.000 e lucro R$ 4.500 como na conta (' + cp0 + ')');
   await cp.locator('#cpr [data-cp="r"]').nth(1).locator('[data-cp="pr"]').fill('110');
   const cp1 = await cpLe();
   // vendas 53.750; estrutura 16.000 ÷ 53.750 = 29,77%; B: 110 − 64 − 9,90 − 32,74 = 3,36 × 125 = R$ 419; A: 100 − 44 − 9 − 29,77 = 17,23
