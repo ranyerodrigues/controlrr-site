@@ -700,6 +700,28 @@ main{display:block}
 .ft-ig:hover,.ft-ig:focus-visible{color:#FFFFFF}
 .lk-pv{display:inline-block;padding:4px 0;min-height:24px}
 @media (max-width: 760px){.cta-meio{padding:0 16px 48px}.cta-meio-in{padding:22px 20px}.cta-meio .btn-v{width:100%}}
+/* v42: custo e preço dinâmico (preço, custo e vendas por produto, lucro por unidade e no mês, mesmos números da conta) */
+.cpr-h,.cpr-r{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr) minmax(0,1fr) minmax(0,1fr) minmax(0,1fr) minmax(0,1.3fr)}
+.cpr-r{display:grid;gap:10px 14px;align-items:center;padding:12px 16px 14px;border-radius:16px;background:var(--bg);border-left:5px solid var(--n3);transition:background-color .3s ease,border-color .3s ease}
+.cpr-r .ek-n small{display:block;font:500 12px Inter,sans-serif;color:var(--mut)}
+.cpr-r .ek-in input{width:56px}
+.cpr-r .ek-s{font-size:19px}
+.cpr-p{font-size:12px;color:var(--mut)}
+.cpr-bar{grid-column:1/-1;height:12px;margin-top:2px}
+.cpr-bar .hb{transition:width .35s ease}
+.cpr-bar .cp-mk{top:-4px;height:20px;transition:left .35s ease}
+.cpr-r.cm-1{background:var(--cr1);border-left-color:var(--cr)}.cpr-r.cm-1 .ek-a b,.cpr-r.cm-1 .ek-s{color:#B23E22}
+.cpr-r.cm-2{background:var(--g1);border-left-color:var(--g7)}.cpr-r.cm-2 .ek-a b,.cpr-r.cm-2 .ek-s{color:var(--g7)}
+.cpr-r.cm-3{background:var(--am1);border-left-color:var(--am)}.cpr-r.cm-3 .ek-a b,.cpr-r.cm-3 .ek-s{color:#8A5A00}
+.cpr-tot{margin:12px 0 0;font-size:15px;color:var(--ink)}
+@media (max-width: 760px){.cpr-r{grid-template-columns:repeat(2,minmax(0,1fr));padding:14px 16px 16px}.cpr-r .ek-n{grid-column:1/-1;grid-row:1}.cpr-r .ek-a{grid-column:1/-1;grid-row:2;margin-bottom:4px}}
+.fx .rv .cpr-r{opacity:0;transform:translateY(12px);transition:opacity .5s ease,transform .5s ease,background-color .3s ease,border-color .3s ease}
+.fx .rv.in .cpr-r{opacity:1;transform:none}
+.fx .rv.in .cpr-r:nth-child(3){transition-delay:.12s}.fx .rv.in .cpr-r:nth-child(4){transition-delay:.24s}
+.pote-tx{width:100%;max-width:470px;display:flex;flex-direction:column;gap:10px;font-size:15px;line-height:1.5;color:var(--ink)}
+.pote-tx p{margin:0}.pote-n{color:var(--mut)}
+.pote-l{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:4px}
+@media (min-width:1061px){.en .wg:nth-child(1),.en .wg:nth-child(2){grid-column:1/-1}.pote-w{flex-direction:row;justify-content:center;gap:48px}.pote{flex:0 1 470px}.pote-tx{flex:0 1 420px}}
 </style>
 </helmet>
 <div style="font-family: Inter, 'Segoe UI', Arial, sans-serif; color: #111A15; background: #EEF1EF; width: 100%">
@@ -762,45 +784,36 @@ main{display:block}
 <article class="wg rv">
 <div class="wg-h"><span class="wg-i" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 9 9h-9z"/><path d="M15 3.5A9 9 0 0 1 20.5 9H15z"/></svg></span><div><h3>Para onde vai o dinheiro</h3><p>O preço é um pote: cada custo ocupa uma camada, e o que sobra no alto é o lucro.</p></div></div>
 <div class="wg-b pote-w">
-<svg class="pote" viewBox="0 0 430 300" role="img" aria-label="Pote do preço de R$ 18,43 do Produto A, em quatro camadas: produto 62%, estrutura 8%, impostos 10% e lucro 20%, somando 100% do preço.">
+<svg class="pote" viewBox="0 0 430 300" role="img" aria-label="Pote do preço de R$ 100 do Produto A, em quatro camadas: produto 44%, estrutura 32%, impostos e cartão 9% e lucro 15%, somando 100% do preço.">
 <defs><clipPath id="pote-in"><path d="M60 50 V270 A70 12 0 0 0 200 270 V50 Z"/></clipPath>
 <linearGradient id="pote-vidro" x1="0" x2="1"><stop offset="0" stop-color="#FFFFFF" stop-opacity=".55"/><stop offset=".18" stop-color="#FFFFFF" stop-opacity="0"/><stop offset=".82" stop-color="#FFFFFF" stop-opacity="0"/><stop offset="1" stop-color="#FFFFFF" stop-opacity=".35"/></linearGradient></defs>
 <ellipse cx="130" cy="284" rx="86" ry="10" fill="#101914" opacity=".08"/>
 <path d="M60 50 V270 A70 12 0 0 0 200 270 V50" fill="#FFFFFF" opacity=".7"/>
-<g clip-path="url(#pote-in)"><g class="pl" style="--d:0.00s"><ellipse cx="130" cy="270.0" rx="70" ry="12" fill="#0B3D2C"/><rect x="60" y="132.7" width="140" height="137.9" fill="#0B3D2C"/><ellipse cx="130" cy="132.7" rx="70" ry="12" fill="#1E5A44"/></g><g class="pl" style="--d:0.18s"><ellipse cx="130" cy="132.7" rx="70" ry="12" fill="#7FBF9C"/><rect x="60" y="116.0" width="140" height="17.3" fill="#7FBF9C"/><ellipse cx="130" cy="116.0" rx="70" ry="12" fill="#A6D6BC"/></g><g class="pl" style="--d:0.36s"><ellipse cx="130" cy="116.0" rx="70" ry="12" fill="#BFC9C4"/><rect x="60" y="93.9" width="140" height="22.7" fill="#BFC9C4"/><ellipse cx="130" cy="93.9" rx="70" ry="12" fill="#D9E0DC"/></g><g class="pl" style="--d:0.54s"><ellipse cx="130" cy="93.9" rx="70" ry="12" fill="#1DA86A"/><rect x="60" y="50.0" width="140" height="44.5" fill="#1DA86A"/><ellipse cx="130" cy="50.0" rx="70" ry="12" fill="#5FD39A"/></g></g>
+<g clip-path="url(#pote-in)"><g class="pl" style="--d:0.00s"><ellipse cx="130" cy="270.0" rx="70" ry="12" fill="#0B3D2C"/><rect x="60" y="173.2" width="140" height="97.4" fill="#0B3D2C"/><ellipse cx="130" cy="173.2" rx="70" ry="12" fill="#1E5A44"/></g><g class="pl" style="--d:0.18s"><ellipse cx="130" cy="173.2" rx="70" ry="12" fill="#7FBF9C"/><rect x="60" y="102.8" width="140" height="71.0" fill="#7FBF9C"/><ellipse cx="130" cy="102.8" rx="70" ry="12" fill="#A6D6BC"/></g><g class="pl" style="--d:0.36s"><ellipse cx="130" cy="102.8" rx="70" ry="12" fill="#BFC9C4"/><rect x="60" y="83.0" width="140" height="20.4" fill="#BFC9C4"/><ellipse cx="130" cy="83.0" rx="70" ry="12" fill="#D9E0DC"/></g><g class="pl" style="--d:0.54s"><ellipse cx="130" cy="83.0" rx="70" ry="12" fill="#1DA86A"/><rect x="60" y="50.0" width="140" height="33.6" fill="#1DA86A"/><ellipse cx="130" cy="50.0" rx="70" ry="12" fill="#5FD39A"/></g></g>
 <path d="M60 50 V270 A70 12 0 0 0 200 270 V50 Z" fill="url(#pote-vidro)"/>
 <path d="M60 50 V270 A70 12 0 0 0 200 270 V50" fill="none" stroke="#9AA6A0" stroke-width="2"/>
 <ellipse cx="130" cy="50" rx="70" ry="12" fill="none" stroke="#9AA6A0" stroke-width="2"/>
 <rect x="72" y="66" width="7" height="190" rx="3.5" fill="#FFFFFF" opacity=".35"/>
 <line x1="40" y1="50" x2="214" y2="50" stroke="#E8573A" stroke-width="1.5" stroke-dasharray="5 4"/>
-<text x="130" y="28" text-anchor="middle" class="pt-top">Preço R$ 18,43 = 100%</text>
-<g class="pt-lb"><path d="M204 201.4 L222 201 L232 201" fill="none" stroke="#9AA6A0" stroke-width="1"/><circle cx="204" cy="201.4" r="2.5" fill="#0B3D2C"/><text x="238" y="205" class="pt-n">Produto <tspan class="pt-v">62% · R$ 11,50</tspan></text><text x="238" y="220" class="pt-s">mercadoria ou insumos + mão de obra</text></g><g class="pt-lb"><path d="M204 124.4 L222 134 L232 134" fill="none" stroke="#9AA6A0" stroke-width="1"/><circle cx="204" cy="124.4" r="2.5" fill="#7FBF9C"/><text x="238" y="138" class="pt-n">Estrutura <tspan class="pt-v">8% · R$ 1,40</tspan></text><text x="238" y="153" class="pt-s">parte do aluguel, salários e contas</text></g><g class="pt-lb"><path d="M204 105.0 L222 103 L232 103" fill="none" stroke="#9AA6A0" stroke-width="1"/><circle cx="204" cy="105.0" r="2.5" fill="#BFC9C4"/><text x="238" y="107" class="pt-n">Impostos <tspan class="pt-v">10% · R$ 1,85</tspan></text></g><g class="pt-lb pt-lu"><path d="M204 72.0 L222 66 L232 66" fill="none" stroke="#9AA6A0" stroke-width="1"/><circle cx="204" cy="72.0" r="2.5" fill="#1DA86A"/><text x="238" y="70" class="pt-n">Lucro <tspan class="pt-v">20% · R$ 3,68</tspan></text></g>
-</svg>
+<text x="130" y="28" text-anchor="middle" class="pt-top">Produto A: preço R$ 100 = 100%</text>
+<g class="pt-lb"><path d="M204 221.6 L222 221.6 L232 221.6" fill="none" stroke="#9AA6A0" stroke-width="1"/><circle cx="204" cy="221.6" r="2.5" fill="#0B3D2C"/><text x="238" y="226" class="pt-n">Produto <tspan class="pt-v">44% · R$ 44,00</tspan></text><text x="238" y="241" class="pt-s">mercadoria ou insumos + mão de obra</text></g><g class="pt-lb"><path d="M204 138.0 L222 138.0 L232 138.0" fill="none" stroke="#9AA6A0" stroke-width="1"/><circle cx="204" cy="138.0" r="2.5" fill="#7FBF9C"/><text x="238" y="142" class="pt-n">Estrutura <tspan class="pt-v">32% · R$ 32,00</tspan></text><text x="238" y="157" class="pt-s">parte do aluguel, salários e contas</text></g><g class="pt-lb"><path d="M204 92.9 L222 92.9 L232 92.9" fill="none" stroke="#9AA6A0" stroke-width="1"/><circle cx="204" cy="92.9" r="2.5" fill="#BFC9C4"/><text x="238" y="97" class="pt-n">Impostos e cartão <tspan class="pt-v">9% · R$ 9,00</tspan></text></g><g class="pt-lb pt-lu"><path d="M204 66.5 L222 62.5 L232 62.5" fill="none" stroke="#9AA6A0" stroke-width="1"/><circle cx="204" cy="66.5" r="2.5" fill="#1DA86A"/><text x="238" y="66" class="pt-n">Lucro <tspan class="pt-v">15% · R$ 15,00</tspan></text></g></svg>
+<div class="pote-tx"><p class="pote-k">No exemplo, o Produto A é vendido por <b>R$ 100</b>. Desse valor:</p><ol class="pote-l"><li><b>R$ 44</b> pagam o produto (mercadoria, insumos e mão de obra).</li><li><b>R$ 32</b> pagam a estrutura: os gastos fixos divididos pelas vendas do mês.</li><li><b>R$ 9</b> vão para impostos e taxa do cartão.</li><li><b>R$ 15</b> sobram de lucro.</li></ol><p class="pote-n">Se as vendas caem, a estrutura pesa mais em cada unidade e o lucro encolhe. Teste isso no painel abaixo.</p></div>
 
 </div>
 </article>
 
 <article class="wg rv">
-<div class="wg-h"><span class="wg-i" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 12l9-9h8v8l-9 9z"/><circle cx="16" cy="8" r="1.6"/></svg></span><div><h3>Custo e preço</h3><p>Os mesmos quatro grupos em cada produto: onde o lucro aparece e onde some.</p></div></div>
+<div class="wg-h"><span class="wg-i" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 12l9-9h8v8l-9 9z"/><circle cx="16" cy="8" r="1.6"/></svg></span><div><h3>Custo e preço</h3><p>Quanto cada produto deixa no mês. Troque preço, custo e vendas e veja o lucro mudar.</p></div></div>
 <div class="wg-b">
-<div class="cp">
-<div class="cp-r">
-<div class="cp-t"><span class="cp-n">Produto A <small>preço R$ 18,43</small></span><span class="ch ch-g">Lucro 20%</span></div>
-<div class="cp-bar"><i class="hb c-p" style="width: 36.51%"></i><i class="hb c-e" style="width: 4.44%"></i><i class="hb c-i" style="width: 5.87%"></i><i class="hb c-l" style="width: 11.68%"></i><span class="cp-mk" style="left: 58.51%"></span></div>
-<small class="cp-x">Sobram R$ 3,68 de lucro em cada unidade.</small>
+<div class="ek cpr" id="cpr">
+<div class="ek-h cpr-h" aria-hidden="true"><span>Produto</span><span>Preço</span><span>Custo do produto</span><span>Vendas no mês</span><span>Lucro por unidade</span><span>O que fazer</span></div>
+<div class="cpr-r cm-2" data-cp="r"><b class="ek-n">Produto A</b><label class="ek-c"><span class="ek-l">Preço</span><span class="ek-in"><span>R$</span><input type="text" inputmode="decimal" data-cp="pr" value="100" aria-label="Preço do Produto A"></span></label><label class="ek-c"><span class="ek-l">Custo do produto</span><span class="ek-in"><span>R$</span><input type="text" inputmode="decimal" data-cp="cu" value="44" aria-label="Custo do Produto A"></span></label><label class="ek-c"><span class="ek-l">Vendas no mês</span><span class="ek-in"><input type="text" inputmode="numeric" data-cp="ve" value="200" aria-label="Vendas no mês do Produto A"><span>un</span></span></label><div class="ek-c"><span class="ek-l">Lucro por unidade</span><output class="ek-s" data-cp="lu">R$ 15,00</output><small class="cpr-p" data-cp="lp">15% do preço</small></div><div class="ek-a" data-cp="acao" aria-live="polite"><b>Manter</b><small>Deixa R$ 3.000 no mês.</small></div><div class="cp-bar cpr-bar" data-cp="bar" aria-hidden="true"><i class="hb c-p" style="width: 44%"></i><i class="hb c-e" style="width: 32%"></i><i class="hb c-i" style="width: 9%"></i><i class="hb c-l" style="width: 15%"></i><span class="cp-mk" style="left: 100%"></span></div></div>
+<div class="cpr-r cm-1" data-cp="r"><b class="ek-n">Produto B <small>em promoção</small></b><label class="ek-c"><span class="ek-l">Preço</span><span class="ek-in"><span>R$</span><input type="text" inputmode="decimal" data-cp="pr" value="80" aria-label="Preço do Produto B"></span></label><label class="ek-c"><span class="ek-l">Custo do produto</span><span class="ek-in"><span>R$</span><input type="text" inputmode="decimal" data-cp="cu" value="64" aria-label="Custo do Produto B"></span></label><label class="ek-c"><span class="ek-l">Vendas no mês</span><span class="ek-in"><input type="text" inputmode="numeric" data-cp="ve" value="125" aria-label="Vendas no mês do Produto B"><span>un</span></span></label><div class="ek-c"><span class="ek-l">Lucro por unidade</span><output class="ek-s" data-cp="lu">−R$ 16,80</output><small class="cpr-p" data-cp="lp">−21% do preço</small></div><div class="ek-a" data-cp="acao" aria-live="polite"><b>Rever o preço</b><small>Perde R$ 2.100 no mês.</small></div><div class="cp-bar cpr-bar" data-cp="bar" aria-hidden="true"><i class="hb c-p" style="width: 66.12%"></i><i class="hb c-e" style="width: 26.45%"></i><i class="hb c-i" style="width: 7.44%"></i><span class="cp-mk cp-mk-r" style="left: 82.64%"></span></div></div>
+<div class="cpr-r cm-2" data-cp="r"><b class="ek-n">Produto C</b><label class="ek-c"><span class="ek-l">Preço</span><span class="ek-in"><span>R$</span><input type="text" inputmode="decimal" data-cp="pr" value="200" aria-label="Preço do Produto C"></span></label><label class="ek-c"><span class="ek-l">Custo do produto</span><span class="ek-in"><span>R$</span><input type="text" inputmode="decimal" data-cp="cu" value="82" aria-label="Custo do Produto C"></span></label><label class="ek-c"><span class="ek-l">Vendas no mês</span><span class="ek-in"><input type="text" inputmode="numeric" data-cp="ve" value="100" aria-label="Vendas no mês do Produto C"><span>un</span></span></label><div class="ek-c"><span class="ek-l">Lucro por unidade</span><output class="ek-s" data-cp="lu">R$ 36,00</output><small class="cpr-p" data-cp="lp">18% do preço</small></div><div class="ek-a" data-cp="acao" aria-live="polite"><b>Manter</b><small>Deixa R$ 3.600 no mês.</small></div><div class="cp-bar cpr-bar" data-cp="bar" aria-hidden="true"><i class="hb c-p" style="width: 41%"></i><i class="hb c-e" style="width: 32%"></i><i class="hb c-i" style="width: 9%"></i><i class="hb c-l" style="width: 18%"></i><span class="cp-mk" style="left: 100%"></span></div></div>
 </div>
-<div class="cp-r">
-<div class="cp-t"><span class="cp-n">Produto B <small>preço R$ 9,50, em promoção</small></span><span class="ch ch-r">Prejuízo 5%</span></div>
-<div class="cp-bar"><i class="hb c-p" style="width: 25.08%"></i><i class="hb c-e" style="width: 3.49%"></i><i class="hb c-i hb-over" style="width: 3.02%"></i><span class="cp-mk cp-mk-r" style="left: 30.16%"></span></div>
-<small class="cp-x">Os custos passam do preço: a promoção come a margem e perde R$ 0,45 por unidade.</small>
-</div>
-<div class="cp-r">
-<div class="cp-t"><span class="cp-n">Produto C <small>preço R$ 31,50</small></span><span class="ch ch-g">Lucro 23%</span></div>
-<div class="cp-bar"><i class="hb c-p" style="width: 58.73%"></i><i class="hb c-e" style="width: 7.94%"></i><i class="hb c-i" style="width: 10%"></i><i class="hb c-l" style="width: 23.33%"></i><span class="cp-mk" style="left: 100%"></span></div>
-<small class="cp-x">Sobram R$ 7,35 de lucro em cada unidade.</small>
-</div>
-</div>
-<div class="cp-lg"><span><i class="c-p"></i>Produto</span><span><i class="c-e"></i>Estrutura</span><span><i class="c-i"></i>Impostos</span><span><i class="c-l"></i>Lucro</span><span><i class="lg-mk"></i>Preço</span></div>
+<div class="cp-lg"><span><i class="c-p"></i>Produto</span><span><i class="c-e"></i>Estrutura</span><span><i class="c-i"></i>Impostos e cartão</span><span><i class="c-l"></i>Lucro</span><span><i class="lg-mk"></i>Preço</span></div>
+<p class="cpr-tot" data-cp="tot" aria-live="polite">No mês: vendas de <b>R$ 50.000</b> e lucro de <b>R$ 4.500</b> (9%), os mesmos números da conta em 5 passos.</p>
+<div class="ek-p"><p class="cm-regra"><b>A conta:</b> preço − custo do produto − impostos e cartão (9%) − estrutura = lucro. A estrutura são os R$ 16.000 de gastos fixos divididos pelas vendas do mês: hoje, <b data-cp="est">32%</b> do preço.</p><button type="button" class="btn-o2" data-cp="reset">Voltar ao exemplo</button></div>
 </div>
 </article>
 
@@ -845,8 +858,8 @@ main{display:block}
 <p class="rl-nt" data-rl="nt">Janeiro e março ficaram no prejuízo; abril foi o melhor mês.</p>
 </div>
 <div class="rl-bm">
-<div class="rl-b"><span class="rl-bt">O que foi bom</span><ul><li>Abril teve o melhor resultado do semestre: R$ 4.500.</li><li>Produto C deixa 23% de lucro por unidade.</li></ul></div>
-<div class="rl-m"><span class="rl-bt">O que foi ruim</span><ul><li>Produto B vende com prejuízo de 5% na promoção.</li><li>Material C tem R$ 3.200 parados no estoque.</li><li>Janeiro e março ficaram abaixo do mínimo.</li></ul></div>
+<div class="rl-b"><span class="rl-bt">O que foi bom</span><ul><li>Abril teve o melhor resultado do semestre: R$ 4.500.</li><li>Produto C deixa R$ 3.600 de lucro no mês.</li></ul></div>
+<div class="rl-m"><span class="rl-bt">O que foi ruim</span><ul><li>Produto B perde R$ 2.100 no mês na promoção.</li><li>Material C tem R$ 3.200 parados no estoque.</li><li>Janeiro e março ficaram abaixo do mínimo.</li></ul></div>
 </div>
 <div class="rl-do"><b>Fazer primeiro:</b> rever a promoção do Produto B. <b>Depois:</b> comprar menos Material C e usar esse dinheiro no Material B, que vai faltar.</div>
 </div>
