@@ -787,6 +787,28 @@ main{display:block}
 @media (max-width:760px){.of-p .cf{grid-template-columns:minmax(0,1fr)}#como .of-p .cf li{padding:14px 16px!important}}
 .c100-b .s-r span{color:#083B2A}
 /* v45: conta em 5 passos removida (CSS da v44 retirado) */
+/* v46: seu mínimo (três perguntas, uma resposta, botão para conferir no WhatsApp) */
+#minimo{padding:8px 0}
+.mn{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:32px;align-items:stretch}
+.mn-q{display:flex;flex-direction:column;gap:18px}
+.mn-c{display:flex;flex-direction:column;gap:8px}
+.mn-l{font-size:16px;font-weight:600;color:var(--ink);line-height:1.4}
+.mn-l small{display:block;font-size:14px;font-weight:400;color:var(--mut)}
+.mn .mn-in{justify-self:start;align-self:flex-start;display:flex;width:220px;max-width:100%;box-sizing:border-box}
+.mn .mn-in input{width:100%;min-width:0;flex:1}
+.mn-sl{display:flex;align-items:center;gap:14px}
+.mn-sl input{flex:1;min-width:0;accent-color:#0C7A4C;height:28px}
+.mn-sl output{min-width:64px;text-align:right;font-family:Manrope,Inter,sans-serif;font-weight:700;font-size:18px;color:var(--ink);font-variant-numeric:tabular-nums}
+.mn-r{display:flex;flex-direction:column;gap:10px;justify-content:center;background:var(--g1);border-radius:22px;padding:28px}
+.mn-k{font-size:14px;font-weight:600;color:var(--g7)}
+.mn-n{font-family:Manrope,Inter,sans-serif;font-size:clamp(36px,4vw,48px);line-height:1.05;color:#083B2A;font-variant-numeric:tabular-nums}
+.mn-n small{font-family:Inter,sans-serif;font-size:16px;font-weight:500;color:var(--mut)}
+.mn-s{margin:0;font-size:16px;font-weight:600;line-height:1.45}
+.mn-s.ok{color:var(--g7)}.mn-s.no{color:#B23E22}
+.mn-e{margin:0;font-size:14px;line-height:1.5;color:var(--mut)}
+.mn-r .mn-b{align-self:flex-start;margin-top:6px}
+.mn-p{margin:0;font-size:13px;color:var(--mut)}
+@media (max-width:900px){.mn{grid-template-columns:minmax(0,1fr);gap:22px}.mn-r{padding:22px}.mn .mn-in{width:100%}.mn-r .mn-b{align-self:stretch;justify-content:center;text-align:center}}
 </style>
 
 <style>[hidden]{display:none!important}html{scroll-behavior:smooth}section,form{scroll-margin-top:16px}@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}</style>
@@ -801,6 +823,7 @@ main{display:block}
 <div class="hd-in">
 <a href="#topo" class="hd-logo"><img src="assets/logo-controlrr.svg" alt="ControlRR · Gestão e Controle" style="height: 40px; width: auto"></a>
 <nav aria-label="Seções" class="hd-nav">
+<a href="#minimo" class="nl">Calcular</a>
 <a href="#entregas" class="nl">O que você recebe</a>
 <a href="#como" class="nl">Como funciona</a>
 <a href="#sobre" class="nl">Sobre</a>
@@ -818,7 +841,7 @@ main{display:block}
 <p class="lead">Você continua cuidando das vendas. Eu organizo os números que você já tem e mostro, num painel simples, quanto sobra e o que fazer.</p>
 <div class="tp-btn">
 <a class="btn-v" href="#contato">Pedir conversa grátis</a>
-<a class="btn-o2" href="#entregas">Ver o que você recebe</a>
+<a class="btn-o2" href="#minimo">Calcular meu mínimo</a>
 </div>
 <ul class="tp-ok">
 <li>Primeira conversa sem custo</li>
@@ -841,9 +864,30 @@ main{display:block}
 
 <section id="problema">
 <div class="wrap pb rv">
-<div class="pb-h"><h2 class="h2">Em que degrau você está?</h2><p>Cada degrau é um número da sua empresa. Com os números do exemplo de uma loja, os mesmos da conta mais abaixo.</p></div>
+<div class="pb-h"><h2 class="h2">Em que degrau você está?</h2><p>Cada degrau é um número da sua empresa. Com os números do exemplo de uma loja.</p></div>
 <ol class="pb-esc"><li class="d1"><span class="esc-n">1</span><b>Sei quanto vendi.</b><span class="esc-v">R$ 50.000<small>faturamento do mês</small></span></li><li class="d2"><span class="esc-n">2</span><b>Sei quanto gastei.</b><span class="esc-v">R$ 45.500<small>custos variáveis + fixos</small></span></li><li class="d3"><span class="esc-n">3</span><b>Sei quanto sobra de cada venda.</b><span class="esc-v">R$ 41<small>de cada R$ 100 (margem)</small></span></li><li class="d4"><span class="esc-n">4</span><b>Sei quanto preciso vender para não ter prejuízo.</b><span class="esc-v">R$ 39 mil<small>faturamento mínimo</small></span></li><li class="d5"><span class="esc-n">5</span><b>Decido preço, compra e promoção pelos números.</b><span class="esc-v">R$ 4.500<small>de resultado no mês</small></span></li></ol>
 <p class="pb-msg">É comum parar no degrau 2. Não é falta de esforço: é que ninguém fez a conta junto com você. <b>Eu te levo até o 5.</b></p>
+</div>
+</section>
+
+<section id="minimo">
+<div class="wrap pn rv">
+<div class="mn">
+<div class="mn-q">
+<div class="sh"><p class="eyb">Agora com os seus números</p><h2 class="h2">Quanto você precisa vender para não ter prejuízo?</h2></div>
+<label class="mn-c"><span class="mn-l">Quanto você vende por mês?</span><span class="ct-in mn-in"><span>R$</span><input type="text" inputmode="numeric" data-mn="v" value="50.000" aria-label="Quanto você vende por mês, em reais"></span></label>
+<label class="mn-c"><span class="mn-l">Quanto paga de fixo por mês? <small>Aluguel, salários e contas.</small></span><span class="ct-in mn-in"><span>R$</span><input type="text" inputmode="numeric" data-mn="f" value="16.000" aria-label="Quanto você paga de gastos fixos por mês, em reais"></span></label>
+<label class="mn-c"><span class="mn-l">De cada R$ 100 vendidos, quanto vai para mercadoria, imposto e cartão?</span><span class="mn-sl"><input type="range" min="0" max="95" step="1" value="59" data-mn="c" aria-label="De cada R$ 100 vendidos, quanto vai para mercadoria, imposto e cartão" aria-valuetext="R$ 59 de cada R$ 100"><output data-mn="co">R$ 59</output></span></label>
+</div>
+<div class="mn-r" aria-live="polite">
+<span class="mn-k">Seu mínimo</span>
+<b class="mn-n"><span data-mn="pe">R$ 39.024</span> <small>por mês</small></b>
+<p class="mn-s ok" data-mn="st">Você está R$ 10.976 acima do mínimo.</p>
+<p class="mn-e">É uma estimativa. No diagnóstico, eu calculo com os seus números reais.</p>
+<a class="btn-v mn-b" data-mn="wa" href="#contato">Quero conferir esse número com você</a>
+<p class="mn-p">A conta é feita no seu navegador. Os números só saem daqui se você clicar no botão.</p>
+</div>
+</div>
 </div>
 </section>
 
@@ -1036,7 +1080,7 @@ main{display:block}
 
 <footer class="ft" style="background: #101914; color: #DDE4E0">
 <div style="max-width: 1200px; margin: 0 auto; padding: 56px 24px 32px; display: flex; flex-direction: column; gap: 32px">
-<div style="display: flex; flex-wrap: wrap; gap: 32px 48px"><div style="flex: 2 1 280px; display: flex; flex-direction: column; gap: 12px"><img src="assets/logo-controlrr-negativo.svg" alt="ControlRR" style="height: 36px; width: auto; align-self: flex-start"><p style="margin: 0; font-size: 14px; line-height: 1.55; max-width: 340px">Diagnóstico de custos e preços para pequenas e médias empresas. Porque custa caro não gerenciar.</p></div><div class="fcol" style="flex: 1 1 160px; display: flex; flex-direction: column; gap: 8px; font-size: 14px"><span style="font-size: 13px; font-weight: 700; color: #1DA86A">Serviços</span><a href="#como" style="color: #DDE4E0; text-decoration: none">Diagnóstico de custos</a><a href="#como" style="color: #DDE4E0; text-decoration: none">Acompanhamento mensal</a></div><div class="fcol" style="flex: 1 1 160px; display: flex; flex-direction: column; gap: 8px; font-size: 14px"><span style="font-size: 13px; font-weight: 700; color: #1DA86A">A ControlRR</span><a href="#como" style="color: #DDE4E0; text-decoration: none">Como funciona</a><a href="#sobre" style="color: #DDE4E0; text-decoration: none">Quem conduz</a><a href="privacidade.html" style="color: #DDE4E0; text-decoration: none">Política de privacidade</a></div><div style="flex: 1 1 160px; display: flex; flex-direction: column; gap: 8px; font-size: 14px"><span style="font-size: 13px; font-weight: 700; color: #1DA86A">Atendimento</span><span>Online, em todo o Brasil</span><span>Resposta em até 1 dia útil</span><a class="ft-ig" href="https://www.instagram.com/controlrr.consultoria/" target="_blank" rel="noopener noreferrer">Instagram @controlrr.consultoria</a></div></div>
+<div style="display: flex; flex-wrap: wrap; gap: 32px 48px"><div style="flex: 2 1 280px; display: flex; flex-direction: column; gap: 12px"><img src="assets/logo-controlrr-negativo.svg" alt="ControlRR" style="height: 36px; width: auto; align-self: flex-start"><p style="margin: 0; font-size: 14px; line-height: 1.55; max-width: 340px">Diagnóstico de custos e preços para pequenas e médias empresas. Porque custa caro não gerenciar.</p></div><div class="fcol" style="flex: 1 1 160px; display: flex; flex-direction: column; gap: 8px; font-size: 14px"><span style="font-size: 13px; font-weight: 700; color: #1DA86A">Serviços</span><a href="#como" style="color: #DDE4E0; text-decoration: none">Diagnóstico de custos</a><a href="#como" style="color: #DDE4E0; text-decoration: none">Acompanhamento mensal</a><a href="#minimo" style="color: #DDE4E0; text-decoration: none">Calcule o seu mínimo</a></div><div class="fcol" style="flex: 1 1 160px; display: flex; flex-direction: column; gap: 8px; font-size: 14px"><span style="font-size: 13px; font-weight: 700; color: #1DA86A">A ControlRR</span><a href="#como" style="color: #DDE4E0; text-decoration: none">Como funciona</a><a href="#sobre" style="color: #DDE4E0; text-decoration: none">Quem conduz</a><a href="privacidade.html" style="color: #DDE4E0; text-decoration: none">Política de privacidade</a></div><div style="flex: 1 1 160px; display: flex; flex-direction: column; gap: 8px; font-size: 14px"><span style="font-size: 13px; font-weight: 700; color: #1DA86A">Atendimento</span><span>Online, em todo o Brasil</span><span>Resposta em até 1 dia útil</span><a class="ft-ig" href="https://www.instagram.com/controlrr.consultoria/" target="_blank" rel="noopener noreferrer">Instagram @controlrr.consultoria</a></div></div>
 <div style="border-top: 1px solid rgba(242,245,243,0.12); padding-top: 20px; font-size: 13px; color: #BFC9C4">© 2026 ControlRR</div>
 </div>
 </footer>

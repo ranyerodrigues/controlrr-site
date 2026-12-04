@@ -775,6 +775,28 @@ main{display:block}
 @media (max-width:760px){.of-p .cf{grid-template-columns:minmax(0,1fr)}#como .of-p .cf li{padding:14px 16px!important}}
 .c100-b .s-r span{color:#083B2A}
 /* v45: conta em 5 passos removida (CSS da v44 retirado) */
+/* v46: seu mínimo (três perguntas, uma resposta, botão para conferir no WhatsApp) */
+#minimo{padding:8px 0}
+.mn{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:32px;align-items:stretch}
+.mn-q{display:flex;flex-direction:column;gap:18px}
+.mn-c{display:flex;flex-direction:column;gap:8px}
+.mn-l{font-size:16px;font-weight:600;color:var(--ink);line-height:1.4}
+.mn-l small{display:block;font-size:14px;font-weight:400;color:var(--mut)}
+.mn .mn-in{justify-self:start;align-self:flex-start;display:flex;width:220px;max-width:100%;box-sizing:border-box}
+.mn .mn-in input{width:100%;min-width:0;flex:1}
+.mn-sl{display:flex;align-items:center;gap:14px}
+.mn-sl input{flex:1;min-width:0;accent-color:#0C7A4C;height:28px}
+.mn-sl output{min-width:64px;text-align:right;font-family:Manrope,Inter,sans-serif;font-weight:700;font-size:18px;color:var(--ink);font-variant-numeric:tabular-nums}
+.mn-r{display:flex;flex-direction:column;gap:10px;justify-content:center;background:var(--g1);border-radius:22px;padding:28px}
+.mn-k{font-size:14px;font-weight:600;color:var(--g7)}
+.mn-n{font-family:Manrope,Inter,sans-serif;font-size:clamp(36px,4vw,48px);line-height:1.05;color:#083B2A;font-variant-numeric:tabular-nums}
+.mn-n small{font-family:Inter,sans-serif;font-size:16px;font-weight:500;color:var(--mut)}
+.mn-s{margin:0;font-size:16px;font-weight:600;line-height:1.45}
+.mn-s.ok{color:var(--g7)}.mn-s.no{color:#B23E22}
+.mn-e{margin:0;font-size:14px;line-height:1.5;color:var(--mut)}
+.mn-r .mn-b{align-self:flex-start;margin-top:6px}
+.mn-p{margin:0;font-size:13px;color:var(--mut)}
+@media (max-width:900px){.mn{grid-template-columns:minmax(0,1fr);gap:22px}.mn-r{padding:22px}.mn .mn-in{width:100%}.mn-r .mn-b{align-self:stretch;justify-content:center;text-align:center}}
 </style>
 </helmet>
 <div style="width: 390px; font-family: Inter, 'Segoe UI', Arial, sans-serif">

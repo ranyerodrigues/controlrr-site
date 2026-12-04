@@ -56,14 +56,26 @@ function confere(ok, msg) { console.log((ok ? 'OK    ' : 'FALHOU') + '  ' + msg)
     await ctx.close();
   }
 
-  // 2. A página antiga do simulador leva para o que você recebe
+  // 2. A página antiga do simulador leva para o seu mínimo
   const sim = fs.readFileSync(path.join(SITE, 'simulador.html'), 'utf8');
-  confere(/url=index\.html#entregas/.test(sim), 'simulador.html antigo redireciona para o que você recebe');
+  confere(/url=index\.html#minimo/.test(sim), 'simulador.html antigo redireciona para o seu mínimo');
 
   // 3. Página inicial: blocos na ordem
   const q = await b.newPage({ reducedMotion: 'reduce', viewport: { width: 1440, height: 1000 } });
   await q.goto(BASE + '/index.html'); await q.waitForTimeout(800);
   confere(await q.evaluate(() => !document.querySelector('#conta, a[href="#conta"]')), 'início: sem a conta em 5 passos e sem links para ela');
+  // seu mínimo: três perguntas, uma resposta (16.000 ÷ 41% = 39.024)
+  const mn = k => q.evaluate(k => document.querySelector('#minimo [data-mn="' + k + '"]').textContent.trim(), k);
+  const waCfg = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'config', 'contato.json'), 'utf8')).whatsapp;
+  confere((await mn('pe')) === 'R$ 39.024' && (await mn('st')) === 'Você está R$ 10.976 acima do mínimo.' && (await mn('co')) === 'R$ 59', 'mínimo: exemplo dá R$ 39.024 e R$ 10.976 acima (16.000 ÷ 41%)');
+  await q.fill('#minimo [data-mn="v"]', '30000');
+  confere((await mn('st')) === 'Faltam R$ 9.024 por mês: hoje o mês fecha no prejuízo.', 'mínimo: vendendo R$ 30.000 faltam R$ 9.024');
+  await q.locator('#minimo [data-mn="c"]').fill('70');
+  confere((await mn('pe')) === 'R$ 53.333' && (await mn('co')) === 'R$ 70', 'mínimo: com R$ 70 de cada R$ 100, o mínimo vira R$ 53.333 (16.000 ÷ 30%)');
+  const mnWa = await q.evaluate(() => decodeURIComponent(document.querySelector('#minimo [data-mn="wa"]').href));
+  confere(waCfg ? (mnWa.indexOf('wa.me/' + waCfg) > 0 && /Vendo por mês: R\$ 30\.000/.test(mnWa) && /Meu mínimo deu R\$ 53\.333/.test(mnWa)) : /#contato$/.test(mnWa), 'mínimo: botão leva os números para o WhatsApp (ou ao contato, sem número configurado)');
+  const mnLinks = await q.evaluate(() => ['header a[href="#minimo"]', '#topo a[href="#minimo"]', 'footer a[href="#minimo"]'].map(x => !!document.querySelector(x)).join());
+  confere(mnLinks === 'true,true,true', 'mínimo: menu, botão do topo e rodapé levam até ele');
   // entregas em abas: uma aberta por vez, troca por clique e pelas setas do teclado
   const ab0 = await q.evaluate(() => [...document.querySelectorAll('#entregas [role="tabpanel"]')].map(p => p.hidden ? 0 : 1).join(''));
   await q.click('#tb-4');
@@ -92,7 +104,7 @@ function confere(ok, msg) { console.log((ok ? 'OK    ' : 'FALHOU') + '  ' + msg)
   const links = await q.evaluate(() => [...document.querySelectorAll('a[href="#simulador"], a[href="simulador.html"]')].length);
   confere(links === 0, 'início: nenhum link aponta para um simulador que não está mais na página');
   const secoes = await q.evaluate(() => [...document.querySelectorAll('section')].map(x => x.id).join(','));
-  confere(secoes === 'topo,problema,entregas,como,sobre,contato', 'início: blocos na ordem do guia (' + secoes + ')');
+  confere(secoes === 'topo,problema,minimo,entregas,como,sobre,contato', 'início: blocos na ordem do guia (' + secoes + ')');
   const degraus = await q.evaluate(() => document.querySelectorAll('#problema .pb-esc li').length);
   confere(degraus === 5, 'início: escada com 5 degraus no bloco do problema');
   await q.screenshot({ path: path.join(OUT, 'computador.png'), fullPage: true });

@@ -1,3 +1,32 @@
+// Seu mínimo: três perguntas, uma resposta. Nada é enviado; só o botão do WhatsApp leva os números, se a pessoa clicar.
+(function () {
+  var sec = document.getElementById('minimo');
+  if (!sec) return;
+  var q = function (k) { return sec.querySelector('[data-mn="' + k + '"]'); };
+  var iv = q('v'), ifx = q('f'), ic = q('c'), co = q('co'), pe = q('pe'), st = q('st'), wa = q('wa');
+  function num(el) { return Math.max(0, Number(String(el.value || '').replace(/\D/g, '')) || 0); }
+  function brl(n) { return 'R$ ' + Math.round(n).toLocaleString('pt-BR'); }
+  var cfg = window.CRR_CONTATO || {}, w = String(cfg.whatsapp || '').replace(/\D/g, '');
+  function conta() {
+    var v = num(iv), f = num(ifx), c = Math.min(95, Math.max(0, Number(ic.value) || 0)), m = (100 - c) / 100;
+    co.textContent = 'R$ ' + c; ic.setAttribute('aria-valuetext', 'R$ ' + c + ' de cada R$ 100');
+    var min = f / m, d = v - min;
+    pe.textContent = brl(min);
+    st.classList.toggle('ok', d >= 0); st.classList.toggle('no', d < 0);
+    st.textContent = d >= 0 ? 'Você está ' + brl(d) + ' acima do mínimo.' : 'Faltam ' + brl(-d) + ' por mês: hoje o mês fecha no prejuízo.';
+    if (w) {
+      var t = 'Olá! Fiz a conta no site da ControlRR.\nVendo por mês: ' + brl(v) + '\nGasto fixo por mês: ' + brl(f) + '\nDe cada R$ 100, vão R$ ' + c + ' para mercadoria, imposto e cartão.\nMeu mínimo deu ' + brl(min) + '. Quero conferir esse número.';
+      wa.href = 'https://wa.me/' + w + '?text=' + encodeURIComponent(t); wa.target = '_blank'; wa.rel = 'noopener noreferrer';
+    }
+  }
+  [iv, ifx].forEach(function (el) {
+    el.addEventListener('input', conta);
+    el.addEventListener('blur', function () { el.value = num(el).toLocaleString('pt-BR'); });
+  });
+  ic.addEventListener('input', conta);
+  conta();
+})();
+
 // Relatório do mês: troca o que o gráfico mostra (resultado, faturamento e mínimo, custos variáveis, gastos fixos).
 (function () {
   var sel = document.querySelector('[data-rl="sel"]'), box = document.querySelector('[data-rl="box"]');
