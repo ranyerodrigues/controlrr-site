@@ -20,7 +20,7 @@ body = body.replace(/\sonChange="\{\{\s*([\w.]+)\s*\}\}"/g, ' data-on-input="$1"
 // 2. ajustes de publicação
 const R = (a, b, n = 1) => { const c = body.split(a).length - 1; if (c !== n) throw new Error('match ' + c + ': ' + a.slice(0, 70)); body = body.split(a).join(b); };
 R('/_blob/4c652dffb3ae1dfcbd0c1537fd2f0731', 'assets/logo-controlrr-negativo.svg', 1);
-R('/_blob/24c467417c48468e616e6dea6b0b7657', 'assets/logo-controlrr.svg', 1);
+R('/_blob/24c467417c48468e616e6dea6b0b7657', 'assets/logo-controlrr-menu.svg', 1);
 R('<form style="', '<form id="form-contato" name="contato" method="POST" action="obrigado.html" data-netlify="true" netlify-honeypot="bot-field" style="');
 R('<label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600">Seu nome',
   '<input type="hidden" name="form-name" value="contato"><p hidden><label>Não preencha<input name="bot-field"></label></p><label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600">Seu nome');
@@ -93,7 +93,7 @@ const head = `<meta charset="utf-8">
 <meta property="og:description" content="Você vende bem. Mas sabe quanto sobra? Diagnóstico de custos e preços para pequenas e médias empresas.">
 <meta property="og:image" content="${SITE_URL}assets/og-image.png">
 <meta property="og:url" content="${META.u}">
-<link rel="icon" href="assets/simbolo.svg" type="image/svg+xml">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="preload" href="assets/fonts/manrope-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
