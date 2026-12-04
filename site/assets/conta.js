@@ -64,34 +64,38 @@
   desenha(sel.value);
 })();
 
-// Estoque e compras: dias de saldo e o que fazer, refeitos quando a pessoa troca os números. Nada é enviado.
+// Estoque e compras em cartões: dias de estoque contra o prazo de entrega. O controle avança os dias. Nada é enviado.
 (function () {
   var raiz = document.getElementById('ek');
   if (!raiz) return;
-  var linhas = Array.prototype.slice.call(raiz.querySelectorAll('[data-es="r"]'));
-  var ins = Array.prototype.slice.call(raiz.querySelectorAll('input[data-es]'));
-  var padrao = ins.map(function (i) { return i.value; });
-  function n(r, k) { return Math.max(0, Number(String(r.querySelector('[data-es="' + k + '"]').value).replace(/\D/g, '')) || 0); }
+  var T = 15;
+  var cards = Array.prototype.slice.call(raiz.querySelectorAll('[data-es="r"]'));
+  var sl = raiz.querySelector('[data-es="dia"]'), slo = raiz.querySelector('[data-es="diao"]');
   function dias(x) { return x + (x === 1 ? ' dia' : ' dias'); }
-  function refaz(r) {
-    var e = n(r, 'est'), c = n(r, 'con'), d = n(r, 'ent'), cls, a, m, s;
-    if (!c) { s = null; cls = 'cm-3'; a = 'Sem consumo'; m = 'Nada saiu do estoque.'; }
-    else {
-      s = Math.floor(e / c);
+  function w(x) { return (Math.round(x * 100) / 100) + '%'; }
+  function q(r, k) { return r.querySelector('[data-es="' + k + '"]'); }
+  function refaz() {
+    var dd = Number(sl.value);
+    cards.forEach(function (r) {
+      var e = Number(r.getAttribute('data-e')), c = Number(r.getAttribute('data-c')), d = Number(r.getAttribute('data-d'));
+      var resta = Math.max(0, e - c * dd), s = Math.floor(resta / c), cls, a, m;
       if (s < d) { cls = 'cm-1'; a = 'Comprar hoje'; m = 'Vai faltar por ' + dias(d - s) + '.'; }
       else if (s === d) { cls = 'cm-1'; a = 'Comprar hoje'; m = 'Chega no limite.'; }
       else if (s > 30) { cls = 'cm-3'; a = 'Não comprar'; m = 'Parado para ' + dias(s) + '.'; }
       else { cls = 'cm-2'; a = 'Comprar em ' + dias(s - d); m = 'Dá tempo: chega antes de acabar.'; }
-    }
-    r.classList.remove('cm-1', 'cm-2', 'cm-3'); r.classList.add(cls);
-    r.querySelector('[data-es="saldo"]').textContent = s === null ? '—' : dias(s);
-    var ac = r.querySelector('[data-es="acao"]');
-    ac.querySelector('b').textContent = a; ac.querySelector('small').textContent = m;
+      r.classList.remove('cm-1', 'cm-2', 'cm-3'); r.classList.add(cls);
+      q(r, 'saldo').textContent = dias(s);
+      q(r, 'conta').textContent = resta.toLocaleString('pt-BR') + ' un ÷ ' + c + ' por dia';
+      var sw = Math.min(s, T) / T * 100, ts = q(r, 'ts'), tg = q(r, 'tg');
+      ts.style.width = w(sw);
+      tg.style.left = w(sw); tg.style.width = w(s < d ? (d - s) / T * 100 : 0); tg.hidden = s >= d;
+      var ac = q(r, 'acao'); ac.querySelector('b').textContent = a; ac.querySelector('small').textContent = m;
+    });
+    var t = dd === 0 ? 'Hoje' : 'Daqui a ' + dias(dd);
+    slo.textContent = t; sl.setAttribute('aria-valuetext', t);
   }
-  ins.forEach(function (i) { i.addEventListener('input', function () { refaz(i.closest('[data-es="r"]')); }); });
-  var rs = raiz.parentNode.querySelector('[data-es="reset"]');
-  if (rs) rs.addEventListener('click', function () { ins.forEach(function (i, k) { i.value = padrao[k]; }); linhas.forEach(refaz); });
-  linhas.forEach(refaz);
+  sl.addEventListener('input', refaz);
+  refaz();
 })();
 
 // Custo e preço em etiquetas: o que sobra de cada venda. Impostos e cartão 9%; estrutura 32% do preço (como no pote).

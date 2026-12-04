@@ -819,6 +819,27 @@ main{display:block}
 .et-tot{margin:16px 0 0;font-size:16px;line-height:1.5;color:var(--ink);font-variant-numeric:tabular-nums}
 .et .cm-regra{margin:8px 0 0}
 @media (max-width:900px){.et-g{grid-template-columns:minmax(0,1fr);gap:12px}.et-t{padding:18px 16px 14px}.et-p{font-size:24px}}
+/* v49: estoque em cartões com linha do tempo (dias de estoque contra o prazo de entrega, controle para avançar os dias) */
+.eg-c{position:relative;display:flex;flex-direction:column;gap:8px;background:var(--card);border:1.5px solid var(--line);border-radius:18px;padding:22px 20px 18px;transition:background-color .3s ease,border-color .3s ease}
+.eg-d{font-family:Manrope,Inter,sans-serif;font-size:32px;line-height:1;color:var(--ink);font-variant-numeric:tabular-nums}
+.eg-d small{font-family:Inter,sans-serif;font-size:14px;font-weight:500;color:var(--mut)}
+.eg-f{font-size:13px;color:var(--mut)}
+.tl{position:relative;height:16px;margin-top:6px;border-radius:6px;background:var(--bg)}
+.tl-s{position:absolute;left:0;top:0;bottom:0;border-radius:6px 0 0 6px;background:var(--g5);transition:width .35s ease,background-color .3s ease}
+.tl-g{position:absolute;top:0;bottom:0;background:#FCE9E4;border:1.5px dashed #E8573A;box-sizing:border-box;transition:left .35s ease,width .35s ease}
+.tl-m{position:absolute;top:-5px;width:3px;height:26px;margin-left:-1.5px;border-radius:2px;background:var(--ink)}
+.tl-l{display:flex;justify-content:space-between;font-size:13px;color:var(--mut)}
+.eg-a{margin:4px 0 0;display:flex;flex-direction:column;gap:2px}
+.eg-a b{font-size:18px;color:var(--g7)}
+.eg-a small{font-size:14px;color:var(--mut)}
+.eg-c.cm-1{background:#FCE9E4;border-color:#E8573A}.eg-c.cm-1 .tl-s{background:#E8573A}.eg-c.cm-1 .eg-a b{color:#B23E22}.eg-c.cm-1 .tl{background:var(--card)}
+.eg-c.cm-3{background:#FAF0DC;border-color:#C98A12}.eg-c.cm-3 .tl-s{background:#C98A12}.eg-c.cm-3 .eg-a b{color:#8A5A00}.eg-c.cm-3 .tl{background:var(--card)}
+.cp-lg i.lg-s{background:var(--g5)}
+.cp-lg i.lg-g{background:#FCE9E4;border:1.5px dashed #E8573A;box-sizing:border-box}
+.eg .cp-lg{margin-top:14px}
+.eg .cm-regra{margin:8px 0 0}
+.tl-l{position:relative;height:18px}.tl-l span{position:absolute;left:0;top:0;white-space:nowrap}.tl-l .tl-e{margin-left:-1.5px}
+@media (max-width:900px){.eg-c{padding:18px 16px 14px}.eg-d{font-size:24px}}
 </style>
 </helmet>
 <div style="width: 390px; font-family: Inter, 'Segoe UI', Arial, sans-serif">

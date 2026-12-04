@@ -164,12 +164,13 @@ function confere(ok, msg) { console.log((ok ? 'OK    ' : 'FALHOU') + '  ' + msg)
   await ek.goto(BASE + '/index.html'); await ek.click('#tb-3');
   const ek0 = await ek.evaluate(() => Array.from(document.querySelectorAll('#ek [data-es="r"]')).map(r => r.querySelector('[data-es="saldo"]').textContent + '|' + r.querySelector('[data-es="acao"] b').textContent).join(';'));
   confere(ek0 === '2 dias|Comprar hoje;8 dias|Comprar em 2 dias;45 dias|Não comprar', 'estoque: exemplo certo (' + ek0 + ')');
-  await ek.fill('#ek [data-es="r"]:nth-of-type(2) input[data-es="est"]', '200');
-  const ek1 = await ek.evaluate(() => { const r = document.querySelectorAll('#ek [data-es="r"]')[0]; return r.querySelector('[data-es="saldo"]').textContent + '|' + r.querySelector('[data-es="acao"] b').textContent; });
-  confere(ek1 === '10 dias|Comprar em 5 dias', 'estoque: 200 un ÷ 20 por dia = 10 dias, entrega 5, comprar em 5 dias (' + ek1 + ')');
-  await ek.click('#entregas [data-es="reset"]');
-  const ek2 = await ek.evaluate(() => document.querySelector('#ek [data-es="saldo"]').textContent);
-  confere(ek2 === '2 dias', 'estoque: voltar ao exemplo restaura os números');
+  await ek.locator('#ek [data-es="dia"]').fill('2');
+  const ek1 = await ek.evaluate(() => Array.from(document.querySelectorAll('#ek [data-es="r"]')).map(r => r.querySelector('[data-es="saldo"]').textContent + '|' + r.querySelector('[data-es="acao"] b').textContent).join(';') + '#' + document.querySelector('#ek [data-es="diao"]').textContent);
+  // daqui a 2 dias: B 40 − 40 = 0; A 240 − 60 = 180 ÷ 30 = 6 = entrega; C 900 − 40 = 860 ÷ 20 = 43
+  confere(ek1 === '0 dias|Comprar hoje;6 dias|Comprar hoje;43 dias|Não comprar#Daqui a 2 dias', 'estoque: daqui a 2 dias o B acabou e o A chega no limite da entrega (' + ek1 + ')');
+  await ek.locator('#ek [data-es="dia"]').fill('0');
+  const ek2 = await ek.evaluate(() => document.querySelector('#ek [data-es="saldo"]').textContent + '|' + document.querySelector('#ek [data-es="diao"]').textContent);
+  confere(ek2 === '2 dias|Hoje', 'estoque: voltar para hoje restaura os números');
   await ek.close();
 
   // 4c. Custo e preço em etiquetas: os produtos somam o resultado do exemplo
