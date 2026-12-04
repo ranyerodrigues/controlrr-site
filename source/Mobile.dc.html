@@ -687,6 +687,19 @@ html.lenis.lenis-smooth{scroll-behavior:auto!important}
 .fx .rv .ek-r{opacity:0;transform:translateY(12px);transition:opacity .5s ease,transform .5s ease,background-color .3s ease,border-color .3s ease}
 .fx .rv.in .ek-r{opacity:1;transform:none}
 .fx .rv.in .ek-r:nth-child(3){transition-delay:.12s}.fx .rv.in .ek-r:nth-child(4){transition-delay:.24s}
+/* v41: pular para o conteúdo, chamada no meio da página, link do Instagram e área de toque da política */
+.skip{position:absolute;left:12px;top:-60px;z-index:100;background:#083B2A;color:#FFFFFF;padding:12px 18px;border-radius:12px;font-weight:700;text-decoration:none;transition:top .15s ease}
+.skip:focus{top:12px;outline:3px solid #1DA86A;outline-offset:2px}
+main{display:block}
+.cta-meio{padding:8px 24px 72px}
+.cta-meio-in{max-width:1200px;box-sizing:border-box;margin:0 auto;background:#E8F7EE;border:1px solid #C8EDD7;border-radius:24px;padding:28px 32px;display:flex;flex-wrap:wrap;align-items:center;gap:12px 28px}
+.cta-meio-x{flex:1 1 380px;display:flex;flex-direction:column;gap:6px}
+.cta-meio-t{margin:0;font-family:Manrope,Inter,sans-serif;font-weight:800;font-size:clamp(20px,2.2vw,26px);line-height:1.2;color:#083B2A}
+.cta-meio-s{margin:0;font-size:15px;color:#5B6760}
+.ft-ig{color:#CBD5E1;text-decoration:underline;text-underline-offset:3px}
+.ft-ig:hover,.ft-ig:focus-visible{color:#FFFFFF}
+.lk-pv{display:inline-block;padding:4px 0;min-height:24px}
+@media (max-width: 760px){.cta-meio{padding:0 16px 48px}.cta-meio-in{padding:22px 20px}.cta-meio .btn-v{width:100%}}
 </style>
 </helmet>
 <div style="width: 390px; font-family: Inter, 'Segoe UI', Arial, sans-serif">

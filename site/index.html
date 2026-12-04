@@ -2,6 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; manifest-src 'self'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ControlRR · Gestão de custos para pequenas e médias empresas</title>
 <meta name="description" content="Descubra quanto sobra de cada venda. Diagnóstico de custos e preços para pequenas e médias empresas, 100% online.">
@@ -10,8 +11,8 @@
 <meta name="theme-color" content="#111A15">
 <meta property="og:title" content="ControlRR · Gestão de custos">
 <meta property="og:description" content="Você vende bem. Mas sabe quanto sobra? Diagnóstico de custos e preços para pequenas e médias empresas.">
-<meta property="og:image" content="https://controlrr.com.br/assets/og-image.png">
-<meta property="og:url" content="https://controlrr.com.br/">
+<meta property="og:image" content="https://ranyerodrigues.github.io/controlrr-site/assets/og-image.png">
+<meta property="og:url" content="https://ranyerodrigues.github.io/controlrr-site/">
 <link rel="icon" href="assets/simbolo.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="preload" href="assets/fonts/manrope-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -698,6 +699,19 @@ html.lenis.lenis-smooth{scroll-behavior:auto!important}
 .fx .rv .ek-r{opacity:0;transform:translateY(12px);transition:opacity .5s ease,transform .5s ease,background-color .3s ease,border-color .3s ease}
 .fx .rv.in .ek-r{opacity:1;transform:none}
 .fx .rv.in .ek-r:nth-child(3){transition-delay:.12s}.fx .rv.in .ek-r:nth-child(4){transition-delay:.24s}
+/* v41: pular para o conteúdo, chamada no meio da página, link do Instagram e área de toque da política */
+.skip{position:absolute;left:12px;top:-60px;z-index:100;background:#083B2A;color:#FFFFFF;padding:12px 18px;border-radius:12px;font-weight:700;text-decoration:none;transition:top .15s ease}
+.skip:focus{top:12px;outline:3px solid #1DA86A;outline-offset:2px}
+main{display:block}
+.cta-meio{padding:8px 24px 72px}
+.cta-meio-in{max-width:1200px;box-sizing:border-box;margin:0 auto;background:#E8F7EE;border:1px solid #C8EDD7;border-radius:24px;padding:28px 32px;display:flex;flex-wrap:wrap;align-items:center;gap:12px 28px}
+.cta-meio-x{flex:1 1 380px;display:flex;flex-direction:column;gap:6px}
+.cta-meio-t{margin:0;font-family:Manrope,Inter,sans-serif;font-weight:800;font-size:clamp(20px,2.2vw,26px);line-height:1.2;color:#083B2A}
+.cta-meio-s{margin:0;font-size:15px;color:#5B6760}
+.ft-ig{color:#CBD5E1;text-decoration:underline;text-underline-offset:3px}
+.ft-ig:hover,.ft-ig:focus-visible{color:#FFFFFF}
+.lk-pv{display:inline-block;padding:4px 0;min-height:24px}
+@media (max-width: 760px){.cta-meio{padding:0 16px 48px}.cta-meio-in{padding:22px 20px}.cta-meio .btn-v{width:100%}}
 </style>
 
 <style>[hidden]{display:none!important}html{scroll-behavior:smooth}section,form{scroll-margin-top:16px}@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}</style>
@@ -706,6 +720,7 @@ html.lenis.lenis-smooth{scroll-behavior:auto!important}
 
 
 <div style="font-family: Inter, 'Segoe UI', Arial, sans-serif; color: #111A15; background: #EEF1EF; width: 100%">
+<a class="skip" href="#conteudo">Pular para o conteúdo</a>
 
 <header class="hd">
 <div class="hd-in">
@@ -716,9 +731,10 @@ html.lenis.lenis-smooth{scroll-behavior:auto!important}
 <a href="#conta" class="nl">Simular</a>
 <a href="#sobre" class="nl">Sobre</a>
 </nav>
-<a class="btn-v hd-cta" href="#contato">Agendar conversa grátis</a>
+<a class="btn-v hd-cta" href="#contato">Pedir conversa grátis</a>
 </div>
 </header>
+<main id="conteudo">
 
 <section id="topo">
 <div class="orbs" aria-hidden="true"><span class="ob ob-g1" data-px="0.12"></span><span class="ob ob-w" data-px="0.06"></span><span class="ob ob-g2" data-px="0.2"></span><span class="ob ob-disc" data-px="0.04"></span><span class="ob ob-ring" data-px="0.09"></span></div>
@@ -728,7 +744,7 @@ html.lenis.lenis-smooth{scroll-behavior:auto!important}
 <h1>Eu faço a conta do seu negócio.</h1>
 <p class="lead">Você continua cuidando das vendas. Eu organizo os números que você já tem e mostro, num painel simples, quanto sobra e o que fazer.</p>
 <div class="tp-btn">
-<a class="btn-v" href="#contato">Agendar conversa grátis</a>
+<a class="btn-v" href="#contato">Pedir conversa grátis</a>
 <a class="btn-o2" href="#conta">Ver como é a conta</a>
 </div>
 <ul class="tp-ok">
@@ -901,6 +917,7 @@ html.lenis.lenis-smooth{scroll-behavior:auto!important}
 </div>
 </section>
 
+<div class="cta-meio rv"><div class="cta-meio-in"><div class="cta-meio-x"><p class="cta-meio-t">Quer essa conta com os números da sua empresa?</p><p class="cta-meio-s">Primeira conversa online e sem custo. Respondo em até 1 dia útil.</p></div><a class="btn-v" href="#contato">Pedir conversa grátis</a></div></div>
 
 <section id="como">
 <div class="wrap pn rv">
@@ -969,28 +986,30 @@ html.lenis.lenis-smooth{scroll-behavior:auto!important}
 </div>
 <div style="display: flex; flex-wrap: wrap; gap: 12px">
 <a class="btn-v" id="c-wa" hidden href="#contato" target="_blank" rel="noopener noreferrer" style="background: #111A15; color: #F6F7F8; text-decoration: none; font-weight: 700; padding: 14px 22px; border-radius: 12px; min-height: 50px; box-sizing: border-box; display: inline-flex; align-items: center">Falar no WhatsApp</a>
-<a class="btn-v" id="c-ag" href="#form-contato" style="background: #111A15; border: 1.5px solid #111A15; color: #F6F7F8; text-decoration: none; font-weight: 700; padding: 14px 22px; border-radius: 12px; min-height: 50px; box-sizing: border-box; display: inline-flex; align-items: center">Agendar conversa grátis</a>
+<a class="btn-v" id="c-ag" href="#form-contato" style="background: #111A15; border: 1.5px solid #111A15; color: #F6F7F8; text-decoration: none; font-weight: 700; padding: 14px 22px; border-radius: 12px; min-height: 50px; box-sizing: border-box; display: inline-flex; align-items: center">Pedir conversa grátis</a>
 </div>
 </div>
-<form id="form-contato" name="contato" method="POST" action="/obrigado.html" data-netlify="true" netlify-honeypot="bot-field" style="flex: 1 1 420px; min-width: 0; background: #FFFFFF; color: #111A15; border: 1px solid #E2E8F0; border-radius: 24px; padding: 30px; display: flex; flex-direction: column; gap: 14px; box-sizing: border-box; box-shadow: 0 2px 6px rgba(14,17,19,0.10), 0 28px 56px -20px rgba(14,17,19,0.42)">
+<form id="form-contato" name="contato" method="POST" action="obrigado.html" data-netlify="true" netlify-honeypot="bot-field" style="flex: 1 1 420px; min-width: 0; background: #FFFFFF; color: #111A15; border: 1px solid #E2E8F0; border-radius: 24px; padding: 30px; display: flex; flex-direction: column; gap: 14px; box-sizing: border-box; box-shadow: 0 2px 6px rgba(14,17,19,0.10), 0 28px 56px -20px rgba(14,17,19,0.42)">
 <input type="hidden" name="form-name" value="contato"><p hidden><label>Não preencha<input name="bot-field"></label></p><label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600">Seu nome<input class="fin" type="text" name="nome" autocomplete="name" maxlength="80" required></label>
-<label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600">Empresa e segmento (opcional)<input class="fin" type="text" name="empresa" placeholder="Ex.: loja de materiais de construção" maxlength="120"></label>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600">Empresa e segmento (opcional)<input class="fin" type="text" name="empresa" placeholder="Ex.: loja de materiais" maxlength="120"></label>
 <label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600">WhatsApp<input class="fin" type="tel" name="whatsapp" autocomplete="tel" inputmode="tel" placeholder="(31) 9 0000-0000" pattern="[0-9()+ .-]{10,20}" title="Telefone com DDD, só números e sinais" maxlength="20" required></label>
 <label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600">O que mais preocupa hoje no negócio?<textarea class="fin" name="mensagem" rows="3" maxlength="1000"></textarea></label>
-<label style="display: flex; gap: 10px; align-items: flex-start; font-size: 14px; line-height: 1.45; color: #475569"><input type="checkbox" name="consentimento" value="sim" required style="margin-top: 3px; width: 18px; height: 18px; accent-color: #111A15"><span>Autorizo o uso destes dados só para responder ao meu contato. <a href="privacidade.html" style="color: #111A15">Política de privacidade</a></span></label>
+<label style="display: flex; gap: 10px; align-items: flex-start; font-size: 14px; line-height: 1.45; color: #475569"><input type="checkbox" name="consentimento" value="sim" required style="margin-top: 3px; width: 18px; height: 18px; accent-color: #111A15"><span>Autorizo o uso destes dados só para responder ao meu contato. <a class="lk-pv" href="privacidade.html" style="color: #111A15">Política de privacidade</a></span></label>
 <button class="btn-v" type="submit" style="background: #111A15; color: #F6F7F8; border: 0; font: inherit; font-weight: 700; font-size: 18px; padding: 16px 24px; border-radius: 12px; min-height: 54px; cursor: pointer">Enviar mensagem</button>
 </form>
 </div>
 </section>
 
+</main>
+
 <footer class="ft" style="background: #0E1113; color: #CBD5E1">
 <div style="max-width: 1200px; margin: 0 auto; padding: 56px 24px 32px; display: flex; flex-direction: column; gap: 32px">
-<div style="display: flex; flex-wrap: wrap; gap: 32px 48px"><div style="flex: 2 1 280px; display: flex; flex-direction: column; gap: 12px"><img src="assets/logo-controlrr-negativo.svg" alt="ControlRR" style="height: 36px; width: auto; align-self: flex-start"><p style="margin: 0; font-size: 14px; line-height: 1.55; max-width: 340px">Diagnóstico de custos e preços para pequenas e médias empresas. Porque custa caro não gerenciar.</p></div><div class="fcol" style="flex: 1 1 160px; display: flex; flex-direction: column; gap: 8px; font-size: 14px"><span style="font-size: 13px; font-weight: 700; color: #22A06B">Serviços</span><a href="#como" style="color: #CBD5E1; text-decoration: none">Diagnóstico de custos</a><a href="#como" style="color: #CBD5E1; text-decoration: none">Acompanhamento mensal</a><a href="#conta" style="color: #CBD5E1; text-decoration: none">Simule a sua conta</a></div><div class="fcol" style="flex: 1 1 160px; display: flex; flex-direction: column; gap: 8px; font-size: 14px"><span style="font-size: 13px; font-weight: 700; color: #22A06B">A ControlRR</span><a href="#como" style="color: #CBD5E1; text-decoration: none">Como funciona</a><a href="#sobre" style="color: #CBD5E1; text-decoration: none">Quem conduz</a><a href="privacidade.html" style="color: #CBD5E1; text-decoration: none">Política de privacidade</a></div><div style="flex: 1 1 160px; display: flex; flex-direction: column; gap: 8px; font-size: 14px"><span style="font-size: 13px; font-weight: 700; color: #22A06B">Atendimento</span><span>Online, em todo o Brasil</span><span>Resposta em até 1 dia útil</span><span>Instagram @controlrr.consultoria</span></div></div>
+<div style="display: flex; flex-wrap: wrap; gap: 32px 48px"><div style="flex: 2 1 280px; display: flex; flex-direction: column; gap: 12px"><img src="assets/logo-controlrr-negativo.svg" alt="ControlRR" style="height: 36px; width: auto; align-self: flex-start"><p style="margin: 0; font-size: 14px; line-height: 1.55; max-width: 340px">Diagnóstico de custos e preços para pequenas e médias empresas. Porque custa caro não gerenciar.</p></div><div class="fcol" style="flex: 1 1 160px; display: flex; flex-direction: column; gap: 8px; font-size: 14px"><span style="font-size: 13px; font-weight: 700; color: #22A06B">Serviços</span><a href="#como" style="color: #CBD5E1; text-decoration: none">Diagnóstico de custos</a><a href="#como" style="color: #CBD5E1; text-decoration: none">Acompanhamento mensal</a><a href="#conta" style="color: #CBD5E1; text-decoration: none">Simule a sua conta</a></div><div class="fcol" style="flex: 1 1 160px; display: flex; flex-direction: column; gap: 8px; font-size: 14px"><span style="font-size: 13px; font-weight: 700; color: #22A06B">A ControlRR</span><a href="#como" style="color: #CBD5E1; text-decoration: none">Como funciona</a><a href="#sobre" style="color: #CBD5E1; text-decoration: none">Quem conduz</a><a href="privacidade.html" style="color: #CBD5E1; text-decoration: none">Política de privacidade</a></div><div style="flex: 1 1 160px; display: flex; flex-direction: column; gap: 8px; font-size: 14px"><span style="font-size: 13px; font-weight: 700; color: #22A06B">Atendimento</span><span>Online, em todo o Brasil</span><span>Resposta em até 1 dia útil</span><a class="ft-ig" href="https://www.instagram.com/controlrr.consultoria/" target="_blank" rel="noopener noreferrer">Instagram @controlrr.consultoria</a></div></div>
 <div style="border-top: 1px solid rgba(246,247,248,0.12); padding-top: 20px; font-size: 13px; color: #94A3B8">© 2026 ControlRR</div>
 </div>
 </footer>
 <a class="fwa" id="f-wa" hidden target="_blank" rel="noopener noreferrer" href="#contato" style="align-items: center; gap: 10px; background: #111A15; color: #F6F7F8; text-decoration: none; font-weight: 700; font-size: 15px; padding: 12px 18px; border-radius: 999px; border: 2px solid #22A06B; box-shadow: 0 10px 24px -8px rgba(14,17,19,0.45)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#22A06B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4V5z"></path></svg>Fale no WhatsApp</a>
-<div class="mcta" style="position: sticky; bottom: 0; z-index: 20; padding: 10px 16px; background: rgba(255,255,255,0.96); border-top: 1px solid #E2E8F0; gap: 8px"><a href="#contato" style="flex: 1 1 auto; background: #111A15; color: #F6F7F8; text-decoration: none; font-weight: 700; font-size: 16px; border-radius: 12px; min-height: 50px; display: flex; align-items: center; justify-content: center">Agendar conversa grátis</a></div>
+<div class="mcta" style="position: sticky; bottom: 0; z-index: 20; padding: 10px 16px; background: rgba(255,255,255,0.96); border-top: 1px solid #E2E8F0; gap: 8px"><a href="#contato" style="flex: 1 1 auto; background: #111A15; color: #F6F7F8; text-decoration: none; font-weight: 700; font-size: 16px; border-radius: 12px; min-height: 50px; display: flex; align-items: center; justify-content: center">Pedir conversa grátis</a></div>
 
 </div>
 

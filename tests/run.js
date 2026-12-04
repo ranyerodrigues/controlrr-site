@@ -99,6 +99,31 @@ function confere(ok, msg) { console.log((ok ? 'OK    ' : 'FALHOU') + '  ' + msg)
   await q.screenshot({ path: path.join(OUT, 'computador.png'), fullPage: true });
   await q.close();
 
+  // 3b. Endereço do GitHub Pages (/controlrr-site/): links relativos, segurança por <meta> e contato que não falha calado
+  for (const pg of ['index.html', 'privacidade.html', 'obrigado.html', '404.html']) {
+    const h = fs.readFileSync(path.join(SITE, pg), 'utf8');
+    confere(!/href="\/"/.test(h) && !/action="\//.test(h), pg + ': links e formulário relativos (funcionam dentro de /controlrr-site/)');
+    confere(/<meta http-equiv="Content-Security-Policy" content="[^"]*script-src 'self'/.test(h), pg + ': política de segurança também por <meta> (o GitHub Pages ignora o _headers)');
+  }
+  const a11y = await b.newPage({ reducedMotion: 'reduce', viewport: { width: 1440, height: 900 } });
+  await a11y.goto(BASE + '/index.html');
+  const est = await a11y.evaluate(() => ({ skip: (document.querySelector('a.skip') || {}).getAttribute && document.querySelector('a.skip').getAttribute('href'), main: !!document.querySelector('main#conteudo #topo'), meio: !!document.querySelector('.cta-meio a[href="#contato"]'), ig: !!document.querySelector('footer a[href^="https://www.instagram.com/controlrr.consultoria"]'), agendar: [...document.querySelectorAll('a')].filter(a => !a.hidden && /Agendar/.test(a.textContent)).length }));
+  confere(est.skip === '#conteudo' && est.main, 'acessibilidade: "Pular para o conteúdo" leva ao <main>');
+  confere(est.meio, 'início: chamada para conversa no meio da página, depois da conta');
+  confere(est.ig, 'rodapé: Instagram é um link');
+  confere(est.agendar === 0, 'contato: sem agenda configurada, nenhum botão promete "Agendar" (' + est.agendar + ')');
+  await a11y.close();
+  const gh = await b.newContext({ reducedMotion: 'reduce', viewport: { width: 1440, height: 900 } });
+  await gh.route('https://teste.github.io/**', async r => { const resp = await gh.request.fetch(BASE + new URL(r.request().url()).pathname.replace('/controlrr-site', '')); await r.fulfill({ response: resp }); });
+  const ghp = await gh.newPage();
+  let postou = false; ghp.on('request', r => { if (r.method() === 'POST') postou = true; });
+  await ghp.goto('https://teste.github.io/controlrr-site/index.html');
+  await ghp.fill('input[name=nome]', 'Teste'); await ghp.fill('input[name=whatsapp]', '31900000000'); await ghp.check('input[name=consentimento]');
+  await ghp.click('#form-contato button[type=submit]'); await ghp.waitForTimeout(300);
+  const aviso = await ghp.evaluate(() => { const a = document.getElementById('form-aviso'); return a ? a.textContent : ''; });
+  confere(!postou && /ainda não está ativo/.test(aviso) && /@controlrr\.consultoria/.test(aviso), 'formulário no GitHub Pages: não envia para o nada, avisa e mostra outro canal');
+  await gh.close();
+
   // 4. Celular: nada vaza para os lados
   for (const pg of ['index.html']) for (const w of [375, 390]) {
     const m = await b.newPage({ reducedMotion: 'reduce', viewport: { width: w, height: 844 } });
