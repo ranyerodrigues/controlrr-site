@@ -101,6 +101,7 @@ faqs:[
 {q:'A ControlRR faz contabilidade?',a:'Não. Trabalho junto com o seu contador, a partir dos mesmos números. Quando aparece um ponto fiscal, eu sinalizo e encaminho para ele.'},
 {q:'Preciso ter um sistema de gestão?',a:'Não. Parto do que você já tem: extratos, notas, planilhas ou o sistema da loja.'},
 
+{q:'Como se calcula o ponto de equilíbrio?',a:'Divido os gastos fixos pela margem. No exemplo da conta em 5 passos: R$ 16.000 ÷ 41% = R$ 39.024. Abaixo disso o mês fecha no prejuízo; acima, começa o lucro.'},
 {q:'Meus dados ficam seguros?',a:'Sim. Uso os seus dados só no diagnóstico, com sigilo, e não divulgo nenhum número da sua empresa.'}]
 });
 }
