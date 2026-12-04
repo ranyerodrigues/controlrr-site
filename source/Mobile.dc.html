@@ -655,6 +655,38 @@ html.lenis.lenis-smooth{scroll-behavior:auto!important}
 .fx.sc .tp-esc .esc:not(.sel) li.d3.sobe .esc-b{box-shadow:0 9px 0 #CFE3D7}
 .fx.sc .tp-esc .esc:not(.sel) li.d4.sobe .esc-b{box-shadow:0 9px 0 #A9D3BB}
 .fx.sc .tp-esc .esc:not(.sel) li.d5.sobe .esc-b{box-shadow:0 9px 0 #075234}
+
+
+/* v40: estoque e compras dinâmico (estoque, consumo médio, dias de saldo, entrega, o que fazer) */
+.ek{display:flex;flex-direction:column;gap:10px}
+.ek-h,.ek-r{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr) minmax(0,1.1fr) minmax(0,.9fr) minmax(0,1fr) minmax(0,1.5fr);gap:14px;align-items:center}
+.ek-h{padding:0 16px;font-size:12px;font-weight:600;color:var(--mut)}
+.ek-r{padding:12px 16px;border-radius:16px;background:var(--bg);border-left:5px solid var(--n3);transition:background-color .3s ease,border-color .3s ease}
+.ek-n{font:700 15px Manrope,Inter,sans-serif;color:var(--ink)}
+.ek-c{display:flex;flex-direction:column;gap:2px;min-width:0}
+.ek-l{display:none;font-size:12px;color:var(--mut)}
+.ek-in{display:inline-flex;align-items:center;gap:6px;width:fit-content;max-width:100%;box-sizing:border-box;background:var(--card);border:1.5px solid var(--line);border-radius:10px;padding:3px 10px;font-size:13px;color:var(--mut);transition:border-color .2s ease,box-shadow .2s ease}
+.ek-in:focus-within{border-color:var(--g7);box-shadow:0 0 0 4px rgba(20,108,74,.14)}
+.ek-in input{width:52px;border:0;outline:0;background:transparent;font:700 16px/1.5 Manrope,Inter,sans-serif;color:var(--ink);text-align:right;font-variant-numeric:tabular-nums}
+.ek-s{font:800 22px/1.1 Manrope,Inter,sans-serif;color:var(--ink);font-variant-numeric:tabular-nums}
+.ek-a{display:flex;flex-direction:column;gap:2px}
+.ek-a b{font:800 17px/1.15 Manrope,Inter,sans-serif}
+.ek-a small{font-size:13px;color:var(--mut)}
+.ek-r.cm-1{background:var(--cr1);border-left-color:var(--cr)}.ek-r.cm-1 .ek-a b,.ek-r.cm-1 .ek-s{color:#B23E22}
+.ek-r.cm-2{background:var(--g1);border-left-color:var(--g7)}.ek-r.cm-2 .ek-a b,.ek-r.cm-2 .ek-s{color:var(--g7)}
+.ek-r.cm-3{background:var(--am1);border-left-color:var(--am)}.ek-r.cm-3 .ek-a b,.ek-r.cm-3 .ek-s{color:#8A5A00}
+.cm-regra{font-size:14px;line-height:1.45;color:var(--mut)}.cm-regra b{color:var(--ink)}
+.ek-p{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-top:14px}.ek-p .cm-regra{margin:0;flex:1 1 320px}
+@media (max-width:900px){
+.ek-h{display:none}
+.ek-r{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 14px;padding:14px 16px 16px}
+.ek-n{grid-column:1/-1;grid-row:1}
+.ek-a{grid-column:1/-1;grid-row:2;margin-bottom:4px}
+.ek-l{display:block}
+}
+.fx .rv .ek-r{opacity:0;transform:translateY(12px);transition:opacity .5s ease,transform .5s ease,background-color .3s ease,border-color .3s ease}
+.fx .rv.in .ek-r{opacity:1;transform:none}
+.fx .rv.in .ek-r:nth-child(3){transition-delay:.12s}.fx .rv.in .ek-r:nth-child(4){transition-delay:.24s}
 </style>
 </helmet>
 <div style="width: 390px; font-family: Inter, 'Segoe UI', Arial, sans-serif">

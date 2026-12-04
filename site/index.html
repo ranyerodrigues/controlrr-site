@@ -666,6 +666,38 @@ html.lenis.lenis-smooth{scroll-behavior:auto!important}
 .fx.sc .tp-esc .esc:not(.sel) li.d3.sobe .esc-b{box-shadow:0 9px 0 #CFE3D7}
 .fx.sc .tp-esc .esc:not(.sel) li.d4.sobe .esc-b{box-shadow:0 9px 0 #A9D3BB}
 .fx.sc .tp-esc .esc:not(.sel) li.d5.sobe .esc-b{box-shadow:0 9px 0 #075234}
+
+
+/* v40: estoque e compras dinâmico (estoque, consumo médio, dias de saldo, entrega, o que fazer) */
+.ek{display:flex;flex-direction:column;gap:10px}
+.ek-h,.ek-r{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr) minmax(0,1.1fr) minmax(0,.9fr) minmax(0,1fr) minmax(0,1.5fr);gap:14px;align-items:center}
+.ek-h{padding:0 16px;font-size:12px;font-weight:600;color:var(--mut)}
+.ek-r{padding:12px 16px;border-radius:16px;background:var(--bg);border-left:5px solid var(--n3);transition:background-color .3s ease,border-color .3s ease}
+.ek-n{font:700 15px Manrope,Inter,sans-serif;color:var(--ink)}
+.ek-c{display:flex;flex-direction:column;gap:2px;min-width:0}
+.ek-l{display:none;font-size:12px;color:var(--mut)}
+.ek-in{display:inline-flex;align-items:center;gap:6px;width:fit-content;max-width:100%;box-sizing:border-box;background:var(--card);border:1.5px solid var(--line);border-radius:10px;padding:3px 10px;font-size:13px;color:var(--mut);transition:border-color .2s ease,box-shadow .2s ease}
+.ek-in:focus-within{border-color:var(--g7);box-shadow:0 0 0 4px rgba(20,108,74,.14)}
+.ek-in input{width:52px;border:0;outline:0;background:transparent;font:700 16px/1.5 Manrope,Inter,sans-serif;color:var(--ink);text-align:right;font-variant-numeric:tabular-nums}
+.ek-s{font:800 22px/1.1 Manrope,Inter,sans-serif;color:var(--ink);font-variant-numeric:tabular-nums}
+.ek-a{display:flex;flex-direction:column;gap:2px}
+.ek-a b{font:800 17px/1.15 Manrope,Inter,sans-serif}
+.ek-a small{font-size:13px;color:var(--mut)}
+.ek-r.cm-1{background:var(--cr1);border-left-color:var(--cr)}.ek-r.cm-1 .ek-a b,.ek-r.cm-1 .ek-s{color:#B23E22}
+.ek-r.cm-2{background:var(--g1);border-left-color:var(--g7)}.ek-r.cm-2 .ek-a b,.ek-r.cm-2 .ek-s{color:var(--g7)}
+.ek-r.cm-3{background:var(--am1);border-left-color:var(--am)}.ek-r.cm-3 .ek-a b,.ek-r.cm-3 .ek-s{color:#8A5A00}
+.cm-regra{font-size:14px;line-height:1.45;color:var(--mut)}.cm-regra b{color:var(--ink)}
+.ek-p{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-top:14px}.ek-p .cm-regra{margin:0;flex:1 1 320px}
+@media (max-width:900px){
+.ek-h{display:none}
+.ek-r{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 14px;padding:14px 16px 16px}
+.ek-n{grid-column:1/-1;grid-row:1}
+.ek-a{grid-column:1/-1;grid-row:2;margin-bottom:4px}
+.ek-l{display:block}
+}
+.fx .rv .ek-r{opacity:0;transform:translateY(12px);transition:opacity .5s ease,transform .5s ease,background-color .3s ease,border-color .3s ease}
+.fx .rv.in .ek-r{opacity:1;transform:none}
+.fx .rv.in .ek-r:nth-child(3){transition-delay:.12s}.fx .rv.in .ek-r:nth-child(4){transition-delay:.24s}
 </style>
 
 <style>[hidden]{display:none!important}html{scroll-behavior:smooth}section,form{scroll-margin-top:16px}@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}</style>
@@ -774,14 +806,15 @@ html.lenis.lenis-smooth{scroll-behavior:auto!important}
 </article>
 
 <article class="wg rv">
-<div class="wg-h"><span class="wg-i" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 8l9-5 9 5v8l-9 5-9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/></svg></span><div><h3>Estoque e compras</h3><p>Em unidades: quanto tem, quanto sai por dia, quantos dias dura e quanto o fornecedor demora.</p></div></div>
+<div class="wg-h"><span class="wg-i" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 8l9-5 9 5v8l-9 5-9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/></svg></span><div><h3>Estoque e compras</h3><p>Quantos dias o estoque dura e o que comprar agora. Troque os números e veja a decisão mudar.</p></div></div>
 <div class="wg-b">
-<div class="es">
-<div class="es-r"><div class="es-t"><span>Material B</span><span class="ch ch-r">Comprar hoje</span></div><div class="es-bar"><i class="hb es-cov es-1" style="width: 4.44%"></i><span class="es-pz" style="left: 11.11%"></span></div><small>40 un ÷ 20 por dia = <b>2 dias</b> · entrega em 5 dias: vai faltar por 3 dias</small></div>
-<div class="es-r"><div class="es-t"><span>Material A</span><span class="ch ch-n">Comprar em 2 dias</span></div><div class="es-bar"><i class="hb es-cov es-2" style="width: 17.78%"></i><span class="es-pz" style="left: 13.33%"></span></div><small>240 un ÷ 30 por dia = <b>8 dias</b> · entrega em 6 dias</small></div>
-<div class="es-r"><div class="es-t"><span>Material C</span><span class="ch ch-o">Parado</span></div><div class="es-bar"><i class="hb es-cov es-3" style="width: 100%"></i><span class="es-pz" style="left: 8.89%"></span></div><small>900 un ÷ 20 por dia = <b>45 dias</b> · entrega em 4 dias: R$ 3.200 parados</small></div>
+<div class="ek" id="ek">
+<div class="ek-h" aria-hidden="true"><span>Material</span><span>Estoque atual</span><span>Consumo médio</span><span>Dias de saldo</span><span>Entrega</span><span>O que fazer</span></div>
+<div class="ek-r cm-1" data-es="r"><b class="ek-n">Material B</b><label class="ek-c"><span class="ek-l">Estoque atual</span><span class="ek-in"><input type="text" inputmode="numeric" data-es="est" value="40" aria-label="Estoque atual do Material B"><span>un</span></span></label><label class="ek-c"><span class="ek-l">Consumo médio</span><span class="ek-in"><input type="text" inputmode="numeric" data-es="con" value="20" aria-label="Consumo médio do Material B"><span>un/dia</span></span></label><div class="ek-c"><span class="ek-l">Dias de saldo</span><output class="ek-s" data-es="saldo">2 dias</output></div><label class="ek-c"><span class="ek-l">Entrega</span><span class="ek-in"><input type="text" inputmode="numeric" data-es="ent" value="5" aria-label="Entrega do Material B"><span>dias</span></span></label><div class="ek-a" data-es="acao" aria-live="polite"><b>Comprar hoje</b><small>Vai faltar por 3 dias.</small></div></div>
+<div class="ek-r cm-2" data-es="r"><b class="ek-n">Material A</b><label class="ek-c"><span class="ek-l">Estoque atual</span><span class="ek-in"><input type="text" inputmode="numeric" data-es="est" value="240" aria-label="Estoque atual do Material A"><span>un</span></span></label><label class="ek-c"><span class="ek-l">Consumo médio</span><span class="ek-in"><input type="text" inputmode="numeric" data-es="con" value="30" aria-label="Consumo médio do Material A"><span>un/dia</span></span></label><div class="ek-c"><span class="ek-l">Dias de saldo</span><output class="ek-s" data-es="saldo">8 dias</output></div><label class="ek-c"><span class="ek-l">Entrega</span><span class="ek-in"><input type="text" inputmode="numeric" data-es="ent" value="6" aria-label="Entrega do Material A"><span>dias</span></span></label><div class="ek-a" data-es="acao" aria-live="polite"><b>Comprar em 2 dias</b><small>Dá tempo: chega antes de acabar.</small></div></div>
+<div class="ek-r cm-3" data-es="r"><b class="ek-n">Material C</b><label class="ek-c"><span class="ek-l">Estoque atual</span><span class="ek-in"><input type="text" inputmode="numeric" data-es="est" value="900" aria-label="Estoque atual do Material C"><span>un</span></span></label><label class="ek-c"><span class="ek-l">Consumo médio</span><span class="ek-in"><input type="text" inputmode="numeric" data-es="con" value="20" aria-label="Consumo médio do Material C"><span>un/dia</span></span></label><div class="ek-c"><span class="ek-l">Dias de saldo</span><output class="ek-s" data-es="saldo">45 dias</output></div><label class="ek-c"><span class="ek-l">Entrega</span><span class="ek-in"><input type="text" inputmode="numeric" data-es="ent" value="4" aria-label="Entrega do Material C"><span>dias</span></span></label><div class="ek-a" data-es="acao" aria-live="polite"><b>Não comprar</b><small>Parado para 45 dias.</small></div></div>
 </div>
-<div class="cp-lg"><span><i class="es-1"></i>Dura menos que a entrega</span><span><i class="es-2"></i>No ponto</span><span><i class="es-3"></i>Sobrando</span><span><i class="lg-mk"></i>Prazo de entrega</span></div>
+<div class="ek-p"><p class="cm-regra"><b>A conta:</b> estoque ÷ consumo médio = dias de saldo. Se o saldo acaba antes de a entrega chegar, a compra é hoje.</p><button type="button" class="btn-o2" data-es="reset">Voltar ao exemplo</button></div>
 </div>
 </article>
 
