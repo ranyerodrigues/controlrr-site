@@ -840,6 +840,13 @@ main{display:block}
 .eg .cm-regra{margin:8px 0 0}
 .tl-l{position:relative;height:18px}.tl-l span{position:absolute;left:0;top:0;white-space:nowrap}.tl-l .tl-e{margin-left:-1.5px}
 @media (max-width:900px){.eg-c{padding:18px 16px 14px}.eg-d{font-size:24px}}
+/* v50: títulos em dois pesos (parte leve e parte forte em verde) e chamada do topo em maiúsculas espaçadas */
+#topo h1{font-weight:400;letter-spacing:-0.035em}
+#topo h1 .h1b{font-weight:800;color:#0C7A4C}
+#topo .eyb{text-transform:uppercase;letter-spacing:.22em;font-size:14px;font-weight:700;color:#083B2A}
+#topo .tp-txt{gap:28px}
+#minimo h2,#entregas h2,#sobre h2{color:#0C7A4C!important}
+h2 .lv{font-weight:400;color:#101914}
 </style>
 </helmet>
 <div style="font-family: Inter, 'Segoe UI', Arial, sans-serif; color: #101914; background: #F2F5F3; width: 100%">
@@ -862,9 +869,9 @@ main{display:block}
 <section id="topo">
 <div class="wrap tp">
 <div class="tp-txt rv">
-<p class="eyb">Gestão de custos para pequenas e médias empresas</p>
-<h1>Eu faço a conta do seu negócio.</h1>
-<p class="lead">Você continua cuidando das vendas. Eu organizo os números que você já tem e mostro, num painel simples, quanto sobra e o que fazer.</p>
+<p class="eyb">ControlRR · Gestão de custos</p>
+<h1>Eu faço <span class="h1b">a conta</span> do seu negócio.</h1>
+<p class="lead">Com os números que você já tem, eu mostro quanto sobra no fim do mês, qual produto dá prejuízo e o que mudar primeiro.</p>
 <div class="tp-btn">
 <a class="btn-v" href="#contato">Pedir conversa grátis</a>
 <a class="btn-o2" href="#minimo">Calcular meu mínimo</a>
@@ -900,7 +907,7 @@ main{display:block}
 <div class="wrap pn rv">
 <div class="mn">
 <div class="mn-q">
-<div class="sh"><p class="eyb">Agora com os seus números</p><h2 class="h2">Quanto você precisa vender para não ter prejuízo?</h2></div>
+<div class="sh"><p class="eyb">Agora com os seus números</p><h2 class="h2"><span class="lv">Quanto você precisa vender</span> para não ter prejuízo?</h2></div>
 <label class="mn-c"><span class="mn-l">Quanto você vende por mês?</span><span class="ct-in mn-in"><span>R$</span><input type="text" inputmode="numeric" data-mn="v" value="50.000" aria-label="Quanto você vende por mês, em reais"></span></label>
 <label class="mn-c"><span class="mn-l">Quanto paga de fixo por mês? <small>Aluguel, salários e contas.</small></span><span class="ct-in mn-in"><span>R$</span><input type="text" inputmode="numeric" data-mn="f" value="16.000" aria-label="Quanto você paga de gastos fixos por mês, em reais"></span></label>
 <label class="mn-c"><span class="mn-l">De cada R$ 100 vendidos, quanto vai para mercadoria, imposto e cartão?</span><span class="mn-sl"><input type="range" min="0" max="95" step="1" value="59" data-mn="c" aria-label="De cada R$ 100 vendidos, quanto vai para mercadoria, imposto e cartão" aria-valuetext="R$ 59 de cada R$ 100"><output data-mn="co">R$ 59</output></span></label>
@@ -920,7 +927,7 @@ main{display:block}
 <section id="entregas">
 <div class="wrap">
 <div class="sh sh-out rv">
-<h2 class="h2">O que você recebe</h2>
+<h2 class="h2"><span class="lv">O que</span> você recebe</h2>
 <p>Quatro respostas, cada uma num painel simples, com o mesmo exemplo de uma loja. Escolha a resposta que quer ver.</p>
 </div>
 <div class="tabs" role="tablist" aria-label="Entregas"><button type="button" role="tab" class="tab-b" id="tb-1" aria-controls="en-1" aria-selected="true">Para onde vai o dinheiro</button><button type="button" role="tab" class="tab-b" id="tb-2" aria-controls="en-2" aria-selected="false" tabindex="-1">Custo e preço</button><button type="button" role="tab" class="tab-b" id="tb-3" aria-controls="en-3" aria-selected="false" tabindex="-1">Estoque e compras</button><button type="button" role="tab" class="tab-b" id="tb-4" aria-controls="en-4" aria-selected="false" tabindex="-1">Relatório do mês</button></div>
@@ -1047,7 +1054,7 @@ main{display:block}
 <div style="max-width: 1200px; margin: 0 auto; padding: 96px 24px; display: flex; flex-wrap: wrap; gap: 48px">
 <div style="flex: 1 1 440px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
 <p style="margin: 0; font-size: 14px; font-weight: 700; letter-spacing: 0.04em; color: #0C7A4C">Quem conduz</p>
-<h2 style="margin: 0; font-family: Manrope, Inter, sans-serif; font-weight: 800; font-size: clamp(30px, 3.3vw, 44px); line-height: 1.08; letter-spacing: -0.02em; color: #101914; text-wrap: balance">Método de grandes projetos, aplicado ao seu negócio</h2>
+<h2 style="margin: 0; font-family: Manrope, Inter, sans-serif; font-weight: 800; font-size: clamp(30px, 3.3vw, 44px); line-height: 1.08; letter-spacing: -0.02em; color: #101914; text-wrap: balance"><span class="lv">Método de grandes projetos,</span> aplicado ao seu negócio</h2>
 <div style="display: flex; align-items: center; gap: 16px; padding: 4px 0"><div role="img" aria-label="Símbolo da ControlRR" style="width: 72px; height: 72px; flex: none; border-radius: 50%; background: linear-gradient(135deg, #101914, #101914); color: #1DA86A; display: flex; align-items: center; justify-content: center; font-family: Manrope, Inter, sans-serif; font-weight: 800; font-size: 24px">RR</div><div style="display: flex; flex-direction: column; gap: 2px"><span style="font-family: Manrope, Inter, sans-serif; font-weight: 800; font-size: 18px; color: #101914">Ranye, fundador da ControlRR</span><span style="font-size: 16px; color: #5B6760">Especialista em custos, planejamento e gerenciamento de projetos</span></div></div>
 <p style="margin: 0; font-size: 18px; line-height: 1.6">Trabalho com controle de custos em projetos de grande porte na indústria e em infraestrutura: orçamento, planejamento, previsto x realizado e redução de perdas.</p><p style="margin: 0; font-size: 18px; line-height: 1.6">Na ControlRR, levo essa mesma disciplina para pequenas e médias empresas, que precisam de controle tanto quanto as grandes.</p>
 </div>
