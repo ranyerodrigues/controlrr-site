@@ -12,10 +12,14 @@ Site de uma página da ControlRR, consultoria de gestão de custos para pequenas
 7. Toda decisão final vai para o vault do Obsidian do Ranye (Registro de decisões e Site ControlRR). Se o vault não estiver acessível nesta sessão, entregue o texto da decisão pronto para colar.
 
 ## Técnico
-1. CSP só permite scripts do próprio site: biblioteca de terceiros fica em `site/assets` (ex.: `lenis.min.js`, MIT). O GitHub Pages ignora `site/_headers`; por isso o build copia a mesma política para um `<meta>` em cada página (sem `frame-ancestors`).
-2. `site/assets/efeitos.js`: revelação na rolagem (classe `fx` no html, `.in` nos `.rv`), números que contam, títulos por palavra, rolagem suave só com ponteiro fino, pote e escada ligados à rolagem. Tudo desligado com `prefers-reduced-motion`; o conteúdo nunca depende da animação.
-3. `site/assets/conta.js`: conta em 5 passos (`data-k` entradas, `data-o` saídas), lista do relatório (`data-rl`), escada clicável (`data-esc`) estoque dinâmico (`#ek`, `data-es`) e custo e preço dinâmico (`#cpr`, `data-cp`). Nada é enviado; tudo roda no navegador.
+1. CSP só permite scripts do próprio site: se um dia entrar biblioteca de terceiros, ela fica em `site/assets`. Hoje não há nenhuma. O GitHub Pages ignora `site/_headers`; por isso o build copia a mesma política para um `<meta>` em cada página (sem `frame-ancestors`).
+2. `site/assets/efeitos.js`: revelação na rolagem (classe `fx` no html, `.in` nos `.rv`), números que contam e pote que enche ao rolar. Sem rolagem forçada, sem títulos por palavra, sem paralaxe. Tudo desligado com `prefers-reduced-motion`; o conteúdo nunca depende da animação.
+3. `site/assets/conta.js`: conta em 5 passos (`data-k` entradas, `data-o` saídas), lista do relatório (`data-rl`), entregas em abas (`#tb-1..4` e `#en-1..4`, setas do teclado), estoque dinâmico (`#ek`, `data-es`) e custo e preço dinâmico (`#cpr`, `data-cp`). Nada é enviado; tudo roda no navegador.
 4. Contato (WhatsApp e agenda) em `config/contato.json`. O GitHub Pages não recebe formulário: lá o envio vira mensagem de WhatsApp (se o número estiver configurado) ou mostra um aviso com o Instagram. Sem agenda configurada, os botões dizem "Pedir conversa grátis"; com agenda, o botão do contato vira "Agendar conversa grátis". O endereço usado na prévia de compartilhamento fica em `SITE_URL`, no `scripts/build.js`.
+
+## Estrutura da página (v43)
+1. Topo (frase, botão, relatório de exemplo) · Problema (escada estática) · O que você recebe (4 abas) · A conta em 5 passos · chamada · Como funciona (diagnóstico, acompanhamento, valor) · Quem conduz e perguntas · Contato.
+2. Cada número e promessa aparece uma vez no lugar certo; o relatório do topo é um recorte do relatório da aba.
 
 ## Exemplo (os números precisam bater em todo o site)
 1. Faturamento R$ 50.000; variáveis 50% + 6% + 3% = R$ 29.500 (59%); margem R$ 20.500 (41%).
@@ -27,7 +31,10 @@ Site de uma página da ControlRR, consultoria de gestão de custos para pequenas
 
 ## Visual
 1. Paleta verde e clara (fechada): fundo #F2F5F3, cartão #FFF, verdes #083B2A #0C7A4C #1DA86A #7FBF9C #C8EDD7 #E8F7EE; coral #E8573A para ruim; âmbar #C98A12 para atenção; texto #101914 e #5B6760. Manrope nos títulos, Inter no texto.
-2. Sem fotos de banco de imagem, sem emojis, sem copiar design de outras empresas.
+2. Derivadas permitidas (contraste e linhas): linha #DDE4E0, coral claro #FCE9E4, âmbar claro #FAF0DC, coral para texto #B23E22, âmbar para texto #8A5A00, cinza de gráfico #BFC9C4. O teste reprova qualquer outra cor no `index.html`.
+3. Escala de fonte: 13 (rótulos), 14, 16, 18, 24, 32 e os títulos grandes em clamp. Textos dentro de SVG seguem a medida do desenho.
+4. Plano: sem esferas, gradientes decorativos, vidro ou sombras profundas; sombra única 0 1px 2px.
+5. Sem fotos de banco de imagem, sem emojis, sem copiar design de outras empresas.
 
 ## Regras de conteúdo
 1. Sempre no singular (Ranye atende sozinho). Só o primeiro nome: "Ranye, fundador da ControlRR".

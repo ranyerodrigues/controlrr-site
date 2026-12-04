@@ -6,7 +6,7 @@ t=t.replace(/<sc-for list="\{\{\s*([\w.]+)\s*\}\}" as="(\w+)"[^>]*>([\s\S]*?)<\/
  return inner.replace(new RegExp('data-on-(\\w+)="'+as+'\\.','g'),function(mm,ev){return 'data-on-'+ev+'="'+l+'.'+i+'.'}).replace(new RegExp('\\{\\{\\s*'+as+'\\.([\\w.]+)\\s*\\}\\}','g'),function(mm,p){var r=crrGet(it,p);return typeof r==='function'?'':crrEsc(r)})}).join('')});
 t=t.replace(/<sc-if value="\{\{\s*([\w.]+)\s*\}\}"[^>]*>([\s\S]*?)<\/sc-if>/g,function(m,k,inner){return crrGet(v,k)?inner:''});
 return t.replace(/\{\{\s*([\w.$]+)\s*\}\}/g,function(m,k){var r=crrGet(v,k);return (r==null||typeof r==='function')?'':crrEsc(r)});}
-var CRR_TPL={"topo":"\n\u003cdiv class=\"orbs\" aria-hidden=\"true\">\u003cspan class=\"ob ob-g1\" data-px=\"0.12\">\u003c/span>\u003cspan class=\"ob ob-w\" data-px=\"0.06\">\u003c/span>\u003cspan class=\"ob ob-g2\" data-px=\"0.2\">\u003c/span>\u003cspan class=\"ob ob-disc\" data-px=\"0.04\">\u003c/span>\u003cspan class=\"ob ob-ring\" data-px=\"0.09\">\u003c/span>\u003c/div>\n\u003cdiv class=\"wrap tp\">\n\u003cdiv class=\"tp-txt rv\">\n\u003cp class=\"eyb\">Gestão de custos para pequenas e médias empresas\u003c/p>\n\u003ch1>Eu faço a conta do seu negócio.\u003c/h1>\n\u003cp class=\"lead\">Você continua cuidando das vendas. Eu organizo os números que você já tem e mostro, num painel simples, quanto sobra e o que fazer.\u003c/p>\n\u003cdiv class=\"tp-btn\">\n\u003ca class=\"btn-v\" href=\"#contato\">Pedir conversa grátis\u003c/a>\n\u003ca class=\"btn-o2\" href=\"#conta\">Ver como é a conta\u003c/a>\n\u003c/div>\n\u003cul class=\"tp-ok\">\n\u003cli>Primeira conversa sem custo\u003c/li>\n\u003cli>100% online\u003c/li>\n\u003cli>Dados em sigilo\u003c/li>\n\u003c/ul>\n\u003c/div>\n\u003cdiv class=\"tp-esc rv\">\n\u003cdiv class=\"tp-esc-h\">\u003ch2>Em que degrau você está?\u003c/h2>\u003cp>Cada degrau revela um número da sua empresa. Toque no degrau que você já domina.\u003c/p>\u003c/div>\n\u003col class=\"esc\">\n\u003cli class=\"d1\">\u003cbutton type=\"button\" class=\"esc-b\" data-esc=\"1\" aria-pressed=\"false\">\u003cspan class=\"esc-n\">1\u003c/span>\u003cb>Sei quanto vendi.\u003c/b>\u003cspan class=\"esc-v\">R$ 50.000\u003csmall>faturamento do mês\u003c/small>\u003c/span>\u003c/button>\u003c/li>\n\u003cli class=\"d2\">\u003cbutton type=\"button\" class=\"esc-b\" data-esc=\"2\" aria-pressed=\"false\">\u003cspan class=\"esc-n\">2\u003c/span>\u003cb>Sei quanto gastei.\u003c/b>\u003cspan class=\"esc-v\">R$ 45.500\u003csmall>custos variáveis + fixos\u003c/small>\u003c/span>\u003c/button>\u003c/li>\n\u003cli class=\"d3\">\u003cbutton type=\"button\" class=\"esc-b\" data-esc=\"3\" aria-pressed=\"false\">\u003cspan class=\"esc-n\">3\u003c/span>\u003cb>Sei quanto sobra de cada venda.\u003c/b>\u003cspan class=\"esc-v\">R$ 41\u003csmall>de cada R$ 100 (margem)\u003c/small>\u003c/span>\u003c/button>\u003c/li>\n\u003cli class=\"d4\">\u003cbutton type=\"button\" class=\"esc-b\" data-esc=\"4\" aria-pressed=\"false\">\u003cspan class=\"esc-n\">4\u003c/span>\u003cb>Sei quanto preciso vender para não ter prejuízo.\u003c/b>\u003cspan class=\"esc-v\">R$ 39 mil\u003csmall>faturamento mínimo\u003c/small>\u003c/span>\u003c/button>\u003c/li>\n\u003cli class=\"d5\">\u003cbutton type=\"button\" class=\"esc-b\" data-esc=\"5\" aria-pressed=\"false\">\u003cspan class=\"esc-n\">5\u003c/span>\u003cb>Decido preço, compra e promoção pelos números.\u003c/b>\u003cspan class=\"esc-v\">R$ 4.500\u003csmall>de resultado no mês\u003c/small>\u003c/span>\u003c/button>\u003c/li>\n\u003c/ol>\n\u003cdiv class=\"esc-out\" data-esc=\"out\" aria-live=\"polite\">\u003cp class=\"esc-msg\">É comum parar no degrau 2. Não é falta de esforço: é que ninguém fez a conta junto com você. \u003cb>Eu te levo até o 5.\u003c/b>\u003c/p>\u003c/div>\n\u003cp class=\"esc-ex\">Números do exemplo de uma loja, os mesmos da conta abaixo.\u003c/p>\n\u003c/div>\n\u003c/div>\n"};
+var CRR_TPL={"topo":"\n\u003cdiv class=\"wrap tp\">\n\u003cdiv class=\"tp-txt rv\">\n\u003cp class=\"eyb\">Gestão de custos para pequenas e médias empresas\u003c/p>\n\u003ch1>Eu faço a conta do seu negócio.\u003c/h1>\n\u003cp class=\"lead\">Você continua cuidando das vendas. Eu organizo os números que você já tem e mostro, num painel simples, quanto sobra e o que fazer.\u003c/p>\n\u003cdiv class=\"tp-btn\">\n\u003ca class=\"btn-v\" href=\"#contato\">Pedir conversa grátis\u003c/a>\n\u003ca class=\"btn-o2\" href=\"#conta\">Ver como é a conta\u003c/a>\n\u003c/div>\n\u003cul class=\"tp-ok\">\n\u003cli>Primeira conversa sem custo\u003c/li>\n\u003cli>100% online\u003c/li>\n\u003cli>Dados em sigilo\u003c/li>\n\u003c/ul>\n\u003c/div>\n\u003cdiv class=\"tp-rel rv\" role=\"group\" aria-label=\"Exemplo do relatório do mês\">\n\u003cdiv class=\"tr-h\">\u003cspan class=\"tr-k\">Relatório do mês\u003c/span>\u003cspan class=\"tr-t\">Exemplo de uma loja, abril\u003c/span>\u003c/div>\n\u003cdiv class=\"tr-g\">\n\u003cdiv class=\"tr-c\">\u003cspan>Faturamento\u003c/span>\u003cb>R$ 50.000\u003c/b>\u003csmall>28% acima do mínimo\u003c/small>\u003c/div>\n\u003cdiv class=\"tr-c\">\u003cspan>Resultado\u003c/span>\u003cb>R$ 4.500\u003c/b>\u003csmall>9% do faturamento\u003c/small>\u003c/div>\n\u003cdiv class=\"tr-c\">\u003cspan>Ponto de equilíbrio\u003c/span>\u003cb>R$ 39.024\u003c/b>\u003csmall>mínimo para não ter prejuízo\u003c/small>\u003c/div>\n\u003cdiv class=\"tr-c tr-r\">\u003cspan>Produto B\u003c/span>\u003cb>−R$ 2.100\u003c/b>\u003csmall>perdidos no mês, na promoção\u003c/small>\u003c/div>\n\u003c/div>\n\u003cp class=\"tr-do\">\u003cb>Fazer primeiro:\u003c/b> rever a promoção do Produto B.\u003c/p>\n\u003c/div>\n\u003c/div>\n"};
 function DCLogic(p){this.props=p||{};this.state={}}
 DCLogic.prototype.setState=function(x){Object.assign(this.state,x);crrPaint()};
 class Component extends DCLogic {
@@ -30,12 +30,12 @@ function pc(v){return Math.round(Math.max(0,Math.min(v,ymax))/ymax*1000)/10+'%';
 var ticks=[];for(var y=0;y<=ymax+0.1;y+=st){ticks.push({b:pc(y),l:mil(y)});}
 var sel=(typeof s.sel==='number')?s.sel:-1, below=0, ano=0, lucros=[];
 var months=vals.map(function(v,k){var lucro=v*mc-fx;lucros.push(lucro);ano+=lucro;var neg=lucro<0;if(neg)below++;var on=sel===k;
-return {k:k,n:nomes[k],i:nomes[k].charAt(0),h:pc(v),v:mil(v),c:neg?'#BE123C':'#177245',on:on,op:(sel<0||on)?1:0.35,sh:on?'0 0 0 3px #111A15':'none',
+return {k:k,n:nomes[k],i:nomes[k].charAt(0),h:pc(v),v:mil(v),c:neg?'#B23E22':'#0C7A4C',on:on,op:(sel<0||on)?1:0.35,sh:on?'0 0 0 3px #101914':'none',
 lab:longos[k]+': faturamento de '+brl(v)+', '+(neg?'prejuízo de ':'lucro de ')+brl(Math.abs(lucro)),
 pick:function(){self.setState({sel:self.state.sel===k?-1:k});}};});
 var PS=[{label:'Comércio',fat:120000,gasto:68,fixos:34000},{label:'Serviços',fat:45000,gasto:30,fixos:28000},{label:'Indústria',fat:250000,gasto:62,fixos:85000},{label:'Alimentação',fat:80000,gasto:66,fixos:26000}];
 var out={};var et=(typeof s.etab==='number')?s.etab:0;var ptb=(typeof s.ptab==='number')?s.ptab:2;[0,1,2,3].forEach(function(n){out['pc'+n]=ptb===n?'pon':'';out['pp'+n]=ptb===n;out['pt'+n]=function(){self.setState({ptab:n});};});var PH=[['Relatório do mês','Loja exemplo, outubro'],['Custo e preço','Produto A'],['Para onde vai o dinheiro','Produto A'],['Consumo e estoque','Semana de exemplo']];out.phK=PH[ptb][0];out.phT=PH[ptb][1];[0,1,2].forEach(function(n){out['ec'+n]=et===n?'eon':'';out['ep'+n]=et===n;out['et'+n]=function(){self.setState({etab:n});};});
-out.presets=PS.map(function(x,k){var on=s.preset===k;return {label:x.label,on:on,bg:on?'#111A15':'#FFFFFF',fg:on?'#F6F7F8':'#111A15',bd:on?'#111A15':'#D5DBE1',pick:function(){self.setState({fat:x.fat,gasto:x.gasto,fixos:x.fixos,preset:k,sel:-1});}};});
+out.presets=PS.map(function(x,k){var on=s.preset===k;return {label:x.label,on:on,bg:on?'#101914':'#FFFFFF',fg:on?'#F2F5F3':'#101914',bd:on?'#101914':'#DDE4E0',pick:function(){self.setState({fat:x.fat,gasto:x.gasto,fixos:x.fixos,preset:k,sel:-1});}};});
 var view=(s.view===1)?1:0;
 out.cvpOn=view===0;out.monOn=view===1;out.vp0=view===0;out.vp1=view===1;
 out.vt0=function(){self.setState({view:0});};out.vt1=function(){self.setState({view:1,sel:-1});};
@@ -52,7 +52,7 @@ else{out.pLoss='0,100 100,'+ry+' 100,'+ty+' 0,'+fy;out.pProf='';out.peXn=-10;out
 out.fxB=B(fx);out.totB=B(tc(xmax));out.revB=B(xmax);out.totDy='18px';out.revDy='-4px';
 var cf=Math.min(fat,xmax),cr=fat*mc-fx,cx0=X(cf);
 out.curX=cx0;out.curXp=cx0+'%';out.curTx=cx0>72?'-100%':(cx0<28?'0%':'-50%');
-out.curTxt='Suas vendas: '+(cr>=0?'lucro de ':'prejuízo de ')+brl(Math.abs(cr));out.curBg=cr>=0?'#22A06B':'#FB7185';out.curFg='#0E1113';
+out.curTxt='Suas vendas: '+(cr>=0?'lucro de ':'prejuízo de ')+brl(Math.abs(cr));out.curBg=cr>=0?'#1DA86A':'#E8573A';out.curFg='#101914';
 out.cx=[];for(var v=0;v<=xmax+0.1;v+=xs){out.cx.push({x:X(v)+'%',l:mil(v),tx:v===0?'0%':(v>=xmax-0.1?'-100%':'-50%')});}
 out.cy=[];for(var w=0;w<=ymx+0.1;w+=ys){out.cy.push({b:B(w),l:mil(w)});}
 out.xmaxV=xmax;
@@ -63,16 +63,16 @@ var WF=fat,WV=WF*g/100,WA=WF-WV,WS=WA-fx,wmin=Math.min(0,WA,WS),whi=Math.max(WF,
 function WT(v){return Math.round((whi-v)/wrg*10000)/100;}
 function wk(v){return (Math.round(v/100)/10).toLocaleString('pt-BR',{maximumFractionDigits:1});}
 function wb(a,b,c,lab,nm,neg,lvl,vc){var t=WT(Math.max(a,b)),h=Math.abs(a-b)/wrg*100;return {top:t+'%',h:'max(3px, '+(Math.round(h*100)/100)+'%)',c:c,v:lab,vc:vc,vt:(neg?Math.min(100,t+h):t)+'%',vtr:neg?'translateY(6px)':'translateY(calc(-100% - 6px))',ct:(lvl===null?0:WT(lvl))+'%',cd:lvl===null?'none':'block',zt:WT(0)+'%',n:nm};}
-out.wf=[wb(0,WF,'#111A15','R$ '+wk(WF)+' mil','Faturamento',false,WF,'#111A15'),
-wb(WA,WF,'#64748B','−R$ '+wk(WV)+' mil','Custos variáveis',WA<0,WA,'#475569'),
-wb(WS,WA,'#A8B4C2','−R$ '+wk(fx)+' mil','Gastos fixos',false,WS,'#475569'),
-wb(Math.min(0,WS),Math.max(0,WS),WS>=0?'#177245':'#BE123C',(WS<0?'−':'')+'R$ '+wk(Math.abs(WS))+' mil',WS>=0?'Lucro':'Prejuízo',WS<0,null,WS>=0?'#177245':'#BE123C')];
+out.wf=[wb(0,WF,'#101914','R$ '+wk(WF)+' mil','Faturamento',false,WF,'#101914'),
+wb(WA,WF,'#5B6760','−R$ '+wk(WV)+' mil','Custos variáveis',WA<0,WA,'#5B6760'),
+wb(WS,WA,'#BFC9C4','−R$ '+wk(fx)+' mil','Gastos fixos',false,WS,'#5B6760'),
+wb(Math.min(0,WS),Math.max(0,WS),WS>=0?'#0C7A4C':'#B23E22',(WS<0?'−':'')+'R$ '+wk(Math.abs(WS))+' mil',WS>=0?'Lucro':'Prejuízo',WS<0,null,WS>=0?'#0C7A4C':'#B23E22')];
 out.wfLabel='Faturamento de '+brl(WF)+', menos '+brl(WV)+' de custos variáveis e '+brl(fx)+' de gastos fixos: '+(WS>=0?'lucro de ':'prejuízo de ')+brl(Math.abs(WS))+'.';
-if(mc>0){var mmx=Math.max(WF,pe)*1.2;out.mtW=Math.round(WF/mmx*1000)/10+'%';out.mtP=Math.round(pe/mmx*1000)/10+'%';out.mtC=WF>=pe?'#177245':'#BE123C';out.mtTxt=WF>=pe?'R$ '+wk(WF-pe)+' mil acima do faturamento mínimo':'Faltam R$ '+wk(pe-WF)+' mil para o faturamento mínimo';}
-else{out.mtW='100%';out.mtP='-200px';out.mtC='#BE123C';out.mtTxt='Com esse gasto a cada R$ 100, nenhum faturamento paga os fixos.';}
-if(view===0){out.resLabel='Resultado do negócio';out.resVal=brl(cr);out.resColor=cr>=0?'#111A15':'#BE123C';out.resSub='É daqui que sai a sua retirada.';}
-else if(sel<0){out.resLabel='Resultado no ano';out.resVal=brl(ano);out.resColor=ano>=0?'#111A15':'#BE123C';out.resSub='Soma dos 12 meses';}
-else{var lm=lucros[sel];out.resLabel='Resultado em '+longos[sel];out.resVal=brl(lm);out.resColor=lm>=0?'#111A15':'#BE123C';out.resSub='Faturamento de R$ '+mil(vals[sel])+' mil no mês';}
+if(mc>0){var mmx=Math.max(WF,pe)*1.2;out.mtW=Math.round(WF/mmx*1000)/10+'%';out.mtP=Math.round(pe/mmx*1000)/10+'%';out.mtC=WF>=pe?'#0C7A4C':'#B23E22';out.mtTxt=WF>=pe?'R$ '+wk(WF-pe)+' mil acima do faturamento mínimo':'Faltam R$ '+wk(pe-WF)+' mil para o faturamento mínimo';}
+else{out.mtW='100%';out.mtP='-200px';out.mtC='#B23E22';out.mtTxt='Com esse gasto a cada R$ 100, nenhum faturamento paga os fixos.';}
+if(view===0){out.resLabel='Resultado do negócio';out.resVal=brl(cr);out.resColor=cr>=0?'#101914':'#B23E22';out.resSub='É daqui que sai a sua retirada.';}
+else if(sel<0){out.resLabel='Resultado no ano';out.resVal=brl(ano);out.resColor=ano>=0?'#101914':'#B23E22';out.resSub='Soma dos 12 meses';}
+else{var lm=lucros[sel];out.resLabel='Resultado em '+longos[sel];out.resVal=brl(lm);out.resColor=lm>=0?'#101914':'#B23E22';out.resSub='Faturamento de R$ '+mil(vals[sel])+' mil no mês';}
 // Composição de custo do Produto A (entregas)
 var ind=Math.max(0,num(s.ind,0)), imp=Math.max(0,num(s.imp,0)), tax=Math.max(0,num(s.tax,0)), luc=Math.max(0,num(s.luc,0));
 var ins=6.20+2.10+1.30, mo=1.90, fxu=0.90, ctot=ins+mo+fxu+ind, pt=(imp+tax+luc)/100, ok=pt<0.95;
@@ -100,7 +100,7 @@ faqs:[
 {q:'Qual a diferença entre a ControlRR, o contador e um sistema de gestão?',a:'O contador cuida das obrigações fiscais. O sistema guarda os dados, mas exige tempo para virar decisão. Eu uso os mesmos números para decidir com você preço, custo e foco.'},
 {q:'A ControlRR faz contabilidade?',a:'Não. Trabalho junto com o seu contador, a partir dos mesmos números. Quando aparece um ponto fiscal, eu sinalizo e encaminho para ele.'},
 {q:'Preciso ter um sistema de gestão?',a:'Não. Parto do que você já tem: extratos, notas, planilhas ou o sistema da loja.'},
-{q:'Quanto custa?',a:'Depende do porte da empresa e da quantidade de produtos. Passo o valor depois da primeira conversa, antes de qualquer compromisso.'},
+
 {q:'Meus dados ficam seguros?',a:'Sim. Uso os seus dados só no diagnóstico, com sigilo, e não divulgo nenhum número da sua empresa.'}]
 });
 }

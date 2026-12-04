@@ -76,6 +76,14 @@ function confere(ok, msg) { console.log((ok ? 'OK    ' : 'FALHOU') + '  ' + msg)
   confere((await o('va')) === 'B' && (await o('vb')) === 'A', 'conta: a classificação ABC se reordena pelo valor');
   await q.click('#conta [data-o="reset"]'); await q.waitForTimeout(100);
   confere((await o('res')).startsWith('R$ 4.500'), 'conta: "Voltar ao exemplo" restaura os valores');
+  // entregas em abas: uma aberta por vez, troca por clique e pelas setas do teclado
+  const ab0 = await q.evaluate(() => [...document.querySelectorAll('#entregas [role="tabpanel"]')].map(p => p.hidden ? 0 : 1).join(''));
+  await q.click('#tb-4');
+  const ab1 = await q.evaluate(() => [...document.querySelectorAll('#entregas [role="tabpanel"]')].map(p => p.hidden ? 0 : 1).join('') + document.querySelector('#tb-4').getAttribute('aria-selected'));
+  await q.keyboard.press('ArrowRight');
+  const ab2 = await q.evaluate(() => document.activeElement.id + (document.getElementById('en-1').hidden ? '' : ':1'));
+  confere(ab0 === '1000' && ab1 === '0001true' && ab2 === 'tb-1:1', 'entregas: abas abrem uma resposta por vez e funcionam pelo teclado (' + ab0 + ' ' + ab1 + ' ' + ab2 + ')');
+  await q.click('#tb-4');
   const rel = await q.evaluate(() => document.querySelector('#entregas .rl').innerText);
   confere(/R\$ 39\.024/.test(rel) && /R\$ 61\.538/.test(rel) && /R\$ 4\.500/.test(rel), 'relatório: mesmos números da conta (equilíbrio R$ 39.024; 15% de resultado pede R$ 61.538)');
   const opcoes = [];
@@ -83,19 +91,22 @@ function confere(ok, msg) { console.log((ok ? 'OK    ' : 'FALHOU') + '  ' + msg)
   await q.selectOption('[data-rl="sel"]', 'fat');
   const linha = await q.evaluate(() => document.querySelectorAll('[data-rl="box"] .rl-pe').length);
   confere(opcoes.join() === '6,6,6,6' && linha === 1, 'relatório: a lista troca o gráfico (resultado, faturamento com o mínimo, custos variáveis, gastos fixos)');
-  await q.click('#topo [data-esc="2"]'); await q.waitForTimeout(100);
-  const esc = await q.evaluate(() => ({ cls: [...document.querySelectorAll('#topo .esc li')].map(li => li.className.replace(/d\d\s?/, '').trim()), msg: document.querySelector('[data-esc="out"]').innerText }));
-  confere(esc.cls.join(',') === 'sabe,aqui,,,' && /quanto sobra de cada venda/.test(esc.msg), 'topo: tocar no degrau 2 mostra o que já sabe e o que falta');
-  const escv = await q.evaluate(() => [...document.querySelectorAll('#topo .esc-v')].map(v => v.firstChild.textContent.trim()));
-  confere(escv.join('|') === 'R$ 50.000|R$ 45.500|R$ 41|R$ 39 mil|R$ 4.500' && 50000 - 45500 === 4500, 'topo: os números da escada batem com a conta (50.000 − 45.500 = 4.500)');
+  const topo = await q.evaluate(() => ({ rel: document.querySelector('#topo .tp-rel').innerText, orbs: document.querySelectorAll('.orbs, .ob').length, bot: document.querySelectorAll('#problema button').length }));
+  confere(/R\$ 50\.000/.test(topo.rel) && /R\$ 4\.500/.test(topo.rel) && /R\$ 39\.024/.test(topo.rel) && /R\$ 2\.100/.test(topo.rel) && topo.orbs === 0, 'topo: relatório de exemplo com os números da conta e sem esferas decorativas');
+  const escv = await q.evaluate(() => [...document.querySelectorAll('#problema .esc-v')].map(v => v.firstChild.textContent.trim()));
+  confere(escv.join('|') === 'R$ 50.000|R$ 45.500|R$ 41|R$ 39 mil|R$ 4.500' && 50000 - 45500 === 4500 && topo.bot === 0, 'problema: escada estática com os números da conta (50.000 − 45.500 = 4.500)');
+  const cores = fs.readFileSync(path.join(SITE, 'index.html'), 'utf8').match(/#[0-9A-Fa-f]{6}\b/g).map(c => c.toUpperCase());
+  const PALETA = ['#F2F5F3', '#FFFFFF', '#083B2A', '#0C7A4C', '#1DA86A', '#7FBF9C', '#C8EDD7', '#E8F7EE', '#E8573A', '#C98A12', '#101914', '#5B6760', '#DDE4E0', '#FCE9E4', '#FAF0DC', '#B23E22', '#8A5A00', '#BFC9C4'];
+  const fora = [...new Set(cores.filter(c => PALETA.indexOf(c) < 0))];
+  confere(fora.length === 0, 'visual: só cores da paleta e das derivadas documentadas (' + (fora.join(' ') || 'nenhuma fora') + ')');
   const empresaObrig = await q.evaluate(() => document.querySelector('input[name=empresa]').required);
   confere(!empresaObrig, 'formulário: empresa e segmento é opcional (menos atrito)');
   const links = await q.evaluate(() => [...document.querySelectorAll('a[href="#simulador"], a[href="simulador.html"]')].length);
   confere(links === 0, 'início: nenhum link aponta para um simulador que não está mais na página');
   const secoes = await q.evaluate(() => [...document.querySelectorAll('section')].map(x => x.id).join(','));
-  confere(secoes === 'topo,entregas,conta,como,sobre,contato', 'início: blocos na ordem do guia (' + secoes + ')');
-  const degraus = await q.evaluate(() => document.querySelectorAll('#topo .esc li').length);
-  confere(degraus === 5, 'início: escada com 5 degraus no topo');
+  confere(secoes === 'topo,problema,entregas,conta,como,sobre,contato', 'início: blocos na ordem do guia (' + secoes + ')');
+  const degraus = await q.evaluate(() => document.querySelectorAll('#problema .pb-esc li').length);
+  confere(degraus === 5, 'início: escada com 5 degraus no bloco do problema');
   await q.screenshot({ path: path.join(OUT, 'computador.png'), fullPage: true });
   await q.close();
 
@@ -150,7 +161,7 @@ function confere(ok, msg) { console.log((ok ? 'OK    ' : 'FALHOU') + '  ' + msg)
 
   // 4b. Estoque e compras: dias de saldo e decisão mudam com os números
   const ek = await b.newPage({ reducedMotion: 'reduce', viewport: { width: 1440, height: 900 } });
-  await ek.goto(BASE + '/index.html');
+  await ek.goto(BASE + '/index.html'); await ek.click('#tb-3');
   const ek0 = await ek.evaluate(() => Array.from(document.querySelectorAll('#ek [data-es="r"]')).map(r => r.querySelector('[data-es="saldo"]').textContent + '|' + r.querySelector('[data-es="acao"] b').textContent).join(';'));
   confere(ek0 === '2 dias|Comprar hoje;8 dias|Comprar em 2 dias;45 dias|Não comprar', 'estoque: exemplo certo (' + ek0 + ')');
   await ek.fill('#ek [data-es="r"]:nth-of-type(2) input[data-es="est"]', '200');
@@ -163,7 +174,7 @@ function confere(ok, msg) { console.log((ok ? 'OK    ' : 'FALHOU') + '  ' + msg)
 
   // 4c. Custo e preço: os produtos somam as vendas e o resultado da conta
   const cp = await b.newPage({ reducedMotion: 'reduce', viewport: { width: 1440, height: 900 } });
-  await cp.goto(BASE + '/index.html');
+  await cp.goto(BASE + '/index.html'); await cp.click('#tb-2');
   const cpLe = () => cp.evaluate(() => [...document.querySelectorAll('#cpr [data-cp="r"]')].map(r => r.querySelector('[data-cp="lu"]').textContent + '|' + r.querySelector('[data-cp="acao"] b').textContent + '|' + r.querySelector('[data-cp="acao"] small').textContent).join(';') + '#' + document.querySelector('[data-cp="tot"]').textContent + '#' + document.querySelector('[data-cp="est"]').textContent);
   const cp0 = await cpLe();
   confere(cp0 === 'R$ 15,00|Manter|Deixa R$ 3.000 no mês.;−R$ 16,80|Rever o preço|Perde R$ 2.100 no mês.;R$ 36,00|Manter|Deixa R$ 3.600 no mês.#No mês: vendas de R$ 50.000 e lucro de R$ 4.500 (9%), os mesmos números da conta em 5 passos.#32%', 'custo e preço: A R$ 15, B −R$ 16,80, C R$ 36; vendas R$ 50.000 e lucro R$ 4.500 como na conta (' + cp0 + ')');
@@ -183,10 +194,10 @@ function confere(ok, msg) { console.log((ok ? 'OK    ' : 'FALHOU') + '  ' + msg)
   const antes = await fxp.evaluate(() => [document.documentElement.classList.contains('fx'), document.querySelectorAll('#entregas .wg.in').length]);
   await fxp.evaluate(() => document.getElementById('entregas').scrollIntoView()); await fxp.waitForTimeout(1600);
   const depois = await fxp.evaluate(() => [document.querySelectorAll('#entregas .wg.in').length, getComputedStyle(document.querySelector('.pote .pl:last-child')).opacity]);
-  confere(antes[0] && antes[1] === 0 && depois[0] >= 2 && depois[1] === '1', 'efeitos: painéis aparecem e o pote enche ao rolar (' + depois[0] + ' painéis)');
+  confere(antes[0] && antes[1] === 0 && depois[0] >= 1 && depois[1] === '1', 'efeitos: painel aparece e o pote enche ao rolar (' + depois[0] + ' painel)');
   const imersivo = await fxp.evaluate(() => [!!window.Lenis, document.querySelectorAll('h1 .wd').length, document.querySelector('h1').textContent.replace(/\s+/g, ' ').trim(), document.querySelectorAll('.pote .pl.on').length]);
-  confere(imersivo[0] && imersivo[1] >= 3 && imersivo[2] === 'Eu faço a conta do seu negócio.' && imersivo[3] === 4, 'efeitos: rolagem suave, título por palavra sem mudar o texto e pote cheio ao rolar');
-  await fxp.evaluate(() => document.querySelector('.rl-k').scrollIntoView({ block: 'center' })); await fxp.waitForTimeout(1500);
+  confere(!imersivo[0] && imersivo[1] === 0 && imersivo[2] === 'Eu faço a conta do seu negócio.' && imersivo[3] === 4, 'efeitos: sem rolagem forçada nem título por palavra; pote cheio ao rolar');
+  await fxp.click('#tb-4'); await fxp.evaluate(() => document.querySelector('.rl-k').scrollIntoView({ block: 'center' })); await fxp.waitForTimeout(1500);
   const kpis = await fxp.evaluate(() => Array.from(document.querySelectorAll('.rl-k b')).map(b => b.textContent).join('|'));
   confere(kpis.indexOf('R$ 50.000') >= 0 && kpis.indexOf('R$ 39.024') >= 0, 'efeitos: números do relatório terminam no valor certo (' + kpis + ')');
   await fxp.close();
