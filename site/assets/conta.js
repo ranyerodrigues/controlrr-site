@@ -171,3 +171,58 @@
   if (rs) rs.addEventListener('click', function () { ins.forEach(function (i, k) { i.value = padrao[k]; }); linhas.forEach(refaz); });
   linhas.forEach(refaz);
 })();
+
+// Custo e preço: preço, custo e vendas por produto. Impostos e cartão 9% (6% + 3% da conta);
+// estrutura = gastos fixos (R$ 16.000) ÷ vendas do mês. Lucro total = o resultado da conta.
+(function () {
+  var raiz = document.getElementById('cpr');
+  if (!raiz) return;
+  var FIXOS = 16000, IMP = 0.09;
+  var linhas = Array.prototype.slice.call(raiz.querySelectorAll('[data-cp="r"]'));
+  var ins = Array.prototype.slice.call(raiz.querySelectorAll('input[data-cp]'));
+  var padrao = ins.map(function (i) { return i.value; });
+  var caixa = raiz.parentNode;
+  function v(r, k) {
+    var t = String(r.querySelector('[data-cp="' + k + '"]').value).replace(/[^\d,.]/g, '');
+    if (t.indexOf(',') >= 0) t = t.replace(/\./g, '').replace(',', '.');
+    return Math.max(0, Number(t) || 0);
+  }
+  function rs(n, dec) { return (n < 0 ? '−' : '') + 'R$ ' + Math.abs(n).toLocaleString('pt-BR', { minimumFractionDigits: dec, maximumFractionDigits: dec }); }
+  function pc(n) { return (n < 0 ? '−' : '') + Math.round(Math.abs(n)).toLocaleString('pt-BR') + '%'; }
+  function w(x) { return (Math.round(x * 100) / 100) + '%'; }
+  function refaz() {
+    var d = linhas.map(function (r) { return { r: r, p: v(r, 'pr'), c: v(r, 'cu'), q: v(r, 've') }; });
+    var vendas = d.reduce(function (a, x) { return a + x.p * x.q; }, 0);
+    var est = vendas > 0 ? FIXOS / vendas : 0;
+    var total = 0;
+    d.forEach(function (x) {
+      var r = x.r, im = x.p * IMP, es = x.p * est, lu = x.p - x.c - im - es, mes = lu * x.q, cls, a, m;
+      total += x.p * x.q - x.c * x.q - im * x.q;
+      var lu$ = r.querySelector('[data-cp="lu"]'), lp = r.querySelector('[data-cp="lp"]');
+      if (!x.p) { cls = 'cm-3'; a = 'Informe o preço'; m = 'Sem preço não há conta.'; lu$.textContent = '—'; lp.textContent = ''; }
+      else {
+        var pct = lu / x.p * 100;
+        lu$.textContent = rs(lu, 2); lp.textContent = pc(pct) + ' do preço';
+        if (lu < 0) { cls = 'cm-1'; a = 'Rever o preço'; m = x.q ? 'Perde ' + rs(-mes, 0) + ' no mês.' : 'Perde ' + rs(-lu, 2) + ' por unidade.'; }
+        else if (pct < 10) { cls = 'cm-3'; a = 'Atenção'; m = 'Sobra pouco: ' + rs(mes, 0) + ' no mês.'; }
+        else { cls = 'cm-2'; a = 'Manter'; m = 'Deixa ' + rs(mes, 0) + ' no mês.'; }
+      }
+      r.classList.remove('cm-1', 'cm-2', 'cm-3'); r.classList.add(cls);
+      var ac = r.querySelector('[data-cp="acao"]'); ac.querySelector('b').textContent = a; ac.querySelector('small').textContent = m;
+      // barra: produto, estrutura, impostos e lucro; a marca mostra onde fica o preço
+      var custo = x.c + es + im, esc = Math.max(x.p, custo) || 1;
+      var h = '<i class="hb c-p" style="width: ' + w(x.c / esc * 100) + '"></i><i class="hb c-e" style="width: ' + w(es / esc * 100) + '"></i><i class="hb c-i" style="width: ' + w(im / esc * 100) + '"></i>';
+      if (lu > 0) h += '<i class="hb c-l" style="width: ' + w(lu / esc * 100) + '"></i>';
+      h += '<span class="cp-mk' + (lu < 0 ? ' cp-mk-r' : '') + '" style="left: ' + w(x.p / esc * 100) + '"></span>';
+      r.querySelector('[data-cp="bar"]').innerHTML = h;
+    });
+    var res = total - FIXOS;
+    var tot = caixa.querySelector('[data-cp="tot"]');
+    if (tot) tot.innerHTML = 'No mês: vendas de <b>' + rs(vendas, 0) + '</b> e ' + (res < 0 ? 'prejuízo' : 'lucro') + ' de <b>' + rs(Math.abs(res), 0) + '</b> (' + (vendas ? pc(Math.abs(res) / vendas * 100) : '—') + ')' + (Math.round(vendas) === 50000 && Math.round(res) === 4500 ? ', os mesmos números da conta em 5 passos.' : '.');
+    var e = caixa.querySelector('[data-cp="est"]'); if (e) e.textContent = vendas ? pc(est * 100) : '—';
+  }
+  ins.forEach(function (i) { i.addEventListener('input', refaz); });
+  var bt = caixa.querySelector('[data-cp="reset"]');
+  if (bt) bt.addEventListener('click', function () { ins.forEach(function (i, k) { i.value = padrao[k]; }); refaz(); });
+  refaz();
+})();

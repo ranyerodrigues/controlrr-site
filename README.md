@@ -18,7 +18,7 @@
 2. Nenhum bloqueio da política de segurança e nenhuma chamada para sites externos.
 3. Fontes Manrope e Inter carregadas do próprio site.
 4. Contas do simulador com valores conferidos à mão (R$ 4.400; −R$ 10.000; −R$ 5.200; janeiro −R$ 2.512).
-5. Composição do preço no topo fechando em 100% · R$ 18,43.
+5. Custo e preço: os três produtos somam R$ 50.000 de vendas e R$ 4.500 de lucro, como a conta; o pote do Produto A fecha em 100% (44 + 32 + 9 + 15).
 6. Celular de 375 e 390 px sem rolagem lateral.
 7. Links e formulário relativos e política de segurança por `<meta>` (o site roda dentro de /controlrr-site/ no GitHub Pages).
 8. No GitHub Pages, o formulário não envia para o nada: avisa e mostra outro canal.

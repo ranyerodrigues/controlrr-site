@@ -151,6 +151,22 @@ function confere(ok, msg) { console.log((ok ? 'OK    ' : 'FALHOU') + '  ' + msg)
   confere(ek2 === '2 dias', 'estoque: voltar ao exemplo restaura os números');
   await ek.close();
 
+  // 4c. Custo e preço: os produtos somam as vendas e o resultado da conta
+  const cp = await b.newPage({ reducedMotion: 'reduce', viewport: { width: 1440, height: 900 } });
+  await cp.goto(BASE + '/index.html');
+  const cpLe = () => cp.evaluate(() => [...document.querySelectorAll('#cpr [data-cp="r"]')].map(r => r.querySelector('[data-cp="lu"]').textContent + '|' + r.querySelector('[data-cp="acao"] b').textContent + '|' + r.querySelector('[data-cp="acao"] small').textContent).join(';') + '#' + document.querySelector('[data-cp="tot"]').textContent + '#' + document.querySelector('[data-cp="est"]').textContent);
+  const cp0 = await cpLe();
+  confere(cp0 === 'R$ 15,00|Manter|Deixa R$ 3.000 no mês.;−R$ 16,80|Rever o preço|Perde R$ 2.100 no mês.;R$ 36,00|Manter|Deixa R$ 3.600 no mês.#No mês: vendas de R$ 50.000 e lucro de R$ 4.500 (9%), os mesmos números da conta em 5 passos.#32%', 'custo e preço: A R$ 15, B −R$ 16,80, C R$ 36; vendas R$ 50.000 e lucro R$ 4.500 como na conta (' + cp0 + ')');
+  await cp.locator('#cpr [data-cp="r"]').nth(1).locator('[data-cp="pr"]').fill('110');
+  const cp1 = await cpLe();
+  // vendas 53.750; estrutura 16.000 ÷ 53.750 = 29,77%; B: 110 − 64 − 9,90 − 32,74 = 3,36 × 125 = R$ 419; A: 100 − 44 − 9 − 29,77 = 17,23
+  confere(/^R\$ 17,23\|Manter.*;R\$ 3,36\|Atenção\|Sobra pouco: R\$ 419 no mês\./.test(cp1) && /vendas de R\$ 53\.750/.test(cp1) && /#30%$/.test(cp1), 'custo e preço: B a R$ 110 sai do prejuízo, sobra pouco (R$ 3,36) e a estrutura cai para 30% (' + cp1 + ')');
+  await cp.click('#entregas [data-cp="reset"]');
+  confere((await cpLe()) === cp0, 'custo e preço: voltar ao exemplo restaura os números');
+  const pote = await cp.evaluate(() => document.querySelector('.pote').getAttribute('aria-label'));
+  confere(/R\$ 100/.test(pote) && /44%/.test(pote) && /32%/.test(pote) && /9%/.test(pote) && /15%/.test(pote) && 44 + 32 + 9 + 15 === 100, 'pote: Produto A de R$ 100 = 44 + 32 + 9 + 15');
+  await cp.close();
+
   // 5. Efeitos de rolagem: rodam com movimento e ficam desligados para quem pediu menos movimento
   const fxp = await b.newPage({ viewport: { width: 1440, height: 900 } });
   await fxp.goto(BASE + '/index.html'); await fxp.waitForTimeout(300);

@@ -14,14 +14,14 @@ Site de uma página da ControlRR, consultoria de gestão de custos para pequenas
 ## Técnico
 1. CSP só permite scripts do próprio site: biblioteca de terceiros fica em `site/assets` (ex.: `lenis.min.js`, MIT). O GitHub Pages ignora `site/_headers`; por isso o build copia a mesma política para um `<meta>` em cada página (sem `frame-ancestors`).
 2. `site/assets/efeitos.js`: revelação na rolagem (classe `fx` no html, `.in` nos `.rv`), números que contam, títulos por palavra, rolagem suave só com ponteiro fino, pote e escada ligados à rolagem. Tudo desligado com `prefers-reduced-motion`; o conteúdo nunca depende da animação.
-3. `site/assets/conta.js`: conta em 5 passos (`data-k` entradas, `data-o` saídas), lista do relatório (`data-rl`), escada clicável (`data-esc`) e estoque dinâmico (`#ek`, `data-es`). Nada é enviado; tudo roda no navegador.
+3. `site/assets/conta.js`: conta em 5 passos (`data-k` entradas, `data-o` saídas), lista do relatório (`data-rl`), escada clicável (`data-esc`) estoque dinâmico (`#ek`, `data-es`) e custo e preço dinâmico (`#cpr`, `data-cp`). Nada é enviado; tudo roda no navegador.
 4. Contato (WhatsApp e agenda) em `config/contato.json`. O GitHub Pages não recebe formulário: lá o envio vira mensagem de WhatsApp (se o número estiver configurado) ou mostra um aviso com o Instagram. Sem agenda configurada, os botões dizem "Pedir conversa grátis"; com agenda, o botão do contato vira "Agendar conversa grátis". O endereço usado na prévia de compartilhamento fica em `SITE_URL`, no `scripts/build.js`.
 
 ## Exemplo (os números precisam bater em todo o site)
 1. Faturamento R$ 50.000; variáveis 50% + 6% + 3% = R$ 29.500 (59%); margem R$ 20.500 (41%).
 2. Fixos 9.000 + 4.500 + 2.500 = R$ 16.000; ponto de equilíbrio R$ 39.024; erro comum R$ 32.000; resultado R$ 4.500 (9%); a cada R$ 100: 59 / 32 / 9.
 3. Meta 15% de resultado: R$ 61.538. Meses (mil): 36, 42, 38, 50, 44, 47; resultado = f × 0,41 − 16.
-4. Produto A R$ 18,43 (produto 11,50; estrutura 1,40; impostos 1,85; lucro 3,68 = 20%). B custa 9,95 e vende 9,50 (prejuízo 5%). C R$ 31,50, lucro 7,35 (23%).
+4. Custo e preço (soma = conta): A preço 100, custo 44, 200 un; B (promoção) preço 80, custo 64, 125 un; C preço 200, custo 82, 100 un. Vendas R$ 50.000; mercadoria R$ 25.000 (50%); impostos e cartão 9%; estrutura 16.000 ÷ vendas = 32%. Lucro por unidade: A R$ 15 (15%), B −R$ 16,80 (−21%), C R$ 36 (18%); no mês: 3.000 − 2.100 + 3.600 = R$ 4.500. Pote = Produto A: 44 / 32 / 9 / 15.
 5. Estoque: B 40 ÷ 20 = 2 dias, entrega 5; A 240 ÷ 30 = 8 dias, entrega 6; C 900 ÷ 20 = 45 dias, entrega 4.
 6. Escada: R$ 50.000 / R$ 45.500 / R$ 41 / R$ 39 mil / R$ 4.500.
 
