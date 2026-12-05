@@ -1145,6 +1145,12 @@ body{background:radial-gradient(1100px 700px at 78% 120px,#FFFFFF 0%,rgba(255,25
 .fd-v{margin:14px 0 0;font-size:16px;line-height:1.5;color:var(--ink)}
 .fd-v.no b{color:#B23E22}.fd-v.ok b{color:var(--g7)}
 @media (max-width:900px){.fp{grid-template-columns:minmax(0,1fr)}.fp-a{padding:0}.fp-b{padding:24px 0 0;margin-top:24px;border-left:0;border-top:1px solid var(--line)}.fp-pote{flex-basis:110px}.fp-m{gap:14px}}
+/* v61: na tela de 360 px, o complemento do degrau 3 quebra linha em vez de vazar */
+@media (max-width:400px){.esc-v{flex-wrap:wrap;white-space:normal;column-gap:6px}}
+/* v61: botão flutuante do WhatsApp fixo no canto (no computador), escondido no celular e quando a seção de contato aparece */
+.fwa{position:fixed!important;left:auto!important;right:24px;bottom:24px;z-index:30}
+.fwa[hidden]{display:none!important}
+@media (max-width:760px){.fwa{display:none!important}}
 </style>
 </helmet>
 <div style="font-family: Inter, 'Segoe UI', Arial, sans-serif; color: #101914; background: #F2F5F3; width: 100%">
