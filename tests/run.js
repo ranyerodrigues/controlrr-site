@@ -193,7 +193,7 @@ function confere(ok, msg) { console.log((ok ? 'OK    ' : 'FALHOU') + '  ' + msg)
   const fxp = await b.newPage({ viewport: { width: 1440, height: 900 } });
   await fxp.goto(BASE + '/index.html'); await fxp.waitForTimeout(300);
   const antes = await fxp.evaluate(() => [document.documentElement.classList.contains('fx'), getComputedStyle(document.getElementById('en-1')).opacity, getComputedStyle(document.querySelector('#como .wrap')).opacity]);
-  await fxp.evaluate(() => document.getElementById('entregas').scrollIntoView()); await fxp.waitForTimeout(1600);
+  await fxp.evaluate(() => document.querySelector('.pote').scrollIntoView({ block: 'center' })); await fxp.waitForTimeout(1600);
   const depois = await fxp.evaluate(() => getComputedStyle(document.querySelector('.pote g.pl:last-of-type')).opacity);
   confere(antes[0] && antes[1] === '1' && antes[2] === '1' && depois === '1', 'efeitos: seções visíveis sem animar; só o pote enche ao rolar');
   const imersivo = await fxp.evaluate(() => [!!window.Lenis, document.querySelectorAll('h1 .wd').length, document.querySelector('h1').textContent.replace(/\s+/g, ' ').trim(), document.querySelectorAll('.pote .pl.on').length]);
