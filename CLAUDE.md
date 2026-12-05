@@ -27,7 +27,7 @@ Site de uma página da ControlRR, consultoria de gestão de custos para pequenas
 3. Meta 15% de resultado: R$ 61.538. Meses (mil): 36, 42, 38, 50, 44, 47; resultado = f × 0,41 − 16.
 4. Custo e preço (soma = conta): A preço 100, custo 44, 200 un; B (promoção) preço 80, custo 64, 125 un; C preço 200, custo 82, 100 un. Vendas R$ 50.000; mercadoria R$ 25.000 (50%); impostos e cartão 9%; estrutura 16.000 ÷ vendas = 32%. Lucro por unidade: A R$ 15 (15%), B −R$ 16,80 (−21%), C R$ 36 (18%); no mês: 3.000 − 2.100 + 3.600 = R$ 4.500. Pote = Produto A: 44 / 32 / 9 / 15.
 5. Estoque: B 40 ÷ 20 = 2 dias, entrega 5; A 240 ÷ 30 = 8 dias, entrega 6; C 900 ÷ 20 = 45 dias, entrega 4.
-6. Escada: R$ 50.000 / R$ 45.500 / R$ 41 / R$ 39 mil / R$ 4.500.
+6. Escada: R$ 50.000 / R$ 45.500 / R$ 20.500 (margem: R$ 41 de cada R$ 100) / R$ 39 mil / R$ 4.500.
 
 ## Visual
 1. Paleta verde e clara (fechada): fundo #F2F5F3, cartão #FFF, verdes #083B2A #0C7A4C #1DA86A #7FBF9C #C8EDD7 #E8F7EE; coral #E8573A para ruim; âmbar #C98A12 para atenção; texto #101914 e #5B6760. Manrope nos títulos, Inter no texto.

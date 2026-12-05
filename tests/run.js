@@ -94,7 +94,7 @@ function confere(ok, msg) { console.log((ok ? 'OK    ' : 'FALHOU') + '  ' + msg)
   const topo = await q.evaluate(() => ({ rel: document.querySelector('#topo .tp-rel').innerText, orbs: document.querySelectorAll('.orbs, .ob').length, bot: document.querySelectorAll('#problema button').length }));
   confere(/R\$ 50\.000/.test(topo.rel) && /R\$ 4\.500/.test(topo.rel) && /R\$ 39\.024/.test(topo.rel) && /R\$ 2\.100/.test(topo.rel) && topo.orbs === 0, 'topo: relatório de exemplo com os números da conta e sem esferas decorativas');
   const escv = await q.evaluate(() => [...document.querySelectorAll('#problema .esc-v')].map(v => v.firstChild.textContent.trim()));
-  confere(escv.join('|') === 'R$ 50.000|R$ 45.500|R$ 41|R$ 39 mil|R$ 4.500' && 50000 - 45500 === 4500 && topo.bot === 0, 'problema: escada estática com os números da conta (50.000 − 45.500 = 4.500)');
+  confere(escv.join('|') === 'R$ 50.000|R$ 45.500|R$ 20.500|R$ 39 mil|R$ 4.500' && 50000 - 45500 === 4500 && 20500 - 16000 === 4500 && topo.bot === 0, 'problema: escada estática com os números da conta (50.000 − 45.500 = 4.500)');
   const cores = fs.readFileSync(path.join(SITE, 'index.html'), 'utf8').match(/#[0-9A-Fa-f]{6}\b/g).map(c => c.toUpperCase());
   const PALETA = ['#F2F5F3', '#FFFFFF', '#083B2A', '#0C7A4C', '#1DA86A', '#7FBF9C', '#C8EDD7', '#E8F7EE', '#E8573A', '#C98A12', '#101914', '#5B6760', '#DDE4E0', '#FCE9E4', '#FAF0DC', '#B23E22', '#8A5A00', '#BFC9C4'];
   const fora = [...new Set(cores.filter(c => PALETA.indexOf(c) < 0))];
