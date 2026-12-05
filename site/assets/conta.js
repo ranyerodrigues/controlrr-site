@@ -64,37 +64,29 @@
   desenha(sel.value);
 })();
 
-// Estoque e compras em cartões: dias de estoque contra o prazo de entrega. O controle avança os dias. Nada é enviado.
+// Previsto x realizado: desvio de cada custo do mês e um limite de aviso. Nada é enviado.
 (function () {
-  var raiz = document.getElementById('ek');
+  var raiz = document.getElementById('pr');
   if (!raiz) return;
-  var T = 15;
-  var cards = Array.prototype.slice.call(raiz.querySelectorAll('[data-es="r"]'));
-  var sl = raiz.querySelector('[data-es="dia"]'), slo = raiz.querySelector('[data-es="diao"]');
-  function dias(x) { return x + (x === 1 ? ' dia' : ' dias'); }
-  function w(x) { return (Math.round(x * 100) / 100) + '%'; }
-  function q(r, k) { return r.querySelector('[data-es="' + k + '"]'); }
+  var rows = Array.prototype.slice.call(raiz.querySelectorAll('[data-pr="r"]'));
+  var lim = raiz.querySelector('[data-pr="lim"]'), limo = raiz.querySelector('[data-pr="limo"]'), al = raiz.querySelector('[data-pr="al"]');
+  function rs(v) { return 'R$ ' + Math.round(v).toLocaleString('pt-BR'); }
+  function pc(x) { var t = (Math.round(x * 10) / 10).toLocaleString('pt-BR'); return (x > 0 ? '+' : '') + t + '%'; }
   function refaz() {
-    var dd = Number(sl.value);
-    cards.forEach(function (r) {
-      var e = Number(r.getAttribute('data-e')), c = Number(r.getAttribute('data-c')), d = Number(r.getAttribute('data-d'));
-      var resta = Math.max(0, e - c * dd), s = Math.floor(resta / c), cls, a, m;
-      if (s < d) { cls = 'cm-1'; a = 'Comprar hoje'; m = 'Vai faltar por ' + dias(d - s) + '.'; }
-      else if (s === d) { cls = 'cm-1'; a = 'Comprar hoje'; m = 'Chega no limite.'; }
-      else if (s > 30) { cls = 'cm-3'; a = 'Não comprar'; m = 'Parado para ' + dias(s) + '.'; }
-      else { cls = 'cm-2'; a = 'Comprar em ' + dias(s - d); m = 'Dá tempo: chega antes de acabar.'; }
-      r.classList.remove('cm-1', 'cm-2', 'cm-3'); r.classList.add(cls);
-      q(r, 'saldo').textContent = dias(s);
-      q(r, 'conta').textContent = resta.toLocaleString('pt-BR') + ' un ÷ ' + c + ' por dia';
-      var sw = Math.min(s, T) / T * 100, ts = q(r, 'ts'), tg = q(r, 'tg');
-      ts.style.width = w(sw);
-      tg.style.left = w(sw); tg.style.width = w(s < d ? (d - s) / T * 100 : 0); tg.hidden = s >= d;
-      var ac = q(r, 'acao'); ac.querySelector('b').textContent = a; ac.querySelector('small').textContent = m;
+    var L = Number(lim.value), n = 0, soma = 0;
+    rows.forEach(function (r) {
+      var p = Number(r.getAttribute('data-p')), v = Number(r.getAttribute('data-r')), d = v - p, x = d / p * 100;
+      var st = x > L ? 'no' : (d === 0 ? 'ok' : 'at');
+      r.classList.remove('no', 'ok', 'at'); r.classList.add(st);
+      r.querySelector('[data-pr="st"]').textContent = st === 'no' ? 'acima do limite' : st === 'ok' ? 'no previsto' : 'dentro do limite';
+      r.querySelector('[data-pr="d"]').textContent = (d > 0 ? '+' : '') + rs(d) + ' (' + pc(x) + ')';
+      r.querySelector('[data-pr="bar"]').style.width = Math.min(x / 30, 1) * 100 + '%';
+      if (st === 'no') { n++; soma += d; }
     });
-    var t = dd === 0 ? 'Hoje' : 'Daqui a ' + dias(dd);
-    slo.textContent = t; sl.setAttribute('aria-valuetext', t);
+    limo.textContent = L + '%'; lim.setAttribute('aria-valuetext', L + '%');
+    al.innerHTML = n === 0 ? 'Nenhuma conta passou do limite.' : '<b>' + n + (n === 1 ? ' conta' : ' contas') + '</b> ' + (n === 1 ? 'passou' : 'passaram') + ' do limite: ' + rs(soma) + ' acima do previsto.';
   }
-  sl.addEventListener('input', refaz);
+  lim.addEventListener('input', refaz);
   refaz();
 })();
 

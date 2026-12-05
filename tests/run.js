@@ -151,18 +151,19 @@ function confere(ok, msg) { console.log((ok ? 'OK    ' : 'FALHOU') + '  ' + msg)
     await m.close();
   }
 
-  // 4b. Estoque e compras: dias de saldo e decisão mudam com os números
+  // 4b. Previsto x realizado: desvios e limite de aviso
   const ek = await b.newPage({ reducedMotion: 'reduce', viewport: { width: 1440, height: 900 } });
   await ek.goto(BASE + '/index.html'); await ek.click('#tb-3');
-  const ek0 = await ek.evaluate(() => Array.from(document.querySelectorAll('#ek [data-es="r"]')).map(r => r.querySelector('[data-es="saldo"]').textContent + '|' + r.querySelector('[data-es="acao"] b').textContent).join(';'));
-  confere(ek0 === '2 dias|Comprar hoje;8 dias|Comprar em 2 dias;45 dias|Não comprar', 'estoque: exemplo certo (' + ek0 + ')');
-  await ek.locator('#ek [data-es="dia"]').fill('2');
-  const ek1 = await ek.evaluate(() => Array.from(document.querySelectorAll('#ek [data-es="r"]')).map(r => r.querySelector('[data-es="saldo"]').textContent + '|' + r.querySelector('[data-es="acao"] b').textContent).join(';') + '#' + document.querySelector('#ek [data-es="diao"]').textContent);
-  // daqui a 2 dias: B 40 − 40 = 0; A 240 − 60 = 180 ÷ 30 = 6 = entrega; C 900 − 40 = 860 ÷ 20 = 43
-  confere(ek1 === '0 dias|Comprar hoje;6 dias|Comprar hoje;43 dias|Não comprar#Daqui a 2 dias', 'estoque: daqui a 2 dias o B acabou e o A chega no limite da entrega (' + ek1 + ')');
-  await ek.locator('#ek [data-es="dia"]').fill('0');
-  const ek2 = await ek.evaluate(() => document.querySelector('#ek [data-es="saldo"]').textContent + '|' + document.querySelector('#ek [data-es="diao"]').textContent);
-  confere(ek2 === '2 dias|Hoje', 'estoque: voltar para hoje restaura os números');
+  const pr = async () => ek.evaluate(() => [...document.querySelectorAll('#pr [data-pr="r"]')].map(r => r.classList.contains('no') ? 'no' : r.classList.contains('ok') ? 'ok' : 'at').join(',') + '#' + document.querySelector('#pr [data-pr="al"]').textContent);
+  const pr0 = await pr();
+  const soma = await ek.evaluate(() => [...document.querySelectorAll('#pr [data-pr="r"]')].reduce((a, r) => [a[0] + +r.dataset.p, a[1] + +r.dataset.r], [0, 0]).join('|'));
+  confere(soma === '43250|45500' && pr0 === 'no,ok,no,ok,ok,no#3 contas passaram do limite: R$ 2.250 acima do previsto.', 'previsto x realizado: R$ 43.250 x R$ 45.500 (= 29.500 + 16.000); 3 contas acima de 5% (' + pr0 + ')');
+  await ek.locator('#pr [data-pr="lim"]').fill('10');
+  const pr1 = await pr();
+  confere(pr1 === 'at,ok,no,ok,ok,no#2 contas passaram do limite: R$ 750 acima do previsto.', 'previsto x realizado: limite de 10% deixa cartão e contas (' + pr1 + ')');
+  await ek.locator('#pr [data-pr="lim"]').fill('30');
+  const pr2 = await pr();
+  confere(/Nenhuma conta/.test(pr2), 'previsto x realizado: limite de 30% não avisa nada');
   await ek.close();
 
   // 4c. Custo e preço em etiquetas: os produtos somam o resultado do exemplo
