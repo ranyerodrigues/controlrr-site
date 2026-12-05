@@ -862,6 +862,127 @@ h2 .lv{font-weight:400;color:#101914}
 @media (max-width:760px){.pq-g{gap:8px;flex-wrap:nowrap}.pq-c{width:auto;flex:1 1 0;min-width:0}.pq-p{font-size:18px}.pq-r{font-size:14px}.pq-m{font-size:13px}.pq-t{font-size:24px}}
 .pt-top{fill:#101914}
 .pq-c{width:230px}
+
+/* v52: refinamento de hierarquia, superfícies, navegação e responsividade */
+:root{--focus:#0C7A4C}
+html{scroll-padding-top:104px}
+section{scroll-margin-top:104px}
+.hd{padding:10px 16px;background:var(--bg)}
+.hd-in{border:1px solid var(--line);box-shadow:0 1px 2px rgba(16,25,20,.05);backdrop-filter:none}
+.hd-nav a{font-size:14px;font-weight:600;padding:10px 14px}
+.hd-nav a:hover{color:var(--g);background:var(--card)}
+#topo{padding:30px 0 18px}
+.tp{gap:clamp(28px,4vw,56px);padding-top:48px!important;padding-bottom:48px!important}
+.tp-txt{gap:24px;max-width:560px}
+#topo .eyb{display:flex;align-items:center;gap:10px;letter-spacing:.16em;font-size:12px}
+#topo .eyb:before{content:"";width:28px;height:2px;background:var(--g);display:block}
+#topo h1{max-width:650px;font-size:clamp(44px,5.5vw,72px);line-height:1.01;letter-spacing:-.045em}
+#topo .lead{max-width:500px;font-size:19px;line-height:1.6}
+.tp-btn{gap:10px}
+.tp-ok{gap:8px}
+.tp-ok li{border:1px solid var(--line);background:var(--card);font-size:13px}
+.tp-rel{border:1px solid var(--line);border-radius:22px;padding:clamp(20px,2.5vw,30px);gap:18px;box-shadow:0 1px 2px rgba(16,25,20,.06)}
+.tr-h{padding-bottom:12px;border-bottom:1px solid var(--line)}
+.tr-k{font-size:19px;letter-spacing:-.02em}
+.tr-g{gap:10px}
+.tr-c{border:1px solid var(--line);border-radius:14px;padding:16px;gap:6px}
+.tr-c b{font-size:clamp(20px,2.1vw,26px);letter-spacing:-.025em}
+.tr-do{border-radius:12px;padding:15px 16px}
+#problema .pb{border:1px solid var(--line);border-radius:22px;padding:clamp(24px,4vw,48px);gap:22px clamp(24px,4vw,52px)}
+.pb-h .h2{letter-spacing:-.035em}
+.pb-esc{gap:9px}
+.pb-esc li{border:1px solid var(--line);border-radius:12px;padding:13px 16px}
+.pb-esc .d3,.pb-esc .d4{border-color:var(--g5)}
+.pb-esc .d5{border-color:var(--gd)}
+.pb-msg{font-size:17px;line-height:1.6}
+#minimo .pn{border:1px solid var(--line);border-radius:24px;padding:clamp(24px,4vw,48px)!important;gap:28px}
+#minimo .mn{gap:clamp(24px,4vw,44px)}
+#minimo .mn-q{gap:20px}
+#minimo .mn-r{border:1px solid var(--g5);border-radius:18px;padding:clamp(22px,3vw,34px)}
+#minimo .mn-n{font-size:clamp(38px,4.4vw,54px);letter-spacing:-.04em}
+#minimo .mn-sl input{cursor:pointer}
+#entregas .sh-out{padding-top:52px;padding-bottom:20px}
+#entregas .sh{max-width:760px}
+#entregas .sh p{max-width:650px}
+#entregas .tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-bottom:14px}
+#entregas .tab-b{min-width:0;min-height:54px;padding:12px 14px;border-radius:12px;border:1px solid var(--line);font-size:14px;line-height:1.35;text-align:center;transition:background-color .18s ease,border-color .18s ease,color .18s ease}
+#entregas .tab-b[aria-selected="true"]{background:var(--gd);border-color:var(--gd);color:#FFFFFF}
+#entregas .tab-b:hover:not([aria-selected="true"]){background:var(--gl);border-color:var(--g5)}
+#entregas .en-tabs .wg{border:1px solid var(--line);border-radius:22px;padding:clamp(20px,3vw,32px);gap:22px}
+#entregas .wg-h{align-items:center}
+#entregas .wg-i{border-radius:12px}
+#entregas .wg-h h3{font-size:clamp(21px,2.2vw,26px);letter-spacing:-.025em}
+#entregas .wg-b{border:1px solid var(--line);border-radius:16px}
+#como .pn{border:1px solid var(--line);border-radius:24px;padding:clamp(24px,4vw,48px)!important}
+#como .sh{max-width:760px}
+#como .of{gap:14px}
+#como .of-c{border:1px solid var(--line);border-radius:16px;padding:22px}
+#como .of-p{border-color:var(--g5);background:var(--gl)}
+#como .of-t{font-size:26px;letter-spacing:-.025em}
+#sobre>div{max-width:1200px!important;padding:68px 24px!important;gap:clamp(28px,4vw,48px)!important}
+#sobre>div>div{gap:18px!important}
+#sobre details{background:var(--card);padding:16px 18px!important}
+#sobre details summary{font-size:16px!important;line-height:1.4}
+#contato>div{max-width:1200px!important;padding:68px 24px!important;gap:clamp(28px,4vw,48px)!important}
+#contato>div>div{gap:18px!important}
+#contato h2{font-size:clamp(34px,4.2vw,52px)!important;letter-spacing:-.04em!important}
+#contato form{border:1px solid var(--line)!important;border-radius:18px!important;padding:clamp(20px,3vw,30px)!important;box-shadow:0 1px 2px rgba(16,25,20,.06)!important}
+#contato .fin{transition:border-color .18s ease,background-color .18s ease}
+#contato .fin:focus{border-color:var(--g);background:var(--card);outline:2px solid var(--g5);outline-offset:1px}
+.btn-v,.btn-o2,.btn-g{transition:transform .18s ease,background-color .18s ease,border-color .18s ease}
+.btn-v:hover,.btn-o2:hover,.btn-g:hover{transform:translateY(-1px)}
+.btn-v:active,.btn-o2:active,.btn-g:active{transform:translateY(0)}
+:where(a,button,input,textarea,select,summary,[tabindex]):focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+@media(max-width:960px){
+ .tp{grid-template-columns:minmax(0,1fr);gap:28px;padding-top:32px!important;padding-bottom:32px!important}
+ .tp-txt{max-width:720px}
+ #topo .lead{max-width:650px}
+ .tp-rel{max-width:720px}
+ #entregas .tabs{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:760px){
+ html{scroll-padding-top:76px}
+ section{scroll-margin-top:76px}
+ .hd{padding:8px 10px}
+ .hd-in{border-radius:18px;padding:8px 10px}
+ .hd-nav{gap:2px;padding:3px}
+ .hd-nav a{font-size:12px;padding:8px 9px}
+ #topo{padding-top:16px}
+ .tp{padding-top:26px!important;padding-bottom:24px!important;gap:22px}
+ #topo h1{font-size:clamp(40px,11vw,54px);line-height:1.02}
+ #topo .lead{font-size:17px;line-height:1.55}
+ #topo .tp-txt{gap:18px}
+ .tp-ok li{font-size:12px;padding:7px 10px 7px 25px}
+ .tp-ok li:before{left:9px}
+ .tp-rel{padding:18px;border-radius:18px;gap:14px}
+ .tr-g{gap:8px}
+ .tr-c{padding:12px 10px;border-radius:12px}
+ .tr-c span{font-size:12px}
+ .tr-c b{font-size:clamp(17px,4.8vw,21px)}
+ .tr-c small{font-size:11px;line-height:1.35}
+ .tr-do{font-size:14px}
+ #problema .pb{margin-left:10px;margin-right:10px;padding:22px 16px;border-radius:18px}
+ .pb-esc li{padding:11px 10px}
+ #minimo .pn{padding:22px 16px!important;border-radius:18px}
+ #minimo .mn-r{padding:20px 16px}
+ #entregas .sh-out{padding:34px 10px 16px}
+ #entregas .tabs{gap:6px}
+ #entregas .tab-b{min-height:48px;padding:9px 8px;font-size:12px;border-radius:10px}
+ #entregas .en-tabs .wg{padding:18px 14px;border-radius:18px}
+ #entregas .wg-b{padding:12px}
+ #como .pn{padding:22px 16px!important;border-radius:18px}
+ #como .of-c{padding:18px 16px}
+ #sobre>div{padding:48px 18px!important;gap:30px!important}
+ #sobre>div>div{flex-basis:100%!important}
+ #contato>div{padding:48px 18px!important;gap:28px!important}
+ #contato>div>div,#contato form{flex-basis:100%!important}
+ #contato h2{font-size:clamp(32px,9vw,42px)!important}
+}
+@media(prefers-reduced-motion:reduce){
+ html{scroll-behavior:auto}
+ .hd-nav a,.tab-b,.fin,.btn-v,.btn-o2,.btn-g{transition:none!important}
+ .btn-v:hover,.btn-o2:hover,.btn-g:hover{transform:none}
+}
 </style>
 </helmet>
 <div style="font-family: Inter, 'Segoe UI', Arial, sans-serif; color: #101914; background: #F2F5F3; width: 100%">
