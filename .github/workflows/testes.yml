@@ -18,6 +18,12 @@ jobs:
       - run: npx playwright install --with-deps chromium
       - name: Build a partir do canvas
         run: npm run build
+      - name: Artefato do site gerado
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: site-gerado
+          path: site/
       - name: Site publicado bate com o canvas
         run: git diff --exit-code -- site || (echo "A pasta site/ está diferente do build. Rode npm run build e envie de novo." && exit 1)
       - name: Testes
