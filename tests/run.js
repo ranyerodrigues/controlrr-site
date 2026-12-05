@@ -173,16 +173,21 @@ function confere(ok, msg) { console.log((ok ? 'OK    ' : 'FALHOU') + '  ' + msg)
   const et2 = await etLe();
   // 108 × 0,59 − 64 = −0,28; 109 × 0,59 − 64 = 0,31 (mínimo 64 ÷ 0,59 = 108,47)
   confere(/;no\|Perde R\$ 0,28 por venda/.test(et1) && /;ok\|Sobra R\$ 0,31 por venda\|R\$ 0 de cada R\$ 100;/.test(et2) && /= R\$ 6\.639 de lucro\.$/.test(et2), 'custo e preço: a promoção do B a R$ 108 ainda perde; a R$ 109 já sobra (mínimo R$ 108,47)');
-  // Formação do preço: 44 ÷ (1 − 0,32 − 0,09 − 0,15) = 100; custo + 30% = 57,20 e perde 10,25
+  // Formação do preço: 44 ÷ (1 − 0,32 − 0,09 − 0,15) = 100; desconto de 10% com 20% a mais de unidades lucra R$ 304 a menos
   await cp.click('#tb-1');
-  const fpLe = () => cp.evaluate(() => ['p', 'r', 'm'].map(k => document.querySelector('#fp [data-fp="' + k + '"]').textContent).join('|') + '#' + document.querySelector('#fp [data-fp="conta"]').textContent);
+  const fpLe = () => cp.evaluate(() => ['c', 'es', 'im', 'lu', 'p'].map(k => document.querySelector('#fp [data-fp="' + k + '"]').textContent).join('|'));
   const fp0 = await fpLe();
-  const atalho = await cp.evaluate(() => document.querySelector('#fp .pq-c.no').textContent.replace(/\s+/g, ' '));
-  confere(fp0 === 'R$ 100|Sobra R$ 15 por venda|mark-up de 2,27 sobre o custo#A conta: preço = custo ÷ (1 − estrutura − impostos − lucro) = 44 ÷ (1 − 0,32 − 0,09 − 0,15) = 44 ÷ 0,44 = R$ 100.' && /R\$ 57,20/.test(atalho) && /Perde R\$ 10,25/.test(atalho), 'formação do preço: 15% de lucro dá R$ 100 (mark-up 2,27); custo + 30% perde R$ 10,25 (' + fp0 + ')');
-  await cp.locator('#fp [data-fp="lu"]').fill('0');
+  confere(fp0 === 'R$ 44|R$ 32|R$ 9|R$ 15|R$ 100', 'preço para a meta: 44 + 32 + 9 + 15 = R$ 100 (' + fp0 + ')');
+  await cp.locator('#fp [data-fp="meta"]').fill('0');
   const fp1 = await fpLe();
-  // 44 ÷ 0,59 = 74,58: sem lucro, só paga a conta
-  confere(/^R\$ 74,58\|Sobra R\$ 0 por venda/.test(fp1), 'formação do preço: com 0% de lucro, o preço mínimo é R$ 74,58 (' + fp1 + ')');
+  confere(/\|R\$ 74,58$/.test(fp1), 'preço para a meta: sem lucro, o mínimo é R$ 74,58 (' + fp1 + ')');
+  const fdLe = () => cp.evaluate(() => ['p', 'q', 'rec', 'mc', 'lu'].map(k => document.querySelector('#fd [data-fd="' + k + '"]').textContent).join('|') + '#' + document.querySelector('#fd [data-fd="vd"]').textContent);
+  const fd0 = await fdLe();
+  // 90 × 0,91 − 44 = 37,90; 240 × 37,90 − 6.400 = 2.696; empate 200 × 47 ÷ 37,90 = 248,02 → 249
+  confere(fd0 === 'R$ 90|240|R$ 21.600|R$ 37,90|R$ 2.696#Vendeu 40 unidades a mais, faturou R$ 1.600 a mais e lucrou R$ 304 a menos. Para empatar, precisaria vender 249 unidades (49 a mais).', 'desconto fora do plano: fatura R$ 1.600 a mais e lucra R$ 304 a menos (' + fd0 + ')');
+  await cp.locator('#fd [data-fd="v"]').fill('30');
+  const fd1 = await fdLe();
+  confere(/lucrou R\$ 454 a mais\. Aqui o volume compensou/.test(fd1), 'desconto fora do plano: com 30% a mais de unidades, o volume compensa (' + fd1 + ')');
   await cp.close();
 
   // 5. Efeitos de rolagem: rodam com movimento e ficam desligados para quem pediu menos movimento

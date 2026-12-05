@@ -1115,9 +1115,36 @@ body{background:radial-gradient(1100px 700px at 78% 120px,#FFFFFF 0%,rgba(255,25
 .pr-tot b{color:#B23E22}
 .pr-al{margin:0;font-size:16px;color:#101914}
 @media (max-width:760px){.pr-r{grid-template-columns:minmax(0,1fr) minmax(0,1fr);row-gap:8px}.pr-n{grid-column:1/-1}.pr-b{grid-column:1/2}.pr-d{grid-column:2/3}}
-/* v59: formação do preço de venda (aba 1), potes recortados no alto e rótulo de transbordo menor no celular */
-#fp .pq-c{width:230px}
-@media (max-width:760px){#fp .pq-t{font-size:16px}}
+/* v60: preço de venda em duas partes: preço para a meta e desconto fora do plano */
+.fp{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0}
+.fp-a{padding-right:28px}
+.fp-b{padding-left:28px;border-left:1px solid var(--line)}
+.fp-h{margin:0 0 14px;font:800 18px/1.3 Manrope,Inter,sans-serif;color:var(--ink)}
+.fp-m{display:flex;align-items:center;gap:20px}
+.fp-pote{flex:0 0 150px}
+.fp-pote .pq{display:block;width:100%;height:auto;overflow:visible}
+.fp-c{list-style:none;margin:0;padding:0;flex:1;display:flex;flex-direction:column;gap:8px;font-size:16px;color:var(--ink)}
+.fp-c li{display:flex;align-items:center;gap:8px}
+.fp-c i{flex:none;width:10px;height:10px;border-radius:3px}
+.fp-c span{flex:1}.fp-c small{font-size:13px;color:var(--mut)}
+.fp-c b{font-variant-numeric:tabular-nums}
+.fp-c .fp-t{border-top:1px solid var(--line);padding-top:8px;font-weight:700}
+.fp-c .fp-t b{font:800 24px Manrope,Inter,sans-serif}
+.fp .et-sl{margin-top:16px}
+.fp .cm-regra{margin:10px 0 0}
+.fd-t{width:100%;margin-top:18px;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums}
+.fd-t th,.fd-t td{padding:8px 6px;border-bottom:1px solid var(--line);text-align:right;vertical-align:top}
+.fd-t th[scope=row]{text-align:left;font-weight:600;color:var(--ink)}
+.fd-t th[scope=row] small{display:block;font-weight:400;font-size:13px;color:var(--mut)}
+.fd-t thead th{font-size:13px;font-weight:600;color:var(--mut)}
+.fd-t td{color:var(--ink)}
+.fd-t .fd-l th,.fd-t .fd-l td{border-bottom:0;font-weight:700;font-size:16px}
+.fd-t .fd-l td:last-child.no{color:#B23E22}
+.fd-t .fd-l td:last-child.ok{color:var(--g7)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.fd-v{margin:14px 0 0;font-size:16px;line-height:1.5;color:var(--ink)}
+.fd-v.no b{color:#B23E22}.fd-v.ok b{color:var(--g7)}
+@media (max-width:900px){.fp{grid-template-columns:minmax(0,1fr)}.fp-a{padding:0}.fp-b{padding:24px 0 0;margin-top:24px;border-left:0;border-top:1px solid var(--line)}.fp-pote{flex-basis:110px}.fp-m{gap:14px}}
 </style>
 </helmet>
 <div style="width: 390px; font-family: Inter, 'Segoe UI', Arial, sans-serif">

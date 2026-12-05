@@ -85,23 +85,54 @@ var Pote = (function () {
   return { IMP: IMP, EST: EST, rs: rs, lucro: lucro, svg: svg };
 })();
 
-// Formação do preço de venda: preço = custo ÷ (1 − estrutura − impostos − lucro desejado), contra o atalho "custo + 30%".
+// Formação do preço de venda: preço = custo ÷ (1 − estrutura − impostos − meta de lucro).
 (function () {
   var raiz = document.getElementById('fp');
   if (!raiz) return;
   var C = 44, q = function (k) { return raiz.querySelector('[data-fp="' + k + '"]'); };
-  var sl = q('lu'), slo = q('luo'), card = q('t');
+  var sl = q('meta'), rs = Pote.rs;
   function n2(v) { return v.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
   function refaz() {
-    var L = Number(sl.value) / 100, d = 1 - Pote.EST - Pote.IMP - L, p = Math.round(C / d * 100) / 100, lu = Pote.lucro(p, C);
-    card.querySelector('[data-fp="svg"]').innerHTML = Pote.svg(p, C).replace('0 0 200 310', '0 100 200 210');
-    q('p').textContent = Pote.rs(p);
-    q('r').textContent = 'Sobra ' + Pote.rs(lu) + ' por venda';
-    q('m').textContent = 'mark-up de ' + n2(p / C) + ' sobre o custo';
-    q('conta').innerHTML = '<b>A conta:</b> preço = custo ÷ (1 − estrutura − impostos − lucro) = 44 ÷ (1 − 0,32 − 0,09 − ' + n2(L) + ') = 44 ÷ ' + n2(d) + ' = <b>' + Pote.rs(p) + '</b>.';
-    slo.textContent = sl.value + '%'; sl.setAttribute('aria-valuetext', sl.value + '%');
+    var L = Number(sl.value) / 100, d = 1 - Pote.EST - Pote.IMP - L, p = Math.round(C / d * 100) / 100;
+    q('svg').innerHTML = Pote.svg(p, C).replace('0 0 200 310', '0 100 200 210');
+    q('es').textContent = rs(Math.round(p * Pote.EST * 100) / 100);
+    q('im').textContent = rs(Math.round(p * Pote.IMP * 100) / 100);
+    q('lu').textContent = rs(Pote.lucro(p, C));
+    q('lp').textContent = sl.value + '%';
+    q('p').textContent = rs(p);
+    q('conta').innerHTML = '<b>A conta:</b> preço = custo ÷ (1 − estrutura − impostos − meta) = 44 ÷ ' + n2(d) + ' = <b>' + rs(p) + '</b>, um mark-up de ' + n2(p / C) + ' sobre o custo.';
+    q('metao').textContent = sl.value + '%'; sl.setAttribute('aria-valuetext', sl.value + '%');
   }
   sl.addEventListener('input', refaz);
+  refaz();
+})();
+
+// Desconto fora do plano: vende mais, fatura mais e pode lucrar menos. A estrutura do Produto A (R$ 6.400) não muda com o desconto.
+(function () {
+  var raiz = document.getElementById('fd');
+  if (!raiz) return;
+  var P = 100, C = 44, Q0 = 200, EST = Pote.EST * P * Q0, MC0 = P * (1 - Pote.IMP) - C, LU0 = Q0 * MC0 - EST;
+  var q = function (k) { return raiz.querySelector('[data-fd="' + k + '"]'); }, rs = Pote.rs;
+  var sd = q('d'), sv = q('v');
+  function un(n) { return n.toLocaleString('pt-BR') + (Math.abs(n) === 1 ? ' unidade' : ' unidades'); }
+  function refaz() {
+    var d = Number(sd.value) / 100, v = Number(sv.value) / 100;
+    var p = Math.round(P * (1 - d) * 100) / 100, mc = Math.round((p * (1 - Pote.IMP) - C) * 100) / 100, n = Math.round(Q0 * (1 + v));
+    var rec = Math.round(p * n), lu = Math.round(n * mc - EST), dr = rec - P * Q0, dl = lu - LU0;
+    q('p').textContent = rs(p); q('q').textContent = n.toLocaleString('pt-BR'); q('rec').textContent = rs(rec); q('mc').textContent = rs(mc);
+    var c = q('lu'); c.textContent = rs(lu); c.className = dl < 0 ? 'no' : 'ok';
+    var vd = q('vd'), t;
+    if (d === 0) t = '<b>Sem desconto, cada venda deixa os mesmos R$ 47.</b>' + (n > Q0 ? ' Vender mais só aumenta o lucro.' : '');
+    else if (mc <= 0) t = '<b>Com esse desconto, a venda não paga nem o produto e os impostos.</b> Vender mais só aumenta o prejuízo.';
+    else {
+      var emp = Math.ceil(Q0 * MC0 / mc), a = n - Q0;
+      t = '<b>' + (a > 0 ? 'Vendeu ' + un(a) + ' a mais, f' : 'F') + 'aturou ' + rs(Math.abs(dr)) + (dr >= 0 ? ' a mais' : ' a menos') + ' e lucrou ' + rs(Math.abs(dl)) + (dl < 0 ? ' a menos.' : ' a mais.') + '</b> ' + (dl < 0 ? 'Para empatar, precisaria vender ' + un(emp) + ' (' + (emp - Q0) + ' a mais).' : 'Aqui o volume compensou: o mínimo para empatar era ' + un(emp) + '.');
+    }
+    vd.innerHTML = t; vd.className = 'fd-v ' + (dl < 0 ? 'no' : 'ok');
+    q('do').textContent = sd.value + '%'; sd.setAttribute('aria-valuetext', sd.value + '%');
+    q('vo').textContent = sv.value + '%'; sv.setAttribute('aria-valuetext', sv.value + '%');
+  }
+  sd.addEventListener('input', refaz); sv.addEventListener('input', refaz);
   refaz();
 })();
 

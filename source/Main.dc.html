@@ -1115,9 +1115,36 @@ body{background:radial-gradient(1100px 700px at 78% 120px,#FFFFFF 0%,rgba(255,25
 .pr-tot b{color:#B23E22}
 .pr-al{margin:0;font-size:16px;color:#101914}
 @media (max-width:760px){.pr-r{grid-template-columns:minmax(0,1fr) minmax(0,1fr);row-gap:8px}.pr-n{grid-column:1/-1}.pr-b{grid-column:1/2}.pr-d{grid-column:2/3}}
-/* v59: formação do preço de venda (aba 1), potes recortados no alto e rótulo de transbordo menor no celular */
-#fp .pq-c{width:230px}
-@media (max-width:760px){#fp .pq-t{font-size:16px}}
+/* v60: preço de venda em duas partes: preço para a meta e desconto fora do plano */
+.fp{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0}
+.fp-a{padding-right:28px}
+.fp-b{padding-left:28px;border-left:1px solid var(--line)}
+.fp-h{margin:0 0 14px;font:800 18px/1.3 Manrope,Inter,sans-serif;color:var(--ink)}
+.fp-m{display:flex;align-items:center;gap:20px}
+.fp-pote{flex:0 0 150px}
+.fp-pote .pq{display:block;width:100%;height:auto;overflow:visible}
+.fp-c{list-style:none;margin:0;padding:0;flex:1;display:flex;flex-direction:column;gap:8px;font-size:16px;color:var(--ink)}
+.fp-c li{display:flex;align-items:center;gap:8px}
+.fp-c i{flex:none;width:10px;height:10px;border-radius:3px}
+.fp-c span{flex:1}.fp-c small{font-size:13px;color:var(--mut)}
+.fp-c b{font-variant-numeric:tabular-nums}
+.fp-c .fp-t{border-top:1px solid var(--line);padding-top:8px;font-weight:700}
+.fp-c .fp-t b{font:800 24px Manrope,Inter,sans-serif}
+.fp .et-sl{margin-top:16px}
+.fp .cm-regra{margin:10px 0 0}
+.fd-t{width:100%;margin-top:18px;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums}
+.fd-t th,.fd-t td{padding:8px 6px;border-bottom:1px solid var(--line);text-align:right;vertical-align:top}
+.fd-t th[scope=row]{text-align:left;font-weight:600;color:var(--ink)}
+.fd-t th[scope=row] small{display:block;font-weight:400;font-size:13px;color:var(--mut)}
+.fd-t thead th{font-size:13px;font-weight:600;color:var(--mut)}
+.fd-t td{color:var(--ink)}
+.fd-t .fd-l th,.fd-t .fd-l td{border-bottom:0;font-weight:700;font-size:16px}
+.fd-t .fd-l td:last-child.no{color:#B23E22}
+.fd-t .fd-l td:last-child.ok{color:var(--g7)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.fd-v{margin:14px 0 0;font-size:16px;line-height:1.5;color:var(--ink)}
+.fd-v.no b{color:#B23E22}.fd-v.ok b{color:var(--g7)}
+@media (max-width:900px){.fp{grid-template-columns:minmax(0,1fr)}.fp-a{padding:0}.fp-b{padding:24px 0 0;margin-top:24px;border-left:0;border-top:1px solid var(--line)}.fp-pote{flex-basis:110px}.fp-m{gap:14px}}
 </style>
 </helmet>
 <div style="font-family: Inter, 'Segoe UI', Arial, sans-serif; color: #101914; background: #F2F5F3; width: 100%">
@@ -1217,17 +1244,25 @@ body{background:radial-gradient(1100px 700px at 78% 120px,#FFFFFF 0%,rgba(255,25
 <div class="en en-tabs">
 
 <article class="wg rv" id="en-1" role="tabpanel" aria-labelledby="tb-1" tabindex="0">
-<div class="wg-h"><span class="wg-i" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 12l9-9h8v8l-9 9z"/><path d="M9 12h6M12 9v6"/></svg></span><div><h3>Formação do preço de venda</h3><p>Quanto cobrar pelo Produto A, que custa R$ 44. O preço precisa pagar o produto, a estrutura (32% do preço) e os impostos e cartão (9%), e ainda deixar o lucro que você quer.</p></div></div>
+<div class="wg-h"><span class="wg-i" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 12l9-9h8v8l-9 9z"/><path d="M9 12h6M12 9v6"/></svg></span><div><h3>Formação do preço de venda</h3><p>O preço que atinge a sua meta de lucro e o que um desconto fora do plano faz com ela. Exemplo: Produto A, custo R$ 44, 200 unidades por mês.</p></div></div>
 <div class="wg-b">
-<div class="et fp" id="fp">
-<div class="pq-g" role="img" aria-label="Dois preços para o Produto A, que custa R$ 44. Pela conta, com 15% de lucro: R$ 100, sobra R$ 15 por venda. Com o atalho custo mais 30%: R$ 57,20, o custo transborda e cada venda perde R$ 10,25.">
-<div class="pq-c" data-fp="t"><div class="pq-s" data-fp="svg"><svg class="pq" viewBox="0 100 200 210" aria-hidden="true"><ellipse cx="100" cy="290" rx="70" ry="12" fill="#083B2A"/><rect x="30" y="241.6" width="140" height="48.4" fill="#083B2A"/><ellipse cx="100" cy="241.6" rx="70" ry="12" fill="#083B2A"/><ellipse cx="100" cy="241.6" rx="70" ry="12" fill="#7FBF9C"/><rect x="30" y="206.4" width="140" height="35.2" fill="#7FBF9C"/><ellipse cx="100" cy="206.4" rx="70" ry="12" fill="#7FBF9C"/><ellipse cx="100" cy="206.4" rx="70" ry="12" fill="#BFC9C4"/><rect x="30" y="196.5" width="140" height="9.9" fill="#BFC9C4"/><ellipse cx="100" cy="196.5" rx="70" ry="12" fill="#BFC9C4"/><ellipse cx="100" cy="196.5" rx="70" ry="12" fill="#1DA86A"/><rect x="30" y="180" width="140" height="16.5" fill="#1DA86A"/><ellipse cx="100" cy="180" rx="70" ry="12" fill="#1DA86A"/><path d="M30 180 V290 A70 12 0 0 0 170 290 V180 Z" fill="url(#luz3d)"/><path d="M30 180 V290 A70 12 0 0 0 170 290 V180" fill="none" stroke="#BFC9C4" stroke-width="2"/><ellipse cx="100" cy="180" rx="70" ry="12" fill="none" stroke="#101914" stroke-width="2"/></svg></div><span class="et-n">Preço pela conta</span><b class="pq-p" data-fp="p">R$ 100</b><p class="pq-r" data-fp="r">Sobra R$ 15 por venda</p><small class="pq-m" data-fp="m">mark-up de 2,27 sobre o custo</small></div>
-<div class="pq-c no"><div class="pq-s"><svg class="pq" viewBox="0 100 200 210" aria-hidden="true"><ellipse cx="100" cy="290" rx="70" ry="12" fill="#083B2A"/><rect x="30" y="241.6" width="140" height="48.4" fill="#083B2A"/><ellipse cx="100" cy="241.6" rx="70" ry="12" fill="#083B2A"/><ellipse cx="100" cy="241.6" rx="70" ry="12" fill="#7FBF9C"/><rect x="30" y="227.1" width="140" height="14.5" fill="#7FBF9C"/><ellipse cx="100" cy="227.1" rx="70" ry="12" fill="#7FBF9C"/><path d="M30 227.1 V290 A70 12 0 0 0 170 290 V227.1 Z" fill="url(#luz3d)"/><path d="M30 227.1 V290 A70 12 0 0 0 170 290 V227.1" fill="none" stroke="#BFC9C4" stroke-width="2"/><ellipse cx="100" cy="227.1" rx="70" ry="12" fill="none" stroke="#101914" stroke-width="2"/><path d="M30 227.1 V215.8 A70 12 0 0 1 170 215.8 V227.1" fill="#FCE9E4" stroke="#E8573A" stroke-width="2" stroke-dasharray="6 4"/><ellipse cx="100" cy="215.8" rx="70" ry="12" fill="#FCE9E4" stroke="#E8573A" stroke-width="2" stroke-dasharray="6 4"/><text x="100" y="193.8" text-anchor="middle" class="pq-t">transborda R$ 10,25</text></svg></div><span class="et-n">Custo + 30% <small>o atalho comum</small></span><b class="pq-p">R$ 57,20</b><p class="pq-r">Perde R$ 10,25 por venda</p><small class="pq-m">mark-up de 1,30 sobre o custo</small></div>
+<div class="fp" id="fp">
+<div class="fp-a">
+<h4 class="fp-h">Preço para atingir a meta</h4>
+<div class="fp-m">
+<div class="fp-pote" data-fp="svg"><svg class="pq" viewBox="0 100 200 210" aria-hidden="true"><ellipse cx="100" cy="290" rx="70" ry="12" fill="#083B2A"/><rect x="30" y="241.6" width="140" height="48.4" fill="#083B2A"/><ellipse cx="100" cy="241.6" rx="70" ry="12" fill="#083B2A"/><ellipse cx="100" cy="241.6" rx="70" ry="12" fill="#7FBF9C"/><rect x="30" y="206.4" width="140" height="35.2" fill="#7FBF9C"/><ellipse cx="100" cy="206.4" rx="70" ry="12" fill="#7FBF9C"/><ellipse cx="100" cy="206.4" rx="70" ry="12" fill="#BFC9C4"/><rect x="30" y="196.5" width="140" height="9.9" fill="#BFC9C4"/><ellipse cx="100" cy="196.5" rx="70" ry="12" fill="#BFC9C4"/><ellipse cx="100" cy="196.5" rx="70" ry="12" fill="#1DA86A"/><rect x="30" y="180" width="140" height="16.5" fill="#1DA86A"/><ellipse cx="100" cy="180" rx="70" ry="12" fill="#1DA86A"/><path d="M30 180 V290 A70 12 0 0 0 170 290 V180 Z" fill="url(#luz3d)"/><path d="M30 180 V290 A70 12 0 0 0 170 290 V180" fill="none" stroke="#BFC9C4" stroke-width="2"/><ellipse cx="100" cy="180" rx="70" ry="12" fill="none" stroke="#101914" stroke-width="2"/></svg></div>
+<ol class="fp-c" aria-live="polite"><li><i class="c-p"></i><span>Produto</span><b data-fp="c">R$ 44</b></li><li><i class="c-e"></i><span>Estrutura <small>32% do preço</small></span><b data-fp="es">R$ 32</b></li><li><i class="c-i"></i><span>Impostos e cartão <small>9%</small></span><b data-fp="im">R$ 9</b></li><li><i class="c-l"></i><span>Meta de lucro <small data-fp="lp">15%</small></span><b data-fp="lu">R$ 15</b></li><li class="fp-t"><span>Preço de venda</span><b data-fp="p">R$ 100</b></li></ol>
 </div>
-<div class="cp-lg"><span><i class="c-p"></i>Produto</span><span><i class="c-e"></i>Estrutura</span><span><i class="c-i"></i>Impostos e cartão</span><span><i class="c-l"></i>O que sobra</span><span><i class="lg-g"></i>Prejuízo</span></div>
-<label class="et-sl"><span class="et-sl-t">Quanto você quer de lucro em cada venda</span><span class="mn-sl"><input type="range" min="0" max="30" step="1" value="15" data-fp="lu" aria-label="Lucro desejado, em porcentagem do preço" aria-valuetext="15%"><output data-fp="luo">15%</output></span></label>
-<p class="cm-regra" data-fp="conta" aria-live="polite"><b>A conta:</b> preço = custo ÷ (1 − estrutura − impostos − lucro) = 44 ÷ (1 − 0,32 − 0,09 − 0,15) = 44 ÷ 0,44 = <b>R$ 100</b>.</p>
-<p class="et-min">Somar 30% ao custo parece seguro, mas não paga a estrutura nem os impostos.</p>
+<label class="et-sl"><span class="et-sl-t">Meta de lucro em cada venda</span><span class="mn-sl"><input type="range" min="0" max="30" step="1" value="15" data-fp="meta" aria-label="Meta de lucro, em porcentagem do preço" aria-valuetext="15%"><output data-fp="metao">15%</output></span></label>
+<p class="cm-regra" data-fp="conta"><b>A conta:</b> preço = custo ÷ (1 − estrutura − impostos − meta) = 44 ÷ 0,44 = <b>R$ 100</b>, um mark-up de 2,27 sobre o custo.</p>
+</div>
+<div class="fp-b" id="fd">
+<h4 class="fp-h">Desconto fora do plano</h4>
+<label class="et-sl"><span class="et-sl-t">Desconto dado</span><span class="mn-sl"><input type="range" min="0" max="30" step="1" value="10" data-fd="d" aria-label="Desconto, em porcentagem" aria-valuetext="10%"><output data-fd="do">10%</output></span></label>
+<label class="et-sl"><span class="et-sl-t">Quanto vendeu a mais</span><span class="mn-sl"><input type="range" min="0" max="60" step="5" value="20" data-fd="v" aria-label="Aumento de unidades vendidas, em porcentagem" aria-valuetext="20%"><output data-fd="vo">20%</output></span></label>
+<table class="fd-t"><thead><tr><th scope="col"><span class="sr">Item</span></th><th scope="col">Sem desconto</th><th scope="col">Com desconto</th></tr></thead><tbody><tr><th scope="row">Preço</th><td>R$ 100</td><td data-fd="p">R$ 90</td></tr><tr><th scope="row">Unidades</th><td>200</td><td data-fd="q">240</td></tr><tr><th scope="row">Receita</th><td>R$ 20.000</td><td data-fd="rec">R$ 21.600</td></tr><tr><th scope="row">Sobra de cada venda <small>depois do produto e dos impostos</small></th><td>R$ 47</td><td data-fd="mc">R$ 37,90</td></tr><tr class="fd-l"><th scope="row">Lucro do mês <small>depois da estrutura de R$ 6.400</small></th><td>R$ 3.000</td><td data-fd="lu">R$ 2.696</td></tr></tbody></table>
+<p class="fd-v" data-fd="vd" aria-live="polite"><b>Vendeu 40 unidades a mais, faturou R$ 1.600 a mais e lucrou R$ 304 a menos.</b> Para empatar, precisaria vender 249 unidades (49 a mais).</p>
+</div>
 </div>
 </div>
 </article>
