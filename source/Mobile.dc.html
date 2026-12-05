@@ -862,6 +862,42 @@ h2 .lv{font-weight:400;color:#101914}
 @media (max-width:760px){.pq-g{gap:8px;flex-wrap:nowrap}.pq-c{width:auto;flex:1 1 0;min-width:0}.pq-p{font-size:18px}.pq-r{font-size:14px}.pq-m{font-size:13px}.pq-t{font-size:24px}}
 .pt-top{fill:#101914}
 .pq-c{width:230px}
+/* v53: sem sinais de modelo pronto: rótulo em maiúsculas, título em duas cores, cartões aninhados, animação em toda seção, seta em todo botão */
+#topo h1{font-weight:800}
+#minimo h2,#entregas h2,#sobre h2{color:#101914!important}
+.fx .rv,.fx .rv.in{opacity:1;transform:none;transition:none}
+.fx .rv .gb,.fx .rv .hb{transform:none;transition:none}
+.fx .rv .dn-s{stroke-dasharray:var(--v) calc(100 - var(--v));transition:none}
+.fx .rv .ln-p{stroke-dashoffset:0;transition:none}
+.btn-v::after,.fwa::after{display:none!important}
+.btn-v,.fwa{padding-right:22px!important}
+.tp-btn .btn-v,#contato form .btn-v{padding-right:8px!important}
+.tp-btn .btn-v::after,#contato form .btn-v::after{display:inline-flex!important}
+#sobre details summary{justify-content:space-between}
+#sobre details summary::before{content:none!important;display:none!important}
+#sobre details summary::after{content:"";flex:none;width:9px;height:9px;margin:0 4px 4px 0;border:solid #5B6760;border-width:0 2px 2px 0;transform:rotate(45deg);transition:transform .2s ease}
+#sobre details[open] summary::after{transform:rotate(225deg);margin-bottom:-4px;border-color:#0C7A4C}
+.cw{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:48px;margin-top:8px}
+#como .cw-p{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:0}
+#como .cw-p li{display:flex;gap:18px;border:0!important;border-radius:0!important;background:none!important;padding:0 0 28px!important;position:relative}
+#como .cw-p li:last-child{padding-bottom:0!important}
+#como .cw-p li:not(:last-child)::before{content:"";position:absolute;left:17px;top:40px;bottom:6px;width:2px;background:#DDE4E0}
+.cw-n{flex:none;width:36px;height:36px;border-radius:50%;background:#083B2A;color:#FFFFFF;display:flex;align-items:center;justify-content:center;font:800 16px Manrope,Inter,sans-serif}
+.cw-p b{display:block;font:800 18px/1.3 Manrope,Inter,sans-serif;color:#101914;margin:6px 0 4px}
+.cw-p p{margin:0;font-size:16px;line-height:1.55;color:#5B6760}
+.cw-d{margin:0;display:flex;flex-direction:column;gap:0}
+.cw-d>div{padding:16px 0;border-top:1px solid #DDE4E0}
+.cw-d>div:first-child{padding-top:0;border-top:0}
+.cw-d dt{font:800 16px Manrope,Inter,sans-serif;color:#101914;margin:0 0 4px}
+.cw-d dd{margin:0;font-size:16px;line-height:1.55;color:#5B6760}
+@media (max-width:760px){.cw{grid-template-columns:1fr;gap:32px}}
+.ct-p{margin:0;font-size:18px;line-height:1.55;color:#E8F7EE;max-width:34em}
+#c-ag{align-self:flex-start}
+.ct-alt{margin:0;font-size:16px}
+.lk-wa{color:#C8EDD7;font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.lk-wa:hover{color:#FFFFFF}
+.fx.sc .pote .pl{opacity:0;transform:translateY(-70px);transition:transform .7s cubic-bezier(.3,1.25,.5,1),opacity .25s ease}
+.fx.sc .pote .pl.on{opacity:1;transform:none}
 </style>
 </helmet>
 <div style="width: 390px; font-family: Inter, 'Segoe UI', Arial, sans-serif">

@@ -13,7 +13,7 @@ Site de uma página da ControlRR, consultoria de gestão de custos para pequenas
 
 ## Técnico
 1. CSP só permite scripts do próprio site: se um dia entrar biblioteca de terceiros, ela fica em `site/assets`. Hoje não há nenhuma. O GitHub Pages ignora `site/_headers`; por isso o build copia a mesma política para um `<meta>` em cada página (sem `frame-ancestors`).
-2. `site/assets/efeitos.js`: revelação na rolagem (classe `fx` no html, `.in` nos `.rv`), números que contam e pote que enche ao rolar. Sem rolagem forçada, sem títulos por palavra, sem paralaxe. Tudo desligado com `prefers-reduced-motion`; o conteúdo nunca depende da animação.
+2. `site/assets/efeitos.js`: um só movimento, o pote que enche ao rolar (classe `fx` no html). As seções não animam ao aparecer e os números não contam (v53). Sem rolagem forçada, sem títulos por palavra, sem paralaxe. Tudo desligado com `prefers-reduced-motion`; o conteúdo nunca depende da animação.
 3. `site/assets/conta.js`: seu mínimo (`#minimo`, `data-mn`; o botão leva os números ao WhatsApp só se a pessoa clicar), lista do relatório (`data-rl`), entregas em abas (`#tb-1..4` e `#en-1..4`, setas do teclado), estoque em cartões com linha do tempo (`#ek`, `data-es`; controle para avançar os dias) e custo e preço em três potes do tamanho do preço (`#et`, `data-et`; controle do preço da promoção do B, estrutura fixa em 32% do preço). Nada é enviado; tudo roda no navegador.
 4. Contato (WhatsApp e agenda) em `config/contato.json`. O GitHub Pages não recebe formulário: lá o envio vira mensagem de WhatsApp (se o número estiver configurado) ou mostra um aviso com o Instagram. Sem agenda configurada, os botões dizem "Pedir conversa grátis"; com agenda, o botão do contato vira "Agendar conversa grátis". O endereço usado na prévia de compartilhamento fica em `SITE_URL`, no `scripts/build.js`.
 
@@ -35,6 +35,7 @@ Site de uma página da ControlRR, consultoria de gestão de custos para pequenas
 3. Escala de fonte: 13 (rótulos), 14, 16, 18, 24, 32 e os títulos grandes em clamp. Textos dentro de SVG seguem a medida do desenho.
 4. Plano: sem esferas, gradientes decorativos, vidro ou sombras profundas; sombra única 0 1px 2px.
 5. Sem fotos de banco de imagem, sem emojis, sem copiar design de outras empresas.
+6. Sem sinais de modelo pronto (v53): sem rótulo em maiúsculas acima de título, sem parte do título em outra cor, sem cartão dentro de cartão, seta só no botão principal do topo e no envio do formulário.
 
 ## Regras de conteúdo
 1. Sempre no singular (Ranye atende sozinho). Só o primeiro nome: "Ranye, fundador da ControlRR".

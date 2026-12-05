@@ -6,7 +6,7 @@
 var CRR_CONTATO={"whatsapp":"5531983298754","agenda":""};
 (function(){var w=String(CRR_CONTATO.whatsapp).replace(/\D/g,''),a=String(CRR_CONTATO.agenda);
 if(w){var u='https://wa.me/'+w+'?text='+encodeURIComponent('Olá! Vim pelo site da ControlRR e quero entender melhor os números do meu negócio.');['c-wa','f-wa'].forEach(function(id){var e=document.getElementById(id);if(e){e.href=u;e.hidden=false}});var g0=document.getElementById('c-ag');if(g0){g0.classList.remove('btn-v');g0.classList.add('btn-o2');g0.style.background='transparent';g0.style.borderColor='#111A15';g0.style.color='#111A15';g0.style.fontWeight='600'}}
-if(/^https:\/\//.test(a)){var g=document.getElementById('c-ag');if(g){g.href=a;g.target='_blank';g.rel='noopener noreferrer';g.textContent='Agendar conversa grátis'}}
+if(/^https:\/\//.test(a)){var g=document.getElementById('c-ag');if(g){g.href=a;g.hidden=false;g.target='_blank';g.rel='noopener noreferrer';g.textContent='Agendar conversa grátis'}}
 // O GitHub Pages não recebe formulário (só o Netlify). Lá, o envio vira mensagem de WhatsApp ou um aviso com outro canal.
 var fm=document.getElementById('form-contato');if(fm&&/(^|\.)github\.io$/.test(location.hostname)){fm.addEventListener('submit',function(e){e.preventDefault();var d=new FormData(fm);
 if(w){var t='Olá! Vim pelo site da ControlRR.\nNome: '+d.get('nome')+(d.get('empresa')?'\nEmpresa: '+d.get('empresa'):'')+(d.get('mensagem')?'\nO que mais preocupa: '+d.get('mensagem'):'');window.open('https://wa.me/'+w+'?text='+encodeURIComponent(t),'_blank','noopener');return}

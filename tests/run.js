@@ -192,10 +192,10 @@ function confere(ok, msg) { console.log((ok ? 'OK    ' : 'FALHOU') + '  ' + msg)
   // 5. Efeitos de rolagem: rodam com movimento e ficam desligados para quem pediu menos movimento
   const fxp = await b.newPage({ viewport: { width: 1440, height: 900 } });
   await fxp.goto(BASE + '/index.html'); await fxp.waitForTimeout(300);
-  const antes = await fxp.evaluate(() => [document.documentElement.classList.contains('fx'), document.querySelectorAll('#entregas .wg.in').length]);
+  const antes = await fxp.evaluate(() => [document.documentElement.classList.contains('fx'), getComputedStyle(document.getElementById('en-1')).opacity, getComputedStyle(document.querySelector('#como .wrap')).opacity]);
   await fxp.evaluate(() => document.getElementById('entregas').scrollIntoView()); await fxp.waitForTimeout(1600);
-  const depois = await fxp.evaluate(() => [document.querySelectorAll('#entregas .wg.in').length, getComputedStyle(document.querySelector('.pote .pl:last-child')).opacity]);
-  confere(antes[0] && antes[1] === 0 && depois[0] >= 1 && depois[1] === '1', 'efeitos: painel aparece e o pote enche ao rolar (' + depois[0] + ' painel)');
+  const depois = await fxp.evaluate(() => getComputedStyle(document.querySelector('.pote .pl:last-child')).opacity);
+  confere(antes[0] && antes[1] === '1' && antes[2] === '1' && depois === '1', 'efeitos: seções visíveis sem animar; só o pote enche ao rolar');
   const imersivo = await fxp.evaluate(() => [!!window.Lenis, document.querySelectorAll('h1 .wd').length, document.querySelector('h1').textContent.replace(/\s+/g, ' ').trim(), document.querySelectorAll('.pote .pl.on').length]);
   confere(!imersivo[0] && imersivo[1] === 0 && imersivo[2] === 'Eu faço a conta do seu negócio.' && imersivo[3] === 4, 'efeitos: sem rolagem forçada nem título por palavra; pote cheio ao rolar');
   await fxp.click('#tb-4'); await fxp.evaluate(() => document.querySelector('.rl-k').scrollIntoView({ block: 'center' })); await fxp.waitForTimeout(1500);

@@ -874,6 +874,42 @@ h2 .lv{font-weight:400;color:#101914}
 @media (max-width:760px){.pq-g{gap:8px;flex-wrap:nowrap}.pq-c{width:auto;flex:1 1 0;min-width:0}.pq-p{font-size:18px}.pq-r{font-size:14px}.pq-m{font-size:13px}.pq-t{font-size:24px}}
 .pt-top{fill:#101914}
 .pq-c{width:230px}
+/* v53: sem sinais de modelo pronto: rótulo em maiúsculas, título em duas cores, cartões aninhados, animação em toda seção, seta em todo botão */
+#topo h1{font-weight:800}
+#minimo h2,#entregas h2,#sobre h2{color:#101914!important}
+.fx .rv,.fx .rv.in{opacity:1;transform:none;transition:none}
+.fx .rv .gb,.fx .rv .hb{transform:none;transition:none}
+.fx .rv .dn-s{stroke-dasharray:var(--v) calc(100 - var(--v));transition:none}
+.fx .rv .ln-p{stroke-dashoffset:0;transition:none}
+.btn-v::after,.fwa::after{display:none!important}
+.btn-v,.fwa{padding-right:22px!important}
+.tp-btn .btn-v,#contato form .btn-v{padding-right:8px!important}
+.tp-btn .btn-v::after,#contato form .btn-v::after{display:inline-flex!important}
+#sobre details summary{justify-content:space-between}
+#sobre details summary::before{content:none!important;display:none!important}
+#sobre details summary::after{content:"";flex:none;width:9px;height:9px;margin:0 4px 4px 0;border:solid #5B6760;border-width:0 2px 2px 0;transform:rotate(45deg);transition:transform .2s ease}
+#sobre details[open] summary::after{transform:rotate(225deg);margin-bottom:-4px;border-color:#0C7A4C}
+.cw{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:48px;margin-top:8px}
+#como .cw-p{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:0}
+#como .cw-p li{display:flex;gap:18px;border:0!important;border-radius:0!important;background:none!important;padding:0 0 28px!important;position:relative}
+#como .cw-p li:last-child{padding-bottom:0!important}
+#como .cw-p li:not(:last-child)::before{content:"";position:absolute;left:17px;top:40px;bottom:6px;width:2px;background:#DDE4E0}
+.cw-n{flex:none;width:36px;height:36px;border-radius:50%;background:#083B2A;color:#FFFFFF;display:flex;align-items:center;justify-content:center;font:800 16px Manrope,Inter,sans-serif}
+.cw-p b{display:block;font:800 18px/1.3 Manrope,Inter,sans-serif;color:#101914;margin:6px 0 4px}
+.cw-p p{margin:0;font-size:16px;line-height:1.55;color:#5B6760}
+.cw-d{margin:0;display:flex;flex-direction:column;gap:0}
+.cw-d>div{padding:16px 0;border-top:1px solid #DDE4E0}
+.cw-d>div:first-child{padding-top:0;border-top:0}
+.cw-d dt{font:800 16px Manrope,Inter,sans-serif;color:#101914;margin:0 0 4px}
+.cw-d dd{margin:0;font-size:16px;line-height:1.55;color:#5B6760}
+@media (max-width:760px){.cw{grid-template-columns:1fr;gap:32px}}
+.ct-p{margin:0;font-size:18px;line-height:1.55;color:#E8F7EE;max-width:34em}
+#c-ag{align-self:flex-start}
+.ct-alt{margin:0;font-size:16px}
+.lk-wa{color:#C8EDD7;font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.lk-wa:hover{color:#FFFFFF}
+.fx.sc .pote .pl{opacity:0;transform:translateY(-70px);transition:transform .7s cubic-bezier(.3,1.25,.5,1),opacity .25s ease}
+.fx.sc .pote .pl.on{opacity:1;transform:none}
 </style>
 
 <style>[hidden]{display:none!important}html{scroll-behavior:smooth}section,form{scroll-margin-top:16px}@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}</style>
@@ -901,8 +937,7 @@ h2 .lv{font-weight:400;color:#101914}
 <section id="topo">
 <div class="wrap tp">
 <div class="tp-txt rv">
-<p class="eyb">ControlRR · Gestão de custos</p>
-<h1>Eu faço <span class="h1b">a conta</span> do seu negócio.</h1>
+<h1>Eu faço a conta do seu negócio.</h1>
 <p class="lead">Com os números que você já tem, eu mostro quanto sobra no fim do mês, qual produto dá prejuízo e o que mudar primeiro.</p>
 <div class="tp-btn">
 <a class="btn-v" href="#contato">Pedir conversa grátis</a>
@@ -939,7 +974,7 @@ h2 .lv{font-weight:400;color:#101914}
 <div class="wrap pn rv">
 <div class="mn">
 <div class="mn-q">
-<div class="sh"><p class="eyb">Agora com os seus números</p><h2 class="h2"><span class="lv">Quanto você precisa vender</span> para não ter prejuízo?</h2></div>
+<div class="sh"><h2 class="h2">Quanto você precisa vender para não ter prejuízo?</h2></div>
 <label class="mn-c"><span class="mn-l">Quanto você vende por mês?</span><span class="ct-in mn-in"><span>R$</span><input type="text" inputmode="numeric" data-mn="v" value="50.000" aria-label="Quanto você vende por mês, em reais"></span></label>
 <label class="mn-c"><span class="mn-l">Quanto paga de fixo por mês? <small>Aluguel, salários e contas.</small></span><span class="ct-in mn-in"><span>R$</span><input type="text" inputmode="numeric" data-mn="f" value="16.000" aria-label="Quanto você paga de gastos fixos por mês, em reais"></span></label>
 <label class="mn-c"><span class="mn-l">De cada R$ 100 vendidos, quanto vai para mercadoria, imposto e cartão?</span><span class="mn-sl"><input type="range" min="0" max="95" step="1" value="59" data-mn="c" aria-label="De cada R$ 100 vendidos, quanto vai para mercadoria, imposto e cartão" aria-valuetext="R$ 59 de cada R$ 100"><output data-mn="co">R$ 59</output></span></label>
@@ -959,7 +994,7 @@ h2 .lv{font-weight:400;color:#101914}
 <section id="entregas">
 <div class="wrap">
 <div class="sh sh-out rv">
-<h2 class="h2"><span class="lv">O que</span> você recebe</h2>
+<h2 class="h2">O que você recebe</h2>
 <p>Quatro respostas, cada uma num painel simples, com o mesmo exemplo de uma loja. Escolha a resposta que quer ver.</p>
 </div>
 <div class="tabs" role="tablist" aria-label="Entregas"><button type="button" role="tab" class="tab-b" id="tb-1" aria-controls="en-1" aria-selected="true">Para onde vai o dinheiro</button><button type="button" role="tab" class="tab-b" id="tb-2" aria-controls="en-2" aria-selected="false" tabindex="-1">Custo e preço</button><button type="button" role="tab" class="tab-b" id="tb-3" aria-controls="en-3" aria-selected="false" tabindex="-1">Estoque e compras</button><button type="button" role="tab" class="tab-b" id="tb-4" aria-controls="en-4" aria-selected="false" tabindex="-1">Relatório do mês</button></div>
@@ -1061,20 +1096,20 @@ h2 .lv{font-weight:400;color:#101914}
 <div class="wrap pn rv">
 <div class="sh">
 <h2 class="h2">Como funciona</h2>
-<p>Um diagnóstico online, com pouco do seu tempo. O prazo depende do volume de dados e é combinado antes de começar. Depois, se quiser, acompanhamento mensal.</p>
+<p>Um diagnóstico online, com pouco do seu tempo. Depois, se quiser, acompanhamento mensal.</p>
 </div>
-<div class="of">
-<div class="of-c of-p"><span class="of-k">Diagnóstico de custos e preços</span><b class="of-t">Prazo combinado</b><p class="of-x">As quatro respostas com os números da sua empresa: para onde vai o dinheiro, custo e preço de cada produto, estoque e compras, e o relatório do mês.</p>
-<ol class="cf">
-<li><span class="cf-i" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></svg></span><span class="cf-n">Passo 1</span><b>Conversa e dados</b><p>Uma conversa sobre o seu negócio. Depois, você me envia extratos, notas e planilhas que já tem, ou vai mandando por um grupo de WhatsApp.</p></li>
-<li><span class="cf-i" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span><span class="cf-n">Passo 2</span><b>Análise</b><p>Eu faço as contas. Você só responde alguma dúvida pontual.</p></li>
-<li><span class="cf-i" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 4h18v12H3zM8 20h8M12 16v4"/></svg></span><span class="cf-n">Passo 3</span><b>Apresentação</b><p>Numa reunião online, mostro o painel com os resultados e você decide por onde começar.</p></li>
+<div class="cw">
+<ol class="cw-p">
+<li><span class="cw-n" aria-hidden="true">1</span><div><b>Conversa e dados</b><p>Uma conversa sobre o seu negócio. Depois, você me envia extratos, notas e planilhas que já tem, ou vai mandando por um grupo de WhatsApp.</p></div></li>
+<li><span class="cw-n" aria-hidden="true">2</span><div><b>Análise</b><p>Eu faço as contas. Você só responde alguma dúvida pontual.</p></div></li>
+<li><span class="cw-n" aria-hidden="true">3</span><div><b>Apresentação</b><p>Numa reunião online, mostro o painel com as quatro respostas e você decide por onde começar.</p></div></li>
 </ol>
-</div>
-<div class="of-s">
-<div class="of-c"><span class="of-k">Acompanhamento mensal</span><b class="of-t">Opcional</b><p class="of-x">Uma reunião por mês para acompanhar os números e decidir o próximo passo.</p></div>
-<div class="of-c"><span class="of-k">Valor</span><p class="of-x">Depende do porte da empresa e da quantidade de produtos. Passo depois da primeira conversa, antes de qualquer compromisso.</p></div>
-</div>
+<dl class="cw-d">
+<div><dt>O que você recebe</dt><dd>As quatro respostas com os números da sua empresa: para onde vai o dinheiro, custo e preço de cada produto, estoque e compras, e o relatório do mês.</dd></div>
+<div><dt>Prazo</dt><dd>Depende do volume de dados. Combinamos antes de começar.</dd></div>
+<div><dt>Valor</dt><dd>Depende do porte da empresa e da quantidade de produtos. Passo depois da primeira conversa, antes de qualquer compromisso.</dd></div>
+<div><dt>Depois do diagnóstico</dt><dd>Se quiser, uma reunião por mês para acompanhar os números e decidir o próximo passo.</dd></div>
+</dl>
 </div>
 </div>
 </section>
@@ -1083,8 +1118,7 @@ h2 .lv{font-weight:400;color:#101914}
 <section id="sobre" style="background: #FFFFFF">
 <div style="max-width: 1200px; margin: 0 auto; padding: 96px 24px; display: flex; flex-wrap: wrap; gap: 48px">
 <div style="flex: 1 1 440px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
-<p style="margin: 0; font-size: 14px; font-weight: 700; letter-spacing: 0.04em; color: #0C7A4C">Quem conduz</p>
-<h2 style="margin: 0; font-family: Manrope, Inter, sans-serif; font-weight: 800; font-size: clamp(30px, 3.3vw, 44px); line-height: 1.08; letter-spacing: -0.02em; color: #101914; text-wrap: balance"><span class="lv">Método de grandes projetos,</span> aplicado ao seu negócio</h2>
+<h2 style="margin: 0; font-family: Manrope, Inter, sans-serif; font-weight: 800; font-size: clamp(30px, 3.3vw, 44px); line-height: 1.08; letter-spacing: -0.02em; color: #101914; text-wrap: balance">Método de grandes projetos, aplicado ao seu negócio</h2>
 <div style="display: flex; align-items: center; gap: 16px; padding: 4px 0"><div role="img" aria-label="Símbolo da ControlRR" style="width: 72px; height: 72px; flex: none; border-radius: 50%; background: linear-gradient(135deg, #101914, #101914); color: #1DA86A; display: flex; align-items: center; justify-content: center; font-family: Manrope, Inter, sans-serif; font-weight: 800; font-size: 24px">RR</div><div style="display: flex; flex-direction: column; gap: 2px"><span style="font-family: Manrope, Inter, sans-serif; font-weight: 800; font-size: 18px; color: #101914">Ranye, fundador da ControlRR</span><span style="font-size: 16px; color: #5B6760">Especialista em custos, planejamento e gerenciamento de projetos</span></div></div>
 <p style="margin: 0; font-size: 18px; line-height: 1.6">Trabalho com controle de custos em projetos de grande porte na indústria e em infraestrutura: orçamento, planejamento, previsto x realizado e redução de perdas.</p><p style="margin: 0; font-size: 18px; line-height: 1.6">Na ControlRR, levo essa mesma disciplina para pequenas e médias empresas, que precisam de controle tanto quanto as grandes.</p>
 </div>
@@ -1102,16 +1136,6 @@ h2 .lv{font-weight:400;color:#101914}
 </details>
 
 <details style="background: #FFFFFF; border: 1px solid #DDE4E0; border-radius: 14px; padding: 18px 20px">
-<summary style="cursor: pointer; font-family: Manrope, Inter, sans-serif; font-weight: 700; font-size: 18px; color: #101914; min-height: 28px">Preciso ter um sistema de gestão?</summary>
-<p style="margin: 10px 0 0; font-size: 16px; line-height: 1.55; color: #5B6760">Não. Parto do que você já tem: extratos, notas, planilhas ou o sistema da loja.</p>
-</details>
-
-<details style="background: #FFFFFF; border: 1px solid #DDE4E0; border-radius: 14px; padding: 18px 20px">
-<summary style="cursor: pointer; font-family: Manrope, Inter, sans-serif; font-weight: 700; font-size: 18px; color: #101914; min-height: 28px">Como se calcula o ponto de equilíbrio?</summary>
-<p style="margin: 10px 0 0; font-size: 16px; line-height: 1.55; color: #5B6760">Divido os gastos fixos pela margem. Exemplo: R$ 16.000 de gastos fixos ÷ 41% de margem = R$ 39.024. Abaixo disso o mês fecha no prejuízo; acima, começa o lucro.</p>
-</details>
-
-<details style="background: #FFFFFF; border: 1px solid #DDE4E0; border-radius: 14px; padding: 18px 20px">
 <summary style="cursor: pointer; font-family: Manrope, Inter, sans-serif; font-weight: 700; font-size: 18px; color: #101914; min-height: 28px">Meus dados ficam seguros?</summary>
 <p style="margin: 10px 0 0; font-size: 16px; line-height: 1.55; color: #5B6760">Sim. Uso os seus dados só no diagnóstico, com sigilo, e não divulgo nenhum número da sua empresa.</p>
 </details>
@@ -1124,15 +1148,9 @@ h2 .lv{font-weight:400;color:#101914}
 <div style="max-width: 1200px; margin: 0 auto; padding: 96px 24px; display: flex; flex-wrap: wrap; gap: 48px; align-items: flex-start">
 <div style="flex: 1 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 18px">
 <h2 style="margin: 0; font-family: Manrope, Inter, sans-serif; font-weight: 800; font-size: clamp(34px, 4vw, 54px); line-height: 1.04; letter-spacing: -0.025em; text-wrap: balance">Descubra quanto realmente sobra de cada venda.</h2>
-<div class="rs"><span class="rs-t">Em resumo</span>
-<div class="ck-i"><span class="ck-v" aria-hidden="true"></span>A primeira conversa não tem custo e é online.</div>
-<div class="ck-i"><span class="ck-v" aria-hidden="true"></span>Se eu não enxergar ganho para o seu negócio, digo que não vale contratar.</div>
-<div class="ck-i"><span class="ck-v" aria-hidden="true"></span>Se fizer sentido, você recebe as quatro respostas no prazo que combinarmos.</div>
-</div>
-<div style="display: flex; flex-wrap: wrap; gap: 12px">
-<a class="btn-v" id="c-wa" hidden href="#contato" target="_blank" rel="noopener noreferrer" style="background: #101914; color: #F2F5F3; text-decoration: none; font-weight: 700; padding: 14px 22px; border-radius: 12px; min-height: 50px; box-sizing: border-box; display: inline-flex; align-items: center">Falar no WhatsApp</a>
-<a class="btn-v" id="c-ag" href="#form-contato" style="background: #101914; border: 1.5px solid #101914; color: #F2F5F3; text-decoration: none; font-weight: 700; padding: 14px 22px; border-radius: 12px; min-height: 50px; box-sizing: border-box; display: inline-flex; align-items: center">Pedir conversa grátis</a>
-</div>
+<p class="ct-p">A primeira conversa é online e sem custo. Se eu não enxergar ganho para o seu negócio, digo que não vale contratar.</p>
+<a class="btn-v" id="c-ag" hidden href="#form-contato">Agendar conversa grátis</a>
+<p class="ct-alt"><a class="lk-wa" id="c-wa" hidden href="#contato" target="_blank" rel="noopener noreferrer">Prefere WhatsApp? Fale comigo direto</a></p>
 </div>
 <form id="form-contato" name="contato" method="POST" action="obrigado.html" data-netlify="true" netlify-honeypot="bot-field" style="flex: 1 1 420px; min-width: 0; background: #FFFFFF; color: #101914; border: 1px solid #DDE4E0; border-radius: 24px; padding: 30px; display: flex; flex-direction: column; gap: 14px; box-sizing: border-box; box-shadow: 0 1px 2px rgba(16,25,20,.06)">
 <input type="hidden" name="form-name" value="contato"><p hidden><label>Não preencha<input name="bot-field"></label></p><label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600">Seu nome<input class="fin" type="text" name="nome" autocomplete="name" maxlength="80" required></label>

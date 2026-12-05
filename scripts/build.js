@@ -30,11 +30,7 @@ R('<input class="fin" type="tel" placeholder="(31) 9 0000-0000">', '<input class
 R('<textarea class="fin" rows="3"></textarea>', '<textarea class="fin" name="mensagem" rows="3" maxlength="1000"></textarea>');
 R('<input type="checkbox" style="', '<input type="checkbox" name="consentimento" value="sim" required style="');
 R('<button class="btn-v" type="button" style="background: #101914; color: #F2F5F3; border: 0;', '<button class="btn-v" type="submit" style="background: #101914; color: #F2F5F3; border: 0;');
-// contato: WhatsApp escondido até configurar; agendar leva ao formulário
-R('<a class="btn-v" href="#contato" style="background: #101914; color: #F2F5F3; text-decoration: none; font-weight: 700; padding: 14px 22px; border-radius: 12px; min-height: 50px; box-sizing: border-box; display: inline-flex; align-items: center">Falar no WhatsApp</a>',
-  '<a class="btn-v" id="c-wa" hidden href="#contato" target="_blank" rel="noopener noreferrer" style="background: #101914; color: #F2F5F3; text-decoration: none; font-weight: 700; padding: 14px 22px; border-radius: 12px; min-height: 50px; box-sizing: border-box; display: inline-flex; align-items: center">Falar no WhatsApp</a>');
-R('<a class="btn-o2" href="#contato" style="border: 1.5px solid #101914; color: #101914; text-decoration: none; font-weight: 600; padding: 14px 22px;',
-  '<a class="btn-v" id="c-ag" href="#form-contato" style="background: #101914; border: 1.5px solid #101914; color: #F2F5F3; text-decoration: none; font-weight: 700; padding: 14px 22px;');
+// contato: WhatsApp (link discreto) e agenda (botão) escondidos até configurar; estão prontos no Main
 R('<a class="fwa" href="#contato"', '<a class="fwa" id="f-wa" hidden target="_blank" rel="noopener noreferrer" href="#contato"');
 
 // 3. motor de template (o mesmo no Node e no navegador)
@@ -134,7 +130,7 @@ const CFG_JS = `/* CONFIGURAÇÃO DE CONTATO DA CONTROLRR
 var CRR_CONTATO=${JSON.stringify(CONTATO)};
 (function(){var w=String(CRR_CONTATO.whatsapp).replace(/\\D/g,''),a=String(CRR_CONTATO.agenda);
 if(w){var u='https://wa.me/'+w+'?text='+encodeURIComponent('Olá! Vim pelo site da ControlRR e quero entender melhor os números do meu negócio.');['c-wa','f-wa'].forEach(function(id){var e=document.getElementById(id);if(e){e.href=u;e.hidden=false}});var g0=document.getElementById('c-ag');if(g0){g0.classList.remove('btn-v');g0.classList.add('btn-o2');g0.style.background='transparent';g0.style.borderColor='#111A15';g0.style.color='#111A15';g0.style.fontWeight='600'}}
-if(/^https:\\/\\//.test(a)){var g=document.getElementById('c-ag');if(g){g.href=a;g.target='_blank';g.rel='noopener noreferrer';g.textContent='Agendar conversa grátis'}}
+if(/^https:\\/\\//.test(a)){var g=document.getElementById('c-ag');if(g){g.href=a;g.hidden=false;g.target='_blank';g.rel='noopener noreferrer';g.textContent='Agendar conversa grátis'}}
 // O GitHub Pages não recebe formulário (só o Netlify). Lá, o envio vira mensagem de WhatsApp ou um aviso com outro canal.
 var fm=document.getElementById('form-contato');if(fm&&/(^|\\.)github\\.io$/.test(location.hostname)){fm.addEventListener('submit',function(e){e.preventDefault();var d=new FormData(fm);
 if(w){var t='Olá! Vim pelo site da ControlRR.\\nNome: '+d.get('nome')+(d.get('empresa')?'\\nEmpresa: '+d.get('empresa'):'')+(d.get('mensagem')?'\\nO que mais preocupa: '+d.get('mensagem'):'');window.open('https://wa.me/'+w+'?text='+encodeURIComponent(t),'_blank','noopener');return}
