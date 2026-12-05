@@ -1170,6 +1170,16 @@ body{background:radial-gradient(1100px 700px at 78% 120px,#FFFFFF 0%,rgba(255,25
 .fwa{position:fixed!important;left:auto!important;right:24px;bottom:24px;z-index:30}
 .fwa[hidden]{display:none!important}
 @media (max-width:760px){.fwa{display:none!important}}
+/* v64: Quem conduz com trajetória (loja, obra, grandes projetos, ControlRR) */
+.qc-t{list-style:none;margin:8px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;position:relative}
+.qc-t::before{content:"";position:absolute;left:6px;right:6px;top:6px;height:2px;background:var(--line)}
+.qc-t li{position:relative;display:flex;flex-direction:column;gap:2px;padding-top:24px}
+.qc-t li::before{content:"";position:absolute;top:0;left:0;width:14px;height:14px;border-radius:50%;background:var(--card);border:2px solid var(--g3);box-sizing:border-box}
+.qc-t b{font:800 16px/1.25 Manrope,Inter,sans-serif;color:var(--ink)}
+.qc-t span{font-size:13px;line-height:1.35;color:var(--mut)}
+.qc-t .qc-on::before{background:var(--g7);border-color:var(--g7);box-shadow:0 0 0 4px var(--g1)}
+.qc-t .qc-on b{color:var(--g7)}
+@media (max-width:600px){.qc-t{grid-template-columns:minmax(0,1fr);gap:14px}.qc-t::before{display:none}.qc-t li{padding:0 0 0 28px}.qc-t li:not(:last-child)::after{content:"";position:absolute;left:6px;top:14px;bottom:-14px;width:2px;background:var(--line)}}
 </style>
 
 <style>[hidden]{display:none!important}html{scroll-behavior:smooth}section,form{scroll-margin-top:16px}@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}</style>
@@ -1363,8 +1373,9 @@ body{background:radial-gradient(1100px 700px at 78% 120px,#FFFFFF 0%,rgba(255,25
 <div style="max-width: 1200px; margin: 0 auto; padding: 96px 24px; display: flex; flex-wrap: wrap; gap: 48px">
 <div style="flex: 1 1 440px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
 <h2 style="margin: 0; font-family: Manrope, Inter, sans-serif; font-weight: 800; font-size: clamp(30px, 3.3vw, 44px); line-height: 1.08; letter-spacing: -0.02em; color: #101914; text-wrap: balance"><span class="lv">Método de grandes projetos,</span> aplicado ao seu negócio</h2>
-<div style="display: flex; align-items: center; gap: 16px; padding: 4px 0"><div role="img" aria-label="Símbolo da ControlRR" style="width: 72px; height: 72px; flex: none; border-radius: 50%; background: linear-gradient(135deg, #101914, #101914); color: #1DA86A; display: flex; align-items: center; justify-content: center; font-family: Manrope, Inter, sans-serif; font-weight: 800; font-size: 24px">RR</div><div style="display: flex; flex-direction: column; gap: 2px"><span style="font-family: Manrope, Inter, sans-serif; font-weight: 800; font-size: 18px; color: #101914">Ranye, fundador da ControlRR</span><span style="font-size: 16px; color: #5B6760">Especialista em custos, planejamento e gerenciamento de projetos</span></div></div>
-<p style="margin: 0; font-size: 18px; line-height: 1.6">Passei anos controlando custos e prazos de grandes projetos em siderurgia, mineração, petróleo e gás, entre outros setores: orçamentos de milhões, previsto x realizado e redução de perdas.</p><p style="margin: 0; font-size: 18px; line-height: 1.6">Foi aí que enxerguei a oportunidade: os métodos que controlam um projeto complexo funcionam também no pequeno negócio. Na ControlRR, levo essa disciplina ao empresário para ele decidir pelos próprios números, e não só olhando o preço do concorrente.</p>
+<div style="display: flex; align-items: center; gap: 16px; padding: 4px 0"><div role="img" aria-label="Símbolo da ControlRR" style="width: 72px; height: 72px; flex: none; border-radius: 50%; background: linear-gradient(135deg, #101914, #101914); color: #1DA86A; display: flex; align-items: center; justify-content: center; font-family: Manrope, Inter, sans-serif; font-weight: 800; font-size: 24px">RR</div><div style="display: flex; flex-direction: column; gap: 2px"><span style="font-family: Manrope, Inter, sans-serif; font-weight: 800; font-size: 18px; color: #101914">Ranye, fundador da ControlRR</span><span style="font-size: 16px; color: #5B6760">Engenheiro de produção, especialista em planejamento e controle de custos</span></div></div>
+<p style="margin: 0; font-size: 18px; line-height: 1.6">Comecei no balcão de uma loja, conferindo estoque e etiquetando preço. Depois fui para o campo de obra e, há mais de 11 anos, trabalho com planejamento e controle de custos em grandes projetos de siderurgia, mineração, petróleo e gás, energia e fertilizantes, no Brasil e na Argentina.</p><p style="margin: 0; font-size: 18px; line-height: 1.6">Tenho especialização em gerenciamento de projetos e em planejamento e BI. Na ControlRR, levo esse mesmo controle ao pequeno negócio, para você decidir pelos próprios números, e não só olhando o preço do concorrente.</p>
+<ol class="qc-t" aria-label="Trajetória"><li><b>Balcão de loja</b><span>estoque, preço e cliente</span></li><li><b>Campo de obra</b><span>a operação de perto</span></li><li><b>Grandes projetos</b><span>11+ anos em custos</span></li><li class="qc-on"><b>ControlRR</b><span>o mesmo controle no seu negócio</span></li></ol>
 </div>
 <div style="flex: 1 1 440px; min-width: 0; display: flex; flex-direction: column; gap: 10px">
 <h2 style="margin: 0 0 6px; font-family: Manrope, Inter, sans-serif; font-weight: 800; font-size: 24px; letter-spacing: -0.01em; color: #101914">Perguntas frequentes</h2>
