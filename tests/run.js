@@ -100,7 +100,7 @@ function confere(ok, msg) { console.log((ok ? 'OK    ' : 'FALHOU') + '  ' + msg)
   const fora = [...new Set(cores.filter(c => PALETA.indexOf(c) < 0))];
   confere(fora.length === 0, 'visual: só cores da paleta e das derivadas documentadas (' + (fora.join(' ') || 'nenhuma fora') + ')');
   const sv = await q.evaluate(() => [...document.querySelectorAll('#servicos .sv-c')].map(c => c.querySelector('h3').textContent + ':' + c.querySelectorAll('.sv-l li').length).join('|'));
-  confere(sv === 'Gestão e estruturação de custos:7|Formação de preços e rentabilidade:7', 'serviços: custos (principal) e preços, 7 itens cada (' + sv + ')');
+  confere(sv === 'Gestão e estruturação de custos:5|Formação de preços e rentabilidade:6', 'serviços: custos (principal, 5 itens) e preços (6 itens) (' + sv + ')');
   const semForm = await q.evaluate(() => [document.querySelectorAll('form').length, /1 dia útil|custa caro não gerenciar/.test(document.body.innerText), !!document.querySelector('#contato a[href^="https://www.instagram.com/controlrr.consultoria"]')]);
   confere(semForm[0] === 0 && !semForm[1] && semForm[2], 'contato: sem formulário, com Instagram; sem "1 dia útil" e sem o slogan antigo');
   const links = await q.evaluate(() => [...document.querySelectorAll('a[href="#simulador"], a[href="simulador.html"]')].length);

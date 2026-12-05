@@ -18,7 +18,7 @@ Site de uma página da ControlRR, consultoria de gestão de custos para pequenas
 4. Contato (WhatsApp e agenda) em `config/contato.json`. Desde a v56 o site não tem formulário: o contato é por WhatsApp (`#c-wa`, escondido se o número estiver vazio) e Instagram (@controlrr.consultoria), e a proposta vai por e-mail. Com agenda configurada, aparece o botão "Agendar conversa grátis". O endereço usado na prévia de compartilhamento fica em `SITE_URL`, no `scripts/build.js`.
 
 ## Estrutura da página (v46)
-1. Topo (frase, botão, pote em 3D com os números do relatório suspensos em volta) · Problema (escada estática) · Seu mínimo (3 perguntas, 1 resposta) · Serviços (01 custos, principal; 02 preços e rentabilidade; 7 itens cada) · O que você recebe (4 abas) · chamada · Como funciona (diagnóstico, acompanhamento, valor) · Quem conduz e perguntas · Contato (WhatsApp e Instagram, sem formulário; a proposta é formalizada por e-mail).
+1. Topo (frase, botão, pote em 3D com os números do relatório suspensos em volta) · Problema (escada estática) · Seu mínimo (3 perguntas, 1 resposta) · Serviços (01 custos, principal; 02 preços e rentabilidade; 5 e 6 itens) · O que você recebe (4 abas) · chamada · Como funciona (diagnóstico, acompanhamento, valor) · Quem conduz e perguntas · Contato (WhatsApp e Instagram, sem formulário; a proposta é formalizada por e-mail).
 2. Cada número e promessa aparece uma vez no lugar certo; o relatório do topo é um recorte do relatório da aba.
 
 ## Exemplo (os números precisam bater em todo o site)
