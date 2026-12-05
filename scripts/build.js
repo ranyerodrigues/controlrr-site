@@ -55,8 +55,8 @@ const DIR = path.dirname(OUT);
 // cada página tem o seu script: index.html -> app.js; simulador.html -> app-simulador.js
 const PAGE = path.basename(OUT, '.html');
 const APP = PAGE === 'index' ? 'app.js' : 'app-' + PAGE + '.js';
-// Endereço publicado hoje (GitHub Pages). Quando o domínio controlrr.com.br estiver no ar, troque só esta linha.
-const SITE_URL = 'https://ranyerodrigues.github.io/controlrr-site/';
+// Endereço oficial: controlrr.com.br (Netlify). O GitHub Pages fica como cópia, apontando para cá pelo canonical.
+const SITE_URL = 'https://controlrr.com.br/';
 // A política de segurança do _headers só vale no Netlify; no GitHub Pages ela entra por <meta>.
 // frame-ancestors não funciona em <meta>; upgrade-insecure-requests atrapalharia o teste local (o Pages já força https).
 const CSP_META = fs.readFileSync(path.join(__dirname, '..', 'site', '_headers'), 'utf8')
@@ -73,7 +73,7 @@ const head = `<meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${META.t}</title>
 <meta name="description" content="${META.d}">
-<meta name="robots" content="noindex, nofollow">
+<link rel="canonical" href="${META.u}">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="theme-color" content="#083B2A">
 <meta property="og:type" content="website">
