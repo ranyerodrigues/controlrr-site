@@ -118,6 +118,8 @@
     var im = p * IMP, es = p * EST, rim = B0 - p * K, s = '', y = B0;
     [c, es, im].forEach(function (v, i) { var y1 = Math.max(rim, y - v * K); if (y1 < y) s += cyl(y, y1, COL[i]); y = y1; });
     if (lu > 0) s += cyl(y, y - lu * K, '#1DA86A');
+    var yt = lu > 0 ? y - lu * K : y;
+    s += '<path d="M' + X + ' ' + f(yt) + ' V' + B0 + ' A' + RX + ' ' + RY + ' 0 0 0 ' + (X + W) + ' ' + B0 + ' V' + f(yt) + ' Z" fill="url(#luz3d)"/>';
     s += '<path d="M' + X + ' ' + f(rim) + ' V' + B0 + ' A' + RX + ' ' + RY + ' 0 0 0 ' + (X + W) + ' ' + B0 + ' V' + f(rim) + '" fill="none" stroke="#BFC9C4" stroke-width="2"/>';
     s += '<ellipse cx="' + (X + RX) + '" cy="' + f(rim) + '" rx="' + RX + '" ry="' + RY + '" fill="none" stroke="#101914" stroke-width="2"/>';
     if (lu < 0) {

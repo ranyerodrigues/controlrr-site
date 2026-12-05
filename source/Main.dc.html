@@ -899,6 +899,59 @@ h2 .lv{font-weight:400;color:#101914}
 .lk-wa:hover{color:#FFFFFF}
 .fx.sc .pote .pl{opacity:0;transform:translateY(-70px);transition:transform .7s cubic-bezier(.3,1.25,.5,1),opacity .25s ease}
 .fx.sc .pote .pl.on{opacity:1;transform:none}
+/* v55: profundidade. Volume só nos desenhos do método (pote do topo, potes, escada), painéis suspensos com sombra em camadas, luz suave no fundo */
+:root{--sh1:0 1px 2px rgba(8,59,42,.06),0 10px 24px -12px rgba(8,59,42,.18),0 30px 60px -30px rgba(8,59,42,.22);--sh2:0 1px 2px rgba(8,59,42,.08),0 16px 32px -14px rgba(8,59,42,.24),0 48px 80px -40px rgba(8,59,42,.3)}
+.p3-defs{position:absolute;width:0;height:0;overflow:hidden}
+body{background:radial-gradient(1100px 700px at 78% 120px,#FFFFFF 0%,rgba(255,255,255,0) 70%),radial-gradient(900px 600px at 90% 640px,#E8F7EE 0%,rgba(232,247,238,0) 70%),#F2F5F3 no-repeat!important}
+.hd{background:none!important}
+.hd-in{background:rgba(255,255,255,.78)!important;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.95);box-shadow:var(--sh1)!important}
+.btn-v{border-radius:999px!important;box-shadow:0 1px 2px rgba(8,59,42,.2),0 10px 24px -10px rgba(12,122,76,.6)!important;transition:transform .2s ease,box-shadow .2s ease}
+.btn-v:hover{transform:translateY(-2px);box-shadow:0 1px 2px rgba(8,59,42,.2),0 16px 32px -12px rgba(12,122,76,.7)!important}
+.btn-o2{border-radius:999px!important;background:rgba(255,255,255,.85)!important;border-color:transparent!important;box-shadow:var(--sh1)}
+.tp-ok li{background:rgba(255,255,255,.8);box-shadow:var(--sh1)}
+.pb,.pn,.wg,#sobre>div,#contato>div{box-shadow:var(--sh2)!important;border-radius:32px!important}
+.wg:hover{box-shadow:var(--sh2)!important}
+.cta-meio-in{box-shadow:var(--sh1)!important;border-radius:28px!important}
+.tabs .tab-b{box-shadow:var(--sh1)}
+#sobre details{box-shadow:var(--sh1);border-color:transparent!important}
+.mn-r{box-shadow:var(--sh1)}
+/* topo: pote em 3D e números suspensos */
+#topo .tp-rel{background:none!important;border:0!important;padding:0!important;box-shadow:none!important;border-radius:0!important;position:relative;height:540px;perspective:1200px;display:block}
+.p3-cena{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.p3-p{position:absolute;left:50%;top:30px;width:290px;margin-left:-145px}
+.p3-pote{display:block;width:100%;height:auto;overflow:visible}
+.p3-chao{position:absolute;left:50%;top:438px;width:250px;height:40px;margin-left:-125px;border-radius:50%;background:radial-gradient(closest-side,rgba(8,59,42,.3),rgba(8,59,42,0))}
+.p3c{position:absolute;margin:0;background:rgba(255,255,255,.88);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.95);border-radius:18px;padding:14px 18px;box-shadow:var(--sh2);white-space:nowrap;display:flex;flex-direction:column;gap:2px}
+.p3c span{font-size:13px;color:#5B6760}
+.p3c b{font-family:Manrope,Inter,sans-serif;font-size:24px;font-weight:800;letter-spacing:-.01em;color:#101914;font-variant-numeric:tabular-nums}
+.p3c small{font-size:13px;color:#0C7A4C}
+.p3r b,.p3r small{color:#B23E22}
+.p3-1{left:0;top:56px}.p3-2{right:0;top:12px}.p3-3{left:-8px;top:262px}.p3-4{right:-8px;top:236px}
+.p3-5{left:50%;top:452px;transform:translateX(-50%);background:#083B2A;border-color:#083B2A}
+.p3-5 span{color:#C8EDD7}.p3-5 b{color:#FFFFFF;font-size:18px}
+.fx .p3-p,.fx .p3c{animation:p3-flut 7s ease-in-out infinite}
+.fx .p3-1{animation-delay:-1.5s}.fx .p3-2{animation-delay:-3s}.fx .p3-3{animation-delay:-4.5s}.fx .p3-4{animation-delay:-5.5s}
+.fx .p3-5{animation:none}
+.fx .p3-chao{animation:p3-sombra 7s ease-in-out infinite}
+@keyframes p3-flut{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+@keyframes p3-sombra{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(.86);opacity:.7}}
+@media (max-width:900px){#topo .tp-rel{height:auto;perspective:none;margin-top:8px}.p3-cena{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:10px}.p3-p{position:relative;left:auto;top:auto;margin:0 auto 4px;width:190px;grid-column:1/-1}.p3-chao{display:none}.p3c{position:relative;inset:auto;transform:none;white-space:normal;padding:12px 14px}.p3c b{font-size:20px}.p3-5{grid-column:1/-1;left:auto;top:auto}.fx .p3c{animation:none}}
+/* escada em blocos que sobem */
+@media (min-width:901px){
+.pb{grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;grid-template-areas:"h m" "l l"!important;gap:24px 48px!important;padding:56px!important}
+.pb-msg{align-self:end}
+.pb-esc{display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr));gap:22px;align-items:end;padding:28px 18px 0 0!important;margin-top:16px!important}
+.pb-esc li{margin:0!important;position:relative;display:flex!important;flex-direction:column;justify-content:flex-start;gap:8px;border-radius:0!important;padding:18px 16px!important;--c:#DDE4E0;background:var(--c)!important;box-shadow:0 30px 40px -30px rgba(8,59,42,.45)}
+.pb-esc li::before{content:"";position:absolute;left:0;right:0;top:-14px;height:14px;background:color-mix(in srgb,var(--c),#FFFFFF 45%);transform:skewX(-45deg);transform-origin:bottom left;margin-left:14px;margin-right:-14px;width:auto}
+.pb-esc li::after{content:"";position:absolute;top:0;bottom:0;right:-14px;width:14px;background:color-mix(in srgb,var(--c),#101914 22%);transform:skewY(-45deg);transform-origin:top left}
+.pb-esc .d1{height:150px;--c:#DDE4E0}.pb-esc .d2{height:190px;--c:#DDE4E0}.pb-esc .d3{height:230px;--c:#C8EDD7}.pb-esc .d4{height:270px;--c:#7FBF9C}.pb-esc .d5{height:310px;--c:#083B2A}
+.pb-esc .esc-n{order:0}
+.pb-esc .esc-v{order:1;align-items:flex-start!important;white-space:normal}
+.pb-esc li b{order:2;font-size:14px;line-height:1.35}
+.pb-esc .esc-v{font-size:20px;margin:0!important;padding:0!important}
+.pb-esc li{align-items:flex-start!important;text-align:left}
+.pb-esc li b{margin:0!important;padding:0!important}
+}
 </style>
 </helmet>
 <div style="font-family: Inter, 'Segoe UI', Arial, sans-serif; color: #101914; background: #F2F5F3; width: 100%">
@@ -917,6 +970,7 @@ h2 .lv{font-weight:400;color:#101914}
 </div>
 </header>
 <main id="conteudo">
+<svg class="p3-defs" width="0" height="0" aria-hidden="true" focusable="false"><defs><linearGradient id="luz3d" x1="0" x2="1"><stop offset="0" stop-color="#101914" stop-opacity=".34"/><stop offset=".22" stop-color="#FFFFFF" stop-opacity=".16"/><stop offset=".4" stop-color="#FFFFFF" stop-opacity=".05"/><stop offset=".75" stop-color="#101914" stop-opacity=".08"/><stop offset="1" stop-color="#101914" stop-opacity=".36"/></linearGradient></defs></svg>
 
 <section id="topo">
 <div class="wrap tp">
@@ -933,15 +987,16 @@ h2 .lv{font-weight:400;color:#101914}
 <li>Dados em sigilo</li>
 </ul>
 </div>
-<div class="tp-rel rv" role="group" aria-label="Exemplo do relatório do mês">
-<div class="tr-h"><span class="tr-k">Relatório do mês</span><span class="tr-t">Exemplo de uma loja, abril</span></div>
-<div class="tr-g">
-<div class="tr-c"><span>Faturamento</span><b>R$ 50.000</b><small>28% acima do mínimo</small></div>
-<div class="tr-c"><span>Resultado</span><b>R$ 4.500</b><small>9% do faturamento</small></div>
-<div class="tr-c"><span>Ponto de equilíbrio</span><b>R$ 39.024</b><small>mínimo para não ter prejuízo</small></div>
-<div class="tr-c tr-r"><span>Produto B</span><b>−R$ 2.100</b><small>perdidos no mês, na promoção</small></div>
+<div class="tp-rel" id="p3" role="group" aria-label="Exemplo do relatório do mês de uma loja: o preço do Produto A num pote de quatro camadas e os principais números do mês">
+<div class="p3-cena">
+<div class="p3-chao" aria-hidden="true"></div>
+<div class="p3-p"><svg class="p3-pote" viewBox="0 0 300 420" aria-hidden="true"><defs><clipPath id="p3-cl"><path d="M50 60 V360 A100 18 0 0 0 250 360 V60 Z"/></clipPath><linearGradient id="p3-vidro" x1="0" x2="1"><stop offset="0" stop-color="#FFFFFF" stop-opacity=".35"/><stop offset=".1" stop-color="#FFFFFF" stop-opacity=".04"/><stop offset=".85" stop-color="#FFFFFF" stop-opacity="0"/><stop offset="1" stop-color="#FFFFFF" stop-opacity=".3"/></linearGradient></defs><g clip-path="url(#p3-cl)"><ellipse cx="150" cy="360.0" rx="100" ry="18" fill="#083B2A"/><rect x="50" y="228.0" width="200" height="132.0" fill="#083B2A"/><ellipse cx="150" cy="228.0" rx="100" ry="18" fill="#7FBF9C"/><rect x="50" y="132.0" width="200" height="96.0" fill="#7FBF9C"/><ellipse cx="150" cy="132.0" rx="100" ry="18" fill="#BFC9C4"/><rect x="50" y="105.0" width="200" height="27.0" fill="#BFC9C4"/><ellipse cx="150" cy="105.0" rx="100" ry="18" fill="#1DA86A"/><rect x="50" y="60.0" width="200" height="45.0" fill="#1DA86A"/><rect x="50" y="60" width="200" height="318" fill="url(#luz3d)"/></g><ellipse cx="150" cy="60.0" rx="100" ry="18" fill="#1DA86A"/><ellipse cx="150" cy="60.0" rx="100" ry="18" fill="#FFFFFF" opacity=".22"/><path d="M44 46 V360 A106 21 0 0 0 256 360 V46" fill="url(#p3-vidro)" stroke="#FFFFFF" stroke-opacity=".9" stroke-width="1.5"/><ellipse cx="150" cy="46" rx="106" ry="21" fill="#FFFFFF" fill-opacity=".35" stroke="#FFFFFF" stroke-width="2"/><rect x="66" y="70" width="10" height="260" rx="5" fill="#FFFFFF" opacity=".35"/></svg></div>
+<div class="p3c p3-1" data-z="60"><span>Faturamento de abril</span><b>R$ 50.000</b><small>28% acima do mínimo</small></div>
+<div class="p3c p3-2" data-z="90"><span>Resultado do mês</span><b>R$ 4.500</b><small>9% do faturamento</small></div>
+<div class="p3c p3-3" data-z="40"><span>Ponto de equilíbrio</span><b>R$ 39.024</b><small>mínimo para não ter prejuízo</small></div>
+<div class="p3c p3-4 p3r" data-z="70"><span>Produto B, na promoção</span><b>−R$ 2.100</b><small>perdidos no mês</small></div>
+<p class="p3c p3-5" data-z="110"><span>Fazer primeiro</span><b>Rever a promoção do Produto B</b></p>
 </div>
-<p class="tr-do"><b>Fazer primeiro:</b> rever a promoção do Produto B.</p>
 </div>
 </div>
 </section>
@@ -991,7 +1046,7 @@ h2 .lv{font-weight:400;color:#101914}
 <defs><clipPath id="pote-in"><path d="M60 50 V270 A70 12 0 0 0 200 270 V50 Z"/></clipPath>
 </defs>
 <path d="M60 50 V270 A70 12 0 0 0 200 270 V50" fill="#FFFFFF" opacity=".7"/>
-<g clip-path="url(#pote-in)"><g class="pl" style="--d:0.00s"><ellipse cx="130" cy="270.0" rx="70" ry="12" fill="#083B2A"/><rect x="60" y="173.2" width="140" height="97.4" fill="#083B2A"/><ellipse cx="130" cy="173.2" rx="70" ry="12" fill="#083B2A"/></g><g class="pl" style="--d:0.18s"><ellipse cx="130" cy="173.2" rx="70" ry="12" fill="#7FBF9C"/><rect x="60" y="102.8" width="140" height="71.0" fill="#7FBF9C"/><ellipse cx="130" cy="102.8" rx="70" ry="12" fill="#7FBF9C"/></g><g class="pl" style="--d:0.36s"><ellipse cx="130" cy="102.8" rx="70" ry="12" fill="#BFC9C4"/><rect x="60" y="83.0" width="140" height="20.4" fill="#BFC9C4"/><ellipse cx="130" cy="83.0" rx="70" ry="12" fill="#BFC9C4"/></g><g class="pl" style="--d:0.54s"><ellipse cx="130" cy="83.0" rx="70" ry="12" fill="#1DA86A"/><rect x="60" y="50.0" width="140" height="33.6" fill="#1DA86A"/><ellipse cx="130" cy="50.0" rx="70" ry="12" fill="#1DA86A"/></g></g>
+<g clip-path="url(#pote-in)"><g class="pl" style="--d:0.00s"><ellipse cx="130" cy="270.0" rx="70" ry="12" fill="#083B2A"/><rect x="60" y="173.2" width="140" height="97.4" fill="#083B2A"/><ellipse cx="130" cy="173.2" rx="70" ry="12" fill="#083B2A"/></g><g class="pl" style="--d:0.18s"><ellipse cx="130" cy="173.2" rx="70" ry="12" fill="#7FBF9C"/><rect x="60" y="102.8" width="140" height="71.0" fill="#7FBF9C"/><ellipse cx="130" cy="102.8" rx="70" ry="12" fill="#7FBF9C"/></g><g class="pl" style="--d:0.36s"><ellipse cx="130" cy="102.8" rx="70" ry="12" fill="#BFC9C4"/><rect x="60" y="83.0" width="140" height="20.4" fill="#BFC9C4"/><ellipse cx="130" cy="83.0" rx="70" ry="12" fill="#BFC9C4"/></g><g class="pl" style="--d:0.54s"><ellipse cx="130" cy="83.0" rx="70" ry="12" fill="#1DA86A"/><rect x="60" y="50.0" width="140" height="33.6" fill="#1DA86A"/><ellipse cx="130" cy="50.0" rx="70" ry="12" fill="#1DA86A"/></g><path d="M60 50 V270 A70 12 0 0 0 200 270 V50 Z" fill="url(#luz3d)"/></g>
 <path d="M60 50 V270 A70 12 0 0 0 200 270 V50" fill="none" stroke="#BFC9C4" stroke-width="2"/>
 <ellipse cx="130" cy="50" rx="70" ry="12" fill="none" stroke="#101914" stroke-width="2"/>
 <text x="130" y="28" text-anchor="middle" class="pt-top">Produto A: preço R$ 100 = 100%</text>

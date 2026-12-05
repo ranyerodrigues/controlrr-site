@@ -13,12 +13,12 @@ Site de uma página da ControlRR, consultoria de gestão de custos para pequenas
 
 ## Técnico
 1. CSP só permite scripts do próprio site: se um dia entrar biblioteca de terceiros, ela fica em `site/assets`. Hoje não há nenhuma. O GitHub Pages ignora `site/_headers`; por isso o build copia a mesma política para um `<meta>` em cada página (sem `frame-ancestors`).
-2. `site/assets/efeitos.js`: um só movimento, o pote que enche ao rolar (classe `fx` no html). As seções não animam ao aparecer e os números não contam (v53). Sem rolagem forçada, sem títulos por palavra, sem paralaxe. Tudo desligado com `prefers-reduced-motion`; o conteúdo nunca depende da animação.
+2. `site/assets/efeitos.js`: só dois movimentos (classe `fx` no html): no topo, o pote em 3D e os números suspensos flutuam devagar e o palco inclina de leve com o mouse (v55); na aba 1, o pote enche ao rolar. As seções não animam ao aparecer e os números não contam (v53). Sem rolagem forçada, sem títulos por palavra, sem paralaxe. Tudo desligado com `prefers-reduced-motion`; o conteúdo nunca depende da animação.
 3. `site/assets/conta.js`: seu mínimo (`#minimo`, `data-mn`; o botão leva os números ao WhatsApp só se a pessoa clicar), lista do relatório (`data-rl`), entregas em abas (`#tb-1..4` e `#en-1..4`, setas do teclado), estoque em cartões com linha do tempo (`#ek`, `data-es`; controle para avançar os dias) e custo e preço em três potes do tamanho do preço (`#et`, `data-et`; controle do preço da promoção do B, estrutura fixa em 32% do preço). Nada é enviado; tudo roda no navegador.
 4. Contato (WhatsApp e agenda) em `config/contato.json`. O GitHub Pages não recebe formulário: lá o envio vira mensagem de WhatsApp (se o número estiver configurado) ou mostra um aviso com o Instagram. Sem agenda configurada, os botões dizem "Pedir conversa grátis"; com agenda, o botão do contato vira "Agendar conversa grátis". O endereço usado na prévia de compartilhamento fica em `SITE_URL`, no `scripts/build.js`.
 
 ## Estrutura da página (v46)
-1. Topo (frase, botão, relatório de exemplo) · Problema (escada estática) · Seu mínimo (3 perguntas, 1 resposta) · O que você recebe (4 abas) · chamada · Como funciona (diagnóstico, acompanhamento, valor) · Quem conduz e perguntas · Contato.
+1. Topo (frase, botão, pote em 3D com os números do relatório suspensos em volta) · Problema (escada estática) · Seu mínimo (3 perguntas, 1 resposta) · O que você recebe (4 abas) · chamada · Como funciona (diagnóstico, acompanhamento, valor) · Quem conduz e perguntas · Contato.
 2. Cada número e promessa aparece uma vez no lugar certo; o relatório do topo é um recorte do relatório da aba.
 
 ## Exemplo (os números precisam bater em todo o site)
@@ -33,7 +33,7 @@ Site de uma página da ControlRR, consultoria de gestão de custos para pequenas
 1. Paleta verde e clara (fechada): fundo #F2F5F3, cartão #FFF, verdes #083B2A #0C7A4C #1DA86A #7FBF9C #C8EDD7 #E8F7EE; coral #E8573A para ruim; âmbar #C98A12 para atenção; texto #101914 e #5B6760. Manrope nos títulos, Inter no texto.
 2. Derivadas permitidas (contraste e linhas): linha #DDE4E0, coral claro #FCE9E4, âmbar claro #FAF0DC, coral para texto #B23E22, âmbar para texto #8A5A00, cinza de gráfico #BFC9C4. O teste reprova qualquer outra cor no `index.html`.
 3. Escala de fonte: 13 (rótulos), 14, 16, 18, 24, 32 e os títulos grandes em clamp. Textos dentro de SVG seguem a medida do desenho.
-4. Plano: sem esferas, gradientes decorativos, vidro ou sombras profundas; sombra única 0 1px 2px.
+4. Profundidade (v55): volume só nos desenhos do método (pote do topo, potes das abas com a luz `#luz3d`, escada em blocos). Painéis suspensos com as sombras em camadas `--sh1` e `--sh2`; luz suave no fundo (branco e #E8F7EE). Sem esferas, sem formas abstratas, sem 3D decorativo.
 5. Sem fotos de banco de imagem, sem emojis, sem copiar design de outras empresas.
 6. Sem sinais de modelo pronto (v53): sem rótulo em maiúsculas acima de título, ênfase em verde só nos títulos do topo e de Quem conduz (v54, escolha do Ranye), sem cartão dentro de cartão, seta só no botão principal do topo e no envio do formulário.
 

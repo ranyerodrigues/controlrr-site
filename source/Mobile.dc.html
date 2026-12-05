@@ -899,6 +899,59 @@ h2 .lv{font-weight:400;color:#101914}
 .lk-wa:hover{color:#FFFFFF}
 .fx.sc .pote .pl{opacity:0;transform:translateY(-70px);transition:transform .7s cubic-bezier(.3,1.25,.5,1),opacity .25s ease}
 .fx.sc .pote .pl.on{opacity:1;transform:none}
+/* v55: profundidade. Volume só nos desenhos do método (pote do topo, potes, escada), painéis suspensos com sombra em camadas, luz suave no fundo */
+:root{--sh1:0 1px 2px rgba(8,59,42,.06),0 10px 24px -12px rgba(8,59,42,.18),0 30px 60px -30px rgba(8,59,42,.22);--sh2:0 1px 2px rgba(8,59,42,.08),0 16px 32px -14px rgba(8,59,42,.24),0 48px 80px -40px rgba(8,59,42,.3)}
+.p3-defs{position:absolute;width:0;height:0;overflow:hidden}
+body{background:radial-gradient(1100px 700px at 78% 120px,#FFFFFF 0%,rgba(255,255,255,0) 70%),radial-gradient(900px 600px at 90% 640px,#E8F7EE 0%,rgba(232,247,238,0) 70%),#F2F5F3 no-repeat!important}
+.hd{background:none!important}
+.hd-in{background:rgba(255,255,255,.78)!important;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.95);box-shadow:var(--sh1)!important}
+.btn-v{border-radius:999px!important;box-shadow:0 1px 2px rgba(8,59,42,.2),0 10px 24px -10px rgba(12,122,76,.6)!important;transition:transform .2s ease,box-shadow .2s ease}
+.btn-v:hover{transform:translateY(-2px);box-shadow:0 1px 2px rgba(8,59,42,.2),0 16px 32px -12px rgba(12,122,76,.7)!important}
+.btn-o2{border-radius:999px!important;background:rgba(255,255,255,.85)!important;border-color:transparent!important;box-shadow:var(--sh1)}
+.tp-ok li{background:rgba(255,255,255,.8);box-shadow:var(--sh1)}
+.pb,.pn,.wg,#sobre>div,#contato>div{box-shadow:var(--sh2)!important;border-radius:32px!important}
+.wg:hover{box-shadow:var(--sh2)!important}
+.cta-meio-in{box-shadow:var(--sh1)!important;border-radius:28px!important}
+.tabs .tab-b{box-shadow:var(--sh1)}
+#sobre details{box-shadow:var(--sh1);border-color:transparent!important}
+.mn-r{box-shadow:var(--sh1)}
+/* topo: pote em 3D e números suspensos */
+#topo .tp-rel{background:none!important;border:0!important;padding:0!important;box-shadow:none!important;border-radius:0!important;position:relative;height:540px;perspective:1200px;display:block}
+.p3-cena{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.p3-p{position:absolute;left:50%;top:30px;width:290px;margin-left:-145px}
+.p3-pote{display:block;width:100%;height:auto;overflow:visible}
+.p3-chao{position:absolute;left:50%;top:438px;width:250px;height:40px;margin-left:-125px;border-radius:50%;background:radial-gradient(closest-side,rgba(8,59,42,.3),rgba(8,59,42,0))}
+.p3c{position:absolute;margin:0;background:rgba(255,255,255,.88);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.95);border-radius:18px;padding:14px 18px;box-shadow:var(--sh2);white-space:nowrap;display:flex;flex-direction:column;gap:2px}
+.p3c span{font-size:13px;color:#5B6760}
+.p3c b{font-family:Manrope,Inter,sans-serif;font-size:24px;font-weight:800;letter-spacing:-.01em;color:#101914;font-variant-numeric:tabular-nums}
+.p3c small{font-size:13px;color:#0C7A4C}
+.p3r b,.p3r small{color:#B23E22}
+.p3-1{left:0;top:56px}.p3-2{right:0;top:12px}.p3-3{left:-8px;top:262px}.p3-4{right:-8px;top:236px}
+.p3-5{left:50%;top:452px;transform:translateX(-50%);background:#083B2A;border-color:#083B2A}
+.p3-5 span{color:#C8EDD7}.p3-5 b{color:#FFFFFF;font-size:18px}
+.fx .p3-p,.fx .p3c{animation:p3-flut 7s ease-in-out infinite}
+.fx .p3-1{animation-delay:-1.5s}.fx .p3-2{animation-delay:-3s}.fx .p3-3{animation-delay:-4.5s}.fx .p3-4{animation-delay:-5.5s}
+.fx .p3-5{animation:none}
+.fx .p3-chao{animation:p3-sombra 7s ease-in-out infinite}
+@keyframes p3-flut{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+@keyframes p3-sombra{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(.86);opacity:.7}}
+@media (max-width:900px){#topo .tp-rel{height:auto;perspective:none;margin-top:8px}.p3-cena{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:10px}.p3-p{position:relative;left:auto;top:auto;margin:0 auto 4px;width:190px;grid-column:1/-1}.p3-chao{display:none}.p3c{position:relative;inset:auto;transform:none;white-space:normal;padding:12px 14px}.p3c b{font-size:20px}.p3-5{grid-column:1/-1;left:auto;top:auto}.fx .p3c{animation:none}}
+/* escada em blocos que sobem */
+@media (min-width:901px){
+.pb{grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;grid-template-areas:"h m" "l l"!important;gap:24px 48px!important;padding:56px!important}
+.pb-msg{align-self:end}
+.pb-esc{display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr));gap:22px;align-items:end;padding:28px 18px 0 0!important;margin-top:16px!important}
+.pb-esc li{margin:0!important;position:relative;display:flex!important;flex-direction:column;justify-content:flex-start;gap:8px;border-radius:0!important;padding:18px 16px!important;--c:#DDE4E0;background:var(--c)!important;box-shadow:0 30px 40px -30px rgba(8,59,42,.45)}
+.pb-esc li::before{content:"";position:absolute;left:0;right:0;top:-14px;height:14px;background:color-mix(in srgb,var(--c),#FFFFFF 45%);transform:skewX(-45deg);transform-origin:bottom left;margin-left:14px;margin-right:-14px;width:auto}
+.pb-esc li::after{content:"";position:absolute;top:0;bottom:0;right:-14px;width:14px;background:color-mix(in srgb,var(--c),#101914 22%);transform:skewY(-45deg);transform-origin:top left}
+.pb-esc .d1{height:150px;--c:#DDE4E0}.pb-esc .d2{height:190px;--c:#DDE4E0}.pb-esc .d3{height:230px;--c:#C8EDD7}.pb-esc .d4{height:270px;--c:#7FBF9C}.pb-esc .d5{height:310px;--c:#083B2A}
+.pb-esc .esc-n{order:0}
+.pb-esc .esc-v{order:1;align-items:flex-start!important;white-space:normal}
+.pb-esc li b{order:2;font-size:14px;line-height:1.35}
+.pb-esc .esc-v{font-size:20px;margin:0!important;padding:0!important}
+.pb-esc li{align-items:flex-start!important;text-align:left}
+.pb-esc li b{margin:0!important;padding:0!important}
+}
 </style>
 </helmet>
 <div style="width: 390px; font-family: Inter, 'Segoe UI', Arial, sans-serif">
