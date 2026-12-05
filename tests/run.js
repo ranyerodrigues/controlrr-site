@@ -78,19 +78,14 @@ function confere(ok, msg) { console.log((ok ? 'OK    ' : 'FALHOU') + '  ' + msg)
   confere(mnLinks === 'true,true,true', 'mínimo: menu, botão do topo e rodapé levam até ele');
   // entregas em abas: uma aberta por vez, troca por clique e pelas setas do teclado
   const ab0 = await q.evaluate(() => [...document.querySelectorAll('#entregas [role="tabpanel"]')].map(p => p.hidden ? 0 : 1).join(''));
-  await q.click('#tb-4');
-  const ab1 = await q.evaluate(() => [...document.querySelectorAll('#entregas [role="tabpanel"]')].map(p => p.hidden ? 0 : 1).join('') + document.querySelector('#tb-4').getAttribute('aria-selected'));
+  await q.click('#tb-3');
+  const ab1 = await q.evaluate(() => [...document.querySelectorAll('#entregas [role="tabpanel"]')].map(p => p.hidden ? 0 : 1).join('') + document.querySelector('#tb-3').getAttribute('aria-selected'));
   await q.keyboard.press('ArrowRight');
   const ab2 = await q.evaluate(() => document.activeElement.id + (document.getElementById('en-1').hidden ? '' : ':1'));
-  confere(ab0 === '1000' && ab1 === '0001true' && ab2 === 'tb-1:1', 'entregas: abas abrem uma resposta por vez e funcionam pelo teclado (' + ab0 + ' ' + ab1 + ' ' + ab2 + ')');
-  await q.click('#tb-4');
-  const rel = await q.evaluate(() => document.querySelector('#entregas .rl').innerText);
-  confere(/R\$ 39\.024/.test(rel) && /R\$ 61\.538/.test(rel) && /R\$ 4\.500/.test(rel), 'relatório: mesmos números da conta (equilíbrio R$ 39.024; 15% de resultado pede R$ 61.538)');
-  const opcoes = [];
-  for (const v of ['res', 'fat', 'cv', 'fx']) { await q.selectOption('[data-rl="sel"]', v); opcoes.push(await q.evaluate(() => document.querySelectorAll('[data-rl="box"] .rb').length)); }
-  await q.selectOption('[data-rl="sel"]', 'fat');
-  const linha = await q.evaluate(() => document.querySelectorAll('[data-rl="box"] .rl-pe').length);
-  confere(opcoes.join() === '6,6,6,6' && linha === 1, 'relatório: a lista troca o gráfico (resultado, faturamento com o mínimo, custos variáveis, gastos fixos)');
+  confere(ab0 === '100' && ab1 === '001true' && ab2 === 'tb-1:1', 'entregas: três exemplos, um aberto por vez, funcionam pelo teclado (' + ab0 + ' ' + ab1 + ' ' + ab2 + ')');
+  const nomes = await q.evaluate(() => [...document.querySelectorAll('#entregas .wg h3')].map(h => h.textContent));
+  const itens = await q.evaluate(() => [...document.querySelectorAll('#servicos .sv-l li')].map(l => l.textContent.toLowerCase()).join('|'));
+  confere(nomes.length === 3 && nomes.every(n => itens.indexOf(n.toLowerCase()) >= 0), 'entregas: cada exemplo tem o nome de um item dos serviços (' + nomes.join(' / ') + ')');
   const topo = await q.evaluate(() => ({ rel: document.querySelector('#topo .tp-rel').innerText, orbs: document.querySelectorAll('.orbs, .ob').length, bot: document.querySelectorAll('#problema button').length }));
   confere(/R\$ 50\.000/.test(topo.rel) && /R\$ 4\.500/.test(topo.rel) && /R\$ 39\.024/.test(topo.rel) && /R\$ 2\.100/.test(topo.rel) && topo.orbs === 0, 'topo: relatório de exemplo com os números da conta e sem esferas decorativas');
   const escv = await q.evaluate(() => [...document.querySelectorAll('#problema .esc-v')].map(v => v.firstChild.textContent.trim()));
@@ -191,9 +186,6 @@ function confere(ok, msg) { console.log((ok ? 'OK    ' : 'FALHOU') + '  ' + msg)
   confere(antes[0] && antes[1] === '1' && antes[2] === '1' && depois === '1', 'efeitos: seções visíveis sem animar; só o pote enche ao rolar');
   const imersivo = await fxp.evaluate(() => [!!window.Lenis, document.querySelectorAll('h1 .wd').length, document.querySelector('h1').textContent.replace(/\s+/g, ' ').trim(), document.querySelectorAll('.pote .pl.on').length]);
   confere(!imersivo[0] && imersivo[1] === 0 && imersivo[2] === 'Eu faço a conta do seu negócio.' && imersivo[3] === 4, 'efeitos: sem rolagem forçada nem título por palavra; pote cheio ao rolar');
-  await fxp.click('#tb-4'); await fxp.evaluate(() => document.querySelector('.rl-k').scrollIntoView({ block: 'center' })); await fxp.waitForTimeout(1500);
-  const kpis = await fxp.evaluate(() => Array.from(document.querySelectorAll('.rl-k b')).map(b => b.textContent).join('|'));
-  confere(kpis.indexOf('R$ 50.000') >= 0 && kpis.indexOf('R$ 39.024') >= 0, 'efeitos: números do relatório terminam no valor certo (' + kpis + ')');
   await fxp.close();
   const rm = await b.newPage({ reducedMotion: 'reduce', viewport: { width: 1440, height: 900 } });
   await rm.goto(BASE + '/index.html'); await rm.waitForTimeout(300);

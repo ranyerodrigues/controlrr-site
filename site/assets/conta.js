@@ -27,43 +27,6 @@
   conta();
 })();
 
-// Relatório do mês: troca o que o gráfico mostra (resultado, faturamento e mínimo, custos variáveis, gastos fixos).
-(function () {
-  var sel = document.querySelector('[data-rl="sel"]'), box = document.querySelector('[data-rl="box"]');
-  if (!sel || !box) return;
-  var tit = document.querySelector('[data-rl="tit"]'), nt = document.querySelector('[data-rl="nt"]');
-  var meses = ['jan', 'fev', 'mar', 'abr', 'mai', 'jun'];
-  var fat = [36, 42, 38, 50, 44, 47], fixo = 16, mgp = 0.41, pe = fixo / mgp;
-  var series = {
-    res: { t: 'Resultado mês a mês (mil R$)', v: fat.map(function (f) { return f * mgp - fixo; }), n: 'Janeiro e março ficaram no prejuízo; abril foi o melhor mês.' },
-    fat: { t: 'Faturamento (mil R$) e mínimo de R$ 39 mil (linha)', v: fat, linha: pe, n: 'Abaixo da linha de R$ 39 mil, o mês fecha no prejuízo: foi o que aconteceu em janeiro e março.' },
-    cv: { t: 'Custos variáveis (mil R$)', v: fat.map(function (f) { return f * 0.59; }), n: 'Sobem e descem com as vendas: são sempre 59% do faturamento.' },
-    fx: { t: 'Gastos fixos (mil R$)', v: fat.map(function () { return fixo; }), n: 'R$ 16 mil todo mês, vendendo muito ou pouco. É por isso que existe um faturamento mínimo.' }
-  };
-  function f1(n) { return (Math.round(n * 10) / 10).toLocaleString('pt-BR', { minimumFractionDigits: 1, maximumFractionDigits: 1 }); }
-  function desenha(k) {
-    var s = series[k], v = s.v, W = 300, H = 160, top = 22, bot = 122, x0 = 8, bw = 30, gap = (W - 2 * x0 - 6 * bw) / 5;
-    var max = Math.max.apply(null, v.concat(s.linha || 0)), min = Math.min(0, Math.min.apply(null, v));
-    var y = function (val) { return top + (max - val) / (max - min) * (bot - top); };
-    var z = y(0), out = '';
-    out += '<line x1="0" x2="' + W + '" y1="' + z + '" y2="' + z + '" class="rl-z"/>';
-    if (s.linha) { var yl = y(s.linha); out += '<line x1="0" x2="' + W + '" y1="' + yl + '" y2="' + yl + '" class="rl-pe"/>'; }
-    v.forEach(function (val, i) {
-      var x = x0 + i * (bw + gap), yv = y(val), h = Math.abs(z - yv);
-      var cls = k === 'res' ? (val < 0 ? 'b-neg' : 'b-pos') : k === 'fat' ? (val < pe ? 'b-neg' : 'b-pos') : k === 'cv' ? 'b-cv' : 'b-fx';
-      if (i === 3 && (k === 'res' || k === 'fat')) cls += ' b-top';
-      out += '<rect class="rb ' + cls + '" x="' + x + '" y="' + Math.min(yv, z) + '" width="' + bw + '" height="' + Math.max(h, 1) + '" rx="5" style="transition-delay:' + (i * 0.06) + 's"/>';
-      var dentro = h > 24, ty = val < 0 ? (dentro ? z + h - 7 : z + h + 11) : (dentro ? yv + 14 : yv - 5);
-      out += '<text class="rl-tv' + (dentro ? ' rl-tvi' : '') + (dentro && /b-(fx|neg|pos)/.test(cls) && !/b-top/.test(cls) ? ' rl-tvd' : '') + '" x="' + (x + bw / 2) + '" y="' + ty + '" text-anchor="middle">' + (val < 0 ? '−' : '') + f1(Math.abs(val)) + '</text>';
-      out += '<text class="rl-tm" x="' + (x + bw / 2) + '" y="' + (H - 6) + '" text-anchor="middle">' + meses[i] + '</text>';
-    });
-    box.innerHTML = '<svg class="rl-svg" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + s.t + ': ' + v.map(function (val, i) { return meses[i] + ' ' + f1(val); }).join(', ') + '">' + out + '</svg>';
-    tit.textContent = s.t; nt.textContent = s.n;
-  }
-  sel.addEventListener('change', function () { desenha(sel.value); });
-  desenha(sel.value);
-})();
-
 // Previsto x realizado: desvio de cada custo do mês e um limite de aviso. Nada é enviado.
 (function () {
   var raiz = document.getElementById('pr');
