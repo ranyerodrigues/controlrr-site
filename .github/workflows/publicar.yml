@@ -1,9 +1,8 @@
 name: Publicar no GitHub Pages
 
-# Roda depois que os testes da main passam. Publica a pasta site/ num endereço único.
+# Roda só depois que os testes de um push na main passam. Publica a pasta site/ num endereço único.
 on:
-  push:
-    branches: [main]
+  workflow_dispatch:
   workflow_run:
     workflows: ["Testes do site"]
     types: [completed]
@@ -19,7 +18,7 @@ concurrency:
 
 jobs:
   publicar:
-    if: github.ref == 'refs/heads/main' || (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.head_branch == 'main')
+    if: github.event_name == 'workflow_dispatch' || (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.head_branch == 'main' && github.event.workflow_run.event == 'push')
     runs-on: ubuntu-latest
     environment:
       name: github-pages

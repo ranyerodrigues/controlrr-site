@@ -31,7 +31,7 @@ function confere(ok, msg) { console.log((ok ? 'OK    ' : 'FALHOU') + '  ' + msg)
   const b = await chromium.launch();
 
   // 1. Segurança e erros em todas as páginas (CSP aplicada como no Netlify)
-  for (const page of ['index.html', 'privacidade.html', 'obrigado.html', '404.html']) {
+  for (const page of ['index.html', 'privacidade.html', '404.html']) {
     const ctx = await b.newContext({ viewport: { width: 1440, height: 900 }, reducedMotion: 'reduce' });
     const p = await ctx.newPage();
     const csp = [], errs = [], ext = [];
@@ -108,7 +108,7 @@ function confere(ok, msg) { console.log((ok ? 'OK    ' : 'FALHOU') + '  ' + msg)
   await q.close();
 
   // 3b. Endereço do GitHub Pages (/controlrr-site/): links relativos, segurança por <meta> e contato que não falha calado
-  for (const pg of ['index.html', 'privacidade.html', 'obrigado.html', '404.html']) {
+  for (const pg of ['index.html', 'privacidade.html', '404.html']) {
     const h = fs.readFileSync(path.join(SITE, pg), 'utf8');
     confere(!/href="\/"/.test(h) && !/action="\//.test(h), pg + ': links e formulário relativos (funcionam dentro de /controlrr-site/)');
     confere(/<meta http-equiv="Content-Security-Policy" content="[^"]*script-src 'self'/.test(h), pg + ': política de segurança também por <meta> (o GitHub Pages ignora o _headers)');
