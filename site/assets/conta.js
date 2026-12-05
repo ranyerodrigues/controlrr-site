@@ -98,36 +98,48 @@
   refaz();
 })();
 
-// Custo e preço em etiquetas: o que sobra de cada venda. Impostos e cartão 9%; estrutura 32% do preço (como no pote).
-// O controle muda o preço da promoção do Produto B; abaixo de R$ 108,47 cada venda dá prejuízo (64 ÷ 0,59).
+// Custo e preço em três potes: a altura do pote é o preço; as camadas são produto, estrutura (32% do preço, como no pote),
+// impostos e cartão (9%) e o que sobra. Se o custo passa da borda, transborda. O controle muda o preço da promoção do B.
 (function () {
   var raiz = document.getElementById('et');
   if (!raiz) return;
-  var IMP = 0.09, EST = 0.32;
-  var tags = Array.prototype.slice.call(raiz.querySelectorAll('[data-et="t"]'));
+  var IMP = 0.09, EST = 0.32, K = 1.1, B0 = 290, X = 30, W = 140, RX = 70, RY = 12, COL = ['#083B2A', '#7FBF9C', '#BFC9C4'];
+  var cards = Array.prototype.slice.call(raiz.querySelectorAll('[data-et="t"]'));
   var sl = raiz.querySelector('[data-et="pb"]'), slo = raiz.querySelector('[data-et="pbo"]'), tot = raiz.querySelector('[data-et="tot"]');
   function rs(n) {
     var a = Math.abs(n), s = Math.round(a * 100) % 100 === 0 ? a.toLocaleString('pt-BR', { maximumFractionDigits: 0 }) : a.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
     return (n < 0 ? '−' : '') + 'R$ ' + s;
   }
-  function w(x) { return (Math.round(x * 100) / 100) + '%'; }
+  function f(v) { return String(Math.round(v * 10) / 10); }
+  function cyl(y0, y1, c) {
+    return '<ellipse cx="' + (X + RX) + '" cy="' + f(y0) + '" rx="' + RX + '" ry="' + RY + '" fill="' + c + '"/><rect x="' + X + '" y="' + f(y1) + '" width="' + W + '" height="' + f(y0 - y1) + '" fill="' + c + '"/><ellipse cx="' + (X + RX) + '" cy="' + f(y1) + '" rx="' + RX + '" ry="' + RY + '" fill="' + c + '"/>';
+  }
+  function pote(p, c, lu) {
+    var im = p * IMP, es = p * EST, rim = B0 - p * K, s = '', y = B0;
+    [c, es, im].forEach(function (v, i) { var y1 = Math.max(rim, y - v * K); if (y1 < y) s += cyl(y, y1, COL[i]); y = y1; });
+    if (lu > 0) s += cyl(y, y - lu * K, '#1DA86A');
+    s += '<path d="M' + X + ' ' + f(rim) + ' V' + B0 + ' A' + RX + ' ' + RY + ' 0 0 0 ' + (X + W) + ' ' + B0 + ' V' + f(rim) + '" fill="none" stroke="#BFC9C4" stroke-width="2"/>';
+    s += '<ellipse cx="' + (X + RX) + '" cy="' + f(rim) + '" rx="' + RX + '" ry="' + RY + '" fill="none" stroke="#101914" stroke-width="2"/>';
+    if (lu < 0) {
+      var top = B0 - (c + es + im) * K;
+      s += '<path d="M' + X + ' ' + f(rim) + ' V' + f(top) + ' A' + RX + ' ' + RY + ' 0 0 1 ' + (X + W) + ' ' + f(top) + ' V' + f(rim) + '" fill="#FCE9E4" stroke="#E8573A" stroke-width="2" stroke-dasharray="6 4"/><ellipse cx="' + (X + RX) + '" cy="' + f(top) + '" rx="' + RX + '" ry="' + RY + '" fill="#FCE9E4" stroke="#E8573A" stroke-width="2" stroke-dasharray="6 4"/>';
+      s += '<text x="' + (X + RX) + '" y="' + f(top - 22) + '" text-anchor="middle" class="pq-t">transborda ' + rs(-lu) + '</text>';
+    }
+    return '<svg class="pq" viewBox="0 0 200 310" aria-hidden="true">' + s + '</svg>';
+  }
   function q(t, k) { return t.querySelector('[data-et="' + k + '"]'); }
   function refaz() {
     var meses = [];
-    tags.forEach(function (t) {
+    cards.forEach(function (t) {
       var p = t.hasAttribute('data-b') ? Number(sl.value) : Number(t.getAttribute('data-p'));
       var c = Number(t.getAttribute('data-c')), n = Number(t.getAttribute('data-q'));
-      var im = p * IMP, es = p * EST, lu = Math.round((p - c - im - es) * 100) / 100, mes = Math.round(lu * n);
-      meses.push(mes);
+      var lu = Math.round((p - c - p * IMP - p * EST) * 100) / 100;
+      meses.push(Math.round(lu * n));
       t.classList.toggle('no', lu < 0);
+      q(t, 'svg').innerHTML = pote(p, c, lu);
       q(t, 'p').textContent = rs(p);
-      q(t, 'r').innerHTML = (lu >= 0 ? 'Sobra ' : 'Perde ') + '<b>' + rs(Math.abs(lu)) + '</b> por venda';
-      q(t, 'm').textContent = n + ' vendas no mês: ' + rs(mes);
-      var esc = Math.max(p, c + es + im) || 1;
-      var h = '<i class="hb c-p" style="width: ' + w(c / esc * 100) + '"></i><i class="hb c-e" style="width: ' + w(es / esc * 100) + '"></i><i class="hb c-i" style="width: ' + w(im / esc * 100) + '"></i>';
-      if (lu > 0) h += '<i class="hb c-l" style="width: ' + w(lu / esc * 100) + '"></i>';
-      h += '<span class="cp-mk' + (lu < 0 ? ' cp-mk-r' : '') + '" style="left: ' + w(p / esc * 100) + '"></span>';
-      q(t, 'bar').innerHTML = h;
+      q(t, 'r').textContent = (lu >= 0 ? 'Sobra ' : 'Perde ') + rs(Math.abs(lu)) + ' por venda';
+      q(t, 'm').textContent = rs(Math.round(lu / p * 100)) + ' de cada R$ 100';
     });
     var soma = meses.reduce(function (a, b) { return a + b; }, 0);
     tot.innerHTML = 'No mês: ' + rs(meses[0]) + meses.slice(1).map(function (m) { return (m < 0 ? ' − ' : ' + ') + rs(Math.abs(m)); }).join('') + ' = <b>' + rs(Math.abs(soma)) + '</b> de ' + (soma < 0 ? 'prejuízo.' : 'lucro.');

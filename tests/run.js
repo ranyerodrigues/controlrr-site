@@ -178,13 +178,13 @@ function confere(ok, msg) { console.log((ok ? 'OK    ' : 'FALHOU') + '  ' + msg)
   await cp.goto(BASE + '/index.html'); await cp.click('#tb-2');
   const etLe = () => cp.evaluate(() => [...document.querySelectorAll('#et [data-et="t"]')].map(t => (t.classList.contains('no') ? 'no|' : 'ok|') + t.querySelector('[data-et="r"]').textContent + '|' + t.querySelector('[data-et="m"]').textContent).join(';') + '#' + document.querySelector('[data-et="tot"]').textContent);
   const et0 = await etLe();
-  confere(et0 === 'ok|Sobra R$ 15 por venda|200 vendas no mês: R$ 3.000;no|Perde R$ 16,80 por venda|125 vendas no mês: −R$ 2.100;ok|Sobra R$ 36 por venda|100 vendas no mês: R$ 3.600#No mês: R$ 3.000 − R$ 2.100 + R$ 3.600 = R$ 4.500 de lucro.', 'custo e preço: A sobra R$ 15, B perde R$ 16,80, C sobra R$ 36; no mês R$ 4.500, como no exemplo (' + et0 + ')');
+  confere(et0 === 'ok|Sobra R$ 15 por venda|R$ 15 de cada R$ 100;no|Perde R$ 16,80 por venda|−R$ 21 de cada R$ 100;ok|Sobra R$ 36 por venda|R$ 18 de cada R$ 100#No mês: R$ 3.000 − R$ 2.100 + R$ 3.600 = R$ 4.500 de lucro.' && await cp.evaluate(() => /transborda R\$ 16,80/.test(document.querySelector('#et .no svg').textContent)), 'custo e preço: três potes; A sobra R$ 15, B transborda R$ 16,80, C sobra R$ 36; no mês R$ 4.500 (' + et0 + ')');
   await cp.locator('#et [data-et="pb"]').fill('108');
   const et1 = await etLe();
   await cp.locator('#et [data-et="pb"]').fill('109');
   const et2 = await etLe();
   // 108 × 0,59 − 64 = −0,28; 109 × 0,59 − 64 = 0,31 (mínimo 64 ÷ 0,59 = 108,47)
-  confere(/;no\|Perde R\$ 0,28 por venda/.test(et1) && /;ok\|Sobra R\$ 0,31 por venda\|125 vendas no mês: R\$ 39;/.test(et2) && /= R\$ 6\.639 de lucro\.$/.test(et2), 'custo e preço: a promoção do B a R$ 108 ainda perde; a R$ 109 já sobra (mínimo R$ 108,47)');
+  confere(/;no\|Perde R\$ 0,28 por venda/.test(et1) && /;ok\|Sobra R\$ 0,31 por venda\|R\$ 0 de cada R\$ 100;/.test(et2) && /= R\$ 6\.639 de lucro\.$/.test(et2), 'custo e preço: a promoção do B a R$ 108 ainda perde; a R$ 109 já sobra (mínimo R$ 108,47)');
   const pote = await cp.evaluate(() => document.querySelector('.pote').getAttribute('aria-label'));
   confere(/R\$ 100/.test(pote) && /44%/.test(pote) && /32%/.test(pote) && /9%/.test(pote) && /15%/.test(pote) && 44 + 32 + 9 + 15 === 100, 'pote: Produto A de R$ 100 = 44 + 32 + 9 + 15');
   await cp.close();

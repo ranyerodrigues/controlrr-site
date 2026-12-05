@@ -847,6 +847,21 @@ main{display:block}
 #topo .tp-txt{gap:28px}
 #minimo h2,#entregas h2,#sobre h2{color:#0C7A4C!important}
 h2 .lv{font-weight:400;color:#101914}
+/* v51: custo e preço em três potes do tamanho do preço (mesmo desenho do pote de para onde vai o dinheiro) */
+.pq-g{display:flex;justify-content:center;align-items:flex-start;gap:32px;flex-wrap:wrap}
+.pq-c{display:flex;flex-direction:column;align-items:center;text-align:center;gap:4px;width:210px}
+.pq-s{width:100%}
+.pq{display:block;width:100%;height:auto;overflow:visible}
+.pq-t{font:700 14px Manrope,Inter,sans-serif;fill:#B23E22}
+.pq-p{font-family:Manrope,Inter,sans-serif;font-size:32px;line-height:1.1;color:var(--ink);font-variant-numeric:tabular-nums}
+.pq-r{margin:2px 0 0;font-family:Manrope,Inter,sans-serif;font-weight:800;font-size:18px;color:var(--g7)}
+.pq-m{font-size:14px;color:var(--mut)}
+.pq-c .et-n small{display:block}
+.pq-c.no .pq-r{color:#B23E22}
+.et .cp-lg{justify-content:center}
+@media (max-width:760px){.pq-g{gap:8px;flex-wrap:nowrap}.pq-c{width:auto;flex:1 1 0;min-width:0}.pq-p{font-size:18px}.pq-r{font-size:14px}.pq-m{font-size:13px}.pq-t{font-size:24px}}
+.pt-top{fill:#101914}
+.pq-c{width:230px}
 </style>
 </helmet>
 <div style="width: 390px; font-family: Inter, 'Segoe UI', Arial, sans-serif">
