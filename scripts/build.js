@@ -63,7 +63,7 @@ const CSP_META = fs.readFileSync(path.join(__dirname, '..', 'site', '_headers'),
   .match(/Content-Security-Policy: (.*)/)[1].split(';').map(x => x.trim()).filter(x => x && !/^(frame-ancestors|upgrade-insecure-requests)/.test(x)).join('; ');
 const META = PAGE === 'simulador'
   ? { t: 'Simulador de faturamento mínimo · ControlRR', d: 'Descubra quanto sua empresa precisa faturar para não ter prejuízo. Três números aproximados, nada é enviado.', u: SITE_URL + 'simulador.html' }
-  : { t: 'ControlRR', d: 'Descubra quanto sobra de cada venda. Diagnóstico de custos e preços para pequenas e médias empresas, 100% online.', u: SITE_URL };
+  : { t: 'ControlRR · Custos e preços', d: 'Descubra quanto sobra de cada venda. Diagnóstico de custos e preços para pequenas e médias empresas, 100% online.', u: SITE_URL };
 const FONTFACE = `@font-face{font-family:'Manrope';font-style:normal;font-weight:200 800;font-display:swap;src:url(assets/fonts/manrope-latin-wght-normal.woff2) format('woff2')}
 @font-face{font-family:'Inter';font-style:normal;font-weight:100 900;font-display:swap;src:url(assets/fonts/inter-latin-wght-normal.woff2) format('woff2')}`;
 const helmetLocal = helmet.replace(/<link[^>]*fonts\.googleapis[^>]*>/g, '');
