@@ -63,7 +63,7 @@ const CSP_META = fs.readFileSync(path.join(__dirname, '..', 'site', '_headers'),
   .match(/Content-Security-Policy: (.*)/)[1].split(';').map(x => x.trim()).filter(x => x && !/^(frame-ancestors|upgrade-insecure-requests)/.test(x)).join('; ');
 const META = PAGE === 'simulador'
   ? { t: 'Simulador de faturamento mínimo · ControlRR', d: 'Descubra quanto sua empresa precisa faturar para não ter prejuízo. Três números aproximados, nada é enviado.', u: SITE_URL + 'simulador.html' }
-  : { t: 'ControlRR · Gestão de custos para pequenas e médias empresas', d: 'Descubra quanto sobra de cada venda. Diagnóstico de custos e preços para pequenas e médias empresas, 100% online.', u: SITE_URL };
+  : { t: 'ControlRR · Custos e preços para pequenas e médias empresas', d: 'Descubra quanto sobra de cada venda. Diagnóstico de custos e preços para pequenas e médias empresas, 100% online.', u: SITE_URL };
 const FONTFACE = `@font-face{font-family:'Manrope';font-style:normal;font-weight:200 800;font-display:swap;src:url(assets/fonts/manrope-latin-wght-normal.woff2) format('woff2')}
 @font-face{font-family:'Inter';font-style:normal;font-weight:100 900;font-display:swap;src:url(assets/fonts/inter-latin-wght-normal.woff2) format('woff2')}`;
 const helmetLocal = helmet.replace(/<link[^>]*fonts\.googleapis[^>]*>/g, '');
@@ -76,9 +76,16 @@ const head = `<meta charset="utf-8">
 <meta name="robots" content="noindex, nofollow">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="theme-color" content="#083B2A">
-<meta property="og:title" content="ControlRR · Gestão de custos">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:site_name" content="ControlRR">
+<meta property="og:title" content="ControlRR · Custos e preços">
 <meta property="og:description" content="Você vende bem. Mas sabe quanto sobra? Diagnóstico de custos e preços para pequenas e médias empresas.">
 <meta property="og:image" content="${SITE_URL}assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="ControlRR: Você vende bem. Mas sabe quanto sobra? Diagnóstico de custos e preços para pequenas e médias empresas.">
+<meta name="twitter:card" content="summary_large_image">
 <meta property="og:url" content="${META.u}">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
