@@ -1170,23 +1170,22 @@ body{background:radial-gradient(1100px 700px at 78% 120px,#FFFFFF 0%,rgba(255,25
 .fwa{position:fixed!important;left:auto!important;right:24px;bottom:24px;z-index:30}
 .fwa[hidden]{display:none!important}
 @media (max-width:760px){.fwa{display:none!important}}
-/* v65: trajetória em períodos, do mais recente ao mais antigo, com barras na escala dos anos */
-.qc-t{margin:8px 0 0}
-.qc-t ol{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px}
-.qc-t li,.qc-x{display:grid;grid-template-columns:minmax(0,190px) minmax(0,1fr);gap:16px;align-items:center}
-.qc-n{display:flex;flex-direction:column;gap:1px}
-.qc-n b{font:800 14px/1.3 Manrope,Inter,sans-serif;color:var(--ink)}
-.qc-n small{font-size:13px;color:var(--mut);font-variant-numeric:tabular-nums}
-.qc-b{position:relative;height:12px;border-radius:999px;background:var(--bg)}
-.qc-b i{position:absolute;top:0;bottom:0;left:var(--l);width:max(var(--w),8px);border-radius:999px;background:var(--g3)}
-.qc-on .qc-n b{color:var(--g7)}
-.qc-on .qc-b i{background:var(--g7)}
-.qc-x{margin-top:6px}
-.qc-e{position:relative;height:16px;border-top:1px solid var(--line)}
-.qc-e span{position:absolute;top:3px;left:var(--l);font-size:13px;color:var(--mut);font-variant-numeric:tabular-nums;transform:translateX(-50%)}
-.qc-e span:first-child{transform:none}
-.qc-e span:last-child{transform:translateX(-70%)}
-@media (max-width:600px){.qc-t li,.qc-x{grid-template-columns:minmax(0,1fr);gap:6px}.qc-x .qc-n{display:none}}
+/* v66: Quem conduz profissional: credenciais em números e o método de grandes projetos traduzido para o seu negócio */
+.qc-k{margin:4px 0 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0}
+.qc-k div{padding:0 16px;border-left:1px solid var(--line)}
+.qc-k div:first-child{padding-left:0;border-left:0}
+.qc-k dt{font:800 24px/1.15 Manrope,Inter,sans-serif;color:var(--g7);letter-spacing:-.01em}
+.qc-k dd{margin:4px 0 0;font-size:13px;line-height:1.4;color:var(--mut)}
+.qc-m{margin-top:8px;padding-top:20px;border-top:1px solid var(--line)}
+.qc-mh{margin:0 0 10px;display:grid;grid-template-columns:minmax(0,1fr) 48px minmax(0,1fr);font-size:13px;font-weight:600;color:var(--mut)}
+.qc-mh span:last-child{grid-column:3;color:var(--g7)}
+.qc-m ol{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.qc-m li{display:grid;grid-template-columns:minmax(0,1fr) 48px minmax(0,1fr);align-items:center;font-size:14px;line-height:1.35}
+.qc-m li span{color:var(--mut);background:var(--bg);border-radius:12px;padding:10px 12px}
+.qc-m li b{grid-column:3;color:var(--ink);font-weight:700;background:var(--g1);border-radius:12px;padding:10px 12px}
+.qc-m li::after{content:"";grid-column:2;grid-row:1;height:2px;margin:0 6px;background:linear-gradient(90deg,var(--n3),var(--g5));border-radius:2px}
+.qc-m li::before{content:"";grid-column:2;grid-row:1;justify-self:end;width:8px;height:8px;margin-right:4px;border-radius:50%;background:var(--g5);z-index:1}
+@media (max-width:600px){.qc-k{grid-template-columns:minmax(0,1fr);gap:12px}.qc-k div{padding:0 0 0 12px;border-left:2px solid var(--g2)}.qc-k div:first-child{padding-left:12px;border-left:2px solid var(--g2)}.qc-mh,.qc-m li{grid-template-columns:minmax(0,1fr) 24px minmax(0,1fr)}.qc-m li{font-size:13px}.qc-m li span,.qc-m li b{padding:8px 10px}}
 </style>
 
 <style>[hidden]{display:none!important}html{scroll-behavior:smooth}section,form{scroll-margin-top:16px}@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}</style>
@@ -1380,9 +1379,10 @@ body{background:radial-gradient(1100px 700px at 78% 120px,#FFFFFF 0%,rgba(255,25
 <div style="max-width: 1200px; margin: 0 auto; padding: 96px 24px; display: flex; flex-wrap: wrap; gap: 48px">
 <div style="flex: 1 1 440px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
 <h2 style="margin: 0; font-family: Manrope, Inter, sans-serif; font-weight: 800; font-size: clamp(30px, 3.3vw, 44px); line-height: 1.08; letter-spacing: -0.02em; color: #101914; text-wrap: balance"><span class="lv">Método de grandes projetos,</span> aplicado ao seu negócio</h2>
-<div style="display: flex; align-items: center; gap: 16px; padding: 4px 0"><div role="img" aria-label="Símbolo da ControlRR" style="width: 72px; height: 72px; flex: none; border-radius: 50%; background: linear-gradient(135deg, #101914, #101914); color: #1DA86A; display: flex; align-items: center; justify-content: center; font-family: Manrope, Inter, sans-serif; font-weight: 800; font-size: 24px">RR</div><div style="display: flex; flex-direction: column; gap: 2px"><span style="font-family: Manrope, Inter, sans-serif; font-weight: 800; font-size: 18px; color: #101914">Ranye, fundador da ControlRR</span><span style="font-size: 16px; color: #5B6760">Engenheiro de produção, especialista em planejamento e controle de custos</span></div></div>
-<p style="margin: 0; font-size: 18px; line-height: 1.6">Comecei no balcão de uma loja, conferindo estoque e etiquetando preço. Depois fui para o campo de obra e, há mais de 11 anos, trabalho com planejamento e controle de custos em grandes projetos de siderurgia, mineração, petróleo e gás, energia e fertilizantes, no Brasil e na Argentina.</p><p style="margin: 0; font-size: 18px; line-height: 1.6">Tenho especialização em gerenciamento de projetos e em planejamento e BI. Na ControlRR, levo esse mesmo controle ao pequeno negócio, para você decidir pelos próprios números, e não só olhando o preço do concorrente.</p>
-<div class="qc-t"><ol aria-label="Trajetória, do mais recente ao mais antigo"><li class="qc-on"><span class="qc-n"><b>ControlRR</b><small>2026 a hoje</small></span><span class="qc-b" aria-hidden="true"><i style="--l:92.3%;--w:7.1%"></i></span></li><li><span class="qc-n"><b>Planejamento e custos em grandes projetos</b><small>2015 a hoje · 11 anos</small></span><span class="qc-b" aria-hidden="true"><i style="--l:8.6%;--w:90.8%"></i></span></li><li><span class="qc-n"><b>Campo de obra</b><small>2014 a 2015</small></span><span class="qc-b" aria-hidden="true"><i style="--l:4.5%;--w:4.2%"></i></span></li><li><span class="qc-n"><b>Balcão de loja</b><small>2014</small></span><span class="qc-b" aria-hidden="true"><i style="--l:0.6%;--w:3.8%"></i></span></li></ol><div class="qc-x" aria-hidden="true"><span class="qc-n"></span><span class="qc-e"><span style="--l:0.0%">2014</span><span style="--l:30.8%">2018</span><span style="--l:61.5%">2022</span><span style="--l:92.3%">2026</span></span></div></div>
+<div style="display: flex; align-items: center; gap: 16px; padding: 4px 0"><div role="img" aria-label="Símbolo da ControlRR" style="width: 72px; height: 72px; flex: none; border-radius: 50%; background: linear-gradient(135deg, #101914, #101914); color: #1DA86A; display: flex; align-items: center; justify-content: center; font-family: Manrope, Inter, sans-serif; font-weight: 800; font-size: 24px">RR</div><div style="display: flex; flex-direction: column; gap: 2px"><span style="font-family: Manrope, Inter, sans-serif; font-weight: 800; font-size: 18px; color: #101914">Ranye, fundador da ControlRR</span><span style="font-size: 16px; color: #5B6760">Engenheiro de produção, pós-graduado em gerenciamento de projetos e em planejamento e BI</span></div></div>
+<p style="margin: 0; font-size: 18px; line-height: 1.6">Há mais de 11 anos faço planejamento e controle de custos em grandes projetos industriais. Na ControlRR, aplico o mesmo método à pequena e média empresa, para você decidir pelos próprios números, e não só olhando o preço do concorrente.</p>
+<dl class="qc-k"><div><dt>11+ anos</dt><dd>em controle de custos de grandes projetos</dd></div><div><dt>5 setores</dt><dd>siderurgia, mineração, petróleo e gás, energia e fertilizantes</dd></div><div><dt>2 países</dt><dd>Brasil e Argentina</dd></div></dl>
+<div class="qc-m"><p class="qc-mh"><span>Em grandes projetos</span><span>No seu negócio</span></p><ol aria-label="O que o método de grandes projetos vira no seu negócio"><li><span>Orçamento da obra</span><b>Orçamento do mês</b></li><li><span>Custo por pacote de serviço</span><b>Custo por produto</b></li><li><span>Previsto x realizado da obra</span><b>Previsto x realizado do mês</b></li><li><span>Forecast e cenários</span><b>Simulação de preço e desconto</b></li></ol></div>
 </div>
 <div style="flex: 1 1 440px; min-width: 0; display: flex; flex-direction: column; gap: 10px">
 <h2 style="margin: 0 0 6px; font-family: Manrope, Inter, sans-serif; font-weight: 800; font-size: 24px; letter-spacing: -0.01em; color: #101914">Perguntas frequentes</h2>
