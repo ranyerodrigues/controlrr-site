@@ -875,7 +875,8 @@ h2 .lv{font-weight:400;color:#101914}
 .pt-top{fill:#101914}
 .pq-c{width:230px}
 /* v53: sem sinais de modelo pronto: rótulo em maiúsculas, título em duas cores, cartões aninhados, animação em toda seção, seta em todo botão */
-#topo h1{font-weight:800}
+/* v54: a ênfase em verde volta só no título do topo e no de Quem conduz */
+#sobre h2:has(.lv){color:#0C7A4C!important}
 #minimo h2,#entregas h2,#sobre h2{color:#101914!important}
 .fx .rv,.fx .rv.in{opacity:1;transform:none;transition:none}
 .fx .rv .gb,.fx .rv .hb{transform:none;transition:none}
@@ -937,7 +938,7 @@ h2 .lv{font-weight:400;color:#101914}
 <section id="topo">
 <div class="wrap tp">
 <div class="tp-txt rv">
-<h1>Eu faço a conta do seu negócio.</h1>
+<h1>Eu faço <span class="h1b">a conta</span> do seu negócio.</h1>
 <p class="lead">Com os números que você já tem, eu mostro quanto sobra no fim do mês, qual produto dá prejuízo e o que mudar primeiro.</p>
 <div class="tp-btn">
 <a class="btn-v" href="#contato">Pedir conversa grátis</a>
@@ -1118,7 +1119,7 @@ h2 .lv{font-weight:400;color:#101914}
 <section id="sobre" style="background: #FFFFFF">
 <div style="max-width: 1200px; margin: 0 auto; padding: 96px 24px; display: flex; flex-wrap: wrap; gap: 48px">
 <div style="flex: 1 1 440px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
-<h2 style="margin: 0; font-family: Manrope, Inter, sans-serif; font-weight: 800; font-size: clamp(30px, 3.3vw, 44px); line-height: 1.08; letter-spacing: -0.02em; color: #101914; text-wrap: balance">Método de grandes projetos, aplicado ao seu negócio</h2>
+<h2 style="margin: 0; font-family: Manrope, Inter, sans-serif; font-weight: 800; font-size: clamp(30px, 3.3vw, 44px); line-height: 1.08; letter-spacing: -0.02em; color: #101914; text-wrap: balance"><span class="lv">Método de grandes projetos,</span> aplicado ao seu negócio</h2>
 <div style="display: flex; align-items: center; gap: 16px; padding: 4px 0"><div role="img" aria-label="Símbolo da ControlRR" style="width: 72px; height: 72px; flex: none; border-radius: 50%; background: linear-gradient(135deg, #101914, #101914); color: #1DA86A; display: flex; align-items: center; justify-content: center; font-family: Manrope, Inter, sans-serif; font-weight: 800; font-size: 24px">RR</div><div style="display: flex; flex-direction: column; gap: 2px"><span style="font-family: Manrope, Inter, sans-serif; font-weight: 800; font-size: 18px; color: #101914">Ranye, fundador da ControlRR</span><span style="font-size: 16px; color: #5B6760">Especialista em custos, planejamento e gerenciamento de projetos</span></div></div>
 <p style="margin: 0; font-size: 18px; line-height: 1.6">Trabalho com controle de custos em projetos de grande porte na indústria e em infraestrutura: orçamento, planejamento, previsto x realizado e redução de perdas.</p><p style="margin: 0; font-size: 18px; line-height: 1.6">Na ControlRR, levo essa mesma disciplina para pequenas e médias empresas, que precisam de controle tanto quanto as grandes.</p>
 </div>
