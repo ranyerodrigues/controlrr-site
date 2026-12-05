@@ -173,19 +173,25 @@ function confere(ok, msg) { console.log((ok ? 'OK    ' : 'FALHOU') + '  ' + msg)
   const et2 = await etLe();
   // 108 × 0,59 − 64 = −0,28; 109 × 0,59 − 64 = 0,31 (mínimo 64 ÷ 0,59 = 108,47)
   confere(/;no\|Perde R\$ 0,28 por venda/.test(et1) && /;ok\|Sobra R\$ 0,31 por venda\|R\$ 0 de cada R\$ 100;/.test(et2) && /= R\$ 6\.639 de lucro\.$/.test(et2), 'custo e preço: a promoção do B a R$ 108 ainda perde; a R$ 109 já sobra (mínimo R$ 108,47)');
-  const pote = await cp.evaluate(() => document.querySelector('.pote').getAttribute('aria-label'));
-  confere(/R\$ 100/.test(pote) && /44%/.test(pote) && /32%/.test(pote) && /9%/.test(pote) && /15%/.test(pote) && 44 + 32 + 9 + 15 === 100, 'pote: Produto A de R$ 100 = 44 + 32 + 9 + 15');
+  // Formação do preço: 44 ÷ (1 − 0,32 − 0,09 − 0,15) = 100; custo + 30% = 57,20 e perde 10,25
+  await cp.click('#tb-1');
+  const fpLe = () => cp.evaluate(() => ['p', 'r', 'm'].map(k => document.querySelector('#fp [data-fp="' + k + '"]').textContent).join('|') + '#' + document.querySelector('#fp [data-fp="conta"]').textContent);
+  const fp0 = await fpLe();
+  const atalho = await cp.evaluate(() => document.querySelector('#fp .pq-c.no').textContent.replace(/\s+/g, ' '));
+  confere(fp0 === 'R$ 100|Sobra R$ 15 por venda|mark-up de 2,27 sobre o custo#A conta: preço = custo ÷ (1 − estrutura − impostos − lucro) = 44 ÷ (1 − 0,32 − 0,09 − 0,15) = 44 ÷ 0,44 = R$ 100.' && /R\$ 57,20/.test(atalho) && /Perde R\$ 10,25/.test(atalho), 'formação do preço: 15% de lucro dá R$ 100 (mark-up 2,27); custo + 30% perde R$ 10,25 (' + fp0 + ')');
+  await cp.locator('#fp [data-fp="lu"]').fill('0');
+  const fp1 = await fpLe();
+  // 44 ÷ 0,59 = 74,58: sem lucro, só paga a conta
+  confere(/^R\$ 74,58\|Sobra R\$ 0 por venda/.test(fp1), 'formação do preço: com 0% de lucro, o preço mínimo é R$ 74,58 (' + fp1 + ')');
   await cp.close();
 
   // 5. Efeitos de rolagem: rodam com movimento e ficam desligados para quem pediu menos movimento
   const fxp = await b.newPage({ viewport: { width: 1440, height: 900 } });
   await fxp.goto(BASE + '/index.html'); await fxp.waitForTimeout(300);
   const antes = await fxp.evaluate(() => [document.documentElement.classList.contains('fx'), getComputedStyle(document.getElementById('en-1')).opacity, getComputedStyle(document.querySelector('#como .wrap')).opacity]);
-  await fxp.evaluate(() => document.querySelector('.pote').scrollIntoView({ block: 'center' })); await fxp.waitForTimeout(1600);
-  const depois = await fxp.evaluate(() => getComputedStyle(document.querySelector('.pote g.pl:last-of-type')).opacity);
-  confere(antes[0] && antes[1] === '1' && antes[2] === '1' && depois === '1', 'efeitos: seções visíveis sem animar; só o pote enche ao rolar');
-  const imersivo = await fxp.evaluate(() => [!!window.Lenis, document.querySelectorAll('h1 .wd').length, document.querySelector('h1').textContent.replace(/\s+/g, ' ').trim(), document.querySelectorAll('.pote .pl.on').length]);
-  confere(!imersivo[0] && imersivo[1] === 0 && imersivo[2] === 'Eu faço a conta do seu negócio.' && imersivo[3] === 4, 'efeitos: sem rolagem forçada nem título por palavra; pote cheio ao rolar');
+  confere(antes[0] && antes[1] === '1' && antes[2] === '1', 'efeitos: seções visíveis sem animar');
+  const imersivo = await fxp.evaluate(() => [!!window.Lenis, document.querySelectorAll('h1 .wd').length, document.querySelector('h1').textContent.replace(/\s+/g, ' ').trim()]);
+  confere(!imersivo[0] && imersivo[1] === 0 && imersivo[2] === 'Eu faço a conta do seu negócio.', 'efeitos: sem rolagem forçada nem título por palavra');
   await fxp.close();
   const rm = await b.newPage({ reducedMotion: 'reduce', viewport: { width: 1440, height: 900 } });
   await rm.goto(BASE + '/index.html'); await rm.waitForTimeout(300);

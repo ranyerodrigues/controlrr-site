@@ -1127,6 +1127,9 @@ body{background:radial-gradient(1100px 700px at 78% 120px,#FFFFFF 0%,rgba(255,25
 .pr-tot b{color:#B23E22}
 .pr-al{margin:0;font-size:16px;color:#101914}
 @media (max-width:760px){.pr-r{grid-template-columns:minmax(0,1fr) minmax(0,1fr);row-gap:8px}.pr-n{grid-column:1/-1}.pr-b{grid-column:1/2}.pr-d{grid-column:2/3}}
+/* v59: formação do preço de venda (aba 1), potes recortados no alto e rótulo de transbordo menor no celular */
+#fp .pq-c{width:230px}
+@media (max-width:760px){#fp .pq-t{font-size:16px}}
 </style>
 
 <style>[hidden]{display:none!important}html{scroll-behavior:smooth}section,form{scroll-margin-top:16px}@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}</style>
@@ -1227,28 +1230,27 @@ body{background:radial-gradient(1100px 700px at 78% 120px,#FFFFFF 0%,rgba(255,25
 <h2 class="h2">O que você recebe</h2>
 <p>Três exemplos dos serviços, com os números de uma loja. Escolha um.</p>
 </div>
-<div class="tabs" role="tablist" aria-label="Exemplos dos serviços"><button type="button" role="tab" class="tab-b" id="tb-1" aria-controls="en-1" aria-selected="true">Custo por produto</button><button type="button" role="tab" class="tab-b" id="tb-2" aria-controls="en-2" aria-selected="false" tabindex="-1">Rentabilidade por produto</button><button type="button" role="tab" class="tab-b" id="tb-3" aria-controls="en-3" aria-selected="false" tabindex="-1">Previsto x realizado</button></div>
+<div class="tabs" role="tablist" aria-label="Exemplos dos serviços"><button type="button" role="tab" class="tab-b" id="tb-1" aria-controls="en-1" aria-selected="true">Preço de venda</button><button type="button" role="tab" class="tab-b" id="tb-2" aria-controls="en-2" aria-selected="false" tabindex="-1">Rentabilidade por produto</button><button type="button" role="tab" class="tab-b" id="tb-3" aria-controls="en-3" aria-selected="false" tabindex="-1">Previsto x realizado</button></div>
 <div class="en en-tabs">
 
 <article class="wg rv" id="en-1" role="tabpanel" aria-labelledby="tb-1" tabindex="0">
-<div class="wg-h"><span class="wg-i" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 9 9h-9z"/><path d="M15 3.5A9 9 0 0 1 20.5 9H15z"/></svg></span><div><h3>Apropriação de custos por produto</h3><p>Para onde vai cada real do preço. O pote é o preço do Produto A: cada custo ocupa uma camada, e o que sobra no alto é o lucro.</p></div></div>
-<div class="wg-b pote-w">
-<svg class="pote" viewBox="0 0 430 300" role="img" aria-label="Pote do preço de R$ 100 do Produto A, em quatro camadas: produto 44%, estrutura 32%, impostos e cartão 9% e lucro 15%, somando 100% do preço.">
-<defs><clipPath id="pote-in"><path d="M60 50 V270 A70 12 0 0 0 200 270 V50 Z"/></clipPath>
-</defs>
-<path d="M60 50 V270 A70 12 0 0 0 200 270 V50" fill="#FFFFFF" opacity=".7"/>
-<g clip-path="url(#pote-in)"><g class="pl" style="--d:0.00s"><ellipse cx="130" cy="270.0" rx="70" ry="12" fill="#083B2A"/><rect x="60" y="173.2" width="140" height="97.4" fill="#083B2A"/><ellipse cx="130" cy="173.2" rx="70" ry="12" fill="#083B2A"/></g><g class="pl" style="--d:0.18s"><ellipse cx="130" cy="173.2" rx="70" ry="12" fill="#7FBF9C"/><rect x="60" y="102.8" width="140" height="71.0" fill="#7FBF9C"/><ellipse cx="130" cy="102.8" rx="70" ry="12" fill="#7FBF9C"/></g><g class="pl" style="--d:0.36s"><ellipse cx="130" cy="102.8" rx="70" ry="12" fill="#BFC9C4"/><rect x="60" y="83.0" width="140" height="20.4" fill="#BFC9C4"/><ellipse cx="130" cy="83.0" rx="70" ry="12" fill="#BFC9C4"/></g><g class="pl" style="--d:0.54s"><ellipse cx="130" cy="83.0" rx="70" ry="12" fill="#1DA86A"/><rect x="60" y="50.0" width="140" height="33.6" fill="#1DA86A"/><ellipse cx="130" cy="50.0" rx="70" ry="12" fill="#1DA86A"/></g><path d="M60 50 V270 A70 12 0 0 0 200 270 V50 Z" fill="url(#luz3d)"/></g>
-<path d="M60 50 V270 A70 12 0 0 0 200 270 V50" fill="none" stroke="#BFC9C4" stroke-width="2"/>
-<ellipse cx="130" cy="50" rx="70" ry="12" fill="none" stroke="#101914" stroke-width="2"/>
-<text x="130" y="28" text-anchor="middle" class="pt-top">Produto A: preço R$ 100 = 100%</text>
-<g class="pt-lb"><path d="M204 221.6 L222 221.6 L232 221.6" fill="none" stroke="#BFC9C4" stroke-width="1"/><circle cx="204" cy="221.6" r="2.5" fill="#083B2A"/><text x="238" y="226" class="pt-n">Produto <tspan class="pt-v">44% · R$ 44,00</tspan></text><text x="238" y="241" class="pt-s">mercadoria ou insumos + mão de obra</text></g><g class="pt-lb"><path d="M204 138.0 L222 138.0 L232 138.0" fill="none" stroke="#BFC9C4" stroke-width="1"/><circle cx="204" cy="138.0" r="2.5" fill="#7FBF9C"/><text x="238" y="142" class="pt-n">Estrutura <tspan class="pt-v">32% · R$ 32,00</tspan></text><text x="238" y="157" class="pt-s">parte do aluguel, salários e contas</text></g><g class="pt-lb"><path d="M204 92.9 L222 92.9 L232 92.9" fill="none" stroke="#BFC9C4" stroke-width="1"/><circle cx="204" cy="92.9" r="2.5" fill="#BFC9C4"/><text x="238" y="97" class="pt-n">Impostos e cartão <tspan class="pt-v">9% · R$ 9,00</tspan></text></g><g class="pt-lb pt-lu"><path d="M204 66.5 L222 62.5 L232 62.5" fill="none" stroke="#BFC9C4" stroke-width="1"/><circle cx="204" cy="66.5" r="2.5" fill="#1DA86A"/><text x="238" y="66" class="pt-n">Lucro <tspan class="pt-v">15% · R$ 15,00</tspan></text></g></svg>
-<div class="pote-tx"><p class="pote-k">No exemplo, o Produto A é vendido por <b>R$ 100</b>. Desse valor:</p><ol class="pote-l"><li><b>R$ 44</b> pagam o produto (mercadoria, insumos e mão de obra).</li><li><b>R$ 32</b> pagam a estrutura: os gastos fixos divididos pelas vendas do mês.</li><li><b>R$ 9</b> vão para impostos e taxa do cartão.</li><li><b>R$ 15</b> sobram de lucro.</li></ol><p class="pote-n">A borda do pote é o preço. Na aba Rentabilidade por produto, veja os três produtos lado a lado e qual deles transborda.</p></div>
-
+<div class="wg-h"><span class="wg-i" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 12l9-9h8v8l-9 9z"/><path d="M9 12h6M12 9v6"/></svg></span><div><h3>Formação do preço de venda</h3><p>Quanto cobrar pelo Produto A, que custa R$ 44. O preço precisa pagar o produto, a estrutura (32% do preço) e os impostos e cartão (9%), e ainda deixar o lucro que você quer.</p></div></div>
+<div class="wg-b">
+<div class="et fp" id="fp">
+<div class="pq-g" role="img" aria-label="Dois preços para o Produto A, que custa R$ 44. Pela conta, com 15% de lucro: R$ 100, sobra R$ 15 por venda. Com o atalho custo mais 30%: R$ 57,20, o custo transborda e cada venda perde R$ 10,25.">
+<div class="pq-c" data-fp="t"><div class="pq-s" data-fp="svg"><svg class="pq" viewBox="0 100 200 210" aria-hidden="true"><ellipse cx="100" cy="290" rx="70" ry="12" fill="#083B2A"/><rect x="30" y="241.6" width="140" height="48.4" fill="#083B2A"/><ellipse cx="100" cy="241.6" rx="70" ry="12" fill="#083B2A"/><ellipse cx="100" cy="241.6" rx="70" ry="12" fill="#7FBF9C"/><rect x="30" y="206.4" width="140" height="35.2" fill="#7FBF9C"/><ellipse cx="100" cy="206.4" rx="70" ry="12" fill="#7FBF9C"/><ellipse cx="100" cy="206.4" rx="70" ry="12" fill="#BFC9C4"/><rect x="30" y="196.5" width="140" height="9.9" fill="#BFC9C4"/><ellipse cx="100" cy="196.5" rx="70" ry="12" fill="#BFC9C4"/><ellipse cx="100" cy="196.5" rx="70" ry="12" fill="#1DA86A"/><rect x="30" y="180" width="140" height="16.5" fill="#1DA86A"/><ellipse cx="100" cy="180" rx="70" ry="12" fill="#1DA86A"/><path d="M30 180 V290 A70 12 0 0 0 170 290 V180 Z" fill="url(#luz3d)"/><path d="M30 180 V290 A70 12 0 0 0 170 290 V180" fill="none" stroke="#BFC9C4" stroke-width="2"/><ellipse cx="100" cy="180" rx="70" ry="12" fill="none" stroke="#101914" stroke-width="2"/></svg></div><span class="et-n">Preço pela conta</span><b class="pq-p" data-fp="p">R$ 100</b><p class="pq-r" data-fp="r">Sobra R$ 15 por venda</p><small class="pq-m" data-fp="m">mark-up de 2,27 sobre o custo</small></div>
+<div class="pq-c no"><div class="pq-s"><svg class="pq" viewBox="0 100 200 210" aria-hidden="true"><ellipse cx="100" cy="290" rx="70" ry="12" fill="#083B2A"/><rect x="30" y="241.6" width="140" height="48.4" fill="#083B2A"/><ellipse cx="100" cy="241.6" rx="70" ry="12" fill="#083B2A"/><ellipse cx="100" cy="241.6" rx="70" ry="12" fill="#7FBF9C"/><rect x="30" y="227.1" width="140" height="14.5" fill="#7FBF9C"/><ellipse cx="100" cy="227.1" rx="70" ry="12" fill="#7FBF9C"/><path d="M30 227.1 V290 A70 12 0 0 0 170 290 V227.1 Z" fill="url(#luz3d)"/><path d="M30 227.1 V290 A70 12 0 0 0 170 290 V227.1" fill="none" stroke="#BFC9C4" stroke-width="2"/><ellipse cx="100" cy="227.1" rx="70" ry="12" fill="none" stroke="#101914" stroke-width="2"/><path d="M30 227.1 V215.8 A70 12 0 0 1 170 215.8 V227.1" fill="#FCE9E4" stroke="#E8573A" stroke-width="2" stroke-dasharray="6 4"/><ellipse cx="100" cy="215.8" rx="70" ry="12" fill="#FCE9E4" stroke="#E8573A" stroke-width="2" stroke-dasharray="6 4"/><text x="100" y="193.8" text-anchor="middle" class="pq-t">transborda R$ 10,25</text></svg></div><span class="et-n">Custo + 30% <small>o atalho comum</small></span><b class="pq-p">R$ 57,20</b><p class="pq-r">Perde R$ 10,25 por venda</p><small class="pq-m">mark-up de 1,30 sobre o custo</small></div>
+</div>
+<div class="cp-lg"><span><i class="c-p"></i>Produto</span><span><i class="c-e"></i>Estrutura</span><span><i class="c-i"></i>Impostos e cartão</span><span><i class="c-l"></i>O que sobra</span><span><i class="lg-g"></i>Prejuízo</span></div>
+<label class="et-sl"><span class="et-sl-t">Quanto você quer de lucro em cada venda</span><span class="mn-sl"><input type="range" min="0" max="30" step="1" value="15" data-fp="lu" aria-label="Lucro desejado, em porcentagem do preço" aria-valuetext="15%"><output data-fp="luo">15%</output></span></label>
+<p class="cm-regra" data-fp="conta" aria-live="polite"><b>A conta:</b> preço = custo ÷ (1 − estrutura − impostos − lucro) = 44 ÷ (1 − 0,32 − 0,09 − 0,15) = 44 ÷ 0,44 = <b>R$ 100</b>.</p>
+<p class="et-min">Somar 30% ao custo parece seguro, mas não paga a estrutura nem os impostos.</p>
+</div>
 </div>
 </article>
 
 <article class="wg rv" id="en-2" role="tabpanel" aria-labelledby="tb-2" tabindex="0">
-<div class="wg-h"><span class="wg-i" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 12l9-9h8v8l-9 9z"/><circle cx="16" cy="8" r="1.6"/></svg></span><div><h3>Análise de rentabilidade por produto</h3><p>Qual produto paga a conta. O pote de cada um tem o tamanho do preço: se o custo passa da borda, cada venda dá prejuízo.</p></div></div>
+<div class="wg-h"><span class="wg-i" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 12l9-9h8v8l-9 9z"/><circle cx="16" cy="8" r="1.6"/></svg></span><div><h3>Análise de rentabilidade por produto</h3><p>Qual produto paga a conta. O pote de cada um tem o tamanho do preço e é cheio pelo produto, pela estrutura e pelos impostos: se passar da borda, cada venda dá prejuízo.</p></div></div>
 <div class="wg-b">
 <div class="et" id="et">
 <div class="pq-g" role="img" aria-label="Três potes do tamanho do preço de cada produto. Produto A, R$ 100: sobra R$ 15 por venda. Produto B em promoção, R$ 80: o custo transborda e perde R$ 16,80 por venda. Produto C, R$ 200: sobra R$ 36 por venda.">
@@ -1299,7 +1301,7 @@ body{background:radial-gradient(1100px 700px at 78% 120px,#FFFFFF 0%,rgba(255,25
 <li><span class="cw-n" aria-hidden="true">3</span><div><b>Apresentação</b><p>Numa reunião online, mostro os resultados e você decide por onde começar.</p></div></li>
 </ol>
 <dl class="cw-d">
-<div><dt>O que você recebe</dt><dd>Os custos apropriados por produto, a rentabilidade de cada um e o previsto x realizado do mês, com os números da sua empresa.</dd></div>
+<div><dt>O que você recebe</dt><dd>O preço de venda calculado, a rentabilidade de cada produto e o previsto x realizado do mês, com os números da sua empresa.</dd></div>
 <div><dt>Prazo</dt><dd>Depende do volume de dados. Combinamos antes de começar.</dd></div>
 <div><dt>Valor</dt><dd>Depende do porte da empresa e da quantidade de produtos. Passo depois da primeira conversa, antes de qualquer compromisso.</dd></div>
 <div><dt>Depois do diagnóstico</dt><dd>Se quiser, uma reunião por mês para acompanhar os números e decidir o próximo passo.</dd></div>

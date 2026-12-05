@@ -11,38 +11,6 @@
   d.classList.add('fx');
 })();
 
-// Movimento contido: só o pote, que enche ao rolar.
-// Tudo depende da classe fx (só com movimento permitido); sem ela o conteúdo aparece pronto.
-(function () {
-  var d = document.documentElement;
-  if (!d.classList.contains('fx')) return;
-  var each = function (sel, fn) { Array.prototype.forEach.call(document.querySelectorAll(sel), fn); };
-
-  // O único movimento da página: o pote enche conforme a rolagem.
-  d.classList.add('sc');
-  var potes = Array.prototype.slice.call(document.querySelectorAll('.pote'));
-  function prog(el, ini, fim) {
-    var r = el.getBoundingClientRect(), vh = window.innerHeight;
-    return Math.max(0, Math.min(1, (vh * ini - r.top) / (vh * (ini - fim))));
-  }
-  var pedido = false;
-  function atualiza() {
-    pedido = false;
-    potes.forEach(function (p) {
-      var k = prog(p, 0.95, 0.4), cam = p.querySelectorAll('.pl'), on = 0;
-      Array.prototype.forEach.call(cam, function (c, i) {
-        if (k >= (i + 1) / (cam.length + 1)) c.classList.add('on');
-        if (c.classList.contains('on')) on++;
-      });
-      if (on === cam.length) p.classList.add('cheio');
-    });
-  }
-  function pede() { if (!pedido) { pedido = true; requestAnimationFrame(atualiza); } }
-  window.addEventListener('scroll', pede, { passive: true });
-  window.addEventListener('resize', pede);
-  atualiza();
-})();
-
 // Topo: o pote e os números flutuam devagar (CSS) e o palco inclina de leve seguindo o mouse.
 (function () {
   var d = document.documentElement, p = document.getElementById('p3');

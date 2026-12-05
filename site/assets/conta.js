@@ -55,12 +55,9 @@
 
 // Custo e preço em três potes: a altura do pote é o preço; as camadas são produto, estrutura (32% do preço, como no pote),
 // impostos e cartão (9%) e o que sobra. Se o custo passa da borda, transborda. O controle muda o preço da promoção do B.
-(function () {
-  var raiz = document.getElementById('et');
-  if (!raiz) return;
+// Potes do tamanho do preço (abas 1 e 2): o custo, a estrutura e os impostos enchem; o que sobra fica no alto.
+var Pote = (function () {
   var IMP = 0.09, EST = 0.32, K = 1.1, B0 = 290, X = 30, W = 140, RX = 70, RY = 12, COL = ['#083B2A', '#7FBF9C', '#BFC9C4'];
-  var cards = Array.prototype.slice.call(raiz.querySelectorAll('[data-et="t"]'));
-  var sl = raiz.querySelector('[data-et="pb"]'), slo = raiz.querySelector('[data-et="pbo"]'), tot = raiz.querySelector('[data-et="tot"]');
   function rs(n) {
     var a = Math.abs(n), s = Math.round(a * 100) % 100 === 0 ? a.toLocaleString('pt-BR', { maximumFractionDigits: 0 }) : a.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
     return (n < 0 ? '−' : '') + 'R$ ' + s;
@@ -69,8 +66,9 @@
   function cyl(y0, y1, c) {
     return '<ellipse cx="' + (X + RX) + '" cy="' + f(y0) + '" rx="' + RX + '" ry="' + RY + '" fill="' + c + '"/><rect x="' + X + '" y="' + f(y1) + '" width="' + W + '" height="' + f(y0 - y1) + '" fill="' + c + '"/><ellipse cx="' + (X + RX) + '" cy="' + f(y1) + '" rx="' + RX + '" ry="' + RY + '" fill="' + c + '"/>';
   }
-  function pote(p, c, lu) {
-    var im = p * IMP, es = p * EST, rim = B0 - p * K, s = '', y = B0;
+  function lucro(p, c) { return Math.round((p - c - p * IMP - p * EST) * 100) / 100; }
+  function svg(p, c) {
+    var lu = lucro(p, c), im = p * IMP, es = p * EST, rim = B0 - p * K, s = '', y = B0;
     [c, es, im].forEach(function (v, i) { var y1 = Math.max(rim, y - v * K); if (y1 < y) s += cyl(y, y1, COL[i]); y = y1; });
     if (lu > 0) s += cyl(y, y - lu * K, '#1DA86A');
     var yt = lu > 0 ? y - lu * K : y;
@@ -84,16 +82,46 @@
     }
     return '<svg class="pq" viewBox="0 0 200 310" aria-hidden="true">' + s + '</svg>';
   }
+  return { IMP: IMP, EST: EST, rs: rs, lucro: lucro, svg: svg };
+})();
+
+// Formação do preço de venda: preço = custo ÷ (1 − estrutura − impostos − lucro desejado), contra o atalho "custo + 30%".
+(function () {
+  var raiz = document.getElementById('fp');
+  if (!raiz) return;
+  var C = 44, q = function (k) { return raiz.querySelector('[data-fp="' + k + '"]'); };
+  var sl = q('lu'), slo = q('luo'), card = q('t');
+  function n2(v) { return v.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
+  function refaz() {
+    var L = Number(sl.value) / 100, d = 1 - Pote.EST - Pote.IMP - L, p = Math.round(C / d * 100) / 100, lu = Pote.lucro(p, C);
+    card.querySelector('[data-fp="svg"]').innerHTML = Pote.svg(p, C).replace('0 0 200 310', '0 100 200 210');
+    q('p').textContent = Pote.rs(p);
+    q('r').textContent = 'Sobra ' + Pote.rs(lu) + ' por venda';
+    q('m').textContent = 'mark-up de ' + n2(p / C) + ' sobre o custo';
+    q('conta').innerHTML = '<b>A conta:</b> preço = custo ÷ (1 − estrutura − impostos − lucro) = 44 ÷ (1 − 0,32 − 0,09 − ' + n2(L) + ') = 44 ÷ ' + n2(d) + ' = <b>' + Pote.rs(p) + '</b>.';
+    slo.textContent = sl.value + '%'; sl.setAttribute('aria-valuetext', sl.value + '%');
+  }
+  sl.addEventListener('input', refaz);
+  refaz();
+})();
+
+// Rentabilidade por produto: três potes do tamanho do preço; o preço da promoção do B é simulável.
+(function () {
+  var raiz = document.getElementById('et');
+  if (!raiz) return;
+  var rs = Pote.rs;
+  var cards = Array.prototype.slice.call(raiz.querySelectorAll('[data-et="t"]'));
+  var sl = raiz.querySelector('[data-et="pb"]'), slo = raiz.querySelector('[data-et="pbo"]'), tot = raiz.querySelector('[data-et="tot"]');
   function q(t, k) { return t.querySelector('[data-et="' + k + '"]'); }
   function refaz() {
     var meses = [];
     cards.forEach(function (t) {
       var p = t.hasAttribute('data-b') ? Number(sl.value) : Number(t.getAttribute('data-p'));
       var c = Number(t.getAttribute('data-c')), n = Number(t.getAttribute('data-q'));
-      var lu = Math.round((p - c - p * IMP - p * EST) * 100) / 100;
+      var lu = Pote.lucro(p, c);
       meses.push(Math.round(lu * n));
       t.classList.toggle('no', lu < 0);
-      q(t, 'svg').innerHTML = pote(p, c, lu);
+      q(t, 'svg').innerHTML = Pote.svg(p, c);
       q(t, 'p').textContent = rs(p);
       q(t, 'r').textContent = (lu >= 0 ? 'Sobra ' : 'Perde ') + rs(Math.abs(lu)) + ' por venda';
       q(t, 'm').textContent = rs(Math.round(lu / p * 100)) + ' de cada R$ 100';
@@ -106,7 +134,7 @@
   refaz();
 })();
 
-// Entregas em abas: uma resposta por vez. Sem JavaScript, as quatro aparecem uma embaixo da outra.
+// Entregas em abas: uma resposta por vez. Sem JavaScript, as três aparecem uma embaixo da outra.
 (function () {
   var lista = document.querySelector('#entregas [role="tablist"]');
   if (!lista) return;
