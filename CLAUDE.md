@@ -3,7 +3,7 @@
 Site de uma página da ControlRR, consultoria de gestão de custos para pequenas e médias empresas, conduzida só pelo Ranye. Responda em português, direto, sem emojis, listas numeradas (nunca hífen como marcador).
 
 ## Fluxo (versão única)
-1. Um só endereço: https://ranyerodrigues.github.io/controlrr-site/ . Mudança aprovada vai direto para `main`; sem branches nem prévias.
+1. Endereço oficial: https://controlrr.com.br (Netlify, publicação manual: o Ranye arrasta a pasta `site/` em Deploys; o Netlify não está ligado ao repositório). O GitHub Pages (https://ranyerodrigues.github.io/controlrr-site/) é cópia, com canonical para o domínio. Mudança aprovada vai para `main`; para chegar ao domínio, entregue a pasta `site/` em zip. O DNS fica no Netlify; o registro TXT google-site-verification (Search Console) nunca pode ser apagado.
 2. Fonte: `source/Main.dc.html` (computador) e `source/Mobile.dc.html` (importa o Main). CSS novo entra nos dois arquivos, no fim do `<style>`, com marcador `/* vNN: descrição */`.
 3. Build: `npm run build` gera `site/index.html`. O build recusa endereço externo (http/https) no cabeçalho.
 4. Testes: `npm test` (Playwright). Nunca faça commit com falha: rode os testes e só faça commit se não houver nenhum `FALHOU`.
@@ -51,5 +51,5 @@ Site de uma página da ControlRR, consultoria de gestão de custos para pequenas
 
 ## Pendências
 1. Responsável (nome ou CNPJ) e retenção de 12 meses na política de privacidade.
-2. Netlify ligado ao repositório e ao domínio controlrr.com.br; depois tirar o noindex.
+2. (v68) Domínio no ar pelo Netlify, sem noindex, verificado no Search Console. Falta: Perfil da Empresa no Google; apagar o Worker do Cloudflare.
 3. Apagar a branch antiga `v29-nova-direcao`.
