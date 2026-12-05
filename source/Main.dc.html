@@ -1073,6 +1073,28 @@ body{background:radial-gradient(1100px 700px at 78% 120px,#FFFFFF 0%,rgba(255,25
 .pb-esc li{align-items:flex-start!important;text-align:left}
 .pb-esc li b{margin:0!important;padding:0!important}
 }
+/* v56: seção de Serviços (custos e preços), contato só por WhatsApp e Instagram com proposta por e-mail */
+.sv{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0;margin-top:8px}
+.sv-c{padding:8px 40px 8px 0}
+.sv-c+.sv-c{padding:8px 0 8px 40px;border-left:1px solid #DDE4E0}
+.sv-h{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.sv-n{font:800 32px/1 Manrope,Inter,sans-serif;color:#0C7A4C;letter-spacing:-.02em}
+.sv-t{font-size:13px;font-weight:700;color:#083B2A;background:#E8F7EE;border-radius:999px;padding:5px 12px}
+.sv-c h3{margin:0 0 8px;font:800 24px/1.2 Manrope,Inter,sans-serif;letter-spacing:-.01em;color:#101914}
+.sv-d{margin:0 0 18px;font-size:16px;line-height:1.55;color:#5B6760}
+.sv-l{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
+.sv-l li{position:relative;padding:10px 0 10px 30px;border-top:1px solid #DDE4E0;font-size:16px;line-height:1.45;color:#101914}
+.sv-l li::before{content:"";position:absolute;left:4px;top:15px;width:6px;height:11px;border:solid #1DA86A;border-width:0 2.5px 2.5px 0;transform:rotate(45deg)}
+@media (max-width:860px){.sv{grid-template-columns:1fr}.sv-c,.sv-c+.sv-c{padding:0}.sv-c+.sv-c{border-left:0;border-top:1px solid #DDE4E0;padding-top:28px;margin-top:28px}}
+.ct-b{display:flex;flex-wrap:wrap;gap:12px}
+.btn-ig{display:inline-flex;align-items:center;min-height:50px;box-sizing:border-box;padding:14px 22px;border-radius:999px;border:1.5px solid #C8EDD7;color:#FFFFFF;font-weight:700;text-decoration:none;transition:background-color .2s ease}
+.btn-ig:hover{background:rgba(255,255,255,.1)}
+.btn-ig:focus-visible{outline:2px solid #FFFFFF;outline-offset:3px}
+.cn-s{flex:1 1 380px;min-width:0;list-style:none;margin:0;padding:28px;display:flex;flex-direction:column;gap:22px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:24px;box-sizing:border-box}
+.cn-s li{display:flex;gap:16px;align-items:flex-start}
+.cn-s .cw-n{background:#1DA86A;color:#083B2A}
+.cn-s b{display:block;font:800 18px/1.3 Manrope,Inter,sans-serif;color:#FFFFFF;margin:6px 0 4px}
+.cn-s p{margin:0;font-size:16px;line-height:1.55;color:#C8EDD7}
 </style>
 </helmet>
 <div style="font-family: Inter, 'Segoe UI', Arial, sans-serif; color: #101914; background: #F2F5F3; width: 100%">
@@ -1082,6 +1104,7 @@ body{background:radial-gradient(1100px 700px at 78% 120px,#FFFFFF 0%,rgba(255,25
 <div class="hd-in">
 <a href="#topo" class="hd-logo"><img src="/_blob/24c467417c48468e616e6dea6b0b7657" alt="ControlRR · Gestão e Controle" style="height: 26px; width: auto"></a>
 <nav aria-label="Seções" class="hd-nav">
+<a href="#servicos" class="nl">Serviços</a>
 <a href="#minimo" class="nl">Calcular</a>
 <a href="#entregas" class="nl">O que você recebe</a>
 <a href="#como" class="nl">Como funciona</a>
@@ -1097,7 +1120,7 @@ body{background:radial-gradient(1100px 700px at 78% 120px,#FFFFFF 0%,rgba(255,25
 <div class="wrap tp">
 <div class="tp-txt rv">
 <h1>Eu faço <span class="h1b">a conta</span> do seu negócio.</h1>
-<p class="lead">Com os números que você já tem, eu mostro quanto sobra no fim do mês, qual produto dá prejuízo e o que mudar primeiro.</p>
+<p class="lead">Estruturo os custos e formo os preços da sua empresa, para você saber quanto sobra em cada venda e onde agir.</p>
 <div class="tp-btn">
 <a class="btn-v" href="#contato">Pedir conversa grátis</a>
 <a class="btn-o2" href="#minimo">Calcular meu mínimo</a>
@@ -1124,9 +1147,9 @@ body{background:radial-gradient(1100px 700px at 78% 120px,#FFFFFF 0%,rgba(255,25
 
 <section id="problema">
 <div class="wrap pb rv">
-<div class="pb-h"><h2 class="h2">Em que degrau você está?</h2><p>Cada degrau é um número da sua empresa. Com os números do exemplo de uma loja.</p></div>
+<div class="pb-h"><h2 class="h2">Em que degrau você está?</h2><p>Cada degrau é um número da sua empresa (exemplo de uma loja).</p></div>
 <ol class="pb-esc"><li class="d1"><span class="esc-n">1</span><b>Sei quanto vendi.</b><span class="esc-v">R$ 50.000<small>faturamento do mês</small></span></li><li class="d2"><span class="esc-n">2</span><b>Sei quanto gastei.</b><span class="esc-v">R$ 45.500<small>custos variáveis + fixos</small></span></li><li class="d3"><span class="esc-n">3</span><b>Sei quanto sobra de cada venda.</b><span class="esc-v">R$ 41<small>de cada R$ 100 (margem)</small></span></li><li class="d4"><span class="esc-n">4</span><b>Sei quanto preciso vender para não ter prejuízo.</b><span class="esc-v">R$ 39 mil<small>faturamento mínimo</small></span></li><li class="d5"><span class="esc-n">5</span><b>Decido preço, compra e promoção pelos números.</b><span class="esc-v">R$ 4.500<small>de resultado no mês</small></span></li></ol>
-<p class="pb-msg">É comum parar no degrau 2. Não é falta de esforço: é que ninguém fez a conta junto com você. <b>Eu te levo até o 5.</b></p>
+<p class="pb-msg">A maioria para no degrau 2. <b>Eu te levo até o 5.</b></p>
 </div>
 </section>
 
@@ -1147,6 +1170,16 @@ body{background:radial-gradient(1100px 700px at 78% 120px,#FFFFFF 0%,rgba(255,25
 <a class="btn-v mn-b" data-mn="wa" href="#contato">Quero conferir esse número com você</a>
 <p class="mn-p">A conta é feita no seu navegador. Os números só saem daqui se você clicar no botão.</p>
 </div>
+</div>
+</div>
+</section>
+
+<section id="servicos">
+<div class="wrap pn">
+<div class="sh"><h2 class="h2">Serviços</h2><p>Dois serviços que se completam: primeiro o custo certo, depois o preço certo.</p></div>
+<div class="sv">
+<article class="sv-c sv-p"><div class="sv-h"><span class="sv-n" aria-hidden="true">01</span><span class="sv-t">Serviço principal</span></div><h3>Gestão e estruturação de custos</h3><p class="sv-d">Diagnóstico, organização e implantação de sistemas de apuração e controle de custos.</p><ol class="sv-l"><li>Mapeamento e classificação de custos e despesas.</li><li>Estruturação de centros de custos.</li><li>Custos fixos, variáveis, diretos e indiretos.</li><li>Apropriação de custos por produto, serviço ou contrato.</li><li>Custeio por absorção e custeio variável.</li><li>Implantação de rotinas de fechamento de custos.</li><li>Análise de desvios entre custo previsto e realizado.</li></ol></article>
+<article class="sv-c"><div class="sv-h"><span class="sv-n" aria-hidden="true">02</span></div><h3>Formação de preços e rentabilidade</h3><p class="sv-d">Estruturação de preços com base nos custos, margens e condições comerciais.</p><ol class="sv-l"><li>Formação do preço de venda.</li><li>Cálculo de margem bruta e margem de contribuição.</li><li>Análise de rentabilidade por produto e serviço.</li><li>Precificação de contratos e projetos.</li><li>Análise de mark-up.</li><li>Simulações de cenários de preços.</li><li>Avaliação de rentabilidade por cliente.</li></ol></article>
 </div>
 </div>
 </section>
@@ -1250,7 +1283,7 @@ body{background:radial-gradient(1100px 700px at 78% 120px,#FFFFFF 0%,rgba(255,25
 </section>
 
 
-<div class="cta-meio rv"><div class="cta-meio-in"><div class="cta-meio-x"><p class="cta-meio-t">Quer esse relatório com os números da sua empresa?</p><p class="cta-meio-s">Primeira conversa online e sem custo. Respondo em até 1 dia útil.</p></div><a class="btn-v" href="#contato">Pedir conversa grátis</a></div></div>
+<div class="cta-meio rv"><div class="cta-meio-in"><div class="cta-meio-x"><p class="cta-meio-t">Quer esse relatório com os números da sua empresa?</p><p class="cta-meio-s">Primeira conversa online e sem custo.</p></div><a class="btn-v" href="#contato">Pedir conversa grátis</a></div></div>
 
 <section id="como">
 <div class="wrap pn rv">
@@ -1280,7 +1313,7 @@ body{background:radial-gradient(1100px 700px at 78% 120px,#FFFFFF 0%,rgba(255,25
 <div style="flex: 1 1 440px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
 <h2 style="margin: 0; font-family: Manrope, Inter, sans-serif; font-weight: 800; font-size: clamp(30px, 3.3vw, 44px); line-height: 1.08; letter-spacing: -0.02em; color: #101914; text-wrap: balance"><span class="lv">Método de grandes projetos,</span> aplicado ao seu negócio</h2>
 <div style="display: flex; align-items: center; gap: 16px; padding: 4px 0"><div role="img" aria-label="Símbolo da ControlRR" style="width: 72px; height: 72px; flex: none; border-radius: 50%; background: linear-gradient(135deg, #101914, #101914); color: #1DA86A; display: flex; align-items: center; justify-content: center; font-family: Manrope, Inter, sans-serif; font-weight: 800; font-size: 24px">RR</div><div style="display: flex; flex-direction: column; gap: 2px"><span style="font-family: Manrope, Inter, sans-serif; font-weight: 800; font-size: 18px; color: #101914">Ranye, fundador da ControlRR</span><span style="font-size: 16px; color: #5B6760">Especialista em custos, planejamento e gerenciamento de projetos</span></div></div>
-<p style="margin: 0; font-size: 18px; line-height: 1.6">Trabalho com controle de custos em projetos de grande porte na indústria e em infraestrutura: orçamento, planejamento, previsto x realizado e redução de perdas.</p><p style="margin: 0; font-size: 18px; line-height: 1.6">Na ControlRR, levo essa mesma disciplina para pequenas e médias empresas, que precisam de controle tanto quanto as grandes.</p>
+<p style="margin: 0; font-size: 18px; line-height: 1.6">Passei anos controlando custos e prazos de grandes projetos em siderurgia, mineração, petróleo e gás, entre outros setores: orçamentos de milhões, previsto x realizado e redução de perdas.</p><p style="margin: 0; font-size: 18px; line-height: 1.6">Foi aí que enxerguei a oportunidade: os métodos que controlam um projeto complexo funcionam também no pequeno negócio. Na ControlRR, levo essa disciplina ao empresário para ele decidir pelos próprios números, e não só olhando o preço do concorrente.</p>
 </div>
 <div style="flex: 1 1 440px; min-width: 0; display: flex; flex-direction: column; gap: 10px">
 <h2 style="margin: 0 0 6px; font-family: Manrope, Inter, sans-serif; font-weight: 800; font-size: 24px; letter-spacing: -0.01em; color: #101914">Perguntas frequentes</h2>
@@ -1298,18 +1331,15 @@ body{background:radial-gradient(1100px 700px at 78% 120px,#FFFFFF 0%,rgba(255,25
 <div style="max-width: 1200px; margin: 0 auto; padding: 96px 24px; display: flex; flex-wrap: wrap; gap: 48px; align-items: flex-start">
 <div style="flex: 1 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 18px">
 <h2 style="margin: 0; font-family: Manrope, Inter, sans-serif; font-weight: 800; font-size: clamp(34px, 4vw, 54px); line-height: 1.04; letter-spacing: -0.025em; text-wrap: balance">Descubra quanto realmente sobra de cada venda.</h2>
-<p class="ct-p">A primeira conversa é online e sem custo. Se eu não enxergar ganho para o seu negócio, digo que não vale contratar.</p>
-<a class="btn-v" id="c-ag" hidden href="#form-contato">Agendar conversa grátis</a>
-<p class="ct-alt"><a class="lk-wa" id="c-wa" hidden href="#contato" target="_blank" rel="noopener noreferrer">Prefere WhatsApp? Fale comigo direto</a></p>
+<p class="ct-p">Me chame no WhatsApp ou no Instagram. A primeira conversa é online e sem custo; se fizer sentido, formalizo a proposta por e-mail.</p>
+<div class="ct-b"><a class="btn-v" id="c-wa" hidden href="#contato" target="_blank" rel="noopener noreferrer">Chamar no WhatsApp</a><a class="btn-ig" href="https://www.instagram.com/controlrr.consultoria/" target="_blank" rel="noopener noreferrer">Falar pelo Instagram</a></div>
+<a class="btn-v" id="c-ag" hidden href="#contato">Agendar conversa grátis</a>
 </div>
-<form style="flex: 1 1 420px; min-width: 0; background: #FFFFFF; color: #101914; border: 1px solid #DDE4E0; border-radius: 24px; padding: 30px; display: flex; flex-direction: column; gap: 14px; box-sizing: border-box; box-shadow: 0 1px 2px rgba(16,25,20,.06)">
-<label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600">Seu nome<input class="fin" type="text" autocomplete="name"></label>
-<label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600">Empresa e segmento (opcional)<input class="fin" type="text" placeholder="Ex.: loja de materiais"></label>
-<label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600">WhatsApp<input class="fin" type="tel" placeholder="(31) 9 0000-0000"></label>
-<label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600">O que mais preocupa hoje no negócio?<textarea class="fin" rows="3"></textarea></label>
-<label style="display: flex; gap: 10px; align-items: flex-start; font-size: 14px; line-height: 1.45; color: #5B6760"><input type="checkbox" style="margin-top: 3px; width: 18px; height: 18px; accent-color: #101914"><span>Autorizo o uso destes dados só para responder ao meu contato. <a class="lk-pv" href="privacidade.html" style="color: #101914">Política de privacidade</a></span></label>
-<button class="btn-v" type="button" style="background: #101914; color: #F2F5F3; border: 0; font: inherit; font-weight: 700; font-size: 18px; padding: 16px 24px; border-radius: 12px; min-height: 54px; cursor: pointer">Enviar mensagem</button>
-</form>
+<ol class="cn-s" aria-label="Como seguimos">
+<li><span class="cw-n" aria-hidden="true">1</span><div><b>Você me chama</b><p>No WhatsApp ou no Instagram, com uma frase sobre o seu negócio.</p></div></li>
+<li><span class="cw-n" aria-hidden="true">2</span><div><b>Conversamos</b><p>Online e sem custo. Se eu não enxergar ganho para o seu negócio, digo que não vale contratar.</p></div></li>
+<li><span class="cw-n" aria-hidden="true">3</span><div><b>Proposta por e-mail</b><p>Escopo, prazo e valor por escrito, antes de qualquer compromisso.</p></div></li>
+</ol>
 </div>
 </section>
 
@@ -1317,7 +1347,7 @@ body{background:radial-gradient(1100px 700px at 78% 120px,#FFFFFF 0%,rgba(255,25
 
 <footer class="ft" style="background: #101914; color: #DDE4E0">
 <div style="max-width: 1200px; margin: 0 auto; padding: 56px 24px 32px; display: flex; flex-direction: column; gap: 32px">
-<div style="display: flex; flex-wrap: wrap; gap: 32px 48px"><div style="flex: 2 1 280px; display: flex; flex-direction: column; gap: 12px"><img src="/_blob/4c652dffb3ae1dfcbd0c1537fd2f0731" alt="ControlRR" style="height: 36px; width: auto; align-self: flex-start"><p style="margin: 0; font-size: 14px; line-height: 1.55; max-width: 340px">Diagnóstico de custos e preços para pequenas e médias empresas. Porque custa caro não gerenciar.</p></div><div class="fcol" style="flex: 1 1 160px; display: flex; flex-direction: column; gap: 8px; font-size: 14px"><span style="font-size: 13px; font-weight: 700; color: #1DA86A">Serviços</span><a href="#como" style="color: #DDE4E0; text-decoration: none">Diagnóstico de custos</a><a href="#como" style="color: #DDE4E0; text-decoration: none">Acompanhamento mensal</a><a href="#minimo" style="color: #DDE4E0; text-decoration: none">Calcule o seu mínimo</a></div><div class="fcol" style="flex: 1 1 160px; display: flex; flex-direction: column; gap: 8px; font-size: 14px"><span style="font-size: 13px; font-weight: 700; color: #1DA86A">A ControlRR</span><a href="#como" style="color: #DDE4E0; text-decoration: none">Como funciona</a><a href="#sobre" style="color: #DDE4E0; text-decoration: none">Quem conduz</a><a href="privacidade.html" style="color: #DDE4E0; text-decoration: none">Política de privacidade</a></div><div style="flex: 1 1 160px; display: flex; flex-direction: column; gap: 8px; font-size: 14px"><span style="font-size: 13px; font-weight: 700; color: #1DA86A">Atendimento</span><span>Online, em todo o Brasil</span><span>Resposta em até 1 dia útil</span><a class="ft-ig" href="https://www.instagram.com/controlrr.consultoria/" target="_blank" rel="noopener noreferrer">Instagram @controlrr.consultoria</a></div></div>
+<div style="display: flex; flex-wrap: wrap; gap: 32px 48px"><div style="flex: 2 1 280px; display: flex; flex-direction: column; gap: 12px"><img src="/_blob/4c652dffb3ae1dfcbd0c1537fd2f0731" alt="ControlRR" style="height: 36px; width: auto; align-self: flex-start"></div><div class="fcol" style="flex: 1 1 160px; display: flex; flex-direction: column; gap: 8px; font-size: 14px"><span style="font-size: 13px; font-weight: 700; color: #1DA86A">Serviços</span><a href="#servicos" style="color: #DDE4E0; text-decoration: none">Gestão e estruturação de custos</a><a href="#servicos" style="color: #DDE4E0; text-decoration: none">Formação de preços e rentabilidade</a><a href="#minimo" style="color: #DDE4E0; text-decoration: none">Calcule o seu mínimo</a></div><div class="fcol" style="flex: 1 1 160px; display: flex; flex-direction: column; gap: 8px; font-size: 14px"><span style="font-size: 13px; font-weight: 700; color: #1DA86A">A ControlRR</span><a href="#como" style="color: #DDE4E0; text-decoration: none">Como funciona</a><a href="#sobre" style="color: #DDE4E0; text-decoration: none">Quem conduz</a><a href="privacidade.html" style="color: #DDE4E0; text-decoration: none">Política de privacidade</a></div><div style="flex: 1 1 160px; display: flex; flex-direction: column; gap: 8px; font-size: 14px"><span style="font-size: 13px; font-weight: 700; color: #1DA86A">Atendimento</span><span>Online, em todo o Brasil</span><a class="ft-ig" href="https://www.instagram.com/controlrr.consultoria/" target="_blank" rel="noopener noreferrer">Instagram @controlrr.consultoria</a></div></div>
 <div style="border-top: 1px solid rgba(242,245,243,0.12); padding-top: 20px; font-size: 13px; color: #BFC9C4">© 2026 ControlRR</div>
 </div>
 </footer>
@@ -1415,10 +1445,15 @@ pe: mc>0?brl(pe):'—', peK: mc>0?'R$ '+mil(pe)+' mil':'impossível', peH: mc>0?
 months: months, ticks: ticks,
 chartLabel: 'Faturamento de 12 meses comparado com o faturamento mínimo de '+brl(pe)+': '+below+' meses abaixo',
 faqs:[
-{q:'Qual a diferença entre a ControlRR, o contador e um sistema de gestão?',a:'O contador cuida das obrigações fiscais. O sistema guarda os dados, mas exige tempo para virar decisão. Eu uso os mesmos números para decidir com você preço, custo e foco.'},
+{q:'Qual a diferença entre a ControlRR, o contador e um sistema de gestão?',a:'O contador cuida das obrigações fiscais. O sistema guarda os dados, mas não diz o que fazer com eles. Eu uso os mesmos números para estruturar seus custos e preços e decidir com você.'},
 {q:'A ControlRR faz contabilidade?',a:'Não. Trabalho junto com o seu contador, a partir dos mesmos números. Quando aparece um ponto fiscal, eu sinalizo e encaminho para ele.'},
-
-{q:'Meus dados ficam seguros?',a:'Sim. Uso os seus dados só no diagnóstico, com sigilo, e não divulgo nenhum número da sua empresa.'}]
+{q:'Para que tipo de empresa é?',a:'Pequenas e médias empresas de comércio, serviço ou indústria, e quem vende por contrato ou projeto. Se você vende bem mas não sabe quanto sobra, é para você.'},
+{q:'O que preciso ter para começar?',a:'Os números que você já tem: extratos, notas, planilhas ou relatórios do sistema. Não precisa estar organizado; organizar é parte do trabalho.'},
+{q:'Por onde começo: custos ou preços?',a:'Pelos custos. Sem saber quanto cada produto custa de verdade, o preço vira palpite. Com os custos estruturados, a formação de preços fica rápida e segura.'},
+{q:'Qual a diferença entre custeio por absorção e custeio variável?',a:'No variável, cada produto carrega só o que varia com a venda, e os fixos ficam à parte: é o melhor para decidir preço e promoção. Na absorção, os fixos também são divididos entre os produtos: mostra o custo cheio. Uso os dois, cada um para a sua pergunta.'},
+{q:'Preço com mark-up sobre o custo não basta?',a:'Ajuda, mas um mark-up igual para tudo esconde produto que dá prejuízo. Eu calculo a margem de contribuição de cada um e simulo cenários antes de você mudar o preço.'},
+{q:'O que fica com a empresa depois do trabalho?',a:'Os custos classificados, os centros de custos, a planilha de preços e uma rotina de fechamento mensal que você consegue manter. Se quiser, acompanho os números todo mês.'},
+{q:'Meus dados ficam seguros?',a:'Sim. Uso os seus dados só no trabalho contratado, com sigilo, e não divulgo nenhum número da sua empresa.'}]
 });
 }
 }

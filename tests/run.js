@@ -99,12 +99,14 @@ function confere(ok, msg) { console.log((ok ? 'OK    ' : 'FALHOU') + '  ' + msg)
   const PALETA = ['#F2F5F3', '#FFFFFF', '#083B2A', '#0C7A4C', '#1DA86A', '#7FBF9C', '#C8EDD7', '#E8F7EE', '#E8573A', '#C98A12', '#101914', '#5B6760', '#DDE4E0', '#FCE9E4', '#FAF0DC', '#B23E22', '#8A5A00', '#BFC9C4'];
   const fora = [...new Set(cores.filter(c => PALETA.indexOf(c) < 0))];
   confere(fora.length === 0, 'visual: só cores da paleta e das derivadas documentadas (' + (fora.join(' ') || 'nenhuma fora') + ')');
-  const empresaObrig = await q.evaluate(() => document.querySelector('input[name=empresa]').required);
-  confere(!empresaObrig, 'formulário: empresa e segmento é opcional (menos atrito)');
+  const sv = await q.evaluate(() => [...document.querySelectorAll('#servicos .sv-c')].map(c => c.querySelector('h3').textContent + ':' + c.querySelectorAll('.sv-l li').length).join('|'));
+  confere(sv === 'Gestão e estruturação de custos:7|Formação de preços e rentabilidade:7', 'serviços: custos (principal) e preços, 7 itens cada (' + sv + ')');
+  const semForm = await q.evaluate(() => [document.querySelectorAll('form').length, /1 dia útil|custa caro não gerenciar/.test(document.body.innerText), !!document.querySelector('#contato a[href^="https://www.instagram.com/controlrr.consultoria"]')]);
+  confere(semForm[0] === 0 && !semForm[1] && semForm[2], 'contato: sem formulário, com Instagram; sem "1 dia útil" e sem o slogan antigo');
   const links = await q.evaluate(() => [...document.querySelectorAll('a[href="#simulador"], a[href="simulador.html"]')].length);
   confere(links === 0, 'início: nenhum link aponta para um simulador que não está mais na página');
   const secoes = await q.evaluate(() => [...document.querySelectorAll('section')].map(x => x.id).join(','));
-  confere(secoes === 'topo,problema,minimo,entregas,como,sobre,contato', 'início: blocos na ordem do guia (' + secoes + ')');
+  confere(secoes === 'topo,problema,minimo,servicos,entregas,como,sobre,contato', 'início: blocos na ordem do guia (' + secoes + ')');
   const degraus = await q.evaluate(() => document.querySelectorAll('#problema .pb-esc li').length);
   confere(degraus === 5, 'início: escada com 5 degraus no bloco do problema');
   await q.screenshot({ path: path.join(OUT, 'computador.png'), fullPage: true });
@@ -127,21 +129,11 @@ function confere(ok, msg) { console.log((ok ? 'OK    ' : 'FALHOU') + '  ' + msg)
   const gh = await b.newContext({ reducedMotion: 'reduce', viewport: { width: 1440, height: 900 } });
   await gh.route('https://teste.github.io/**', async r => { const resp = await gh.request.fetch(BASE + new URL(r.request().url()).pathname.replace('/controlrr-site', '')); await r.fulfill({ response: resp }); });
   const ghp = await gh.newPage();
-  let postou = false; ghp.on('request', r => { if (r.method() === 'POST') postou = true; });
   await ghp.goto('https://teste.github.io/controlrr-site/index.html');
-  await ghp.fill('input[name=nome]', 'Teste'); await ghp.fill('input[name=whatsapp]', '31900000000'); await ghp.check('input[name=consentimento]');
   const WA = String(JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'config', 'contato.json'), 'utf8')).whatsapp || '').replace(/\D/g, '');
   if (WA) {
-    await gh.route('https://wa.me/**', r => r.fulfill({ status: 200, contentType: 'text/plain', body: 'ok' }));
-    const [pop] = await Promise.all([ghp.waitForEvent('popup', { timeout: 3000 }).catch(() => null), ghp.click('#form-contato button[type=submit]')]);
-    const u = pop ? decodeURIComponent(pop.url()) : '';
-    confere(!postou && u.indexOf('https://wa.me/' + WA) === 0 && /Nome: Teste/.test(u), 'formulário no GitHub Pages: vira mensagem de WhatsApp para ' + WA + ' com o nome preenchido');
     const wa = await ghp.evaluate(() => [document.getElementById('c-wa'), document.getElementById('f-wa')].map((e, i) => e && (i === 1 || !e.hidden) && e.href).join('|'));
     confere(wa.split('|').every(h => h && h.indexOf('https://wa.me/' + WA) === 0), 'contato: botão de WhatsApp visível e os dois apontando para o número configurado');
-  } else {
-    await ghp.click('#form-contato button[type=submit]'); await ghp.waitForTimeout(300);
-    const aviso = await ghp.evaluate(() => { const a = document.getElementById('form-aviso'); return a ? a.textContent : ''; });
-    confere(!postou && /ainda não está ativo/.test(aviso) && /@controlrr\.consultoria/.test(aviso), 'formulário no GitHub Pages: não envia para o nada, avisa e mostra outro canal');
   }
   await gh.close();
 

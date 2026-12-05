@@ -15,10 +15,10 @@ Site de uma página da ControlRR, consultoria de gestão de custos para pequenas
 1. CSP só permite scripts do próprio site: se um dia entrar biblioteca de terceiros, ela fica em `site/assets`. Hoje não há nenhuma. O GitHub Pages ignora `site/_headers`; por isso o build copia a mesma política para um `<meta>` em cada página (sem `frame-ancestors`).
 2. `site/assets/efeitos.js`: só dois movimentos (classe `fx` no html): no topo, o pote em 3D e os números suspensos flutuam devagar e o palco inclina de leve com o mouse (v55); na aba 1, o pote enche ao rolar. As seções não animam ao aparecer e os números não contam (v53). Sem rolagem forçada, sem títulos por palavra, sem paralaxe. Tudo desligado com `prefers-reduced-motion`; o conteúdo nunca depende da animação.
 3. `site/assets/conta.js`: seu mínimo (`#minimo`, `data-mn`; o botão leva os números ao WhatsApp só se a pessoa clicar), lista do relatório (`data-rl`), entregas em abas (`#tb-1..4` e `#en-1..4`, setas do teclado), estoque em cartões com linha do tempo (`#ek`, `data-es`; controle para avançar os dias) e custo e preço em três potes do tamanho do preço (`#et`, `data-et`; controle do preço da promoção do B, estrutura fixa em 32% do preço). Nada é enviado; tudo roda no navegador.
-4. Contato (WhatsApp e agenda) em `config/contato.json`. O GitHub Pages não recebe formulário: lá o envio vira mensagem de WhatsApp (se o número estiver configurado) ou mostra um aviso com o Instagram. Sem agenda configurada, os botões dizem "Pedir conversa grátis"; com agenda, o botão do contato vira "Agendar conversa grátis". O endereço usado na prévia de compartilhamento fica em `SITE_URL`, no `scripts/build.js`.
+4. Contato (WhatsApp e agenda) em `config/contato.json`. Desde a v56 o site não tem formulário: o contato é por WhatsApp (`#c-wa`, escondido se o número estiver vazio) e Instagram (@controlrr.consultoria), e a proposta vai por e-mail. Com agenda configurada, aparece o botão "Agendar conversa grátis". O endereço usado na prévia de compartilhamento fica em `SITE_URL`, no `scripts/build.js`.
 
 ## Estrutura da página (v46)
-1. Topo (frase, botão, pote em 3D com os números do relatório suspensos em volta) · Problema (escada estática) · Seu mínimo (3 perguntas, 1 resposta) · O que você recebe (4 abas) · chamada · Como funciona (diagnóstico, acompanhamento, valor) · Quem conduz e perguntas · Contato.
+1. Topo (frase, botão, pote em 3D com os números do relatório suspensos em volta) · Problema (escada estática) · Seu mínimo (3 perguntas, 1 resposta) · Serviços (01 custos, principal; 02 preços e rentabilidade; 7 itens cada) · O que você recebe (4 abas) · chamada · Como funciona (diagnóstico, acompanhamento, valor) · Quem conduz e perguntas · Contato (WhatsApp e Instagram, sem formulário; a proposta é formalizada por e-mail).
 2. Cada número e promessa aparece uma vez no lugar certo; o relatório do topo é um recorte do relatório da aba.
 
 ## Exemplo (os números precisam bater em todo o site)
@@ -40,7 +40,7 @@ Site de uma página da ControlRR, consultoria de gestão de custos para pequenas
 ## Regras de conteúdo
 1. Sempre no singular (Ranye atende sozinho). Só o primeiro nome: "Ranye, fundador da ControlRR".
 2. Nada de promessa de resultado; nada de depoimento ou número de cliente inventado.
-3. Nunca citar empregador, projetos ou clientes do trabalho do Ranye. "Sobre" fala de método de grandes projetos, de forma genérica.
+3. Nunca citar empregador, projetos ou clientes do trabalho do Ranye. "Sobre" fala de método de grandes projetos; pode citar setores (siderurgia, mineração, petróleo e gás), nunca empresas.
 4. Dado de cliente só com autorização por escrito, anonimizado.
 5. A ControlRR não faz contabilidade: tema fiscal é "sinalizo e encaminho ao seu contador".
 
