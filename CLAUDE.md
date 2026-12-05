@@ -18,7 +18,7 @@ Site de uma página da ControlRR, consultoria de gestão de custos para pequenas
 4. Contato (WhatsApp e agenda) em `config/contato.json`. Desde a v56 o site não tem formulário: o contato é por WhatsApp (`#c-wa`, escondido se o número estiver vazio) e Instagram (@controlrr.consultoria), e a proposta vai por e-mail. Com agenda configurada, aparece o botão "Agendar conversa grátis". O endereço usado na prévia de compartilhamento fica em `SITE_URL`, no `scripts/build.js`.
 
 ## Estrutura da página (v46)
-1. Topo (frase, botão, pote em 3D com os números do relatório suspensos em volta) · Problema (escada estática) · Seu mínimo (3 perguntas, 1 resposta) · Serviços (01 custos, principal; 02 preços e rentabilidade; 5 e 6 itens) · O que você recebe (3 exemplos com nomes dos serviços: formação do preço de venda, rentabilidade por produto, previsto x realizado) · chamada · Como funciona (diagnóstico, acompanhamento, valor) · Quem conduz e perguntas · Contato (WhatsApp e Instagram, sem formulário; a proposta é formalizada por e-mail).
+1. Topo (frase, botão, pote em 3D com os números do relatório suspensos em volta) · Problema (escada estática) · Seu mínimo (3 perguntas, 1 resposta) · Serviços (01 custos, principal; 02 preços e rentabilidade; 5 e 6 itens) · O que você recebe (3 exemplos com nomes dos serviços: formação do preço de venda, rentabilidade por produto, previsto x realizado) · chamada · Como funciona (diagnóstico, acompanhamento, valor) · Quem conduz (na voz da ControlRR: método, credenciais 11+ anos / 5 setores / 2 países e o método traduzido de grandes projetos para o seu negócio) e perguntas · Contato (WhatsApp e Instagram, sem formulário; a proposta é formalizada por e-mail).
 2. Cada número e promessa aparece uma vez no lugar certo; os números suspensos do topo saem do mesmo exemplo das abas.
 
 ## Exemplo (os números precisam bater em todo o site)
@@ -38,7 +38,7 @@ Site de uma página da ControlRR, consultoria de gestão de custos para pequenas
 6. Sem sinais de modelo pronto (v53): sem rótulo em maiúsculas acima de título, ênfase em verde só nos títulos do topo e de Quem conduz (v54, escolha do Ranye), sem cartão dentro de cartão, seta só no botão principal do topo e no envio do formulário.
 
 ## Regras de conteúdo
-1. Sempre no singular (Ranye atende sozinho). Só o primeiro nome: "Ranye, fundador da ControlRR".
+1. Sempre no singular (Ranye atende sozinho), mas sem citar o nome no site (v67): a seção Quem conduz fala como a ControlRR ("Conduzida por engenheiro de produção..."), sem foto, avatar ou nome.
 2. Nada de promessa de resultado; nada de depoimento ou número de cliente inventado.
 3. Nunca citar empregador, projetos ou clientes do trabalho do Ranye. "Sobre" fala de método de grandes projetos; pode citar setores (siderurgia, mineração, petróleo e gás), nunca empresas.
 4. Dado de cliente só com autorização por escrito, anonimizado.
