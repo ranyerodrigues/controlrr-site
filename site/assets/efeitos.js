@@ -110,3 +110,10 @@
     new MutationObserver(function () { if (!p.hidden) par[1](); }).observe(p, { attributes: true, attributeFilter: ['hidden'] });
   });
 })();
+
+// Protótipo "site animado": só carrega com ?movimento=1 no endereço. O site normal não muda.
+(function () {
+  if (!/[?&]movimento=1\b/.test(location.search) || !document.documentElement.classList.contains('fx')) return;
+  var l = document.createElement('link'); l.rel = 'stylesheet'; l.href = 'assets/movimento.css'; document.head.appendChild(l);
+  var s = document.createElement('script'); s.src = 'assets/movimento.js'; document.body.appendChild(s);
+})();

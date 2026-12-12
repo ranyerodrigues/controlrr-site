@@ -1,0 +1,44 @@
+/* Protótipo "site animado" (só com ?movimento=1 no endereço). Cores só da paleta da ControlRR. */
+/* 1. barra de progresso da leitura */
+.mv-prog{position:fixed;left:0;top:0;height:3px;width:100%;background:#1DA86A;transform-origin:left center;transform:scaleX(0);z-index:60}
+/* 2. seções e cartões entram ao rolar */
+.mvp .mv-r{opacity:0;transform:translateY(28px);transition:opacity .7s cubic-bezier(.2,.8,.2,1),transform .7s cubic-bezier(.2,.8,.2,1)}
+.mvp .mv-r.mv-in{opacity:1;transform:none}
+/* 3. títulos acendem palavra por palavra conforme a rolagem */
+.mvp .mv-w{transition:opacity .25s linear}
+/* 4. luz que segue o mouse no topo */
+.mvp #topo{--mx:70%;--my:30%}
+.mvp #topo:before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(420px 320px at var(--mx) var(--my),rgba(200,237,216,.75),rgba(200,237,216,0) 70%);z-index:0;transition:background .1s linear}
+/* 5. brilho que segue o mouse nos cartões */
+.mvp .mv-g{position:relative;isolation:isolate}
+.mvp .mv-g:after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .3s ease;background:radial-gradient(260px circle at var(--gx,50%) var(--gy,50%),rgba(29,168,106,.16),rgba(29,168,106,0) 70%);z-index:-1}
+.mvp .mv-g:hover:after{opacity:1}
+.mvp .mv-g{transition:transform .3s cubic-bezier(.2,.8,.2,1),box-shadow .3s ease}
+.mvp .mv-g:hover{transform:translateY(-4px)}
+/* 6. botão principal "magnético" */
+.mvp .btn-v{transition:transform .25s cubic-bezier(.2,.8,.2,1),box-shadow .2s ease!important}
+/* 7. Como funciona em seção escura, com os passos acendendo 1, 2, 3 */
+html.mvp section#como{background:#083B2A!important;color:#E8F7EE;padding:72px 0!important;margin:40px 0}
+.mvp #como .h2{color:#FFFFFF}
+.mvp #como .sh p{color:#C8EDD7}
+.mvp #como .pn{background:transparent!important;box-shadow:none!important}
+.mvp #como ol li{background:rgba(255,255,255,.05)!important;border:1px solid rgba(255,255,255,.12)!important;transition:background .4s ease,border-color .4s ease,transform .4s ease}
+.mvp #como ol li b{color:#FFFFFF}.mvp #como ol li p{color:#C8EDD7}
+.mvp #como .cw-n{background:rgba(255,255,255,.08)!important;color:#7FBF9C!important;transition:background .4s ease,color .4s ease}
+.mvp #como ol li.mv-on{background:rgba(29,168,106,.16)!important;border-color:#1DA86A!important}
+.mvp #como ol li.mv-on .cw-n{background:#1DA86A!important;color:#FFFFFF!important}
+.mvp #como .cw-p{position:relative}
+.mvp #como .mv-linha{position:absolute;left:0;right:0;top:-14px;height:3px;border-radius:3px;background:rgba(255,255,255,.12);overflow:hidden}
+.mvp #como .mv-linha i{display:block;height:100%;width:100%;background:#1DA86A;transform-origin:left center;transform:scaleX(0)}
+.mvp #como dt{color:#7FBF9C!important}.mvp #como dd{color:#E8F7EE!important}
+.mvp #como .cw-d>div{background:rgba(255,255,255,.04);border-color:rgba(255,255,255,.12)!important}
+/* 8. menu troca de contraste sobre a seção escura */
+.mvp .hd-in{transition:background .35s ease,color .35s ease}
+.mvp .mv-escuro .hd-in{background:rgba(8,59,42,.85)!important;border-color:rgba(255,255,255,.12)!important}
+.mvp .mv-escuro .hd-in a:not(.btn-v),.mvp .mv-escuro .hd-in button{color:#E8F7EE!important}
+.mvp .mv-escuro .hd-in img{filter:brightness(0) invert(1)}
+.mvp .mv-escuro .hd-nav{background:rgba(255,255,255,.08)!important}.mvp .mv-escuro .hd-nav a:hover{background:rgba(255,255,255,.12)!important}
+.mvp .hd{background:none!important}
+/* 9. escada: cada degrau sobe conforme a rolagem */
+.mvp .pb-esc li{will-change:transform}
+@media (prefers-reduced-motion:reduce){.mvp .mv-r{opacity:1;transform:none}.mv-prog{display:none}}
