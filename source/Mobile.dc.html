@@ -1169,6 +1169,36 @@ body{background:radial-gradient(1100px 700px at 78% 120px,#FFFFFF 0%,rgba(255,25
 @media (max-width:600px){.qc-k{grid-template-columns:minmax(0,1fr);gap:12px}.qc-k div{padding:0 0 0 12px;border-left:2px solid var(--g2)}.qc-k div:first-child{padding-left:12px;border-left:2px solid var(--g2)}.qc-mh,.qc-m li{grid-template-columns:minmax(0,1fr) 24px minmax(0,1fr)}.qc-m li{font-size:13px}.qc-m li span,.qc-m li b{padding:8px 10px}}
 /* v67: Quem conduz na voz da ControlRR, sem nome nem avatar */
 .qc-c{margin:-6px 0 0;font-size:14px;line-height:1.5;color:var(--mut)}
+/* v69 (protótipo): topo com a conta se organizando. Lançamentos soltos caem bagunçados e entram na conta do mês; sem animação, a conta aparece pronta */
+#topo .tp-rel.cg{background:none!important;border:0!important;padding:0!important;box-shadow:none!important;border-radius:0!important;position:relative;display:flex;flex-direction:column;gap:14px;height:auto;max-width:500px;margin:0 auto;width:100%}
+.cg-notas{display:none}
+.cg-p{background:#FFFFFF;border-radius:28px;padding:24px 28px;box-shadow:var(--sh2);display:flex;flex-direction:column}
+.cg-h{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:6px}
+.cg-h>span{font-family:Manrope,Inter,sans-serif;font-weight:800;font-size:18px;color:#083B2A}
+.cg-bt{font:600 13px Inter,sans-serif;color:#0C7A4C;background:#E8F7EE;border:0;border-radius:999px;padding:6px 12px;cursor:pointer}
+.cg-bt:hover{background:#C8EDD7}.cg-bt:focus-visible{outline:2px solid #083B2A;outline-offset:2px}
+.cg-l{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid #DDE4E0;font-size:16px;color:#101914}
+.cg-l span{display:flex;flex-direction:column}.cg-l small{font-size:13px;color:#5B6760}
+.cg-l b{font-family:Manrope,Inter,sans-serif;font-weight:800;font-size:18px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.cg-l .cg-neg{color:#B23E22}
+.cg-res{border-bottom:0}.cg-res span{font-weight:700}.cg-res b{font-size:32px;color:#0C7A4C}
+.cg-cem{margin-top:6px;font-size:13px;color:#5B6760}
+.cg-bar{display:flex;height:32px;border-radius:10px;overflow:hidden;margin:6px 0 4px}
+.cg-bar i{display:flex;align-items:center;justify-content:center;font:800 14px Manrope,Inter,sans-serif;font-style:normal;color:#FFFFFF;background:#7FBF9C}
+.cg-bar i:nth-child(2){background:#083B2A}.cg-bar i:nth-child(3){background:#1DA86A}
+.cg-leg{display:grid;grid-template-columns:59fr 32fr 9fr;gap:4px}.cg-leg span:last-child{white-space:nowrap;justify-self:end}
+.cg-cs{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.cg-c{margin:0;background:rgba(255,255,255,.88);border:1px solid rgba(255,255,255,.95);border-radius:18px;padding:12px 16px;box-shadow:var(--sh1);display:flex;flex-direction:column;gap:2px}
+.cg-c span{font-size:13px;color:#5B6760}
+.cg-c b{font-family:Manrope,Inter,sans-serif;font-weight:800;font-size:18px;color:#101914}
+.cg-r b{color:#B23E22}
+.cg-f{background:#083B2A;border-color:#083B2A}.cg-f span{color:#C8EDD7}.cg-f b{color:#FFFFFF}
+.fx .cg-notas{display:block;position:absolute;inset:0;pointer-events:none;z-index:3}
+.cg-n{position:absolute;display:flex;flex-direction:column;background:#FFFFFF;border:1px solid #DDE4E0;border-radius:12px;padding:10px 16px;box-shadow:var(--sh2);font-size:13px;color:#5B6760;opacity:0;transform:rotate(var(--r))}
+.cg-n b{font-family:Manrope,Inter,sans-serif;font-weight:800;font-size:24px;color:#101914}
+.cg-n:first-child b{color:#0C7A4C}
+.fx .cg-esp .cg-l,.fx .cg-esp .cg-cem,.fx .cg-esp .cg-cs,.fx .cg-esp .cg-f{opacity:0}
+@media (max-width:900px){.cg-p{padding:18px 18px;border-radius:22px}.cg-res b{font-size:28px}.cg-c{padding:10px 12px}.cg-c b{font-size:16px}.cg-n{padding:8px 12px}.cg-n b{font-size:18px}.cg-h>span{font-size:16px}.cg-bt{font-size:12px;white-space:nowrap;padding:5px 10px}}
 </style>
 </helmet>
 <div style="width: 390px; font-family: Inter, 'Segoe UI', Arial, sans-serif">
