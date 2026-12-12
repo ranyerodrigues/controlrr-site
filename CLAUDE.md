@@ -39,7 +39,7 @@ Site de uma página da ControlRR, consultoria de gestão de custos para pequenas
 6. Sem sinais de modelo pronto (v53): sem rótulo em maiúsculas acima de título, ênfase em verde só nos títulos do topo e de Quem conduz (v54, escolha do Ranye), sem cartão dentro de cartão, seta só no botão principal do topo e no envio do formulário.
 
 ## Regras de conteúdo
-1. Sempre no singular (Ranye atende sozinho), mas sem citar o nome no site (v67): a seção Quem conduz fala como a ControlRR ("Conduzida por engenheiro de produção..."), sem foto ou nome. Desde a v72 o único rosto é o mascote: o pote do método com rosto (`site/assets/mascote-controlrr.svg`), sem nenhum traço do Ranye.
+1. Sempre no singular (Ranye atende sozinho), mas sem citar o nome no site (v67): a seção Quem conduz fala como a ControlRR ("Conduzida por engenheiro de produção..."), sem foto ou nome. Desde a v72 o único rosto é o mascote: o pote do método com rosto de analista (óculos, prancheta), sem nenhum traço do Ranye. Padrão sem capacete (`site/assets/mascote-controlrr.svg`: perfil, guia do site, conteúdo de preço e promoção); com capacete branco sem logo só quando o assunto é método de grandes projetos (`site/assets/mascote-engenheiro.svg`: Quem conduz). Sem bochecha, sem aceno, sem joinha, nada apontando para cima com a mão.
 2. Nada de promessa de resultado; nada de depoimento ou número de cliente inventado.
 3. Nunca citar empregador, projetos ou clientes do trabalho do Ranye. "Sobre" fala de método de grandes projetos; pode citar setores (siderurgia, mineração, petróleo e gás), nunca empresas.
 4. Dado de cliente só com autorização por escrito, anonimizado.
