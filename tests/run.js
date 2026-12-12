@@ -193,8 +193,11 @@ function confere(ok, msg) { console.log((ok ? 'OK    ' : 'FALHOU') + '  ' + msg)
   // 5. Efeitos de rolagem: rodam com movimento e ficam desligados para quem pediu menos movimento
   const fxp = await b.newPage({ viewport: { width: 1440, height: 900 } });
   await fxp.goto(BASE + '/index.html'); await fxp.waitForTimeout(300);
-  const antes = await fxp.evaluate(() => [document.documentElement.classList.contains('fx'), getComputedStyle(document.getElementById('en-1')).opacity, getComputedStyle(document.querySelector('#como .wrap')).opacity]);
-  confere(antes[0] && antes[1] === '1' && antes[2] === '1', 'efeitos: seções visíveis sem animar');
+  // v71: as seções entram ao rolar, mas o conteúdo precisa ficar 100% visível quando chega na tela
+  const op = async sel => { await fxp.locator(sel).first().scrollIntoViewIfNeeded(); await fxp.waitForTimeout(1500); return fxp.evaluate(s => { let e = document.querySelector(s), o = 1; while (e) { o *= +getComputedStyle(e).opacity; e = e.parentElement; } return o; }, sel); };
+  const fxOn = await fxp.evaluate(() => document.documentElement.classList.contains('fx'));
+  const vis = [await op('#en-1'), await op('#como h2'), await op('#como li'), await op('#contato h2')];
+  confere(fxOn && vis.every(v => v === 1), 'efeitos: seções ficam visíveis ao chegar na tela (' + vis.join(',') + ')');
   const imersivo = await fxp.evaluate(() => [!!window.Lenis, document.querySelectorAll('h1 .wd').length, document.querySelector('h1').textContent.replace(/\s+/g, ' ').trim()]);
   confere(!imersivo[0] && imersivo[1] === 0 && imersivo[2] === 'Eu faço a conta do seu negócio.', 'efeitos: sem rolagem forçada nem título por palavra');
   await fxp.close();
