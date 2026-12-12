@@ -67,3 +67,46 @@
   cg.classList.add('cg-esp');
   new IntersectionObserver(function (e, o) { if (e[0].isIntersecting) { o.disconnect(); toca(); } }, { threshold: .35 }).observe(cg);
 })();
+
+// v70: as abas de "O que você recebe" mostram o serviço acontecendo quando a pessoa abre a aba.
+// Rentabilidade: cada pote enche de baixo para cima; o do Produto B transborda. Previsto x realizado: os desvios aparecem
+// conta por conta e as que passaram do limite acendem. Sem JavaScript ou com menos movimento, tudo aparece pronto.
+(function () {
+  var d = document.documentElement;
+  if (!d.classList.contains('fx') || !document.body.animate || !window.MutationObserver) return;
+  var EZ = 'cubic-bezier(.2,.8,.2,1)';
+  function surge(el, atraso) { return el.animate([{ opacity: 0, transform: 'translateY(6px)' }, { opacity: 1, transform: 'none' }], { duration: 360, delay: atraso, easing: EZ, fill: 'backwards' }); }
+  function potes() {
+    var cards = document.querySelectorAll('#et .pq-c');
+    Array.prototype.forEach.call(cards, function (c, i) {
+      var t0 = 250 * i, r = c.querySelector('.pq-cr'), tr = c.querySelector('.pq-trans'), fim = t0 + 1100;
+      if (r) r.animate([{ transform: 'translateY(380px)' }, { transform: 'translateY(0)' }], { duration: 1100, delay: t0, easing: 'cubic-bezier(.4,0,.2,1)', fill: 'backwards' });
+      if (tr) {
+        tr.animate([{ opacity: 0, transform: 'translateY(14px)' }, { opacity: 1, transform: 'none' }], { duration: 420, delay: fim, easing: 'cubic-bezier(.3,1.4,.5,1)', fill: 'backwards' });
+        c.querySelector('.pq-s').animate([{ transform: 'none' }, { transform: 'translateX(-5px)' }, { transform: 'translateX(5px)' }, { transform: 'translateX(-3px)' }, { transform: 'none' }], { duration: 420, delay: fim + 380 });
+        fim += 400;
+      }
+      Array.prototype.forEach.call(c.querySelectorAll('[data-et="r"],[data-et="m"]'), function (e) { surge(e, fim); });
+    });
+    var tot = document.querySelector('#et [data-et="tot"]'); if (tot) surge(tot, 250 * cards.length + 1500);
+  }
+  function desvios() {
+    var linhas = document.querySelectorAll('#pr .pr-r'), t = 0;
+    Array.prototype.forEach.call(linhas, function (l, i) {
+      t = 180 * i;
+      var bar = l.querySelector('.pr-b i'), dv = l.querySelector('.pr-d');
+      surge(l, t);
+      if (bar) bar.animate([{ transform: 'scaleX(0)' }, { transform: 'scaleX(1)' }], { duration: 600, delay: t + 200, easing: EZ, fill: 'backwards' });
+      if (dv) surge(dv, t + 650);
+      if (l.classList.contains('no')) {
+        l.animate([{ backgroundSize: '0% 100%' }, { backgroundSize: '100% 100%' }], { duration: 500, delay: t + 650, easing: EZ, fill: 'backwards' });
+        l.animate([{ boxShadow: '0 0 0 0 rgba(232,87,58,.45)' }, { boxShadow: '0 0 0 10px rgba(232,87,58,0)' }], { duration: 700, delay: t + 700 });
+      }
+    });
+    Array.prototype.forEach.call(document.querySelectorAll('#pr .pr-tot,#pr .pr-al'), function (e, i) { surge(e, t + 1100 + 250 * i); });
+  }
+  [['en-2', potes], ['en-3', desvios]].forEach(function (par) {
+    var p = document.getElementById(par[0]); if (!p) return;
+    new MutationObserver(function () { if (!p.hidden) par[1](); }).observe(p, { attributes: true, attributeFilter: ['hidden'] });
+  });
+})();

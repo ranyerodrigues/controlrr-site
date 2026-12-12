@@ -57,7 +57,7 @@
 // impostos e cartão (9%) e o que sobra. Se o custo passa da borda, transborda. O controle muda o preço da promoção do B.
 // Potes do tamanho do preço (abas 1 e 2): o custo, a estrutura e os impostos enchem; o que sobra fica no alto.
 var Pote = (function () {
-  var IMP = 0.09, EST = 0.32, K = 1.1, B0 = 290, X = 30, W = 140, RX = 70, RY = 12, COL = ['#083B2A', '#7FBF9C', '#BFC9C4'];
+  var N = 0, IMP = 0.09, EST = 0.32, K = 1.1, B0 = 290, X = 30, W = 140, RX = 70, RY = 12, COL = ['#083B2A', '#7FBF9C', '#BFC9C4'];
   function rs(n) {
     var a = Math.abs(n), s = Math.round(a * 100) % 100 === 0 ? a.toLocaleString('pt-BR', { maximumFractionDigits: 0 }) : a.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
     return (n < 0 ? '−' : '') + 'R$ ' + s;
@@ -68,17 +68,19 @@ var Pote = (function () {
   }
   function lucro(p, c) { return Math.round((p - c - p * IMP - p * EST) * 100) / 100; }
   function svg(p, c) {
-    var lu = lucro(p, c), im = p * IMP, es = p * EST, rim = B0 - p * K, s = '', y = B0;
+    var lu = lucro(p, c), im = p * IMP, es = p * EST, rim = B0 - p * K, s = '', y = B0, id = 'pqc' + (N++);
     [c, es, im].forEach(function (v, i) { var y1 = Math.max(rim, y - v * K); if (y1 < y) s += cyl(y, y1, COL[i]); y = y1; });
     if (lu > 0) s += cyl(y, y - lu * K, '#1DA86A');
     var yt = lu > 0 ? y - lu * K : y;
     s += '<path d="M' + X + ' ' + f(yt) + ' V' + B0 + ' A' + RX + ' ' + RY + ' 0 0 0 ' + (X + W) + ' ' + B0 + ' V' + f(yt) + ' Z" fill="url(#luz3d)"/>';
+    // v69: o que enche fica num grupo recortado, para o pote poder encher de baixo para cima (efeitos.js)
+    s = '<defs><clipPath id="' + id + '"><rect class="pq-cr" x="0" y="-60" width="200" height="380"/></clipPath></defs><g class="pq-enche" clip-path="url(#' + id + ')">' + s + '</g>';
     s += '<path d="M' + X + ' ' + f(rim) + ' V' + B0 + ' A' + RX + ' ' + RY + ' 0 0 0 ' + (X + W) + ' ' + B0 + ' V' + f(rim) + '" fill="none" stroke="#BFC9C4" stroke-width="2"/>';
     s += '<ellipse cx="' + (X + RX) + '" cy="' + f(rim) + '" rx="' + RX + '" ry="' + RY + '" fill="none" stroke="#101914" stroke-width="2"/>';
     if (lu < 0) {
       var top = B0 - (c + es + im) * K;
-      s += '<path d="M' + X + ' ' + f(rim) + ' V' + f(top) + ' A' + RX + ' ' + RY + ' 0 0 1 ' + (X + W) + ' ' + f(top) + ' V' + f(rim) + '" fill="#FCE9E4" stroke="#E8573A" stroke-width="2" stroke-dasharray="6 4"/><ellipse cx="' + (X + RX) + '" cy="' + f(top) + '" rx="' + RX + '" ry="' + RY + '" fill="#FCE9E4" stroke="#E8573A" stroke-width="2" stroke-dasharray="6 4"/>';
-      s += '<text x="' + (X + RX) + '" y="' + f(top - 22) + '" text-anchor="middle" class="pq-t">transborda ' + rs(-lu) + '</text>';
+      s += '<g class="pq-trans"><path d="M' + X + ' ' + f(rim) + ' V' + f(top) + ' A' + RX + ' ' + RY + ' 0 0 1 ' + (X + W) + ' ' + f(top) + ' V' + f(rim) + '" fill="#FCE9E4" stroke="#E8573A" stroke-width="2" stroke-dasharray="6 4"/><ellipse cx="' + (X + RX) + '" cy="' + f(top) + '" rx="' + RX + '" ry="' + RY + '" fill="#FCE9E4" stroke="#E8573A" stroke-width="2" stroke-dasharray="6 4"/>';
+      s += '<text x="' + (X + RX) + '" y="' + f(top - 22) + '" text-anchor="middle" class="pq-t">transborda ' + rs(-lu) + '</text></g>';
     }
     return '<svg class="pq" viewBox="0 0 200 310" aria-hidden="true">' + s + '</svg>';
   }
