@@ -1203,6 +1203,43 @@ body{background:radial-gradient(1100px 700px at 78% 120px,#FFFFFF 0%,rgba(255,25
 .pr-b i{transform-origin:left center}
 .pr-r.no{background-repeat:no-repeat;background-size:100% 100%}
 .pq-trans{transform-box:fill-box;transform-origin:center bottom}
+/* v72: menu no celular, guia de quem chega pelo Instagram, cartão com o mascote, desvios comuns e e-mail no contato */
+.hd-mob-btn{display:none;align-items:center;min-height:42px;padding:8px 16px;margin-left:auto;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:700 14px Inter,sans-serif;cursor:pointer}
+.hd-mob-btn:focus-visible{outline:3px solid var(--g);outline-offset:2px}
+.hd-mob{max-width:1200px;margin:8px auto 0;background:#FFFFFF;border:1px solid var(--line);border-radius:20px;padding:10px;box-shadow:var(--sh2);display:grid;grid-template-columns:1fr 1fr;gap:6px;box-sizing:border-box}
+.hd-mob a{padding:12px 14px;border-radius:12px;background:var(--bg);color:var(--ink);text-decoration:none;font:600 14px Inter,sans-serif;text-align:center}
+.hd-mob a:hover,.hd-mob a:focus-visible{background:var(--g1);color:#083B2A}
+.hd-mob[hidden]{display:none!important}
+@media (max-width:1060px){.hd-mob-btn{display:inline-flex}}
+.mvp .mv-escuro .hd-mob-btn{background:rgba(255,255,255,.12)!important;border-color:rgba(255,255,255,.2)!important;color:#E8F7EE!important}
+.im-bar{max-width:1200px;margin:8px auto 0;padding:12px 16px;background:#FFFFFF;border:1.5px solid #C8EDD7;border-radius:20px;box-shadow:var(--sh1);display:flex;flex-wrap:wrap;align-items:center;gap:12px 16px;box-sizing:border-box}
+.im-bar[hidden]{display:none!important}
+.im-av{width:52px;height:52px;flex:none}
+.im-tx{flex:1 1 260px;min-width:0;display:flex;flex-direction:column;gap:2px}
+.im-tx b{font:800 16px Manrope,Inter,sans-serif;color:#083B2A}
+.im-tx span{font-size:14px;line-height:1.4;color:#5B6760}
+.im-acts{display:flex;flex-wrap:wrap;gap:6px}
+.im-acts a{padding:8px 12px;border-radius:999px;background:#E8F7EE;color:#083B2A;text-decoration:none;font:700 13px Inter,sans-serif;border:1px solid #C8EDD7}
+.im-acts a:hover,.im-acts a:focus-visible{background:#C8EDD7}
+.im-x{width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:var(--bg);color:#5B6760;font:700 16px/1 Inter,sans-serif;cursor:pointer;flex:none}
+.im-x:hover{color:#101914;border-color:#101914}
+.qc-card{display:flex;align-items:center;gap:16px;background:var(--bg);border-radius:18px;padding:14px 16px}
+.qc-av{width:72px;height:72px;flex:none}
+.qc-id{display:flex;flex-direction:column;gap:4px;min-width:0}
+.qc-id strong{font:800 18px/1.2 Manrope,Inter,sans-serif;color:#101914}
+.qc-id span{font-size:14px;line-height:1.4;color:#0C7A4C;font-weight:700}
+.qc-id small{font-size:13px;line-height:1.45;color:#5B6760}
+.qc-cases{margin-top:8px;padding-top:16px;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:8px}
+.qc-cases-t{margin:0;font-size:13px;font-weight:700;color:#5B6760}
+.qc-cases ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.qc-cases li{background:var(--bg);border-radius:12px;padding:10px 12px;font-size:13px;line-height:1.4;color:#101914}
+.qc-cases li b{display:block;color:#083B2A;margin-bottom:2px}
+@media (max-width:760px){.qc-cases ul{grid-template-columns:minmax(0,1fr)}.qc-card{align-items:flex-start}}
+.ct-mail{margin:0;font-size:14px;color:#C8EDD7}
+.ct-mail a{color:#FFFFFF;font-weight:700;text-underline-offset:3px}
+.im-bar{position:relative}
+#entregas [role=tablist],#fd,#fp,#minimo{scroll-margin-top:96px}
+@media (max-width:760px){.im-bar{margin:8px 12px 0;padding:12px 52px 12px 14px;gap:10px}.im-x{position:absolute;top:10px;right:10px}.im-av{width:44px;height:44px}.im-acts a{padding:7px 10px}}
 </style>
 </helmet>
 <div style="width: 390px; font-family: Inter, 'Segoe UI', Arial, sans-serif">

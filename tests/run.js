@@ -201,6 +201,18 @@ function confere(ok, msg) { console.log((ok ? 'OK    ' : 'FALHOU') + '  ' + msg)
   const imersivo = await fxp.evaluate(() => [!!window.Lenis, document.querySelectorAll('h1 .wd').length, document.querySelector('h1').textContent.replace(/\s+/g, ' ').trim()]);
   confere(!imersivo[0] && imersivo[1] === 0 && imersivo[2] === 'Eu faço a conta do seu negócio.', 'efeitos: sem rolagem forçada nem título por palavra');
   await fxp.close();
+  // 6. v72: link do Instagram abre a aba certa, mostra o guia e leva a origem ao WhatsApp; sem origem, nada aparece
+  const ig = await b.newPage({ viewport: { width: 1440, height: 900 } });
+  await ig.goto(BASE + '/index.html?aba=pote&origem=ig&utm_content=reel-pote'); await ig.waitForTimeout(800);
+  const igr = await ig.evaluate(() => [!document.getElementById('imersao').hidden, document.getElementById('tb-2').getAttribute('aria-selected'), decodeURIComponent(document.getElementById('c-wa').href).endsWith('[Origem: ig/reel-pote]')]);
+  await ig.goto(BASE + '/index.html'); await ig.waitForTimeout(300);
+  const igl = await ig.evaluate(() => [document.getElementById('imersao').hidden, decodeURIComponent(document.getElementById('c-wa').href).includes('Origem')]);
+  confere(igr[0] && igr[1] === 'true' && igr[2] && igl[0] && !igl[1], 'links do Instagram: abrem a aba, mostram o guia e marcam a origem só quando vêm do link (' + igr + '|' + igl + ')');
+  await ig.setViewportSize({ width: 390, height: 844 }); await ig.click('#hd-mob-btn');
+  const mo = await ig.evaluate(() => [!document.getElementById('hd-mob').hidden, document.getElementById('hd-mob-btn').getAttribute('aria-expanded')]);
+  await ig.click('#hd-mob a[href="#sobre"]');
+  confere(mo[0] && mo[1] === 'true' && await ig.evaluate(() => document.getElementById('hd-mob').hidden), 'menu do celular abre e fecha ao escolher uma seção');
+  await ig.close();
   const rm = await b.newPage({ reducedMotion: 'reduce', viewport: { width: 1440, height: 900 } });
   await rm.goto(BASE + '/index.html'); await rm.waitForTimeout(300);
   confere(!(await rm.evaluate(() => document.documentElement.classList.contains('fx') || document.querySelectorAll('.wd').length > 0 || document.documentElement.classList.contains('lenis'))), 'efeitos: desligados para quem pediu menos movimento');

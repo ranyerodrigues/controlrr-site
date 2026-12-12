@@ -1222,6 +1222,43 @@ body{background:radial-gradient(1100px 700px at 78% 120px,#FFFFFF 0%,rgba(255,25
 .pr-b i{transform-origin:left center}
 .pr-r.no{background-repeat:no-repeat;background-size:100% 100%}
 .pq-trans{transform-box:fill-box;transform-origin:center bottom}
+/* v72: menu no celular, guia de quem chega pelo Instagram, cartão com o mascote, desvios comuns e e-mail no contato */
+.hd-mob-btn{display:none;align-items:center;min-height:42px;padding:8px 16px;margin-left:auto;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:700 14px Inter,sans-serif;cursor:pointer}
+.hd-mob-btn:focus-visible{outline:3px solid var(--g);outline-offset:2px}
+.hd-mob{max-width:1200px;margin:8px auto 0;background:#FFFFFF;border:1px solid var(--line);border-radius:20px;padding:10px;box-shadow:var(--sh2);display:grid;grid-template-columns:1fr 1fr;gap:6px;box-sizing:border-box}
+.hd-mob a{padding:12px 14px;border-radius:12px;background:var(--bg);color:var(--ink);text-decoration:none;font:600 14px Inter,sans-serif;text-align:center}
+.hd-mob a:hover,.hd-mob a:focus-visible{background:var(--g1);color:#083B2A}
+.hd-mob[hidden]{display:none!important}
+@media (max-width:1060px){.hd-mob-btn{display:inline-flex}}
+.mvp .mv-escuro .hd-mob-btn{background:rgba(255,255,255,.12)!important;border-color:rgba(255,255,255,.2)!important;color:#E8F7EE!important}
+.im-bar{max-width:1200px;margin:8px auto 0;padding:12px 16px;background:#FFFFFF;border:1.5px solid #C8EDD7;border-radius:20px;box-shadow:var(--sh1);display:flex;flex-wrap:wrap;align-items:center;gap:12px 16px;box-sizing:border-box}
+.im-bar[hidden]{display:none!important}
+.im-av{width:52px;height:52px;flex:none}
+.im-tx{flex:1 1 260px;min-width:0;display:flex;flex-direction:column;gap:2px}
+.im-tx b{font:800 16px Manrope,Inter,sans-serif;color:#083B2A}
+.im-tx span{font-size:14px;line-height:1.4;color:#5B6760}
+.im-acts{display:flex;flex-wrap:wrap;gap:6px}
+.im-acts a{padding:8px 12px;border-radius:999px;background:#E8F7EE;color:#083B2A;text-decoration:none;font:700 13px Inter,sans-serif;border:1px solid #C8EDD7}
+.im-acts a:hover,.im-acts a:focus-visible{background:#C8EDD7}
+.im-x{width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:var(--bg);color:#5B6760;font:700 16px/1 Inter,sans-serif;cursor:pointer;flex:none}
+.im-x:hover{color:#101914;border-color:#101914}
+.qc-card{display:flex;align-items:center;gap:16px;background:var(--bg);border-radius:18px;padding:14px 16px}
+.qc-av{width:72px;height:72px;flex:none}
+.qc-id{display:flex;flex-direction:column;gap:4px;min-width:0}
+.qc-id strong{font:800 18px/1.2 Manrope,Inter,sans-serif;color:#101914}
+.qc-id span{font-size:14px;line-height:1.4;color:#0C7A4C;font-weight:700}
+.qc-id small{font-size:13px;line-height:1.45;color:#5B6760}
+.qc-cases{margin-top:8px;padding-top:16px;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:8px}
+.qc-cases-t{margin:0;font-size:13px;font-weight:700;color:#5B6760}
+.qc-cases ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.qc-cases li{background:var(--bg);border-radius:12px;padding:10px 12px;font-size:13px;line-height:1.4;color:#101914}
+.qc-cases li b{display:block;color:#083B2A;margin-bottom:2px}
+@media (max-width:760px){.qc-cases ul{grid-template-columns:minmax(0,1fr)}.qc-card{align-items:flex-start}}
+.ct-mail{margin:0;font-size:14px;color:#C8EDD7}
+.ct-mail a{color:#FFFFFF;font-weight:700;text-underline-offset:3px}
+.im-bar{position:relative}
+#entregas [role=tablist],#fd,#fp,#minimo{scroll-margin-top:96px}
+@media (max-width:760px){.im-bar{margin:8px 12px 0;padding:12px 52px 12px 14px;gap:10px}.im-x{position:absolute;top:10px;right:10px}.im-av{width:44px;height:44px}.im-acts a{padding:7px 10px}}
 </style>
 
 <style>[hidden]{display:none!important}html{scroll-behavior:smooth}section,form{scroll-margin-top:16px}@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}</style>
@@ -1242,10 +1279,25 @@ body{background:radial-gradient(1100px 700px at 78% 120px,#FFFFFF 0%,rgba(255,25
 <a href="#como" class="nl">Como funciona</a>
 <a href="#sobre" class="nl">Sobre</a>
 </nav>
+<button type="button" class="hd-mob-btn" id="hd-mob-btn" aria-expanded="false" aria-controls="hd-mob">Menu</button>
 <a class="btn-v hd-cta" href="#contato">Pedir conversa grátis</a>
 </div>
+<nav class="hd-mob" id="hd-mob" aria-label="Menu no celular" hidden>
+<a href="#servicos">Serviços</a>
+<a href="#minimo">Calcular</a>
+<a href="#entregas">O que você recebe</a>
+<a href="#como">Como funciona</a>
+<a href="#sobre">Sobre</a>
+<a href="#contato">Contato</a>
+</nav>
 </header>
 <main id="conteudo">
+<div class="im-bar" id="imersao" hidden role="region" aria-label="Guia rápido dos simuladores">
+<img class="im-av" src="assets/mascote-controlrr.svg" alt="" width="52" height="52">
+<div class="im-tx"><b data-im="t">Faça a conta com os seus números</b><span data-im="msg">Os simuladores abaixo rodam no seu navegador. Nada fica salvo e nada é enviado.</span></div>
+<div class="im-acts"><a href="#minimo" data-im-ir="minimo">Meu mínimo</a><a href="#entregas" data-im-ir="desconto">Preço e desconto</a><a href="#entregas" data-im-ir="pote">Lucro por produto</a><a href="#entregas" data-im-ir="desvio">Previsto x realizado</a></div>
+<button type="button" class="im-x" data-im="fechar" aria-label="Fechar guia">×</button>
+</div>
 <svg class="p3-defs" width="0" height="0" aria-hidden="true" focusable="false"><defs><linearGradient id="luz3d" x1="0" x2="1"><stop offset="0" stop-color="#101914" stop-opacity=".34"/><stop offset=".22" stop-color="#FFFFFF" stop-opacity=".16"/><stop offset=".4" stop-color="#FFFFFF" stop-opacity=".05"/><stop offset=".75" stop-color="#101914" stop-opacity=".08"/><stop offset="1" stop-color="#101914" stop-opacity=".36"/></linearGradient></defs></svg>
 
 <section id="topo">
@@ -1429,9 +1481,17 @@ body{background:radial-gradient(1100px 700px at 78% 120px,#FFFFFF 0%,rgba(255,25
 <div style="flex: 1 1 440px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
 <h2 style="margin: 0; font-family: Manrope, Inter, sans-serif; font-weight: 800; font-size: clamp(30px, 3.3vw, 44px); line-height: 1.08; letter-spacing: -0.02em; color: #101914; text-wrap: balance"><span class="lv">Método de grandes projetos,</span> aplicado ao seu negócio</h2>
 
-<p style="margin: 0; font-size: 18px; line-height: 1.6">A ControlRR leva à pequena e média empresa o método que controla custos em grandes projetos industriais, para você decidir pelos próprios números, e não só olhando o preço do concorrente.</p><p class="qc-c">Conduzida por engenheiro de produção, pós-graduado em gerenciamento de projetos e em planejamento e BI.</p>
+<p style="margin: 0; font-size: 18px; line-height: 1.6">A ControlRR leva à pequena e média empresa o método que controla custos em grandes projetos industriais, para você decidir pelos próprios números, e não só olhando o preço do concorrente.</p><div class="qc-card">
+<img class="qc-av" src="assets/mascote-controlrr.svg" alt="Mascote da ControlRR: o pote do método, com custo, estrutura, impostos e lucro" width="72" height="72">
+<div class="qc-id">
+<strong>Condução técnica da ControlRR</strong>
+<span>Engenharia de produção · Custos · Planejamento e BI</span>
+<small>Conduzida por engenheiro de produção, pós-graduado em gerenciamento de projetos e em planejamento e BI. Atendimento 100% online, em linguagem direta.</small>
+</div>
+</div>
 <dl class="qc-k"><div><dt>11+ anos</dt><dd>de controle de custos em grandes projetos</dd></div><div><dt>5 setores</dt><dd>siderurgia, mineração, petróleo e gás, energia e fertilizantes</dd></div><div><dt>2 países</dt><dd>Brasil e Argentina</dd></div></dl>
 <div class="qc-m"><p class="qc-mh"><span>Em grandes projetos</span><span>No seu negócio</span></p><ol aria-label="O que o método de grandes projetos vira no seu negócio"><li><span>Orçamento da obra</span><b>Orçamento do mês</b></li><li><span>Custo por pacote de serviço</span><b>Custo por produto</b></li><li><span>Previsto x realizado da obra</span><b>Previsto x realizado do mês</b></li><li><span>Forecast e cenários</span><b>Simulação de preço e desconto</b></li></ol></div>
+<div class="qc-cases"><p class="qc-cases-t">Três desvios comuns em pequenas empresas</p><ul><li><b>Promoção no prejuízo</b>Produto que vende muito, com preço que não paga o custo, a estrutura e o imposto.</li><li><b>Desconto sem conta</b>O faturamento sobe com o desconto, mas sobra menos no fim do mês.</li><li><b>Custo fora do radar</b>Taxa de cartão, perda de mercadoria ou conta fixa subindo sem ninguém ver.</li></ul></div>
 </div>
 <div style="flex: 1 1 440px; min-width: 0; display: flex; flex-direction: column; gap: 10px">
 <h2 style="margin: 0 0 6px; font-family: Manrope, Inter, sans-serif; font-weight: 800; font-size: 24px; letter-spacing: -0.01em; color: #101914">Perguntas frequentes</h2>
@@ -1471,6 +1531,7 @@ body{background:radial-gradient(1100px 700px at 78% 120px,#FFFFFF 0%,rgba(255,25
 <h2 style="margin: 0; font-family: Manrope, Inter, sans-serif; font-weight: 800; font-size: clamp(34px, 4vw, 54px); line-height: 1.04; letter-spacing: -0.025em; text-wrap: balance">Descubra quanto realmente sobra de cada venda.</h2>
 <p class="ct-p">Me chame no WhatsApp ou no Instagram. A primeira conversa é online e sem custo; se fizer sentido, formalizo a proposta por e-mail.</p>
 <div class="ct-b"><a class="btn-v" id="c-wa" hidden href="#contato" target="_blank" rel="noopener noreferrer">Chamar no WhatsApp</a><a class="btn-ig" href="https://www.instagram.com/controlrr.consultoria/" target="_blank" rel="noopener noreferrer">Falar pelo Instagram</a></div>
+<p class="ct-mail">Se preferir e-mail: <a href="mailto:controlrr.consultoria@gmail.com">controlrr.consultoria@gmail.com</a></p>
 <a class="btn-v" id="c-ag" hidden href="#contato">Agendar conversa grátis</a>
 </div>
 <ol class="cn-s" aria-label="Como seguimos">
@@ -1496,6 +1557,7 @@ body{background:radial-gradient(1100px 700px at 78% 120px,#FFFFFF 0%,rgba(255,25
 
 <script src="assets/app.js"></script>
 <script src="assets/contato.js"></script>
+<script src="assets/navegacao.js"></script>
 <script src="assets/efeitos.js"></script>
 <script src="assets/conta.js"></script>
 </body>
