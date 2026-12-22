@@ -14,7 +14,7 @@ Site de uma página da ControlRR, consultoria de gestão de custos para pequenas
 ## Técnico
 1. CSP só permite scripts do próprio site: se um dia entrar biblioteca de terceiros, ela fica em `site/assets`. Hoje não há nenhuma. O GitHub Pages ignora `site/_headers`; por isso cada página leva a mesma política num `<meta>` (sem `frame-ancestors`).
 2. `site/assets/origem.js` (v75): único script da página. Lê `?origem=` e `?utm_content=` e acrescenta `[Origem: ig/reel-x]` na mensagem dos botões de WhatsApp (`a[data-wa]`). Sem cookie, sem pixel, nada guardado.
-3. Contato em `config/contato.json` (WhatsApp; a agenda não é usada na v75). Sem formulário: WhatsApp, e-mail controlrr.consultoria@gmail.com e Instagram (@controlrr.consultoria). A proposta vai por e-mail.
+3. Contato em `config/contato.json` (WhatsApp; `linkedin` vazio esconde o LinkedIn da página, preenchido ele aparece; a agenda não é usada). O e-mail abre com roteiro (empresa, cidade, WhatsApp, tipo de obra, mensagem). Sem formulário: WhatsApp, e-mail controlrr.consultoria@gmail.com e Instagram (@controlrr.consultoria). A proposta vai por e-mail.
 4. `site/obras.html` e `site/simulador.html` redirecionam para a página principal (noindex). O sitemap tem só a raiz.
 
 ## Estrutura da página (v75)
@@ -27,7 +27,8 @@ Site de uma página da ControlRR, consultoria de gestão de custos para pequenas
 3. Mês 1, avanço físico 22%: previsto (orçado × 22%) 26.400 / 16.500 / 6.600 / 2.640 / 1.980 = 54.120; realizado 40.000 / 18.000 / 0 / 3.000 / 2.000 = 63.000; desvio +8.880. Marcados os desvios acima de 5%.
 4. Os números da loja (faturamento R$ 50.000, ponto de equilíbrio R$ 39.024, produtos A, B e C) ficam no histórico até a v74 e em `arquivo/v74-loja/`.
 
-## Visual (v76)
+## Visual (v76, padrão da marca desde 22/12/2026)
+0. Esta paleta é o padrão da ControlRR em site, Instagram, LinkedIn, proposta, contrato e Excel (regras de aplicação no `DESIGN.md`).
 1. Base: análise de design da Databricks no getdesign.md (22/12/2026), adaptada. A cor e o logo são da ControlRR; da base vêm só a geometria, a tipografia e o ritmo de faixas. Detalhes em `DESIGN.md`.
 2. Paleta (fechada, o teste reprova outra cor no `index.html`): canvas #FFFFFF, papel #F9F7F4, pedra #EEEDE9, linhas #DCE0DE e #D2D1CB; escuro #072B20, cartão escuro #0E3A2D, linha no escuro #1E4A3C; tinta #12241E, tinta secundária #56655E, texto no escuro #C8D6CF e #9FB5AB. Verdes da marca #0C7A4C (ação), #083B2A, #1DA86A, #7FBF9C, #C8EDD7. Coral #E8573A / #B23E22 / #FCE9E4 só para desvio e perda; âmbar #C98A12 / #8A5A00 só para atenção.
 3. Fontes: DM Sans no texto e nos títulos (peso 500, nunca negrito em título), DM Mono em números, tabelas, rótulos e valores. Arquivos em `site/assets/fonts` com a licença OFL.
@@ -36,8 +37,8 @@ Site de uma página da ControlRR, consultoria de gestão de custos para pequenas
 6. Sem fotos de banco de imagem, sem emojis, sem formas decorativas.
 
 ## Regras de conteúdo
-1. Sempre no singular e em primeira pessoa (Ranye atende sozinho: "Eu levo...", "Tenho formação...", "Combino com você"; v74, vinda do site no ar de 20/12), mas sem citar o nome nem mostrar foto (v67). Setores: mineração, petróleo e gás, energia e fertilizantes (4 setores; siderurgia saiu em 20/12). Desde a v72 o único rosto é o mascote: o pote do método com rosto de analista (óculos, prancheta), sem nenhum traço do Ranye. Padrão sem capacete (`site/assets/mascote-controlrr.svg`: perfil e conteúdo); com capacete branco sem logo quando o assunto é obra ou método de grandes projetos (`site/assets/mascote-engenheiro.svg`: Quem conduz). Sem bochecha, sem aceno, sem joinha, nada apontando para cima com a mão.
-2. Nada de promessa de resultado; nada de depoimento ou número de cliente inventado.
+1. Sempre no singular e em primeira pessoa (Ranye atende sozinho: "Eu levo...", "Tenho formação...", "Combino com você"; v74, vinda do site no ar de 20/12), mas sem citar o nome nem mostrar foto (v67). Setores: construção civil, mineração, petróleo e gás, energia e fertilizantes (5 setores desde a v78; siderurgia saiu em 20/12). Trajetória em Quem conduz: 2+2+2+2+3+1 = 12 anos, sem empresa nem projeto. Desde a v72 o único rosto é o mascote: o pote do método com rosto de analista (óculos, prancheta), sem nenhum traço do Ranye. Padrão sem capacete (`site/assets/mascote-controlrr.svg`: perfil e conteúdo); com capacete branco sem logo quando o assunto é obra ou método de grandes projetos (`site/assets/mascote-engenheiro.svg`: Quem conduz). Sem bochecha, sem aceno, sem joinha, nada apontando para cima com a mão.
+2. Nada de promessa de resultado: o trabalho é apoio à decisão com os dados do cliente, sem garantia de resultado (frase no rodapé, nos pacotes e nas perguntas); nada de depoimento ou número de cliente inventado.
 3. Nunca citar empregador, projetos ou clientes do trabalho do Ranye. "Sobre" fala de método de grandes projetos; pode citar os 4 setores, nunca empresas.
 4. Dado de cliente só com autorização por escrito, anonimizado.
 5. A ControlRR não faz contabilidade: tema fiscal é "sinalizo e encaminho ao seu contador".

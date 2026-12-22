@@ -20,6 +20,11 @@ const contato = JSON.parse(ler('config', 'contato.json'));
 const WA = String(contato.whatsapp || '').replace(/\D/g, '');
 if (!/^55\d{10,11}$/.test(WA)) throw new Error('config/contato.json: whatsapp precisa ter DDI 55, DDD e número');
 const WA_TEXTO = encodeURIComponent('Olá! Quero conversar sobre a margem de uma obra.');
+// v80: LinkedIn só aparece quando config/contato.json tiver o endereço; até lá, os blocos <!--li-->...<!--/li--> saem da página.
+const LINKEDIN = String(contato.linkedin || '').trim();
+if (LINKEDIN && !/^https:\/\/(www\.)?linkedin\.com\//.test(LINKEDIN)) throw new Error('config/contato.json: linkedin precisa ser um endereço https://www.linkedin.com/...');
+// v80: e-mail já abre com o roteiro de contato (empresa, WhatsApp, mensagem). Nada passa por servidor.
+const MAILTO = 'mailto:controlrr.consultoria@gmail.com?subject=' + encodeURIComponent('Conversa sobre uma obra') + '&body=' + encodeURIComponent('Empresa:\nCidade:\nWhatsApp para retorno:\nTipo de obra:\nMensagem:\n');
 
 const LDJSON = `<script type="application/ld+json">
 ${JSON.stringify({
@@ -37,12 +42,15 @@ ${JSON.stringify({
     { '@type': 'Country', name: 'Brasil' }
   ],
   serviceType: ['Revisão de orçamento de obra', 'Diagnóstico de margem por obra', 'Previsto x realizado de obras', 'Acompanhamento mensal de custos de obra'],
-  sameAs: ['https://www.instagram.com/controlrr.consultoria/'],
+  sameAs: ['https://www.instagram.com/controlrr.consultoria/'].concat(LINKEDIN ? [LINKEDIN] : []),
   inLanguage: 'pt-BR'
 }, null, 2)}
 </script>`;
 
 let html = ler('source', 'inicio.html')
+  .replace(/<!--li-->([\s\S]*?)<!--\/li-->/g, (_, x) => LINKEDIN ? x : '')
+  .split('{{LINKEDIN}}').join(LINKEDIN)
+  .split('{{MAILTO}}').join(MAILTO)
   .replace('{{CSP}}', CSP)
   .replace('{{LDJSON}}', LDJSON)
   .split('{{SITE_URL}}').join(SITE_URL)

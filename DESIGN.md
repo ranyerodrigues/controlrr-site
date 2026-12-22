@@ -1,4 +1,6 @@
-# DESIGN.md · ControlRR (v76)
+# DESIGN.md · ControlRR (v76, padrão da marca desde 22/12/2026)
+
+**Decisão de 22/12/2026:** esta paleta, as fontes e a geometria são o padrão visual da ControlRR em tudo: site, Instagram, LinkedIn, proposta comercial, contrato, relatórios e planilhas de Excel. Qualquer peça nova parte daqui; cor fora desta tabela só com decisão registrada.
 
 Sistema visual do controlrr.com.br. Ponto de partida: a análise de design da Databricks publicada pelo getdesign.md (https://getdesign.md/databricks/design-md, licença getdesign.md), adaptada à ControlRR. Não é afiliado à Databricks; cor, logo, textos e exemplos são da ControlRR.
 
@@ -32,6 +34,24 @@ Sistema visual do controlrr.com.br. Ponto de partida: a análise de design da Da
 1. Cabeçalho fixo branco com botão verde "Falar sobre uma obra".
 2. Cartão de exemplo do galpão com números em mono e barra de três cores.
 3. Faixa escura de previsto x realizado com o desvio em número grande e a tabela num cartão branco.
-4. Pacotes em três colunas; o diagnóstico é a coluna escura do meio, com selo menta.
-5. Perguntas em linhas com + e −.
-6. Contato em faixa escura centralizada, com WhatsApp (verde) e e-mail (contorno).
+4. Pacotes em quatro colunas; o diagnóstico é a coluna escura, com selo menta, e cada pacote tem botão com mensagem pronta.
+5. Cartão branco flutuando (borda pedra, sombra --sh3, sobe 3px no hover) como padrão de bloco: folhas do método, Como funciona, formação, trajetória e perguntas.
+6. Método em abas (folhas 01 a 06): produtividade, custo da hora, custo da obra, BDI, boletim de medição, acompanhamento.
+7. Contato em faixa escura centralizada, com WhatsApp (verde) e e-mail (contorno).
+
+## Marca
+1. Logo e monograma (símbolo RR) mantidos; só as tintas antigas passaram a #12241E e #56655E. Versão negativa (logo-controlrr-negativo.svg) sobre #072B20.
+2. Mascote: o pote do método, único rosto da marca. Sem capacete para conteúdo geral; com capacete branco para obra e método. Redesenho no traço reto da v76 pendente.
+3. Sem foto de banco de imagem, sem emoji, sem forma decorativa.
+
+## Aplicação fora do site
+1. Instagram (1080×1350): fundo papel #F9F7F4 ou escuro #072B20; título em DM Sans 500; números em DM Mono; verde #0C7A4C para o ponto principal; coral só para perda e desvio. Rodapé com o símbolo e @controlrr.consultoria.
+2. LinkedIn (página da empresa): capa escura #072B20 com o logo negativo e a frase do site; avatar com o símbolo sobre #FFFFFF.
+3. Proposta, contrato e relatório (Word/PDF): títulos DM Sans 500 em tinta #12241E, rótulos em DM Mono maiúsculo verde, tabelas com cabeçalho #072B20 e texto branco, linhas alternadas #F9F7F4, total em negrito com linha superior em tinta.
+4. Excel (planilhas da ControlRR):
+   1. Fonte: Arial no texto e Consolas nos números (DM Sans e DM Mono não vêm no Office do cliente).
+   2. Cabeçalho: preenchimento #072B20, texto #FFFFFF.
+   3. Célula para o cliente preencher: preenchimento #C8EDD7, texto #12241E.
+   4. Fórmula: texto #12241E, sem preenchimento; total com borda superior #12241E.
+   5. Desvio acima do limite: preenchimento #FCE9E4, texto #B23E22. Atenção: texto #8A5A00.
+   6. Linhas alternadas #F9F7F4; grades em #DCE0DE.
