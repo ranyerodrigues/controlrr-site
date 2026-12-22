@@ -270,13 +270,50 @@ footer a{color:var(--claro)}
 @media (max-width:900px){.orc{grid-template-columns:1fr;gap:32px}.fluxo{grid-template-columns:1fr 1fr;row-gap:32px}.linha li{grid-template-columns:1fr;gap:2px}.leit div{grid-template-columns:1fr;gap:2px}}
 @media (max-width:640px){.pks{grid-template-columns:1fr}.pk+.pk{border-left:0;border-top:1px solid var(--linha)}.g4{grid-template-columns:1fr}.g4 li:nth-child(even){padding-left:0;border-left:0}.fluxo{grid-template-columns:1fr}.fluxo>li:last-child::after{right:0}.va{grid-template-columns:1fr}.va div:nth-child(even){padding-left:0;border-left:0}.ajuda{max-width:none}}
 @media (prefers-reduced-motion:reduce){.pk:hover{transform:none}}
+
+/* v78: método em cinco folhas (abas), Como funciona em cartões, trajetória por duração */
+.abas{display:flex;flex-wrap:wrap;border-bottom:1px solid var(--tinta);margin-bottom:28px}
+.abas button{font:inherit;font-size:15px;background:none;border:0;border-bottom:3px solid transparent;padding:12px 18px 12px 0;margin-right:18px;color:var(--tinta-2);cursor:pointer;display:flex;gap:8px;align-items:baseline}
+.abas button b{font:400 13px var(--mono);color:var(--verde)}
+.abas button[aria-selected="true"]{color:var(--tinta);border-bottom-color:var(--verde);font-weight:600}
+.abas button:focus-visible{outline:3px solid var(--verde);outline-offset:2px}
+#metodo:not(.js-abas) .abas{display:none}
+#metodo:not(.js-abas) .painel+.painel{margin-top:32px}
+.painel{display:grid;grid-template-columns:1.15fr .85fr;gap:48px;align-items:start}
+.painel[hidden]{display:none}
+.folha{padding:26px}
+.folha .t{font:500 13px/1.3 var(--mono);text-transform:uppercase;letter-spacing:.03em;color:var(--tinta-2)}
+.folha .tab td:nth-child(n+2){white-space:nowrap}
+.conta{margin-top:14px;font:400 15px/1.5 var(--mono);color:var(--tinta-2)}
+.conta b{color:var(--verde);font-weight:500}
+.exp{display:flex;flex-direction:column;gap:14px;padding-top:8px}
+.exp h3{font-size:24px;font-weight:500;line-height:1.25}
+.exp p{color:var(--tinta-2);font-size:17px}
+.exp a{color:var(--verde);font-weight:500}
+.passos{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:20px;counter-reset:p}
+.passos>li{padding:24px;display:flex;flex-direction:column;gap:12px;position:relative}
+.passos .t{font:500 12px/1.3 var(--mono);text-transform:uppercase;letter-spacing:.04em;color:var(--verde)}
+.passos h3{font-size:20px}
+.passos ul{list-style:none;margin:0;padding:0;border-top:1px solid var(--linha)}
+.passos ul li{font-size:15px;color:var(--tinta-2);padding:8px 0 8px 18px;border-bottom:1px solid var(--linha);position:relative}
+.passos ul li::before{content:"";position:absolute;left:2px;top:16px;width:6px;height:6px;border:1.5px solid var(--verde);border-radius:50%}
+.passos>li:not(:last-child)::after{content:"";position:absolute;top:34px;right:-21px;width:22px;height:2px;background:var(--verde)}
+.linha{max-width:760px}
+.linha li{grid-template-columns:72px 1fr 26px;align-items:start}
+.linha li div{display:flex;flex-direction:column;gap:2px}
+.linha strong{font-weight:600;font-size:16px}
+.linha li img{width:24px;height:17px;border:1px solid var(--linha);margin-top:3px}
+.linha li.perto strong{color:var(--verde)}
+@media (max-width:1060px){.passos{grid-template-columns:1fr 1fr}.passos>li:nth-child(2)::after{display:none}}
+@media (max-width:900px){.painel{grid-template-columns:1fr;gap:24px}.abas{overflow-x:auto;flex-wrap:nowrap}.abas button{white-space:nowrap}.linha li{grid-template-columns:1fr 26px}.linha li b{grid-column:1/-1}}
+@media (max-width:640px){.passos{grid-template-columns:1fr}.passos>li::after{display:none}.folha{padding:18px}.folha .tab{font-size:13px}}
 </style>
 </head>
 <body>
 <a class="pular" href="#conteudo">Pular para o conteúdo</a>
 <header><div class="w">
  <a href="./" aria-label="Página inicial da ControlRR"><img src="assets/logo-controlrr.svg" alt="ControlRR · Gestão e Controle" width="144" height="36"></a>
- <nav aria-label="Seções"><a href="#orcamento">Orçamento</a><a href="#pacotes">Pacotes</a><a href="#como">Como funciona</a><a href="#quem">Quem conduz</a><a href="#perguntas">Perguntas</a><a class="cta" data-wa href="https://wa.me/{{WA}}?text={{WA_TEXTO}}">Falar sobre uma obra</a></nav>
+ <nav aria-label="Seções"><a href="#orcamento">Orçamento</a><a href="#metodo">Método</a><a href="#pacotes">Pacotes</a><a href="#como">Como funciona</a><a href="#quem">Quem conduz</a><a href="#perguntas">Perguntas</a><a class="cta" data-wa href="https://wa.me/{{WA}}?text={{WA_TEXTO}}">Falar sobre uma obra</a></nav>
 </div></header>
 
 <main id="conteudo">
@@ -321,6 +358,76 @@ footer a{color:var(--claro)}
   <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12l9-9h8v8l-9 9-8-8Z M15.5 8.5h.01"/></svg><h3>Preços</h3><p>Material e terceiros com cotação, data e frete.</p></li>
   <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h14v18H5Z M8 7h8 M8 11h2 M12 11h2 M16 11h0 M8 15h2 M12 15h2 M8 18h8"/></svg><h3>Memória de cálculo</h3><p>Cada número com fórmula, premissa e fonte, para defender o preço.</p></li>
  </ul>
+</div></section>
+
+<section id="metodo" class="faixa f-papel"><div class="w">
+ <div class="cab"><div><span class="ey">O método numa obra</span><h2>Do estudo de produtividade ao acompanhamento</h2></div><p>A mesma reforma de galpão do topo, passo a passo: como as horas viram orçamento, o orçamento vira preço e o preço vira uma obra acompanhada todo mês.</p></div>
+ <div class="abas" role="tablist" aria-label="Etapas do método">
+  <button role="tab" id="ta-1" aria-controls="pa-1" aria-selected="true"><b>01</b>Produtividade</button>
+  <button role="tab" id="ta-2" aria-controls="pa-2" aria-selected="false" tabindex="-1"><b>02</b>Custo da hora</button>
+  <button role="tab" id="ta-3" aria-controls="pa-3" aria-selected="false" tabindex="-1"><b>03</b>Custo da obra</button>
+  <button role="tab" id="ta-4" aria-controls="pa-4" aria-selected="false" tabindex="-1"><b>04</b>BDI e preço</button>
+  <button role="tab" id="ta-5" aria-controls="pa-5" aria-selected="false" tabindex="-1"><b>05</b>Contrato e acompanhamento</button>
+ </div>
+ <div class="painel" role="tabpanel" id="pa-1" aria-labelledby="ta-1">
+  <div class="card folha"><div class="t">Folha 01 · estudo de produtividade</div>
+   <table class="tab" id="f-prod"><thead><tr><th>Serviço</th><th>Quantidade</th><th>Índice (h/un)</th><th>Horas</th></tr></thead><tbody>
+    <tr><td>Demolição do piso</td><td>1.200 m²</td><td>0,40</td><td>480</td></tr>
+    <tr><td>Montagem da estrutura metálica</td><td>18 t</td><td>40,00</td><td>720</td></tr>
+    <tr><td>Cobertura com telha</td><td>1.500 m²</td><td>0,50</td><td>750</td></tr>
+    <tr><td>Piso de concreto</td><td>1.200 m²</td><td>0,60</td><td>720</td></tr>
+    <tr><td>Instalações elétricas</td><td>110 pontos</td><td>3,00</td><td>330</td></tr>
+    <tr class="tot"><td>Total</td><td></td><td></td><td>3.000</td></tr>
+   </tbody></table></div>
+  <div class="exp"><h3>Quantas horas a sua equipe leva por m², por tonelada, por ponto</h3><p>Parto do histórico das suas obras. Sem histórico, uso referência de mercado e ajusto na primeira obra acompanhada. É aqui que um orçamento de tabela genérica erra primeiro.</p></div>
+ </div>
+ <div class="painel" role="tabpanel" id="pa-2" aria-labelledby="ta-2">
+  <div class="card folha"><div class="t">Folha 02 · custo da hora da equipe</div>
+   <table class="tab" id="f-hora"><thead><tr><th>Item</th><th>R$ por hora</th></tr></thead><tbody>
+    <tr><td>Salário médio</td><td>13,00</td></tr>
+    <tr><td>Encargos sociais (70%)</td><td>9,10</td></tr>
+    <tr><td>Alimentação, transporte e EPI</td><td>2,90</td></tr>
+    <tr class="tot"><td>Custo da hora</td><td>25,00</td></tr>
+   </tbody></table>
+   <p class="conta">3.000 h × R$ 25,00 = <b>R$ 75.000</b> de mão de obra</p></div>
+  <div class="exp"><h3>A hora que você paga, não só o salário</h3><p>Encargos, alimentação, transporte e EPI entram no custo de cada hora. O percentual de encargos eu confirmo com o seu contador.</p></div>
+ </div>
+ <div class="painel" role="tabpanel" id="pa-3" aria-labelledby="ta-3">
+  <div class="card folha"><div class="t">Folha 03 · custo da obra</div>
+   <table class="tab" id="f-custo"><thead><tr><th>Grupo de custo</th><th>R$</th></tr></thead><tbody>
+    <tr><td>Material (com cotação)</td><td>120.000</td></tr>
+    <tr><td>Mão de obra própria (folha 02)</td><td>75.000</td></tr>
+    <tr><td>Terceiros</td><td>30.000</td></tr>
+    <tr><td>Equipamentos e locação</td><td>12.000</td></tr>
+    <tr><td>Despesas de obra (canteiro)</td><td>9.000</td></tr>
+    <tr class="tot"><td>Custo da obra</td><td>246.000</td></tr>
+   </tbody></table></div>
+  <div class="exp"><h3>Cada número com origem</h3><p>Material e terceiros com cotação e data, mão de obra das folhas anteriores, canteiro com os gastos fixos da obra. Tudo fica na memória de cálculo para você defender o preço.</p></div>
+ </div>
+ <div class="painel" role="tabpanel" id="pa-4" aria-labelledby="ta-4">
+  <div class="card folha"><div class="t">Folha 04 · BDI e preço de venda</div>
+   <table class="tab" id="f-bdi"><thead><tr><th>Sobre o preço</th><th>%</th><th>R$</th></tr></thead><tbody>
+    <tr><td>Administração central (escritório, veículos)</td><td>4%</td><td>12.000</td></tr>
+    <tr><td>Contingência (riscos da obra)</td><td>2%</td><td>6.000</td></tr>
+    <tr><td>Impostos (alíquota do seu contador)</td><td>6%</td><td>18.000</td></tr>
+    <tr><td>Lucro</td><td>6%</td><td>18.000</td></tr>
+    <tr class="tot"><td>Total</td><td>18%</td><td>54.000</td></tr>
+   </tbody></table>
+   <p class="conta">246.000 ÷ (1 − 0,18) = <b>R$ 300.000</b> · BDI de 21,95% sobre o custo</p></div>
+  <div class="exp"><h3>O preço que paga a obra, o escritório e o seu lucro</h3><p>No exemplo do topo, a obra fechou com R$ 18.000: o valor do imposto. O escritório e o lucro saíram do seu bolso. Por isso o BDI é calculado, não chutado.</p></div>
+ </div>
+ <div class="painel" role="tabpanel" id="pa-5" aria-labelledby="ta-5">
+  <div class="card folha"><div class="t">Folha 05 · medição do mês 1</div>
+   <table class="tab" id="f-med"><thead><tr><th>Indicador</th><th>Mês 1</th></tr></thead><tbody>
+    <tr><td>Avanço físico medido</td><td>22%</td></tr>
+    <tr><td>Valor agregado (orçado × avanço)</td><td>54.120</td></tr>
+    <tr><td>Custo real</td><td>63.000</td></tr>
+    <tr><td>Desempenho de custo</td><td>0,86</td></tr>
+    <tr><td>Produtividade da equipe</td><td>92%</td></tr>
+    <tr class="tot"><td>Desvio acumulado (contingência: 6.000)</td><td class="al">+8.880</td></tr>
+   </tbody></table></div>
+  <div class="exp"><h3>Contrato assinado, a obra passa a ser medida</h3><p>Todo mês: valor agregado contra custo real, produtividade, preço de compra e quanto da contingência já foi usado. No exemplo, o desvio do 1º mês já passou da contingência inteira; é a hora de cobrar o aditivo, renegociar a compra e recuperar a produtividade.</p><p><a href="#sinal">Ver a tabela do mês 1</a></p></div>
+ </div>
 </div></section>
 
 <section id="sinal" class="faixa f-escura"><div class="w sinal">
@@ -421,11 +528,11 @@ footer a{color:var(--claro)}
 
 <section id="como" class="faixa f-pedra"><div class="w">
  <div class="cab"><div><span class="ey">Como funciona</span><h2>Da conversa ao acompanhamento</h2></div><p>Sem sistema novo: o trabalho usa o orçamento, as notas e as planilhas que você já tem.</p></div>
- <ol class="fluxo" data-rev>
-  <li><span class="pz">Dia 1</span><h3>Conversa de 30 minutos</h3><ul><li>Você conta uma obra ou um orçamento</li><li>Eu digo se o trabalho faz sentido</li><li>Sem custo e sem compromisso</li></ul></li>
-  <li><span class="pz">Até 2 dias</span><h3>Proposta por escrito</h3><ul><li>Escopo, prazo e valor por e-mail</li><li>Você aprova e assina</li><li>Sigilo dos seus números em contrato</li></ul></li>
-  <li><span class="pz">5 dias a 4 semanas</span><h3>Revisão, piloto ou diagnóstico</h3><ul><li>Você envia os dados que já tem</li><li>Eu organizo, calculo e comparo</li><li>Reunião com o resultado</li></ul></li>
-  <li><span class="pz">Todo mês</span><h3>Acompanhamento</h3><ul><li>Previsto x realizado de cada obra</li><li>Aviso de desvio antes de fechar o mês</li><li>Margem projetada até o fim</li></ul></li>
+ <ol class="passos" data-rev>
+  <li class="card"><span class="t">Etapa 01 · dia 1</span><h3>Conversa de 30 minutos</h3><ul><li>Você conta uma obra ou um orçamento</li><li>Eu digo se o trabalho faz sentido</li><li>Sem custo e sem compromisso</li></ul></li>
+  <li class="card"><span class="t">Etapa 02 · até 2 dias</span><h3>Proposta por escrito</h3><ul><li>Escopo, prazo e valor por e-mail</li><li>Você aprova e assina</li><li>Sigilo dos seus números em contrato</li></ul></li>
+  <li class="card"><span class="t">Etapa 03 · 5 dias a 4 semanas</span><h3>Revisão, piloto ou diagnóstico</h3><ul><li>Você envia os dados que já tem</li><li>Eu organizo, calculo e comparo</li><li>Reunião com o resultado</li></ul></li>
+  <li class="card"><span class="t">Etapa 04 · todo mês</span><h3>Acompanhamento</h3><ul><li>Medição e valor agregado de cada obra</li><li>Aviso de desvio antes de fechar o mês</li><li>Margem projetada até o fim</li></ul></li>
  </ol>
 </div></section>
 
@@ -435,21 +542,23 @@ footer a{color:var(--claro)}
   <span class="ey" style="margin-bottom:0">Quem conduz</span>
   <h2>O método dos grandes projetos, <em>no tamanho da sua obra</em></h2>
   <p>Sou engenheiro de produção, com especialização em engenharia de planejamento e em gerenciamento de projetos. Em mais de 11 anos de grandes projetos industriais trabalhei com orçamento, controle de custos e controle de produtividade, do canteiro ao relatório da diretoria. Levo esse método para empresas de 5 a 50 pessoas: sem sistema novo e sem relatório que ninguém lê.</p>
-  <div class="stats" data-rev><div><b data-conta="11+">11+</b><span>anos em custos de projetos</span></div><div><b data-conta="4">4</b><span>setores industriais</span></div><div><b data-conta="2">2</b><span>países</span></div></div>
-  <ul class="setores" aria-label="4 setores">
+  <div class="stats" data-rev><div><b data-conta="11+">11+</b><span>anos em custos de projetos</span></div><div><b data-conta="5">5</b><span>setores</span></div><div><b data-conta="2">2</b><span>países</span></div></div>
+  <ul class="setores" aria-label="5 setores">
+   <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21h18 M5 21V11l7-5 7 5v10 M9 21v-6h6v6"/></svg>Construção civil</li>
    <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20l6-11 4 6 3-4 5 9Z M14 6l3-3 2 2-3 3"/></svg>Mineração</li>
    <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c3 4.5 5 7.3 5 10a5 5 0 0 1-10 0c0-2.7 2-5.5 5-10Z"/></svg>Petróleo e gás</li>
    <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 5 13h6l-1 9 8-11h-6Z"/></svg>Energia</li>
    <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21V10 M12 14c-4 0-7-3-7-7 4 0 7 3 7 7Z M12 11c0-4 3-7 7-7 0 4-3 7-7 7Z"/></svg>Fertilizantes</li>
    <li class="paises"><img src="assets/bandeira-br.svg" alt="" width="24" height="17"><img src="assets/bandeira-ar.svg" alt="" width="24" height="17">Brasil e Argentina</li>
   </ul>
-  <ol class="linha" aria-label="Trajetória" data-rev>
-   <li><b>2014</b><span>Comecei no canteiro, como ajudante de obra: apontamento de equipe e controle de campo.</span></li>
-   <li><b>2015 a 2018</b><span>Controle de produção, produtividade e indicadores em montagem eletromecânica.</span></li>
-   <li><b>2018 a 2023</b><span>Custos, forecast e orçamento: de técnico de custos a técnico de planejamento sênior.</span></li>
-   <li><b>2023 em diante</b><span>Engenheiro de planejamento e custos em projetos industriais no Brasil e na Argentina.</span></li>
+   <ol class="linha" aria-label="Trajetória, da primeira à mais recente" data-rev>
+   <li><b>2 anos</b><div><strong>Construção civil e terraplenagem</strong><span>No canteiro, com equipe e apontamento de campo: é onde a produtividade nasce.</span></div><img src="assets/bandeira-br.svg" alt="Brasil" width="24" height="17"></li>
+   <li><b>2 anos</b><div><strong>Montagem eletromecânica em mineração</strong><span>Controle de produção, produtividade e indicadores semanais.</span></div><img src="assets/bandeira-br.svg" alt="Brasil" width="24" height="17"></li>
+   <li><b>2 anos</b><div><strong>Óleo e gás: construção de plataforma de petróleo</strong><span>Relatórios de desempenho e histograma de mão de obra.</span></div><img src="assets/bandeira-br.svg" alt="Brasil" width="24" height="17"></li>
+   <li><b>3 anos</b><div><strong>Planta de fertilizantes e termelétrica (remoto)</strong><span>Orçamento, forecast e cenários de custo.</span></div><img src="assets/bandeira-br.svg" alt="Brasil" width="24" height="17"></li>
+   <li class="perto"><b>3 anos</b><div><strong>Contratos de manutenção e paradas</strong><span>Ordens de serviço tratadas como pequenas obras: orçamento, medição e desvio. É o trabalho mais parecido com o da sua empresa.</span></div><img src="assets/bandeira-br.svg" alt="Brasil" width="24" height="17"></li>
+   <li><b>1 ano</b><div><strong>Retomada de contratos de gasoduto e oleoduto</strong><span>Planejamento e custos à distância, em outro país.</span></div><img src="assets/bandeira-ar.svg" alt="Argentina" width="24" height="17"></li>
   </ol>
-  <p class="u">Também: Primavera P6, Power BI e Lean Six Sigma (Yellow Belt).</p>
  </div>
 </div></section>
 
@@ -488,6 +597,7 @@ footer a{color:var(--claro)}
 
 <footer><div class="w"><span class="u">ControlRR · Gestão e Controle. Exemplos com valores fictícios; não é promessa de resultado.</span><span class="u"><a href="privacidade.html">Privacidade</a> · <a href="https://www.instagram.com/controlrr.consultoria/" rel="noopener">Instagram</a></span></div></footer>
 <script src="assets/origem.js"></script>
+<script src="assets/abas.js"></script>
 <script src="assets/movimento.js"></script>
 </body>
 </html>

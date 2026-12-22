@@ -75,7 +75,7 @@ const num = s => Number(String(s).replace(/[^\d−-]/g, '').replace('−', '-'))
   const t = await q.evaluate(() => document.body.innerText);
 
   const secoes = await q.evaluate(() => [...document.querySelectorAll('main section')].map(x => x.id).join(','));
-  confere(secoes === 'vaza,orcamento,sinal,pacotes,como,quem,perguntas,contato', 'início: blocos na ordem (' + secoes + ')');
+  confere(secoes === 'vaza,orcamento,metodo,sinal,pacotes,como,quem,perguntas,contato', 'início: blocos na ordem (' + secoes + ')');
   confere(await q.evaluate(() => document.querySelectorAll('h1').length === 1 && /margem que você orçou/.test(document.querySelector('h1').innerText)), 'início: um único título principal, sobre a margem orçada');
 
   // Exemplo do galpão: os números batem entre si
@@ -99,6 +99,14 @@ const num = s => Number(String(s).replace(/[^\d−-]/g, '').replace('−', '-'))
   const le = await q.evaluate(() => document.querySelector('#leitura').innerText);
   confere(/5\.600/.test(le) && /8\.000/.test(le) && 5600 + 8000 === 13600 && /92%/.test(le) && Math.round(16500 / 18000 * 100) === 92 && Math.round(18000 / 75000 * 100) === 24, 'leitura da tabela: item não previsto + compra antecipada = 13.600; produtividade 92% (22% feito com 24% das horas)');
   confere(!/(Techint|Usiminas|Ternium|Vale S|Petrobras|Yara|Galvani|Enarsa|Viracopos|siderurgia)/i.test(html), 'quem conduz: nenhum empregador, cliente, projeto ou siderurgia citado');
+  // v78: folhas do método batem com o exemplo (horas, custo da hora, custo da obra, BDI)
+  const fm = await q.evaluate(() => ['f-prod','f-hora','f-custo','f-bdi'].map(id => [...document.querySelectorAll('#' + id + ' tbody tr')].map(r => [...r.cells].map(c => c.innerText))));
+  const hs = fm[0].slice(0, -1).map(r => num(r[3])), hh = fm[1].slice(0, -1).map(r => parseFloat(r[1].replace(',', '.')));
+  const cs = fm[2].slice(0, -1).map(r => num(r[1])), bd = fm[3].slice(0, -1).map(r => num(r[2]));
+  const H = hs.reduce((a, b) => a + b), CH = hh.reduce((a, b) => a + b), C = cs.reduce((a, b) => a + b), B = bd.reduce((a, b) => a + b);
+  confere(H === 3000 && num(fm[0][5][3]) === H && Math.abs(CH - 25) < 1e-9 && H * CH === 75000 && cs[1] === 75000 && C === 246000 && num(fm[2][5][1]) === C && B === 54000 && C + B === 300000 && Math.abs(C / (1 - 0.18) - 300000) < 1 && Math.round(660 / 720 * 100) === 92, 'método: 3.000 h × R$ 25 = 75.000; custo 246.000; BDI 54.000 (18% do preço); preço 300.000; 660 h previstas / 720 h reais = 92%');
+  const ab = await q.evaluate(async () => { const t = [...document.querySelectorAll('#metodo [role=tab]')]; const vis = () => [...document.querySelectorAll('#metodo [role=tabpanel]')].filter(p => !p.hidden).map(p => p.id).join(); const a = vis(); t[3].click(); const b = vis(); t[3].dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowRight' })); return [t.length, a, b, vis()].join('|'); });
+  confere(ab === '5|pa-1|pa-4|pa-5', 'método: 5 abas, uma folha por vez, clique e setas trocam (' + ab + ')');
   // Pacotes: três, sem preço, piloto vira etapa do diagnóstico
   const pk = await q.evaluate(() => [...document.querySelectorAll('#pacotes .pk h3')].map(h => h.innerText));
   confere(pk.join('|') === 'Revisão de orçamento|Piloto: Raio-X de uma obra|Diagnóstico de margem por obra|Acompanhamento mensal', 'pacotes: revisão de orçamento, piloto, diagnóstico e acompanhamento (' + pk.join(' / ') + ')');
@@ -108,7 +116,7 @@ const num = s => Number(String(s).replace(/[^\d−-]/g, '').replace('−', '-'))
   confere(!/R\$/.test(pkt) && (pkt.match(/Valor sob consulta/g) || []).length === 4, 'pacotes: nenhum preço publicado, os quatro com valor sob consulta');
   confere(/primeira etapa do diagnóstico/.test(pkt) && /3 últimas obras encerradas e 1 obra em andamento/.test(pkt) && /Até 3 obras abertas/.test(pkt) && /Mínimo de 3 meses/.test(pkt), 'pacotes: escopo igual ao da proposta (piloto vira etapa; 3 + 1 obras; até 3 obras; mínimo de 3 meses)');
   confere(/encaminho ao seu contador/.test(t) && !/garant/i.test(t) && /não é promessa de resultado/.test(t), 'conteúdo: sem promessa de resultado; tema fiscal vai ao contador');
-  confere(/4\s+setores/.test(t) && !/siderurgia/i.test(t) && !/Ranye/.test(html), 'quem conduz: 4 setores, sem siderurgia e sem nome');
+  confere(/5\s+setores/.test(t) && !/siderurgia/i.test(t) && !/Ranye/.test(html) && !/Primavera|Power BI|Six Sigma/.test(t), 'quem conduz: 5 setores, sem siderurgia, sem nome e sem certificação de ferramenta');
   confere(!/\b(nós|nosso|nossa|fazemos|oferecemos)\b/i.test(t), 'voz: primeira pessoa do singular (sem "nós")');
 
   // Cores: só a paleta e as derivadas documentadas
