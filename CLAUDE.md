@@ -19,7 +19,7 @@ Site de uma página da ControlRR, consultoria de gestão de custos para pequenas
 
 ## Estrutura da página (v75)
 1. Topo (pergunta da margem orçada, botão de WhatsApp, cartão do galpão) · Onde a margem vaza (aditivo, prazo, compras) · O sinal aparece no 1º mês (previsto x realizado) · Pacotes (piloto, diagnóstico, acompanhamento; sem preço, "Valor sob consulta") · Como funciona (4 passos) · Quem conduz (mascote com capacete, 11+ anos / 4 setores / 2 países) · Perguntas · Contato.
-2. Preço nunca aparece no site (decisão de 22/12/2026). O escopo dos pacotes precisa bater com a proposta comercial: piloto = 1 obra encerrada, 10 dias, relatório de 2 páginas, reunião de 45 min, 3 recomendações, vira a 1ª etapa do diagnóstico; diagnóstico = 3 obras encerradas + 1 em andamento, 4 semanas; acompanhamento = até 3 obras, mínimo de 3 meses.
+2. Pacotes: o diagnóstico é o cartão escuro do meio, com o selo "O trabalho completo". Preço nunca aparece no site (decisão de 22/12/2026). O escopo dos pacotes precisa bater com a proposta comercial: piloto = 1 obra encerrada, 10 dias, relatório de 2 páginas, reunião de 45 min, 3 recomendações, vira a 1ª etapa do diagnóstico; diagnóstico = 3 obras encerradas + 1 em andamento, 4 semanas; acompanhamento = até 3 obras, mínimo de 3 meses.
 
 ## Exemplo (os números precisam bater em todo o site; o teste confere)
 1. Reforma de galpão, contrato R$ 300.000. Orçado: material 120.000, mão de obra 75.000, terceiros 30.000, equipamentos 12.000, despesas 9.000 = 246.000; margem 54.000 (18%).
@@ -27,13 +27,13 @@ Site de uma página da ControlRR, consultoria de gestão de custos para pequenas
 3. Mês 1, avanço físico 22%: previsto (orçado × 22%) 26.400 / 16.500 / 6.600 / 2.640 / 1.980 = 54.120; realizado 40.000 / 18.000 / 0 / 3.000 / 2.000 = 63.000; desvio +8.880. Marcados os desvios acima de 5%.
 4. Os números da loja (faturamento R$ 50.000, ponto de equilíbrio R$ 39.024, produtos A, B e C) ficam no histórico até a v74 e em `arquivo/v74-loja/`.
 
-## Visual
-1. Paleta verde e clara (fechada): fundo #F2F5F3, cartão #FFF, verdes #083B2A #0C7A4C #1DA86A #7FBF9C #C8EDD7 #E8F7EE; coral #E8573A para ruim; âmbar #C98A12 para atenção; texto #101914 e #5B6760. Manrope nos títulos, Inter no texto.
-2. Derivadas permitidas (contraste e linhas): linha #DDE4E0, coral claro #FCE9E4, âmbar claro #FAF0DC, coral para texto #B23E22, âmbar para texto #8A5A00, cinza de gráfico #BFC9C4. O teste reprova qualquer outra cor no `index.html`.
-3. Escala de fonte: 13 (rótulos), 14, 16, 18, 24, 32 e os títulos grandes em clamp. Textos dentro de SVG seguem a medida do desenho.
-4. Profundidade: sem 3D na v75. Painéis suspensos com as sombras em camadas `--sh1` e `--sh2`; luz suave no fundo (branco e #E8F7EE). Sem esferas, sem formas abstratas, sem 3D decorativo.
-5. Sem fotos de banco de imagem, sem emojis, sem copiar design de outras empresas.
-6. Sem sinais de modelo pronto (v53): sem rótulo em maiúsculas acima de título, ênfase em verde só nos títulos do topo e de Quem conduz (v54, escolha do Ranye), sem cartão dentro de cartão, sem setas.
+## Visual (v76)
+1. Base: análise de design da Databricks no getdesign.md (22/12/2026), adaptada. A cor e o logo são da ControlRR; da base vêm só a geometria, a tipografia e o ritmo de faixas. Detalhes em `DESIGN.md`.
+2. Paleta (fechada, o teste reprova outra cor no `index.html`): canvas #FFFFFF, papel #F9F7F4, pedra #EEEDE9, linhas #DCE0DE e #D2D1CB; escuro #072B20, cartão escuro #0E3A2D, linha no escuro #1E4A3C; tinta #12241E, tinta secundária #56655E, texto no escuro #C8D6CF e #9FB5AB. Verdes da marca #0C7A4C (ação), #083B2A, #1DA86A, #7FBF9C, #C8EDD7. Coral #E8573A / #B23E22 / #FCE9E4 só para desvio e perda; âmbar #C98A12 / #8A5A00 só para atenção.
+3. Fontes: DM Sans no texto e nos títulos (peso 500, nunca negrito em título), DM Mono em números, tabelas, rótulos e valores. Arquivos em `site/assets/fonts` com a licença OFL.
+4. Geometria reta: botões, cartões e tabelas sem cantos arredondados. Botão principal verde; alternativo em tinta. Rótulos em maiúsculas e mono acima dos títulos de seção (a regra v53 contra rótulo em maiúsculas caiu na v76).
+5. Faixas alternadas: branco, papel, escuro, pedra. Sombra em camadas `--sh3` só nos cartões principais. O teste confere contraste mínimo de 4,5 em todo texto.
+6. Sem fotos de banco de imagem, sem emojis, sem formas decorativas.
 
 ## Regras de conteúdo
 1. Sempre no singular e em primeira pessoa (Ranye atende sozinho: "Eu levo...", "Tenho formação...", "Combino com você"; v74, vinda do site no ar de 20/12), mas sem citar o nome nem mostrar foto (v67). Setores: mineração, petróleo e gás, energia e fertilizantes (4 setores; siderurgia saiu em 20/12). Desde a v72 o único rosto é o mascote: o pote do método com rosto de analista (óculos, prancheta), sem nenhum traço do Ranye. Padrão sem capacete (`site/assets/mascote-controlrr.svg`: perfil e conteúdo); com capacete branco sem logo quando o assunto é obra ou método de grandes projetos (`site/assets/mascote-engenheiro.svg`: Quem conduz). Sem bochecha, sem aceno, sem joinha, nada apontando para cima com a mão.
@@ -48,7 +48,7 @@ Site de uma página da ControlRR, consultoria de gestão de custos para pequenas
 3. O repositório é público: nada de dado pessoal, de cliente ou do empregador em arquivo versionado.
 
 ## Pendências
-0. (v75) Página principal para empresas de obra. Falta: Ranye aprovar, merge na main e arrastar o zip no Netlify; reenviar o sitemap no Search Console; trocar a bio do Instagram.
+0. (v75 na main em 22/12; v76 visual na branch, esperando aprovação) Falta: arrastar o zip no Netlify; reenviar o sitemap no Search Console; trocar a bio do Instagram.
 1. Responsável (nome ou CNPJ) na política de privacidade. A retenção de 12 meses já está na política (seção 6) e é a mesma da proposta comercial (confirmada em 22/12/2026).
 2. (v68) Domínio no ar pelo Netlify, sem noindex, verificado no Search Console. Falta: Perfil da Empresa no Google; apagar o Worker do Cloudflare.
 3. Apagar a branch antiga `v29-nova-direcao`.

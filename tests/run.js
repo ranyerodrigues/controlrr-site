@@ -49,7 +49,7 @@ const num = s => Number(String(s).replace(/[^\d−-]/g, '').replace('−', '-'))
     await p.goto(BASE + '/' + page); await p.waitForTimeout(600);
     if (page === 'index.html') {
       const fonts = await p.evaluate(async () => { await document.fonts.ready; return [...document.fonts].filter(f => f.status === 'loaded').map(f => f.family.replace(/"/g, '')); });
-      confere(fonts.includes('Manrope') && fonts.includes('Inter'), 'fontes Manrope e Inter carregadas');
+      confere(fonts.includes('DM Sans') && fonts.includes('DM Mono'), 'fontes DM Sans e DM Mono carregadas (v76)');
       const robots = await p.evaluate(() => (document.querySelector('meta[name=robots]') || {}).content || '');
       confere(!/noindex/.test(robots), 'início: sem noindex');
     }
@@ -104,7 +104,8 @@ const num = s => Number(String(s).replace(/[^\d−-]/g, '').replace('−', '-'))
 
   // Cores: só a paleta e as derivadas documentadas
   const cores = html.match(/#[0-9A-Fa-f]{6}\b/g).map(c => c.toUpperCase());
-  const PALETA = ['#F2F5F3', '#FFFFFF', '#083B2A', '#0C7A4C', '#1DA86A', '#7FBF9C', '#C8EDD7', '#E8F7EE', '#E8573A', '#C98A12', '#101914', '#5B6760', '#DDE4E0', '#FCE9E4', '#FAF0DC', '#B23E22', '#8A5A00', '#BFC9C4'];
+  // v76: superfícies papel e pedra, escuro verde-petróleo, tinta e cinzas novos; verdes, coral e âmbar da marca.
+  const PALETA = ['#FFFFFF', '#F9F7F4', '#EEEDE9', '#DCE0DE', '#D2D1CB', '#072B20', '#0E3A2D', '#1E4A3C', '#12241E', '#56655E', '#9FB5AB', '#C8D6CF', '#0C7A4C', '#083B2A', '#1DA86A', '#7FBF9C', '#C8EDD7', '#E8573A', '#B23E22', '#FCE9E4', '#C98A12', '#8A5A00'];
   const fora = [...new Set(cores.filter(c => PALETA.indexOf(c) < 0))];
   confere(fora.length === 0, 'visual: só cores da paleta (' + (fora.join(' ') || 'nenhuma fora') + ')');
 
@@ -114,6 +115,19 @@ const num = s => Number(String(s).replace(/[^\d−-]/g, '').replace('−', '-'))
   const est = await q.evaluate(() => ({ skip: document.querySelector('a.pular').getAttribute('href'), main: document.querySelector('main').id, form: document.querySelectorAll('form').length, ig: !!document.querySelector('#contato a[href^="https://www.instagram.com/controlrr.consultoria"]'), mail: !!document.querySelector('#contato a[href="mailto:controlrr.consultoria@gmail.com"]'), alt: [...document.querySelectorAll('img')].every(i => i.alt), ld: (() => { try { return JSON.parse(document.querySelector('script[type="application/ld+json"]').textContent)['@type']; } catch (e) { return ''; } })() }));
   confere(est.skip === '#conteudo' && est.main === 'conteudo', 'acessibilidade: "Pular para o conteúdo" leva ao <main>');
   confere(est.alt, 'acessibilidade: toda imagem tem texto alternativo');
+  const contraste = await q.evaluate(() => {
+    const rgb = c => c.match(/\d+(\.\d+)?/g).slice(0, 3).map(Number).map(v => { v /= 255; return v <= .03928 ? v / 12.92 : Math.pow((v + .055) / 1.055, 2.4); });
+    const lum = c => { const [r, g, b] = rgb(c); return .2126 * r + .7152 * g + .0722 * b; };
+    const fundo = el => { while (el) { const b = getComputedStyle(el).backgroundColor; if (b && !/rgba\(0, 0, 0, 0\)|transparent/.test(b)) return b; el = el.parentElement; } return 'rgb(255,255,255)'; };
+    const ruins = [];
+    document.querySelectorAll('main p, main li, main td, main th, main span, main small, main summary, main h1, main h2, main h3, footer span, header a').forEach(e => {
+      if (!e.innerText || !e.innerText.trim() || e.offsetParent === null) return;
+      const a = lum(getComputedStyle(e).color), b = lum(fundo(e)); const r = (Math.max(a, b) + .05) / (Math.min(a, b) + .05);
+      if (r < 4.5) ruins.push(e.innerText.trim().slice(0, 30) + ' ' + r.toFixed(2));
+    });
+    return ruins;
+  });
+  confere(contraste.length === 0, 'acessibilidade: contraste de texto de pelo menos 4,5 (' + (contraste.slice(0, 3).join(' | ') || 'ok') + ')');
   confere(est.form === 0 && est.ig && est.mail, 'contato: sem formulário, com Instagram e e-mail');
   confere(est.ld === 'ProfessionalService' && /<link rel="canonical" href="https:\/\/controlrr\.com\.br\/">/.test(html), 'busca: canonical no domínio e dados estruturados válidos');
   await q.screenshot({ path: path.join(OUT, 'computador.png'), fullPage: true });
