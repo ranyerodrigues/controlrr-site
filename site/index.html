@@ -425,6 +425,33 @@ footer a{color:var(--claro)}
 @media (max-width:900px){.etapas .painel{grid-template-columns:1fr;gap:20px}.etapas{padding-left:22px}.etapas>li::before{left:-30px}.etapas li.esc{padding:20px}.topo .hero{padding-top:40px;padding-bottom:64px}}
 @media (max-width:640px){.vz{grid-template-columns:1fr}.folha,.etapas .tb-card{overflow-x:auto}.etapas li.esc{padding:16px}}
 @media (prefers-reduced-motion:reduce){.vz article:hover{transform:none}}
+
+/* v82: pacotes em cartões separados e cumulativos, cartão cinza sobre fundo branco, trajetória com total, prazos maiores */
+.pks{display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:auto auto auto 1fr auto auto auto;gap:20px;border:0;align-items:stretch}
+.pk{grid-row:span 7;display:grid;grid-template-rows:subgrid;gap:12px;background:var(--papel);border:1px solid var(--pedra);padding:26px 22px;box-shadow:none}
+.pk+.pk{border-left:1px solid var(--pedra)}
+.pk.pr{margin:0;background:var(--escuro);border-color:var(--escuro);box-shadow:var(--sh3)}
+.pk .q,.pk .selo{align-self:start;justify-self:start}
+.pk ul{align-self:start}
+.pk li.mais{font-weight:600;padding-left:0}
+.pk li.mais::before{display:none}
+.pk .env{font-size:14px;line-height:1.5;color:var(--tinta-2);border-top:1px solid var(--linha);padding-top:12px;align-self:end}
+.pk .env b{display:block;font:500 11px/1.6 var(--mono);text-transform:uppercase;letter-spacing:.04em;color:var(--verde)}
+.pk.pr .env{color:var(--claro);border-top-color:var(--escuro-linha)}
+.pk.pr .env b{color:var(--menta)}
+.pk .rd{margin-top:0;padding-top:0}
+.pk:hover{box-shadow:var(--sh3)}
+.formacao li,.traj>li{background:var(--papel)}
+.formacao li{height:100%}
+.traj>li{grid-template-columns:110px 300px 1fr 170px}
+.traj .foco{justify-self:stretch;white-space:nowrap}
+.traj>li.tot-traj{background:var(--escuro);border-color:var(--escuro);color:#FFFFFF}
+.traj>li.tot-traj .qd b,.traj>li.tot-traj .foco{color:var(--escuro);background:var(--menta-cl)}
+.traj>li.tot-traj .qd b{background:none;color:var(--menta)}
+.traj>li.tot-traj strong{color:#FFFFFF}
+.traj>li.tot-traj p{color:var(--claro)}
+@media (max-width:1180px){.pks{grid-template-columns:1fr 1fr;grid-template-rows:none}.pk{grid-row:auto;display:flex;flex-direction:column}.pk .rd{margin-top:auto}.traj>li{grid-template-columns:100px 1fr}.traj .foco{justify-self:start}}
+@media (max-width:640px){.pks{grid-template-columns:1fr}.pk+.pk{border-top:1px solid var(--pedra)}}
 </style>
 </head>
 <body>
@@ -631,7 +658,7 @@ footer a{color:var(--claro)}
     <tr><td>Compras acima do orçado e perda</td><td>6.000</td><td>Interno</td><td>3 cotações e controle de consumo</td></tr>
     <tr class="tot"><td>Total</td><td>21.600</td><td></td><td></td></tr>
    </tbody></table></div>
-   <div class="exp"><h3>R$ 13.200 eram do cliente e não foram cobrados</h3><p>É o que o piloto e o diagnóstico mostram nas obras que já terminaram: quanto da diferença entre a margem orçada e a real era cobrável, quanto era seu e o que muda na próxima obra.</p></div></div></li>
+   <div class="exp"><h3>R$ 13.200 eram do cliente e não foram cobrados</h3><p>No mês 1 a obra ainda projetava 12,8%. Sem acompanhamento nos meses seguintes, a mudança de layout entrou sem aditivo, as salas foram liberadas tarde sem registro e faltou material: a obra fechou em 6%.</p><p>É o que o piloto e o diagnóstico mostram nas obras que já terminaram: quanto da diferença entre a margem orçada e a real era cobrável, quanto era seu e o que muda na próxima obra.</p></div></div></li>
 
  </ol>
 </div></section>
@@ -645,26 +672,28 @@ footer a{color:var(--claro)}
    <p>Um orçamento antes de você mandar o preço ao cliente.</p>
    <ul>
     <li>Quantitativos conferidos contra o projeto</li>
-    <li>Produtividade e horas da sua equipe por serviço</li>
-    <li>Preços de material e terceiros com 3 cotações</li>
-    <li>Memória de cálculo com fórmulas e premissas</li>
-    <li>Mapa de riscos para dimensionar a contingência</li>
-    <li>BDI e preço de venda calculados, não chutados</li>
+    <li>Produtividade e custo da hora por função</li>
+    <li>Material e terceiros com 3 cotações</li>
+    <li>Mapa de riscos para a contingência</li>
+    <li>BDI e preço de venda com memória de cálculo</li>
    </ul>
-   <div class="rd"><b>5 dias úteis</b><span class="u">Orçamento revisado e reunião de 45 minutos. Valor sob consulta.</span></div>
+   <p class="env"><b>Você envia</b>projeto, orçamento e cotações que já tem</p>
+   <div class="rd"><b>7 dias úteis</b><span class="u">Orçamento revisado e reunião de 45 minutos. Valor sob consulta.</span></div>
    <a class="b pk-b" data-wa href="https://wa.me/5531983298754?text=Ol%C3%A1!%20Vi%20no%20site%20a%20Revis%C3%A3o%20de%20or%C3%A7amento%20e%20quero%20entender%20se%20faz%20sentido%20para%20a%20minha%20empresa%2C%20sem%20compromisso.">Quero revisar</a>
   </article>
   <article class="pk">
-   <span class="q">Para conhecer o método</span>
+   <span class="q">Obra encerrada</span>
    <h3>Piloto: Raio-X de uma obra</h3>
    <p>Uma obra encerrada nos últimos 12 meses, escolhida por você.</p>
    <ul>
     <li>Margem orçada x margem real, em reais e em %</li>
     <li>A diferença aberta por grupo de custo</li>
-    <li>As causas: aditivo, prazo, compras ou outra que aparecer</li>
+    <li>De quem é cada perda: cliente, interno ou orçamento</li>
+    <li>O que era cobrável por aditivo ou pleito</li>
     <li>Três recomendações para a próxima obra</li>
    </ul>
-   <div class="rd"><b>10 dias</b><span class="u">Relatório de 2 páginas e reunião de 45 minutos. Valor sob consulta.</span></div>
+   <p class="env"><b>Você envia</b>orçamento, aditivos, notas, folha e medições da obra</p>
+   <div class="rd"><b>15 dias</b><span class="u">Relatório de 2 páginas e reunião de 45 minutos. Valor sob consulta.</span></div>
    <a class="b pk-b" data-wa href="https://wa.me/5531983298754?text=Ol%C3%A1!%20Vi%20no%20site%20o%20Piloto%3A%20Raio-X%20de%20uma%20obra%20e%20quero%20entender%20se%20faz%20sentido%20para%20a%20minha%20empresa%2C%20sem%20compromisso.">Quero o piloto</a>
   </article>
   <article class="pk pr">
@@ -672,42 +701,43 @@ footer a{color:var(--claro)}
    <h3>Diagnóstico de margem por obra</h3>
    <p>As 3 últimas obras encerradas e 1 obra em andamento.</p>
    <ul>
-    <li>Margem real de cada obra e o tipo de obra que mais perde</li>
-    <li>Onde a margem vaza, em reais, e de quem é cada perda: cliente (aditivo ou pleito), interno ou orçamento</li>
-    <li>Itens não previstos e produtividade real x orçada</li>
-    <li>A margem que a obra em andamento deve fechar, se nada mudar</li>
-    <li>O custo do escritório e dos veículos rateado nas obras</li>
-    <li>Planilha de previsto x realizado pronta para as próximas obras</li>
-    <li>Regras: folga por grupo de custo e quando parar para assinar o aditivo</li>
+    <li class="mais">Tudo do piloto, nas 3 obras, e mais:</li>
+    <li>O tipo de obra que mais perde margem</li>
+    <li>Produtividade real x orçada, por serviço</li>
+    <li>A margem que a obra em andamento deve fechar</li>
+    <li>Escritório e veículos rateados nas obras</li>
+    <li>Planilha de previsto x realizado pronta para usar</li>
    </ul>
-   <div class="rd"><b>4 semanas</b><span class="u">Relatório final e reunião de apresentação. Valor sob consulta.</span></div>
+   <p class="env"><b>Você envia</b>o mesmo do piloto, das 4 obras, e o custo do escritório</p>
+   <div class="rd"><b>6 semanas</b><span class="u">Relatório final e reunião de apresentação. Valor sob consulta.</span></div>
    <a class="b pk-b" data-wa href="https://wa.me/5531983298754?text=Ol%C3%A1!%20Vi%20no%20site%20o%20Diagn%C3%B3stico%20de%20margem%20por%20obra%20e%20quero%20entender%20se%20faz%20sentido%20para%20a%20minha%20empresa%2C%20sem%20compromisso.">Quero o diagnóstico</a>
   </article>
   <article class="pk">
-   <span class="q">Depois do diagnóstico</span>
+   <span class="q">Obra em andamento</span>
    <h3>Acompanhamento mensal</h3>
    <p>Até 3 obras abertas, acompanhadas todo mês.</p>
    <ul>
-    <li>Previsto x realizado de cada obra pelo avanço físico</li>
-    <li>Boletim de medição conferido e valor agregado de cada obra</li>
+    <li class="mais">A planilha do diagnóstico, todo mês, e mais:</li>
+    <li>Boletim de medição conferido e valor agregado</li>
+    <li>Previsto x realizado com a causa de cada desvio</li>
     <li>Receita medida x custo: o caixa de cada obra</li>
-    <li>Aviso quando um grupo de custo passa do limite combinado</li>
-    <li>Margem final projetada de cada obra</li>
+    <li>Aviso quando um grupo de custo passa do limite</li>
     <li>Reunião de 45 minutos por mês</li>
    </ul>
+   <p class="env"><b>Você envia</b>notas, folha, medição e avanço do mês</p>
    <div class="rd"><b>Mínimo de 3 meses</b><span class="u">Para acompanhar uma obra do começo ao fim. Valor sob consulta.</span></div>
    <a class="b pk-b" data-wa href="https://wa.me/5531983298754?text=Ol%C3%A1!%20Vi%20no%20site%20o%20Acompanhamento%20mensal%20e%20quero%20entender%20se%20faz%20sentido%20para%20a%20minha%20empresa%2C%20sem%20compromisso.">Quero acompanhar</a>
   </article>
  </div>
- <p class="u fora">O trabalho é apoio à decisão com base nos dados que você fornece, sem garantia de resultado. Não fazem parte dos pacotes: contabilidade e impostos (sinalizo e encaminho ao seu contador), execução das mudanças e implantação de sistema. O valor vem por escrito na proposta, depois da conversa.</p>
+ <p class="u fora">Prazos de referência, contados a partir do recebimento completo dos dados; o prazo final vai por escrito na proposta. O trabalho é apoio à decisão com base nos dados que você fornece, sem garantia de resultado. Não fazem parte dos pacotes: contabilidade e impostos (sinalizo e encaminho ao seu contador), execução das mudanças e implantação de sistema. O valor vem por escrito na proposta, depois da conversa.</p>
 </div></section>
 
 <section id="como" class="faixa f-pedra"><div class="w">
  <div class="cab"><div><span class="ey">Como funciona</span><h2>Da conversa ao acompanhamento</h2></div><p>Sem sistema novo: o trabalho usa o orçamento, as notas e as planilhas que você já tem.</p></div>
  <ol class="passos" data-rev>
   <li class="card"><span class="t">Etapa 01 · dia 1</span><h3>Conversa de 30 minutos</h3><ul><li>Você conta uma obra ou um orçamento</li><li>Eu digo se o trabalho faz sentido</li><li>Sem custo e sem compromisso</li></ul></li>
-  <li class="card"><span class="t">Etapa 02 · até 2 dias</span><h3>Proposta por escrito</h3><ul><li>Escopo, prazo e valor por e-mail</li><li>Você aprova e assina</li><li>Sigilo dos seus números em contrato</li></ul></li>
-  <li class="card"><span class="t">Etapa 03 · 5 dias a 4 semanas</span><h3>Revisão, piloto ou diagnóstico</h3><ul><li>Você envia os dados que já tem</li><li>Eu organizo, calculo e comparo</li><li>Reunião com o resultado</li></ul></li>
+  <li class="card"><span class="t">Etapa 02 · até 3 dias úteis</span><h3>Proposta por escrito</h3><ul><li>Escopo, prazo e valor por e-mail</li><li>Você aprova e assina</li><li>Sigilo dos seus números em contrato</li></ul></li>
+  <li class="card"><span class="t">Etapa 03 · 7 dias a 6 semanas</span><h3>Revisão, piloto ou diagnóstico</h3><ul><li>Você envia os dados que já tem</li><li>Eu organizo, calculo e comparo</li><li>Reunião com o resultado</li></ul></li>
   <li class="card"><span class="t">Etapa 04 · todo mês</span><h3>Acompanhamento</h3><ul><li>Medição e valor agregado de cada obra</li><li>Aviso de desvio antes de fechar o mês</li><li>Margem projetada até o fim</li></ul></li>
  </ol>
 </div></section>
@@ -719,11 +749,10 @@ footer a{color:var(--claro)}
   <h2>O método dos grandes projetos, <em>no tamanho da sua obra</em></h2>
   <p>Eu analiso e valido o que a sua obra realmente executou: quanto foi gasto, quanto foi medido e onde dá para melhorar. Começo pelo seu próprio Excel e pelos controles que você já usa. Não vendo sistema.</p>
   <ul class="formacao" aria-label="Formação" data-rev>
-   <li class="card"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9l10-5 10 5-10 5Z M6 11v5c3 2 9 2 12 0v-5 M21 9v5"/></svg><span>Graduação</span><strong>Engenharia de Produção</strong></li>
+   <li class="card"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9l10-5 10 5-10 5Z M6 11v5c3 2 9 2 12 0v-5 M21 9v5"/></svg><span>Graduação</span><strong>Engenharia de<br>Produção</strong></li>
    <li class="card"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h10l4 4v14H5Z M15 3v4h4 M8 12h8 M8 16h5"/></svg><span>Especialização</span><strong>Engenharia de Planejamento</strong></li>
    <li class="card"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h10l4 4v14H5Z M15 3v4h4 M8 12h8 M8 16h5"/></svg><span>Especialização</span><strong>Gerenciamento de Projetos</strong></li>
   </ul>
-  <div class="stats" data-rev><div><b data-conta="11+">11+</b><span>anos em custos de projetos</span></div><div><b data-conta="5">5</b><span>setores</span></div><div><b data-conta="2">2</b><span>países</span></div></div>
  </div>
  <div class="trajw">
   <h3 class="sub">Trajetória, da primeira à mais recente</h3>
@@ -731,9 +760,10 @@ footer a{color:var(--claro)}
    <li class="card"><div class="qd"><b>2 anos</b><img src="assets/bandeira-br.svg" alt="Brasil" width="24" height="17"></div><div class="sg"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21h18 M5 21V11l7-5 7 5v10 M9 21v-6h6v6"/></svg><strong>Construção civil e terraplenagem</strong></div><p>Apontamento e avanço físico de produção: onde a produtividade nasce.</p><span class="foco">Produtividade</span></li>
    <li class="card"><div class="qd"><b>2 anos</b><img src="assets/bandeira-br.svg" alt="Brasil" width="24" height="17"></div><div class="sg"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20l6-11 4 6 3-4 5 9Z M14 6l3-3 2 2-3 3"/></svg><strong>Montagem eletromecânica em mineração</strong></div><p>Controle de produção e reuniões de análise com encarregados e supervisores.</p><span class="foco">Planejamento</span></li>
    <li class="card"><div class="qd"><b>2 anos</b><img src="assets/bandeira-br.svg" alt="Brasil" width="24" height="17"></div><div class="sg"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21h16 M7 21l2-9h6l2 9 M8 12V8h8v4 M12 8V3 M10 5h4"/></svg><strong>Óleo e gás: plataforma de petróleo</strong></div><p>Análise do custo de mão de obra: histogramas, produtividade e composição do preço vestido.</p><span class="foco">Orçamento</span></li>
-   <li class="card"><div class="qd"><b>2 anos</b><img src="assets/bandeira-br.svg" alt="Brasil" width="24" height="17"></div><div class="sg"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21V10l5 3v-3l5 3V6h4l1-3h2v18Z M3 21h18"/></svg><strong>Planta de fertilizantes e termoelétrica (remoto)</strong></div><p>Custo real x orçamento, forecast (revisão do orçamento pela tendência) e cenários de lucro ou prejuízo com dados de planejamento e gerenciais.</p><span class="foco">Forecast</span></li>
-   <li class="card"><div class="qd"><b>3 anos</b><img src="assets/bandeira-br.svg" alt="Brasil" width="24" height="17"></div><div class="sg"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.1L3 17.7 6.3 21l6.3-6.3a4 4 0 0 0 5.1-5.4l-2.6 2.6-2.4-.6-.6-2.4Z"/></svg><strong>Contratos de serviços de manutenção e paradas</strong></div><p>Ordens de serviço tratadas como pequenas obras: orçamento, medição e desvio. É o trabalho mais parecido com o da sua empresa.</p><span class="foco">Medição</span></li>
+   <li class="card"><div class="qd"><b>2 anos</b><img src="assets/bandeira-br.svg" alt="Brasil" width="24" height="17"></div><div class="sg"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21V10l5 3v-3l5 3V6h4l1-3h2v18Z M3 21h18"/></svg><strong>Planta industrial de fertilizantes</strong></div><p>Custo real x orçamento, forecast (revisão do orçamento pela tendência) e cenários de lucro ou prejuízo com dados de planejamento e gerenciais.</p><span class="foco">Forecast</span></li>
+   <li class="card"><div class="qd"><b>3 anos</b><img src="assets/bandeira-br.svg" alt="Brasil" width="24" height="17"></div><div class="sg"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.1L3 17.7 6.3 21l6.3-6.3a4 4 0 0 0 5.1-5.4l-2.6 2.6-2.4-.6-.6-2.4Z"/></svg><strong>Manutenção industrial e paradas</strong></div><p>Ordens de serviço tratadas como pequenas obras: orçamento, medição e desvio. É o trabalho mais parecido com o da sua empresa.</p><span class="foco">Medição</span></li>
    <li class="card"><div class="qd"><b>1 ano</b><img src="assets/bandeira-ar.svg" alt="Argentina" width="24" height="17"></div><div class="sg"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9h7v6H2 M9 10h6v4H9 M15 9h7v6h-7 M5.5 9V5 M18.5 15v4"/></svg><strong>Contratos de gasoduto e oleoduto</strong></div><p>Acompanhamento de custos dos contratos: custo real x orçado.</p><span class="foco">Controle de custos</span></li>
+   <li class="card tot-traj" data-rev><div class="qd"><b>12 anos</b></div><div class="sg"><strong>5 setores · 2 países</strong></div><p>Construção civil, mineração, petróleo e gás, fertilizantes e manutenção industrial, no Brasil e na Argentina.</p><span class="foco">6 frentes</span></li>
   </ol>
  </div>
 </div></section>
