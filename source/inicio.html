@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="{{CSP}}">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Custo e margem por obra · ControlRR</title>
+<meta name="description" content="Para empresas de construção, reforma, instalação e manutenção: saiba quanto cada obra deixa de verdade, enquanto ela ainda está aberta. Previsto x realizado por obra. Vale do Aço, Grande BH e online.">
+<link rel="canonical" href="{{SITE_URL}}">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="theme-color" content="#083B2A">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:site_name" content="ControlRR">
+<meta property="og:title" content="Sua obra fechou com a margem que você orçou? · ControlRR">
+<meta property="og:description" content="Custo e margem por obra, com previsto x realizado. O método dos grandes projetos, no tamanho da sua empresa.">
+<meta property="og:url" content="{{SITE_URL}}">
+<meta property="og:image" content="{{SITE_URL}}assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="ControlRR: Sua obra fechou com a margem que você orçou? Custo e margem por obra.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Sua obra fechou com a margem que você orçou? · ControlRR">
+<meta name="twitter:description" content="Custo e margem por obra, com previsto x realizado. O método dos grandes projetos, no tamanho da sua empresa.">
+<meta name="twitter:image" content="{{SITE_URL}}assets/og-image.png">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="preload" href="assets/fonts/manrope-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+{{LDJSON}}
+<style>
+@font-face{font-family:'Manrope';font-weight:200 800;font-display:swap;src:url(assets/fonts/manrope-latin-wght-normal.woff2) format('woff2')}
+@font-face{font-family:'Inter';font-weight:100 900;font-display:swap;src:url(assets/fonts/inter-latin-wght-normal.woff2) format('woff2')}
+:root{--sh1:0 1px 2px rgba(8,59,42,.06),0 2px 6px rgba(8,59,42,.05);--sh2:0 2px 4px rgba(8,59,42,.05),0 14px 36px rgba(8,59,42,.09)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+section{scroll-margin-top:16px}
+body{margin:0;background:linear-gradient(160deg,#F2F5F3 0%,#F2F5F3 60%,#E8F7EE 100%);font-family:Inter,'Segoe UI',Arial,sans-serif;color:#101914}
+a{color:#101914;text-underline-offset:3px}
+a:focus-visible,summary:focus-visible{outline:3px solid #101914;outline-offset:3px;border-radius:6px}
+.pular{position:absolute;left:-9999px;top:8px;background:#FFFFFF;padding:10px 14px;border-radius:8px;z-index:9}
+.pular:focus{left:12px}
+.w{max-width:1080px;margin:0 auto;padding:0 24px}
+header{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:22px 0}
+header img{height:40px;width:auto;display:block}
+header nav{display:flex;align-items:center;gap:22px}
+header nav a{font-size:16px;font-weight:600;text-decoration:none;color:#5B6760}
+header nav a.cta{color:#083B2A;background:#E8F7EE;padding:10px 16px;border-radius:999px}
+h1,h2,h3{font-family:Manrope,Inter,sans-serif;font-weight:800;letter-spacing:-.02em;margin:0}
+h1{font-size:clamp(32px,5.4vw,56px);line-height:1.06}
+h1 em{font-style:normal;color:#0C7A4C}
+h2{font-size:clamp(24px,3.4vw,32px);line-height:1.15}
+h3{font-size:18px;line-height:1.3}
+p,li{font-size:16px;line-height:1.6;margin:0}
+.lead{font-size:18px;color:#5B6760;max-width:620px}
+.u{font-size:14px;color:#5B6760}
+.sub{color:#5B6760;max-width:680px;margin-top:10px}
+section{padding:40px 0}
+.hero{display:grid;grid-template-columns:1.15fr 1fr;gap:40px;align-items:center;padding:24px 0 48px}
+.hero .txt{display:flex;flex-direction:column;gap:20px}
+.bts{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+a.b{background:linear-gradient(120deg,#0C7A4C,#083B2A);color:#FFFFFF;text-decoration:none;font-weight:700;font-size:16px;padding:15px 24px;border-radius:12px;box-shadow:var(--sh1)}
+a.b2{font-weight:700;font-size:16px;padding:15px 8px}
+.card{background:#FFFFFF;border-radius:18px;padding:24px;box-shadow:var(--sh2)}
+.ex{display:flex;flex-direction:column;gap:14px}
+.ex .t,.t{font:700 16px Manrope,Inter,sans-serif}
+.kp{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.k{border:1px solid #DDE4E0;border-radius:12px;padding:12px 14px}
+.k small{display:block;font-size:13px;color:#5B6760;font-weight:600}
+.k b{font:800 32px/1.1 Manrope,Inter,sans-serif}
+.k .v{color:#0C7A4C}.k .r{color:#B23E22}
+.bar{display:flex;height:26px;border-radius:8px;overflow:hidden}
+.bar span{display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;color:#FFFFFF}
+.leg{display:grid;grid-template-columns:1fr auto;gap:6px 12px;font-size:14px}
+.leg i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:8px}
+.leg b{text-align:right}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:22px}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:22px}
+.it{background:#FFFFFF;border-radius:16px;padding:20px;box-shadow:var(--sh1);display:flex;flex-direction:column;gap:8px}
+.it .n{font:800 14px Manrope,Inter,sans-serif;color:#0C7A4C}
+.tab{width:100%;border-collapse:collapse;font-size:14px;margin-top:6px}
+.tab th{font-size:13px;color:#5B6760;font-weight:600;text-align:right;padding:8px 6px;border-bottom:1px solid #DDE4E0}
+.tab th:first-child,.tab td:first-child{text-align:left}
+.tab td{padding:8px 6px;border-bottom:1px solid #DDE4E0;text-align:right}
+.tab td.al{color:#B23E22;font-weight:700;background:#FCE9E4}
+.tab tr.tot td{font-weight:800;border-bottom:0}
+.pks{display:grid;grid-template-columns:1fr 1.15fr 1fr;gap:16px;margin-top:22px;align-items:stretch}
+.pk{background:#FFFFFF;border-radius:18px;padding:24px;box-shadow:var(--sh1);display:flex;flex-direction:column;gap:14px;border:1px solid #DDE4E0}
+.pk.pr{border:2px solid #0C7A4C;box-shadow:var(--sh2)}
+.pk .q{font:700 14px Manrope,Inter,sans-serif;color:#0C7A4C}
+.pk h3{font-size:24px}
+.pk ul{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px}
+.pk li{font-size:15px;line-height:1.5}
+.pk .rd{margin-top:auto;padding-top:14px;border-top:1px solid #DDE4E0;display:flex;flex-direction:column;gap:4px}
+.pk .rd b{font:700 16px Manrope,Inter,sans-serif}
+.fora{margin-top:16px}
+ol.st{list-style:none;padding:0;margin:22px 0 0;display:grid;grid-template-columns:repeat(4,1fr);gap:16px;counter-reset:s}
+ol.st li{background:#FFFFFF;border-radius:16px;padding:20px;box-shadow:var(--sh1);counter-increment:s;display:flex;flex-direction:column;gap:6px}
+ol.st li::before{content:counter(s);font:800 24px Manrope,Inter,sans-serif;color:#0C7A4C}
+.quem{display:grid;grid-template-columns:180px 1fr;gap:28px;align-items:center}
+.quem img{width:180px;height:180px}
+.quem .c{display:flex;flex-direction:column;gap:12px}
+.quem h2 em{font-style:normal;color:#0C7A4C}
+.cr{display:flex;gap:12px;flex-wrap:wrap}
+.cr span{background:#E8F7EE;color:#083B2A;border-radius:999px;padding:6px 14px;font-size:14px;font-weight:700}
+.faq{margin-top:18px}
+details{background:#FFFFFF;border-radius:14px;padding:16px 20px;box-shadow:var(--sh1)}
+details+details{margin-top:10px}
+summary{font-weight:700;font-size:16px;cursor:pointer}
+details p{margin-top:10px;color:#5B6760}
+.fim{background:#083B2A;color:#FFFFFF;border-radius:22px;padding:36px;display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap}
+.fim h2{color:#FFFFFF}
+.fim p{color:#C8EDD7}
+.fim p a{color:#FFFFFF}
+.fim a.b{background:#FFFFFF;color:#083B2A}
+footer{padding:28px 0 40px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+@media (max-width:980px){.pks{grid-template-columns:1fr}}
+@media (max-width:900px){.hero{grid-template-columns:1fr}.g3{grid-template-columns:1fr}.g2{grid-template-columns:1fr}ol.st{grid-template-columns:1fr 1fr}.quem{grid-template-columns:1fr}.quem img{width:140px;height:140px}header nav a:not(.cta){display:none}}
+@media (max-width:520px){ol.st{grid-template-columns:1fr}.kp{grid-template-columns:1fr}.k b{font-size:24px}.fim{padding:24px}.tab{font-size:13px}header img{height:34px}header nav a.cta{font-size:14px;padding:9px 12px}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+<div class="w">
+<header>
+ <a href="./" aria-label="Página inicial da ControlRR"><img src="assets/logo-controlrr.svg" alt="ControlRR · Gestão e Controle" width="160" height="40"></a>
+ <nav aria-label="Seções"><a href="#pacotes">Pacotes</a><a href="#como">Como funciona</a><a href="#quem">Quem conduz</a><a href="#perguntas">Perguntas</a><a class="cta" data-wa href="https://wa.me/{{WA}}?text={{WA_TEXTO}}">Falar sobre uma obra</a></nav>
+</header>
+
+<main id="conteudo">
+<div class="hero">
+ <div class="txt">
+  <h1>Sua obra fechou com a margem que você <em>orçou?</em></h1>
+  <p class="lead">Para empresas de construção, reforma, instalação e manutenção: eu mostro quanto cada obra está deixando enquanto ela ainda está aberta, e não só quando acaba.</p>
+  <div class="bts"><a class="b" data-wa href="https://wa.me/{{WA}}?text={{WA_TEXTO}}">Conversar 30 minutos sobre uma obra</a><a class="b2" href="#pacotes">Ver os pacotes</a></div>
+  <p class="u">Vale do Aço, Grande BH e online. A conversa não tem custo.</p>
+ </div>
+ <div class="card ex" id="exemplo">
+  <div class="t">Exemplo: reforma de galpão, contrato de R$ 300.000</div>
+  <div class="kp"><div class="k"><small>Margem orçada</small><b class="v">R$ 54.000</b><div class="u">18% do contrato</div></div><div class="k"><small>Margem realizada</small><b class="r">R$ 18.000</b><div class="u">6% do contrato</div></div></div>
+  <div><div class="t" style="font-size:14px;margin-bottom:6px">Para onde foram os R$ 36.000</div>
+  <div class="bar" role="img" aria-label="R$ 14.000 de serviço extra sem aditivo, R$ 12.000 de prazo maior e R$ 10.000 de compras acima do orçado"><span style="width:38.9%;background:#E8573A">14 mil</span><span style="width:33.3%;background:#C98A12">12 mil</span><span style="width:27.8%;background:#7FBF9C">10 mil</span></div></div>
+  <div class="leg" id="vazamentos"><span><i style="background:#E8573A"></i>Serviço extra feito sem aditivo assinado</span><b>R$ 14.000</b><span><i style="background:#C98A12"></i>Três semanas a mais de equipe, locação e canteiro</span><b>R$ 12.000</b><span><i style="background:#7FBF9C"></i>Compras acima do orçado e perda de material</span><b>R$ 10.000</b></div>
+  <p class="u">Exemplo com valores fictícios.</p>
+ </div>
+</div>
+
+<section id="vaza">
+ <h2>Onde a margem da obra costuma vazar</h2>
+ <div class="g3">
+  <div class="it"><span class="n">Aditivo</span><h3>O cliente pede, a equipe faz, ninguém cobra</h3><p>Serviço extra sem aditivo assinado vira custo seu.</p></div>
+  <div class="it"><span class="n">Prazo</span><h3>Cada semana a mais custa equipe, locação e canteiro</h3><p>O atraso não aparece na nota, aparece na margem.</p></div>
+  <div class="it"><span class="n">Compras</span><h3>Material comprado acima do orçado ou perdido</h3><p>Sem comparar com o orçamento, ninguém percebe no mês.</p></div>
+ </div>
+</section>
+
+<section id="sinal">
+ <div class="g2" style="align-items:center;margin-top:0">
+  <div style="display:flex;flex-direction:column;gap:14px">
+   <h2>O sinal aparece no primeiro mês</h2>
+   <p>No exemplo, depois do 1º mês o custo já estava R$ 8.880 acima do previsto para o que tinha sido executado. Comparar o realizado com o avanço físico da obra mostra o desvio enquanto ainda dá para cobrar o aditivo, renegociar a compra ou segurar o prazo.</p>
+   <p class="u">Previsto para o avanço = orçado × avanço físico da obra.</p>
+  </div>
+  <div class="card">
+   <div class="t">Previsto x realizado, mês 1 (avanço físico de 22%)</div>
+   <table class="tab" id="pxr"><thead><tr><th>Grupo de custo</th><th>Previsto</th><th>Realizado</th><th>Desvio</th></tr></thead><tbody>
+    <tr><td>Material</td><td>26.400</td><td>40.000</td><td class="al">+13.600</td></tr>
+    <tr><td>Mão de obra própria</td><td>16.500</td><td>18.000</td><td class="al">+1.500</td></tr>
+    <tr><td>Terceiros</td><td>6.600</td><td>0</td><td>−6.600</td></tr>
+    <tr><td>Equipamentos e locação</td><td>2.640</td><td>3.000</td><td class="al">+360</td></tr>
+    <tr><td>Despesas de obra</td><td>1.980</td><td>2.000</td><td>+20</td></tr>
+    <tr class="tot"><td>Total</td><td>54.120</td><td>63.000</td><td>+8.880</td></tr>
+   </tbody></table>
+   <p class="u" style="margin-top:8px">Valores em R$, fictícios. Marcado: desvio acima de 5%.</p>
+  </div>
+ </div>
+</section>
+
+<section id="pacotes">
+ <h2>Pacotes</h2>
+ <p class="sub">Comece pequeno, por uma obra, ou vá direto ao diagnóstico. O piloto vira a primeira etapa do diagnóstico: nada se perde se você começar por ele.</p>
+ <div class="pks">
+  <article class="pk">
+   <span class="q">Para conhecer o método</span>
+   <h3>Piloto: Raio-X de uma obra</h3>
+   <p>Uma obra encerrada nos últimos 12 meses, escolhida por você.</p>
+   <ul>
+    <li>Margem orçada x margem real, em reais e em %</li>
+    <li>A diferença aberta por grupo de custo</li>
+    <li>As causas: aditivo, prazo, compras ou outra que aparecer</li>
+    <li>Três recomendações para a próxima obra</li>
+   </ul>
+   <div class="rd"><b>10 dias</b><span class="u">Relatório de 2 páginas e reunião de 45 minutos. Valor sob consulta.</span></div>
+  </article>
+  <article class="pk pr">
+   <span class="q">O trabalho completo</span>
+   <h3>Diagnóstico de margem por obra</h3>
+   <p>As 3 últimas obras encerradas e 1 obra em andamento.</p>
+   <ul>
+    <li>Margem real de cada obra e o tipo de obra que mais perde</li>
+    <li>Onde a margem vaza, em reais: aditivo, prazo, compras, equipe ou o próprio orçamento</li>
+    <li>Os itens que o seu orçamento costuma subestimar</li>
+    <li>A margem que a obra em andamento deve fechar, se nada mudar</li>
+    <li>O custo do escritório e dos veículos rateado nas obras</li>
+    <li>Planilha de previsto x realizado pronta para as próximas obras</li>
+    <li>Regras: folga por grupo de custo e quando parar para assinar o aditivo</li>
+   </ul>
+   <div class="rd"><b>4 semanas</b><span class="u">Relatório final e reunião de apresentação. Valor sob consulta.</span></div>
+  </article>
+  <article class="pk">
+   <span class="q">Depois do diagnóstico</span>
+   <h3>Acompanhamento mensal</h3>
+   <p>Até 3 obras abertas, acompanhadas todo mês.</p>
+   <ul>
+    <li>Previsto x realizado de cada obra pelo avanço físico</li>
+    <li>Aviso quando um grupo de custo passa do limite combinado</li>
+    <li>Margem final projetada de cada obra</li>
+    <li>Reunião de 45 minutos por mês</li>
+   </ul>
+   <div class="rd"><b>Mínimo de 3 meses</b><span class="u">Para acompanhar uma obra do começo ao fim. Valor sob consulta.</span></div>
+  </article>
+ </div>
+ <p class="u fora">Não fazem parte dos pacotes: contabilidade e impostos (sinalizo e encaminho ao seu contador), execução das mudanças e implantação de sistema. O valor vem por escrito na proposta, depois da conversa.</p>
+</section>
+
+<section id="como">
+ <h2>Como funciona</h2>
+ <ol class="st">
+  <li><h3>Conversa de 30 minutos</h3><p>Sobre uma obra recente. Sem custo.</p></li>
+  <li><h3>Proposta por escrito</h3><p>Escopo, prazo e valor, por e-mail.</p></li>
+  <li><h3>Piloto ou diagnóstico</h3><p>Com os dados que você já tem.</p></li>
+  <li><h3>Acompanhamento mensal</h3><p>Se fizer sentido para você.</p></li>
+ </ol>
+</section>
+
+<section id="quem">
+ <div class="card quem">
+  <img src="assets/mascote-engenheiro.svg" alt="Mascote da ControlRR: o pote do método com capacete de obra" width="180" height="180">
+  <div class="c">
+   <h2>O método dos grandes projetos, <em>no tamanho da sua obra</em></h2>
+   <p>Tenho formação em engenharia de produção e mais de 11 anos em orçamento e controle de custos de grandes projetos industriais. Levo o previsto x realizado desses projetos para empresas de 5 a 50 pessoas: sem sistema novo e sem relatório que ninguém lê.</p>
+   <div class="cr"><span>11+ anos</span><span>4 setores</span><span>2 países</span></div>
+   <p class="u">Mineração, petróleo e gás, energia e fertilizantes, no Brasil e na Argentina.</p>
+  </div>
+ </div>
+</section>
+
+<section id="perguntas">
+ <h2>Perguntas</h2>
+ <div class="faq">
+  <details><summary>Que tipo de empresa você atende?</summary><p>Empresas que vendem por obra ou por contrato: construção, reforma, instalação elétrica, climatização, energia solar e manutenção, em geral de 5 a 50 pessoas.</p></details>
+  <details><summary>Quanto custa?</summary><p>Depende do número de obras e de como os dados estão hoje. Depois da conversa de 30 minutos, mando a proposta por escrito com escopo, prazo e valor, e você decide sem compromisso.</p></details>
+  <details><summary>Preciso trocar de sistema ou comprar software?</summary><p>Não. O trabalho usa o que você já tem: orçamento, notas, folha, extratos e planilhas.</p></details>
+  <details><summary>Que dados preciso separar?</summary><p>O orçamento das obras, os aditivos, as notas e os pagamentos de cada uma e a folha da equipe no período. Se estiver bagunçado, eu organizo como parte do trabalho.</p></details>
+  <details><summary>O trabalho é presencial?</summary><p>É online. Atendo o Vale do Aço e a Grande BH, e uma visita à obra, se for útil, é combinada à parte.</p></details>
+  <details><summary>Meus números ficam em sigilo?</summary><p>Sim. Uso só no seu trabalho e nunca divulgo, e isso vai por escrito no contrato. Detalhes na <a href="privacidade.html">política de privacidade</a>.</p></details>
+  <details><summary>Você faz contabilidade ou planejamento tributário?</summary><p>Não. Quando aparece tema fiscal, eu sinalizo e encaminho ao seu contador.</p></details>
+ </div>
+</section>
+
+<section id="contato">
+ <div class="fim">
+  <div style="display:flex;flex-direction:column;gap:8px;max-width:560px"><h2>Quanto a sua última obra deixou de verdade?</h2><p>Mande uma mensagem e marco 30 minutos com você. Também por e-mail, <a href="mailto:controlrr.consultoria@gmail.com">controlrr.consultoria@gmail.com</a>, ou no Instagram, <a href="https://www.instagram.com/controlrr.consultoria/" rel="noopener">@controlrr.consultoria</a>.</p></div>
+  <a class="b" id="c-wa" data-wa href="https://wa.me/{{WA}}?text={{WA_TEXTO}}">Chamar no WhatsApp</a>
+ </div>
+</section>
+</main>
+
+<footer><span class="u">ControlRR · Gestão e Controle. Exemplos com valores fictícios; não é promessa de resultado.</span><span class="u"><a href="privacidade.html">Privacidade</a> · <a href="https://www.instagram.com/controlrr.consultoria/" rel="noopener">Instagram</a></span></footer>
+</div>
+<script src="assets/origem.js"></script>
+</body>
+</html>
