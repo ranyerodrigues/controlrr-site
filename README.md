@@ -1,7 +1,7 @@
 # Site da ControlRR
 
 ## Pastas
-1. `source/`: canvas do site (Main.dc.html e Mobile.dc.html), a fonte de verdade.
+1. `source/inicio.html`: a fonte de verdade da página (v75, empresas de obra). O site anterior, de loja e comércio, está em `arquivo/v74-loja/`.
 2. `site/`: versão publicável, gerada pelo build. É o que o Netlify publica.
 3. `config/contato.json`: WhatsApp (só números, com 55 e DDD) e link da agenda. Vazio esconde o botão.
 4. `scripts/build.js`: gera `site/index.html`, `site/assets/app.js` e `site/assets/contato.js`.
