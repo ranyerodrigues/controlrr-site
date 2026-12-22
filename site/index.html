@@ -4,22 +4,49 @@
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; manifest-src 'self'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ControlRR · Custos e preços</title>
-<meta name="description" content="Descubra quanto sobra de cada venda. Diagnóstico de custos e preços para pequenas e médias empresas, 100% online.">
+<title>Preço de venda e custos para pequenas empresas · ControlRR</title>
+<meta name="description" content="Descubra quanto realmente sobra de cada venda. Calcule seu ponto de equilíbrio e peça uma conversa grátis sobre custos e preço de venda, 100% online.">
 <link rel="canonical" href="https://controlrr.com.br/">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="theme-color" content="#083B2A">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="pt_BR">
 <meta property="og:site_name" content="ControlRR">
-<meta property="og:title" content="ControlRR · Custos e preços">
-<meta property="og:description" content="Você vende bem. Mas sabe quanto sobra? Diagnóstico de custos e preços para pequenas e médias empresas.">
+<meta property="og:title" content="Preço de venda e custos para pequenas empresas · ControlRR">
+<meta property="og:description" content="Descubra quanto realmente sobra de cada venda. Calcule seu ponto de equilíbrio e peça uma conversa grátis sobre custos e preço de venda, 100% online.">
 <meta property="og:image" content="https://controlrr.com.br/assets/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="ControlRR: Você vende bem. Mas sabe quanto sobra? Diagnóstico de custos e preços para pequenas e médias empresas.">
 <meta name="twitter:card" content="summary_large_image">
 <meta property="og:url" content="https://controlrr.com.br/">
+<meta name="twitter:title" content="Preço de venda e custos para pequenas empresas · ControlRR">
+<meta name="twitter:description" content="Descubra quanto realmente sobra de cada venda. Calcule seu ponto de equilíbrio e peça uma conversa grátis sobre custos e preço de venda, 100% online.">
+<meta name="twitter:image" content="https://controlrr.com.br/assets/og-image.png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ProfessionalService",
+  "name": "ControlRR",
+  "url": "https://controlrr.com.br/",
+  "logo": "https://controlrr.com.br/assets/apple-touch-icon.png",
+  "image": "https://controlrr.com.br/assets/og-image.png",
+  "description": "Consultoria de gestão de custos e formação de preço de venda para pequenas e médias empresas, 100% online.",
+  "email": "controlrr.consultoria@gmail.com",
+  "areaServed": {
+    "@type": "Country",
+    "name": "Brasil"
+  },
+  "serviceType": [
+    "Gestão e estruturação de custos",
+    "Formação de preços e rentabilidade"
+  ],
+  "sameAs": [
+    "https://www.instagram.com/controlrr.consultoria/"
+  ],
+  "inLanguage": "pt-BR"
+}
+</script>
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="preload" href="assets/fonts/manrope-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -1259,6 +1286,9 @@ body{background:radial-gradient(1100px 700px at 78% 120px,#FFFFFF 0%,rgba(255,25
 .im-bar{position:relative}
 #entregas [role=tablist],#fd,#fp,#minimo{scroll-margin-top:96px}
 @media (max-width:760px){.im-bar{margin:8px 12px 0;padding:12px 52px 12px 14px;gap:10px}.im-x{position:absolute;top:10px;right:10px}.im-av{width:44px;height:44px}.im-acts a{padding:7px 10px}}
+/* v74: aviso de exemplo ilustrativo (sincronizado com o site no ar de 20/12) */
+#topo p.ex-il,#problema p.ex-il,#entregas p.ex-il{margin:0;font-size:13px;line-height:1.4;font-style:italic;color:#5B6760}
+#topo p.ex-il{text-align:center}
 </style>
 
 <style>[hidden]{display:none!important}html{scroll-behavior:smooth}section,form{scroll-margin-top:16px}@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}</style>
@@ -1328,24 +1358,25 @@ body{background:radial-gradient(1100px 700px at 78% 120px,#FFFFFF 0%,rgba(255,25
 <div class="cg-p">
 <div class="cg-h"><span>A conta do mês, organizada</span><button type="button" class="cg-bt" id="cg-de-novo" hidden>Embaralhar de novo</button></div>
 <div class="cg-l" id="cg-v"><span>Faturamento</span><b>R$ 50.000</b></div>
-<div class="cg-l" id="cg-var"><span>Custos que variam<small>mercadoria, impostos e cartão</small></span><b class="cg-neg">−R$ 29.500</b></div>
-<div class="cg-l" id="cg-fix"><span>Custos fixos<small>salários, aluguel e contas</small></span><b class="cg-neg">−R$ 16.000</b></div>
+<div class="cg-l" id="cg-var"><span>Custos e despesas variáveis<small>mercadoria, impostos e cartão</small></span><b class="cg-neg">−R$ 29.500</b></div>
+<div class="cg-l" id="cg-fix"><span>Custos e despesas fixos<small>salários, aluguel e contas</small></span><b class="cg-neg">−R$ 16.000</b></div>
 <div class="cg-l cg-res" id="cg-res"><span>Resultado</span><b>R$ 4.500</b></div>
-<div class="cg-cem"><span>De cada R$ 100 vendidos</span><div class="cg-bar"><i style="flex:59">59</i><i style="flex:32">32</i><i style="flex:9">9</i></div><div class="cg-leg"><span>custos que variam</span><span>fixos</span><span>sobra</span></div></div>
+<div class="cg-cem"><span>De cada R$ 100 vendidos</span><div class="cg-bar"><i style="flex:59">59</i><i style="flex:32">32</i><i style="flex:9">9</i></div><div class="cg-leg"><span>variáveis</span><span>fixos</span><span>sobra</span></div></div>
 </div>
 <div class="cg-cs">
 <div class="cg-c"><span>Ponto de equilíbrio</span><b>R$ 39.024</b></div>
 <div class="cg-c cg-r"><span>Produto B, na promoção</span><b>−R$ 2.100 no mês</b></div>
 </div>
 <p class="cg-c cg-f"><span>Fazer primeiro</span><b>Rever a promoção do Produto B</b></p>
+<p class="ex-il">Exemplo ilustrativo, com números fictícios.</p>
 </div>
 </div>
 </section>
 
 <section id="problema">
 <div class="wrap pb rv">
-<div class="pb-h"><h2 class="h2">Em que degrau você está?</h2><p>Cada degrau é um número da sua empresa (exemplo de uma loja).</p></div>
-<ol class="pb-esc"><li class="d1"><span class="esc-n">1</span><b>Sei quanto vendi.</b><span class="esc-v">R$ 50.000<small>faturamento do mês</small></span></li><li class="d2"><span class="esc-n">2</span><b>Sei quanto gastei.</b><span class="esc-v">R$ 45.500<small>custos variáveis + fixos</small></span></li><li class="d3"><span class="esc-n">3</span><b>Sei quanto sobra das vendas para pagar os fixos.</b><span class="esc-v">R$ 20.500<small>margem: R$ 41 de cada R$ 100</small></span></li><li class="d4"><span class="esc-n">4</span><b>Sei quanto preciso vender para não ter prejuízo.</b><span class="esc-v">R$ 39 mil<small>faturamento mínimo</small></span></li><li class="d5"><span class="esc-n">5</span><b>Decido preço, compra e promoção pelos números.</b><span class="esc-v">R$ 4.500<small>de resultado no mês</small></span></li></ol>
+<div class="pb-h"><h2 class="h2">Em que degrau você está?</h2><p>Cada degrau é um número da sua empresa (exemplo de uma loja).</p><p class="ex-il">Exemplo ilustrativo, com números fictícios.</p></div>
+<ol class="pb-esc"><li class="d1"><span class="esc-n">1</span><b>Sei quanto vendi.</b><span class="esc-v">R$ 50.000<small>faturamento do mês</small></span></li><li class="d2"><span class="esc-n">2</span><b>Sei quanto gastei.</b><span class="esc-v">R$ 45.500<small>custos e despesas do mês</small></span></li><li class="d3"><span class="esc-n">3</span><b>Sei quanto sobra das vendas para pagar os fixos.</b><span class="esc-v">R$ 20.500<small>margem: R$ 41 de cada R$ 100</small></span></li><li class="d4"><span class="esc-n">4</span><b>Sei quanto preciso vender para não ter prejuízo.</b><span class="esc-v">R$ 39 mil<small>faturamento mínimo</small></span></li><li class="d5"><span class="esc-n">5</span><b>Decido preço, compra e promoção pelos números.</b><span class="esc-v">R$ 4.500<small>de resultado no mês</small></span></li></ol>
 <p class="pb-msg">A maioria para no degrau 2. <b>Eu te levo até o 5.</b></p>
 </div>
 </section>
@@ -1356,7 +1387,7 @@ body{background:radial-gradient(1100px 700px at 78% 120px,#FFFFFF 0%,rgba(255,25
 <div class="mn-q">
 <div class="sh"><h2 class="h2">Quanto você precisa vender para não ter prejuízo?</h2></div>
 <label class="mn-c"><span class="mn-l">Quanto você vende por mês?</span><span class="ct-in mn-in"><span>R$</span><input type="text" inputmode="numeric" data-mn="v" value="50.000" aria-label="Quanto você vende por mês, em reais"></span></label>
-<label class="mn-c"><span class="mn-l">Quanto paga de fixo por mês? <small>Aluguel, salários e contas.</small></span><span class="ct-in mn-in"><span>R$</span><input type="text" inputmode="numeric" data-mn="f" value="16.000" aria-label="Quanto você paga de gastos fixos por mês, em reais"></span></label>
+<label class="mn-c"><span class="mn-l">Quanto paga de fixo por mês? <small>Aluguel, salários e contas.</small></span><span class="ct-in mn-in"><span>R$</span><input type="text" inputmode="numeric" data-mn="f" value="16.000" aria-label="Quanto você paga de custos e despesas fixos por mês, em reais"></span></label>
 <label class="mn-c"><span class="mn-l">De cada R$ 100 vendidos, quanto vai para mercadoria, imposto e cartão?</span><span class="mn-sl"><input type="range" min="0" max="95" step="1" value="59" data-mn="c" aria-label="De cada R$ 100 vendidos, quanto vai para mercadoria, imposto e cartão" aria-valuetext="R$ 59 de cada R$ 100"><output data-mn="co">R$ 59</output></span></label>
 </div>
 <div class="mn-r" aria-live="polite">
@@ -1376,7 +1407,7 @@ body{background:radial-gradient(1100px 700px at 78% 120px,#FFFFFF 0%,rgba(255,25
 <div class="sh"><h2 class="h2">Serviços</h2><p>Dois serviços que se completam: primeiro o custo certo, depois o preço certo.</p></div>
 <div class="sv">
 <article class="sv-c sv-p"><div class="sv-h"><span class="sv-n" aria-hidden="true">01</span><span class="sv-t">Serviço principal</span></div><h3>Gestão e estruturação de custos</h3><p class="sv-d">Diagnóstico, organização e implantação de sistemas de apuração e controle de custos.</p><ol class="sv-l"><li>Estruturação de centros de custos.</li><li>Apropriação de custos por produto, serviço ou contrato.</li><li>Custeio por absorção e custeio variável.</li><li>Implantação de rotinas de fechamento de custos.</li><li>Análise de desvios entre custo previsto e realizado.</li></ol></article>
-<article class="sv-c"><div class="sv-h"><span class="sv-n" aria-hidden="true">02</span></div><h3>Formação de preços e rentabilidade</h3><p class="sv-d">Estruturação de preços com base nos custos, margens e condições comerciais.</p><ol class="sv-l"><li>Formação do preço de venda.</li><li>Cálculo de margem bruta e margem de contribuição.</li><li>Análise de rentabilidade por produto e serviço.</li><li>Precificação de contratos e projetos.</li><li>Análise de mark-up.</li><li>Simulações de cenários de preços.</li></ol></article>
+<article class="sv-c"><div class="sv-h"><span class="sv-n" aria-hidden="true">02</span></div><h3>Formação de preços e rentabilidade</h3><p class="sv-d">Estruturação de preços com base nos custos, margens e condições comerciais.</p><ol class="sv-l"><li>Formação do preço de venda.</li><li>Cálculo de margem bruta e margem de contribuição.</li><li>Análise de rentabilidade por produto e serviço.</li><li>Precificação de contratos e projetos.</li><li>Simulações de cenários de preços.</li></ol></article>
 </div>
 </div>
 </section>
@@ -1386,6 +1417,7 @@ body{background:radial-gradient(1100px 700px at 78% 120px,#FFFFFF 0%,rgba(255,25
 <div class="sh sh-out rv">
 <h2 class="h2">O que você recebe</h2>
 <p>Três exemplos dos serviços, com os números de uma loja. Escolha um.</p>
+<p class="ex-il">Exemplo ilustrativo, com números fictícios.</p>
 </div>
 <div class="tabs" role="tablist" aria-label="Exemplos dos serviços"><button type="button" role="tab" class="tab-b" id="tb-1" aria-controls="en-1" aria-selected="true">Preço de venda</button><button type="button" role="tab" class="tab-b" id="tb-2" aria-controls="en-2" aria-selected="false" tabindex="-1">Rentabilidade por produto</button><button type="button" role="tab" class="tab-b" id="tb-3" aria-controls="en-3" aria-selected="false" tabindex="-1">Previsto x realizado</button></div>
 <div class="en en-tabs">
@@ -1401,7 +1433,7 @@ body{background:radial-gradient(1100px 700px at 78% 120px,#FFFFFF 0%,rgba(255,25
 <ol class="fp-c" aria-live="polite"><li><i class="c-p"></i><span>Produto</span><b data-fp="c">R$ 44</b></li><li><i class="c-e"></i><span>Estrutura <small>32% do preço</small></span><b data-fp="es">R$ 32</b></li><li><i class="c-i"></i><span>Impostos e cartão <small>9%</small></span><b data-fp="im">R$ 9</b></li><li><i class="c-l"></i><span>Meta de lucro <small data-fp="lp">15%</small></span><b data-fp="lu">R$ 15</b></li><li class="fp-t"><span>Preço de venda</span><b data-fp="p">R$ 100</b></li></ol>
 </div>
 <label class="et-sl"><span class="et-sl-t">Meta de lucro em cada venda</span><span class="mn-sl"><input type="range" min="0" max="30" step="1" value="15" data-fp="meta" aria-label="Meta de lucro, em porcentagem do preço" aria-valuetext="15%"><output data-fp="metao">15%</output></span></label>
-<p class="cm-regra" data-fp="conta"><b>A conta:</b> preço = custo ÷ (1 − estrutura − impostos − meta) = 44 ÷ 0,44 = <b>R$ 100</b>, um mark-up de 2,27 sobre o custo.</p>
+<p class="cm-regra" data-fp="conta"><b>A conta:</b> preço = custo ÷ (1 − estrutura − impostos − meta) = 44 ÷ 0,44 = <b>R$ 100</b>.</p>
 </div>
 <div class="fp-b" id="fd">
 <h4 class="fp-h">Desconto fora do plano</h4>
@@ -1436,7 +1468,7 @@ body{background:radial-gradient(1100px 700px at 78% 120px,#FFFFFF 0%,rgba(255,25
 <div class="wg-b">
 <div class="pr" id="pr">
 <ol class="pr-l" aria-label="Custos de abril: previsto e realizado"><li class="pr-r no" data-pr="r" data-p="23500" data-r="25000"><span class="pr-n">Mercadoria</span><span class="pr-v">R$ 23.500 <small>previsto</small></span><span class="pr-v">R$ 25.000 <small>realizado</small></span><span class="pr-b" aria-hidden="true"><i data-pr="bar" style="width: 21.3%"></i></span><span class="pr-d"><b data-pr="d">+R$ 1.500 (+6,4%)</b><small data-pr="st">acima do limite</small></span></li><li class="pr-r ok" data-pr="r" data-p="3000" data-r="3000"><span class="pr-n">Impostos</span><span class="pr-v">R$ 3.000 <small>previsto</small></span><span class="pr-v">R$ 3.000 <small>realizado</small></span><span class="pr-b" aria-hidden="true"><i data-pr="bar" style="width: 0.0%"></i></span><span class="pr-d"><b data-pr="d">R$ 0 (0%)</b><small data-pr="st">no previsto</small></span></li><li class="pr-r no" data-pr="r" data-p="1250" data-r="1500"><span class="pr-n">Taxa do cartão</span><span class="pr-v">R$ 1.250 <small>previsto</small></span><span class="pr-v">R$ 1.500 <small>realizado</small></span><span class="pr-b" aria-hidden="true"><i data-pr="bar" style="width: 66.7%"></i></span><span class="pr-d"><b data-pr="d">+R$ 250 (+20%)</b><small data-pr="st">acima do limite</small></span></li><li class="pr-r ok" data-pr="r" data-p="9000" data-r="9000"><span class="pr-n">Salários</span><span class="pr-v">R$ 9.000 <small>previsto</small></span><span class="pr-v">R$ 9.000 <small>realizado</small></span><span class="pr-b" aria-hidden="true"><i data-pr="bar" style="width: 0.0%"></i></span><span class="pr-d"><b data-pr="d">R$ 0 (0%)</b><small data-pr="st">no previsto</small></span></li><li class="pr-r ok" data-pr="r" data-p="4500" data-r="4500"><span class="pr-n">Aluguel</span><span class="pr-v">R$ 4.500 <small>previsto</small></span><span class="pr-v">R$ 4.500 <small>realizado</small></span><span class="pr-b" aria-hidden="true"><i data-pr="bar" style="width: 0.0%"></i></span><span class="pr-d"><b data-pr="d">R$ 0 (0%)</b><small data-pr="st">no previsto</small></span></li><li class="pr-r no" data-pr="r" data-p="2000" data-r="2500"><span class="pr-n">Contas (água, luz, internet)</span><span class="pr-v">R$ 2.000 <small>previsto</small></span><span class="pr-v">R$ 2.500 <small>realizado</small></span><span class="pr-b" aria-hidden="true"><i data-pr="bar" style="width: 83.3%"></i></span><span class="pr-d"><b data-pr="d">+R$ 500 (+25%)</b><small data-pr="st">acima do limite</small></span></li></ol>
-<p class="pr-tot"><span>Total de custos: previsto R$ 43.250, realizado R$ 45.500.</span> <b>Desvio de +R$ 2.250 (+5,2%), que tirou R$ 2.250 do resultado.</b></p>
+<p class="pr-tot"><span>Total de custos e despesas: previsto R$ 43.250, realizado R$ 45.500.</span> <b>Desvio de +R$ 2.250 (+5,2%), que tirou R$ 2.250 do resultado.</b></p>
 <label class="et-sl"><span class="et-sl-t">Avisar quando o desvio passar de</span><span class="mn-sl"><input type="range" min="0" max="30" step="1" value="5" data-pr="lim" aria-label="Limite de desvio, em porcentagem" aria-valuetext="5%"><output data-pr="limo">5%</output></span></label>
 <p class="pr-al" data-pr="al" aria-live="polite"><b>3 contas</b> passaram do limite: R$ 2.250 acima do previsto.</p>
 <p class="cm-regra"><b>A conta:</b> desvio = realizado − previsto. Acima do limite, eu investigo a causa com você e ajusto o orçamento ou a operação.</p>
@@ -1467,7 +1499,7 @@ body{background:radial-gradient(1100px 700px at 78% 120px,#FFFFFF 0%,rgba(255,25
 </ol>
 <dl class="cw-d">
 <div><dt>O que você recebe</dt><dd>O preço de venda calculado, a rentabilidade de cada produto e o previsto x realizado do mês, com os números da sua empresa.</dd></div>
-<div><dt>Prazo</dt><dd>Depende do volume de dados. Combinamos antes de começar.</dd></div>
+<div><dt>Prazo</dt><dd>Depende do volume de dados. Combino com você antes de começar.</dd></div>
 <div><dt>Valor</dt><dd>Depende do porte da empresa e da quantidade de produtos. Passo depois da primeira conversa, antes de qualquer compromisso.</dd></div>
 <div><dt>Depois do diagnóstico</dt><dd>Se quiser, uma reunião por mês para acompanhar os números e decidir o próximo passo.</dd></div>
 </dl>
@@ -1481,15 +1513,15 @@ body{background:radial-gradient(1100px 700px at 78% 120px,#FFFFFF 0%,rgba(255,25
 <div style="flex: 1 1 440px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
 <h2 style="margin: 0; font-family: Manrope, Inter, sans-serif; font-weight: 800; font-size: clamp(30px, 3.3vw, 44px); line-height: 1.08; letter-spacing: -0.02em; color: #101914; text-wrap: balance"><span class="lv">Método de grandes projetos,</span> aplicado ao seu negócio</h2>
 
-<p style="margin: 0; font-size: 18px; line-height: 1.6">A ControlRR leva à pequena e média empresa o método que controla custos em grandes projetos industriais, para você decidir pelos próprios números, e não só olhando o preço do concorrente.</p><div class="qc-card">
+<p style="margin: 0; font-size: 18px; line-height: 1.6">Eu levo à pequena e média empresa o método que controla custos em grandes projetos industriais, para você decidir pelos próprios números, e não só olhando o preço do concorrente.</p><div class="qc-card">
 <img class="qc-av" src="assets/mascote-engenheiro.svg" alt="Mascote da ControlRR de capacete: o pote do método, com custo, estrutura, impostos e lucro" width="72" height="72">
 <div class="qc-id">
 <strong>Condução técnica da ControlRR</strong>
 <span>Engenharia de produção · Custos · Planejamento e BI</span>
-<small>Conduzida por engenheiro de produção, pós-graduado em gerenciamento de projetos e em planejamento e BI. Atendimento 100% online, em linguagem direta.</small>
+<small>Tenho formação em engenharia de produção e pós-graduação em gerenciamento de projetos e em planejamento e BI. Atendo 100% online, em linguagem direta.</small>
 </div>
 </div>
-<dl class="qc-k"><div><dt>11+ anos</dt><dd>de controle de custos em grandes projetos</dd></div><div><dt>5 setores</dt><dd>siderurgia, mineração, petróleo e gás, energia e fertilizantes</dd></div><div><dt>2 países</dt><dd>Brasil e Argentina</dd></div></dl>
+<dl class="qc-k"><div><dt>11+ anos</dt><dd>de controle de custos em grandes projetos</dd></div><div><dt>4 setores</dt><dd>mineração, petróleo e gás, energia e fertilizantes</dd></div><div><dt>2 países</dt><dd>Brasil e Argentina</dd></div></dl>
 <div class="qc-m"><p class="qc-mh"><span>Em grandes projetos</span><span>No seu negócio</span></p><ol aria-label="O que o método de grandes projetos vira no seu negócio"><li><span>Orçamento da obra</span><b>Orçamento do mês</b></li><li><span>Custo por pacote de serviço</span><b>Custo por produto</b></li><li><span>Previsto x realizado da obra</span><b>Previsto x realizado do mês</b></li><li><span>Forecast e cenários</span><b>Simulação de preço e desconto</b></li></ol></div>
 <div class="qc-cases"><p class="qc-cases-t">Três desvios comuns em pequenas empresas</p><ul><li><b>Promoção no prejuízo</b>Produto que vende muito, com preço que não paga o custo, a estrutura e o imposto.</li><li><b>Desconto sem conta</b>O faturamento sobe com o desconto, mas sobra menos no fim do mês.</li><li><b>Custo fora do radar</b>Taxa de cartão, perda de mercadoria ou conta fixa subindo sem ninguém ver.</li></ul></div>
 </div>
@@ -1534,9 +1566,9 @@ body{background:radial-gradient(1100px 700px at 78% 120px,#FFFFFF 0%,rgba(255,25
 <p class="ct-mail">Se preferir e-mail: <a href="mailto:controlrr.consultoria@gmail.com">controlrr.consultoria@gmail.com</a></p>
 <a class="btn-v" id="c-ag" hidden href="#contato">Agendar conversa grátis</a>
 </div>
-<ol class="cn-s" aria-label="Como seguimos">
+<ol class="cn-s" aria-label="Próximos passos">
 <li><span class="cw-n" aria-hidden="true">1</span><div><b>Você me chama</b><p>No WhatsApp ou no Instagram, com uma frase sobre o seu negócio.</p></div></li>
-<li><span class="cw-n" aria-hidden="true">2</span><div><b>Conversamos</b><p>Online e sem custo. Se eu não enxergar ganho para o seu negócio, digo que não vale contratar.</p></div></li>
+<li><span class="cw-n" aria-hidden="true">2</span><div><b>Converso com você</b><p>Online e sem custo. Se eu não enxergar ganho para o seu negócio, digo que não vale contratar.</p></div></li>
 <li><span class="cw-n" aria-hidden="true">3</span><div><b>Proposta por e-mail</b><p>Escopo, prazo e valor por escrito, antes de qualquer compromisso.</p></div></li>
 </ol>
 </div>

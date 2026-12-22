@@ -15,7 +15,7 @@
     st.classList.toggle('ok', d >= 0); st.classList.toggle('no', d < 0);
     st.textContent = d >= 0 ? 'Você está ' + brl(d) + ' acima do mínimo.' : 'Faltam ' + brl(-d) + ' por mês: hoje o mês fecha no prejuízo.';
     if (w) {
-      var t = 'Olá! Fiz a conta no site da ControlRR.\nVendo por mês: ' + brl(v) + '\nGasto fixo por mês: ' + brl(f) + '\nDe cada R$ 100, vão R$ ' + c + ' para mercadoria, imposto e cartão.\nMeu mínimo deu ' + brl(min) + '. Quero conferir esse número.' + (window.CRR_ORIGEM || '');
+      var t = 'Olá! Fiz a conta no site da ControlRR.\nVendo por mês: ' + brl(v) + '\nCustos e despesas fixos por mês: ' + brl(f) + '\nDe cada R$ 100, vão R$ ' + c + ' para mercadoria, imposto e cartão.\nMeu mínimo deu ' + brl(min) + '. Quero conferir esse número.' + (window.CRR_ORIGEM || '');
       wa.href = 'https://wa.me/' + w + '?text=' + encodeURIComponent(t); wa.target = '_blank'; wa.rel = 'noopener noreferrer';
     }
   }
@@ -102,7 +102,7 @@ var Pote = (function () {
     q('lu').textContent = rs(Pote.lucro(p, C));
     q('lp').textContent = sl.value + '%';
     q('p').textContent = rs(p);
-    q('conta').innerHTML = '<b>A conta:</b> preço = custo ÷ (1 − estrutura − impostos − meta) = 44 ÷ ' + n2(d) + ' = <b>' + rs(p) + '</b>, um mark-up de ' + n2(p / C) + ' sobre o custo.';
+    q('conta').innerHTML = '<b>A conta:</b> preço = custo ÷ (1 − estrutura − impostos − meta) = 44 ÷ ' + n2(d) + ' = <b>' + rs(p) + '</b>.';
     q('metao').textContent = sl.value + '%'; sl.setAttribute('aria-valuetext', sl.value + '%');
   }
   sl.addEventListener('input', refaz);

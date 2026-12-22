@@ -63,7 +63,11 @@ const CSP_META = fs.readFileSync(path.join(__dirname, '..', 'site', '_headers'),
   .match(/Content-Security-Policy: (.*)/)[1].split(';').map(x => x.trim()).filter(x => x && !/^(frame-ancestors|upgrade-insecure-requests)/.test(x)).join('; ');
 const META = PAGE === 'simulador'
   ? { t: 'Simulador de faturamento mínimo · ControlRR', d: 'Descubra quanto sua empresa precisa faturar para não ter prejuízo. Três números aproximados, nada é enviado.', u: SITE_URL + 'simulador.html' }
-  : { t: 'ControlRR · Custos e preços', d: 'Descubra quanto sobra de cada venda. Diagnóstico de custos e preços para pequenas e médias empresas, 100% online.', u: SITE_URL };
+  : { t: 'Preço de venda e custos para pequenas empresas · ControlRR', d: 'Descubra quanto realmente sobra de cada venda. Calcule seu ponto de equilíbrio e peça uma conversa grátis sobre custos e preço de venda, 100% online.', u: SITE_URL };
+// v74: dados estruturados para o Google (sincronizado com o site no ar de 20/12)
+const LDJSON = `<script type="application/ld+json">
+${JSON.stringify({ '@context': 'https://schema.org', '@type': 'ProfessionalService', name: 'ControlRR', url: SITE_URL, logo: SITE_URL + 'assets/apple-touch-icon.png', image: SITE_URL + 'assets/og-image.png', description: 'Consultoria de gestão de custos e formação de preço de venda para pequenas e médias empresas, 100% online.', email: 'controlrr.consultoria@gmail.com', areaServed: { '@type': 'Country', name: 'Brasil' }, serviceType: ['Gestão e estruturação de custos', 'Formação de preços e rentabilidade'], sameAs: ['https://www.instagram.com/controlrr.consultoria/'], inLanguage: 'pt-BR' }, null, 2)}
+</script>`;
 const FONTFACE = `@font-face{font-family:'Manrope';font-style:normal;font-weight:200 800;font-display:swap;src:url(assets/fonts/manrope-latin-wght-normal.woff2) format('woff2')}
 @font-face{font-family:'Inter';font-style:normal;font-weight:100 900;font-display:swap;src:url(assets/fonts/inter-latin-wght-normal.woff2) format('woff2')}`;
 const helmetLocal = helmet.replace(/<link[^>]*fonts\.googleapis[^>]*>/g, '');
@@ -79,14 +83,18 @@ const head = `<meta charset="utf-8">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="pt_BR">
 <meta property="og:site_name" content="ControlRR">
-<meta property="og:title" content="ControlRR · Custos e preços">
-<meta property="og:description" content="Você vende bem. Mas sabe quanto sobra? Diagnóstico de custos e preços para pequenas e médias empresas.">
+<meta property="og:title" content="${META.t}">
+<meta property="og:description" content="${META.d}">
 <meta property="og:image" content="${SITE_URL}assets/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="ControlRR: Você vende bem. Mas sabe quanto sobra? Diagnóstico de custos e preços para pequenas e médias empresas.">
 <meta name="twitter:card" content="summary_large_image">
 <meta property="og:url" content="${META.u}">
+<meta name="twitter:title" content="${META.t}">
+<meta name="twitter:description" content="${META.d}">
+<meta name="twitter:image" content="${SITE_URL}assets/og-image.png">
+${PAGE === 'index' ? LDJSON : ''}
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="preload" href="assets/fonts/manrope-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
