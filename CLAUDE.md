@@ -52,6 +52,6 @@ Site de uma página da ControlRR, consultoria de gestão de custos para pequenas
 
 ## Pendências
 0. (v73) Página `site/obras.html` para empresas de obra e serviço técnico (exemplo do galpão: contrato R$ 300.000, margem 18% → 6%, perda de R$ 36.000 = 14.000 sem aditivo + 12.000 de prazo + 10.000 de compras; desvio de R$ 8.880 no mês 1). Sem link no menu principal; vai no sitemap.
-1. Responsável (nome ou CNPJ) e retenção de 12 meses na política de privacidade.
+1. Responsável (nome ou CNPJ) na política de privacidade. A retenção de 12 meses já está na política (seção 6) e é a mesma da proposta comercial (confirmada em 22/12/2026).
 2. (v68) Domínio no ar pelo Netlify, sem noindex, verificado no Search Console. Falta: Perfil da Empresa no Google; apagar o Worker do Cloudflare.
 3. Apagar a branch antiga `v29-nova-direcao`.
