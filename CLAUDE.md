@@ -18,14 +18,15 @@ Site de uma página da ControlRR, consultoria de gestão de custos para pequenas
 4. `site/obras.html` e `site/simulador.html` redirecionam para a página principal (noindex). O sitemap tem só a raiz.
 
 ## Estrutura da página (v75)
-1. Topo (pergunta da margem orçada, botão de WhatsApp, cartão do galpão) · Onde a margem vaza (aditivo, prazo, compras) · O sinal aparece no 1º mês (previsto x realizado) · Pacotes (piloto, diagnóstico, acompanhamento; sem preço, "Valor sob consulta") · Como funciona (4 passos) · Quem conduz (mascote com capacete, 11+ anos / 4 setores / 2 países) · Perguntas · Contato.
+1. Topo escuro (pergunta da margem orçada, botão de WhatsApp, cartão da clínica com link para o método) · Onde vaza (4 cartões com o dono de cada causa: cliente, interno, orçamento) · Orçamento · Método em 8 folhas na vertical, cada uma marcada com o pacote (01 a 04 revisão de orçamento; 05 a 07 acompanhamento; 08 piloto e diagnóstico) · Pacotes (piloto, diagnóstico, acompanhamento; sem preço, "Valor sob consulta") · Como funciona (4 passos) · Quem conduz (mascote com capacete, 11+ anos / 4 setores / 2 países) · Perguntas · Contato.
 2. Pacotes: o diagnóstico é o cartão escuro do meio, com o selo "O trabalho completo". Preço nunca aparece no site (decisão de 22/12/2026). O escopo dos pacotes precisa bater com a proposta comercial: piloto = 1 obra encerrada, 10 dias, relatório de 2 páginas, reunião de 45 min, 3 recomendações, vira a 1ª etapa do diagnóstico; diagnóstico = 3 obras encerradas + 1 em andamento, 4 semanas; acompanhamento = até 3 obras, mínimo de 3 meses.
 
-## Exemplo (os números precisam bater em todo o site; o teste confere)
-1. Reforma de galpão, contrato R$ 300.000. Orçado: material 120.000, mão de obra 75.000, terceiros 30.000, equipamentos 12.000, despesas 9.000 = 246.000; margem 54.000 (18%).
-2. Realizado: 133.000 / 86.000 / 34.000 / 16.000 / 13.000 = 282.000; margem 18.000 (6%). Perda de 36.000 = 14.000 sem aditivo + 12.000 de prazo + 10.000 de compras.
-3. Mês 1, avanço físico 22%: previsto (orçado × 22%) 26.400 / 16.500 / 6.600 / 2.640 / 1.980 = 54.120; realizado 40.000 / 18.000 / 0 / 3.000 / 2.000 = 63.000; desvio +8.880. Marcados os desvios acima de 5%.
-4. Os números da loja (faturamento R$ 50.000, ponto de equilíbrio R$ 39.024, produtos A, B e C) ficam no histórico até a v74 e em `arquivo/v74-loja/`.
+## Exemplo (v81: reforma de clínica; os números precisam bater em todo o site; o teste confere)
+1. Contrato R$ 180.000. Custo direto 147.600 = material 72.520 + mão de obra 44.080 (2.000 h; encarregado 200 h a 37,00, oficial 1.000 h a 23,40, ajudante 800 h a 16,60; custo da hora = salário ÷ 220 × 1,70 + 3,00; média 22,04) + terceiros 16.000 (2 × 8.000) + equipamentos 6.000 (3 meses × 2.000) + canteiro 9.000 (3 × 3.000). BDI 18% do preço: administração 7.200, contingência 3.600 (mapa de riscos 1.500 + 1.200 + 900), impostos 10.800, lucro 10.800. Margem orçada 32.400 (18%).
+2. Realizado no fim: margem 10.800 (6%). Perda 21.600 = 8.400 mudança sem aditivo (cliente) + 7.200 prazo (4.800 cliente + 2.400 interno) + 6.000 compras (interno). 13.200 eram cobráveis do cliente.
+3. Mês 1: boletim de medição 45.000 (25%), sem BDI 36.900 = valor agregado; retenção 5%, 42.750 a faturar. Previsto (orçado × 25%) 18.130 / 11.020 / 4.000 / 1.500 / 2.250 = 36.900; realizado 31.130 / 12.122 / 0 / 2.000 / 3.000 = 48.252; desvio +11.352. Material +13.000 = 9.000 compra antecipada + 4.000 fora do orçamento. Produtividade 91% (500 h entregues, 550 pagas; 30 h do cliente, 20 h internas). Desempenho 0,76 bruto, 0,94 sem a antecipação, margem projetada 12,8%.
+4. Caixa planejado: custo 50.000 / 60.000 / 37.600; medido 45.000 / 81.000 / 54.000; recebido 30 dias depois; pico de −65.000 no mês 2; fecha em +32.400.
+5. O galpão (v75 a v80) fica no histórico do git; a loja, em `arquivo/v74-loja/`.
 
 ## Visual (v76, padrão da marca desde 22/12/2026)
 0. Esta paleta é o padrão da ControlRR em site, Instagram, LinkedIn, proposta, contrato e Excel (regras de aplicação no `DESIGN.md`).
@@ -39,7 +40,7 @@ Site de uma página da ControlRR, consultoria de gestão de custos para pequenas
 ## Regras de conteúdo
 1. Sempre no singular e em primeira pessoa (Ranye atende sozinho: "Eu levo...", "Tenho formação...", "Combino com você"; v74, vinda do site no ar de 20/12), mas sem citar o nome nem mostrar foto (v67). Setores: construção civil, mineração, petróleo e gás, energia e fertilizantes (5 setores desde a v78; siderurgia saiu em 20/12). Trajetória em Quem conduz: 2+2+2+2+3+1 = 12 anos, sem empresa nem projeto. Desde a v72 o único rosto é o mascote: o pote do método com rosto de analista (óculos, prancheta), sem nenhum traço do Ranye. Padrão sem capacete (`site/assets/mascote-controlrr.svg`: perfil e conteúdo); com capacete branco sem logo quando o assunto é obra ou método de grandes projetos (`site/assets/mascote-engenheiro.svg`: Quem conduz). Sem bochecha, sem aceno, sem joinha, nada apontando para cima com a mão.
 2. Nada de promessa de resultado: o trabalho é apoio à decisão com os dados do cliente, sem garantia de resultado (frase no rodapé, nos pacotes e nas perguntas); nada de depoimento ou número de cliente inventado.
-3. Nunca citar empregador, projetos ou clientes do trabalho do Ranye. "Sobre" fala de método de grandes projetos; pode citar os 4 setores, nunca empresas.
+3. Nunca citar empregador, projetos ou clientes do trabalho do Ranye. "Sobre" fala de método de grandes projetos; pode citar os 5 setores, nunca empresas.
 4. Dado de cliente só com autorização por escrito, anonimizado.
 5. A ControlRR não faz contabilidade: tema fiscal é "sinalizo e encaminho ao seu contador".
 
@@ -53,3 +54,6 @@ Site de uma página da ControlRR, consultoria de gestão de custos para pequenas
 1. Responsável (nome ou CNPJ) na política de privacidade. A retenção de 12 meses já está na política (seção 6) e é a mesma da proposta comercial (confirmada em 22/12/2026).
 2. (v68) Domínio no ar pelo Netlify, sem noindex, verificado no Search Console. Falta: Perfil da Empresa no Google; apagar o Worker do Cloudflare.
 3. Apagar a branch antiga `v29-nova-direcao`.
+
+## Região (v81)
+1. Atendimento online para todo o Brasil; o site não cita cidade nem região (decisão de 22/12/2026).

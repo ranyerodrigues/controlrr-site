@@ -5,7 +5,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; manifest-src 'self'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Custo e margem por obra · ControlRR</title>
-<meta name="description" content="Para empresas de construção, reforma, instalação e manutenção: saiba quanto cada obra deixa de verdade, enquanto ela ainda está aberta. Previsto x realizado por obra. Vale do Aço, Grande BH e online.">
+<meta name="description" content="Para empresas de construção, reforma, instalação e manutenção: saiba quanto cada obra deixa de verdade, enquanto ela ainda está aberta. Revisão de orçamento, previsto x realizado e acompanhamento por obra. Online, para todo o Brasil.">
 <link rel="canonical" href="https://controlrr.com.br/">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="theme-color" content="#072B20">
@@ -37,20 +37,10 @@
   "image": "https://controlrr.com.br/assets/og-image.png",
   "description": "Consultoria de custo e margem por obra para empresas de construção, reforma, instalação e manutenção: previsto x realizado, diagnóstico e acompanhamento mensal.",
   "email": "controlrr.consultoria@gmail.com",
-  "areaServed": [
-    {
-      "@type": "AdministrativeArea",
-      "name": "Vale do Aço, Minas Gerais"
-    },
-    {
-      "@type": "City",
-      "name": "Belo Horizonte"
-    },
-    {
-      "@type": "Country",
-      "name": "Brasil"
-    }
-  ],
+  "areaServed": {
+    "@type": "Country",
+    "name": "Brasil"
+  },
   "serviceType": [
     "Revisão de orçamento de obra",
     "Diagnóstico de margem por obra",
@@ -374,6 +364,67 @@ footer a{color:var(--claro)}
 @media (max-width:1060px){.passos>li{grid-row:auto;display:flex;flex-direction:column}}
 @media (max-width:640px){.formacao{grid-template-columns:1fr}.traj>li{grid-template-columns:1fr}.faq details{padding:0 12px}}
 @media (prefers-reduced-motion:reduce){.passos>li:hover,.traj>li:hover,.formacao>li:hover,.faq details:hover{transform:none}}
+
+/* v81: topo escuro, onde vaza em cartões com dono da causa, método vertical com pacote por folha, gráfico de caixa */
+.topo .hero{padding-top:72px;padding-bottom:88px}
+.topo h1{color:#FFFFFF}
+.topo h1 em{color:var(--menta)}
+.topo .lead{color:var(--claro)}
+.topo a.b2{background:transparent;border:1px solid var(--sutil)}
+.topo a.b2:hover{background:var(--escuro-card)}
+.ex .u a{color:var(--verde);font-weight:500}
+.topo .ex{color:var(--tinta)}
+.topo .ex .u,.topo .ex .leg span{color:var(--tinta-2)}
+.topo .ex .leg span{color:var(--tinta)}
+.etapas li.esc .sinal>*,.etapas .painel>*{min-width:0}
+.etapas li.esc .grande{font-size:clamp(40px,9vw,72px)}
+.vz{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.vz article{padding:22px;display:flex;flex-direction:column;gap:12px;transition:transform .25s ease,box-shadow .25s ease}
+.vz article:hover{transform:translateY(-3px);box-shadow:var(--sh3),0 2px 0 var(--verde)}
+.vz .n{font:400 13px var(--mono);color:var(--tinta-2)}
+.vz .n i{font-style:normal;color:var(--verde)}
+.vz h3{font-size:19px;line-height:1.3}
+.vz ul{list-style:none;margin:0;padding:0;border-top:1px solid var(--linha)}
+.vz li{padding:10px 0;border-bottom:1px solid var(--linha);font-size:14px;line-height:1.5;color:var(--tinta-2)}
+.tg{display:inline-block;font:500 11px/1 var(--mono);text-transform:uppercase;letter-spacing:.04em;padding:4px 6px;margin-right:8px;vertical-align:1px}
+.tg-c{background:var(--coral-cl);color:var(--coral-t)}
+.tg-i{background:var(--pedra);color:var(--tinta)}
+.tg-o{background:var(--menta-cl);color:var(--verde-esc)}
+.leg-pk{margin:-8px 0 28px;font-size:14px;color:var(--tinta-2);line-height:2.2}
+.pkt{display:inline-block;font:500 11px/1 var(--mono);text-transform:uppercase;letter-spacing:.04em;padding:6px 8px}
+.pkt-o{background:var(--menta-cl);color:var(--verde-esc)}
+.pkt-a{background:var(--verde);color:#FFFFFF}
+.pkt-d{background:var(--escuro);color:#FFFFFF}
+.etapas{list-style:none;margin:0;padding:0 0 0 34px;border-left:2px solid var(--verde);display:flex;flex-direction:column;gap:44px}
+.etapas>li{position:relative}
+.etapas>li::before{content:"";position:absolute;left:-42px;top:4px;width:12px;height:12px;background:var(--canvas);border:2px solid var(--verde)}
+.etapas>li:last-child::before{background:var(--verde)}
+.eh{display:flex;align-items:center;flex-wrap:wrap;gap:8px 16px;margin-bottom:16px}
+.eh .t{font:500 13px var(--mono);text-transform:uppercase;letter-spacing:.04em;color:var(--verde)}
+.eh h3{font-size:24px}
+.etapas .painel{display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:start}
+.etapas li.esc{background:var(--escuro);color:#FFFFFF;padding:32px;box-shadow:var(--sh3)}
+.etapas li.esc .eh h3{color:#FFFFFF}
+.etapas li.esc .eh .t{color:var(--menta)}
+.etapas li.esc p{color:var(--claro)}
+.etapas li.esc .card p,.etapas li.esc .card .u{color:var(--tinta-2)}
+.etapas li.esc .sinal{align-items:start}
+.graf{margin:0 0 14px}
+.g-caixa{width:100%;height:auto;display:block}
+.g-caixa .gr line{stroke:#DCE0DE;stroke-width:1}
+.g-caixa text{font:400 11px var(--mono);fill:#56655E}
+.g-caixa .ax text{text-anchor:end}
+.g-caixa .mx text{text-anchor:middle}
+.g-caixa polyline{stroke-width:2.5;stroke-linejoin:round;stroke-linecap:round}
+.g-caixa .l-rec{stroke-dasharray:7 4}
+.g-caixa .pico{stroke:#12241E;stroke-width:1.5}
+.g-caixa .pico-t,.g-caixa .lb{fill:#12241E;font-weight:500;font-size:12px}
+.g-caixa circle{stroke:#FFFFFF;stroke-width:2}
+#f-caixa td:last-child{white-space:nowrap}
+@media (max-width:1180px){.vz{grid-template-columns:1fr 1fr}}
+@media (max-width:900px){.etapas .painel{grid-template-columns:1fr;gap:20px}.etapas{padding-left:22px}.etapas>li::before{left:-30px}.etapas li.esc{padding:20px}.topo .hero{padding-top:40px;padding-bottom:64px}}
+@media (max-width:640px){.vz{grid-template-columns:1fr}.folha,.etapas .tb-card{overflow-x:auto}.etapas li.esc{padding:16px}}
+@media (prefers-reduced-motion:reduce){.vz article:hover{transform:none}}
 </style>
 </head>
 <body>
@@ -384,30 +435,41 @@ footer a{color:var(--claro)}
 </div></header>
 
 <main id="conteudo">
-<div class="w hero">
+<div class="f-escura topo"><div class="w hero">
  <div class="txt">
   <span class="ey">Orçamento, custo e margem por obra</span>
   <h1>Sua obra fechou com a margem que você <em>orçou?</em></h1>
-  <p class="lead">Para empresas de construção, reforma, instalação e manutenção: antes da obra, reviso o seu orçamento; durante, mostro quanto cada obra está deixando enquanto ela ainda está aberta.</p>
+  <p class="lead">Para empresas de construção, reforma, instalação e manutenção: reviso o orçamento antes de você fechar o preço, analiso as obras que já terminaram e acompanho as que estão em andamento, mês a mês, a partir das suas planilhas.</p>
   <div class="bts"><a class="b" data-wa href="https://wa.me/5531983298754?text=Ol%C3%A1!%20Quero%20conversar%20sobre%20a%20margem%20de%20uma%20obra.">Conversar 30 minutos sobre uma obra</a><a class="b2" href="#pacotes">Ver os pacotes</a></div>
-  <p class="u">Vale do Aço, Grande BH e online. A conversa não tem custo.</p>
+  <p class="u">Atendimento online, para empresas de todo o Brasil. A conversa não tem custo.</p>
  </div>
  <div class="card ex" id="exemplo" data-rev>
-  <div class="t">Exemplo · reforma de galpão · contrato R$ 300.000</div>
-  <div class="kp"><div class="k"><small>Margem orçada</small><b class="v">R$ 54.000</b><div class="u">18% do contrato</div></div><div class="k"><small>Margem realizada</small><b class="r">R$ 18.000</b><div class="u">6% do contrato</div></div></div>
-  <div><div style="font-size:15px;font-weight:600">Para onde foram os R$ 36.000</div>
-  <div class="bar" role="img" aria-label="R$ 14.000 de serviço extra sem aditivo, R$ 12.000 de prazo maior e R$ 10.000 de compras acima do orçado"><span style="width:38.9%;background:#E8573A"></span><span style="width:33.3%;background:#C98A12"></span><span style="width:27.8%;background:#7FBF9C"></span></div></div>
-  <div class="leg" id="vazamentos"><i style="background:#E8573A"></i><span>Serviço extra feito sem aditivo assinado</span><b>R$ 14.000</b><i style="background:#C98A12"></i><span>Três semanas a mais de equipe, locação e canteiro</span><b>R$ 12.000</b><i style="background:#7FBF9C"></i><span>Compras acima do orçado e perda de material</span><b>R$ 10.000</b></div>
-  <p class="u">Exemplo com valores fictícios.</p>
+  <div class="t">Exemplo · reforma de clínica · contrato R$ 180.000</div>
+  <div class="kp"><div class="k"><small>Margem orçada</small><b class="v">R$ 32.400</b><div class="u">18% do contrato</div></div><div class="k"><small>Margem realizada</small><b class="r">R$ 10.800</b><div class="u">6% do contrato</div></div></div>
+  <div><div style="font-size:15px;font-weight:600">Para onde foram os R$ 21.600</div>
+  <div class="bar" role="img" aria-label="R$ 8.400 de serviço fora do escopo sem aditivo, R$ 7.200 de prazo maior e R$ 6.000 de compras acima do orçado"><span style="width:38.9%;background:#E8573A"></span><span style="width:33.3%;background:#C98A12"></span><span style="width:27.8%;background:#7FBF9C"></span></div></div>
+  <div class="leg" id="vazamentos"><i style="background:#E8573A"></i><span>Mudança pedida pelo cliente, feita sem aditivo</span><b>R$ 8.400</b><i style="background:#C98A12"></i><span>Três semanas a mais de equipe, locação e canteiro</span><b>R$ 7.200</b><i style="background:#7FBF9C"></i><span>Compras acima do orçado e perda de material</span><b>R$ 6.000</b></div>
+  <p class="u">Exemplo com valores fictícios. <a href="#metodo">Ver como essa obra foi orçada e acompanhada</a></p>
  </div>
-</div>
+</div></div>
 
 <section id="vaza" class="faixa f-papel"><div class="w">
- <div class="cab"><div><span class="ey">Onde vaza</span><h2>Onde a margem da obra costuma vazar</h2></div><p>Três pontos explicam a maior parte da diferença entre o orçado e o realizado. Nenhum deles aparece na nota fiscal.</p></div>
- <div class="g3" data-rev>
-  <div class="it"><span class="n"><i>01</i> · Aditivo</span><h3>O cliente pede, a equipe faz, ninguém cobra</h3><p>Serviço extra sem aditivo assinado vira custo seu.</p></div>
-  <div class="it"><span class="n"><i>02</i> · Prazo</span><h3>Cada semana a mais custa equipe, locação e canteiro</h3><p>O atraso não aparece na nota, aparece na margem.</p></div>
-  <div class="it"><span class="n"><i>03</i> · Compras</span><h3>Material comprado acima do orçado ou perdido</h3><p>Sem comparar com o orçamento, ninguém percebe no mês.</p></div>
+ <div class="cab"><div><span class="ey">Onde vaza</span><h2>Onde a margem vaza, e de quem é a conta</h2></div><p>Nem toda perda é do cliente, e nem toda é sua. Separar a causa é o que diz se cabe aditivo, pleito, ajuste interno ou um orçamento melhor na próxima obra.</p></div>
+ <div class="vz" data-rev>
+  <article class="card"><span class="n"><i>01</i> · Escopo e produtividade</span><h3>Serviço fora do escopo, feito sem aditivo</h3><ul>
+   <li><b class="tg tg-c">Cliente</b>Mudança de layout ou de método construtivo pedida durante a obra: aditivo antes de executar.</li>
+   <li><b class="tg tg-c">Cliente</b>Equipe parada porque a frente não foi liberada: vira pleito se estiver no diário de obra.</li>
+   <li><b class="tg tg-o">Orçamento</b>Produtividade orçada otimista demais: corrige o índice na próxima obra.</li></ul></article>
+  <article class="card"><span class="n"><i>02</i> · Prazo</span><h3>Cada semana a mais custa equipe, locação e canteiro</h3><ul>
+   <li><b class="tg tg-c">Cliente</b>Atraso por impacto do cliente: aditivo de prazo e de custo, com registro.</li>
+   <li><b class="tg tg-i">Interno</b>Falta de material, equipe mal dimensionada ou serviço sem programação: é seu, e se corrige com organização.</li></ul></article>
+  <article class="card"><span class="n"><i>03</i> · Compras</span><h3>Material comprado acima do orçado ou perdido</h3><ul>
+   <li><b class="tg tg-i">Interno</b>Compra sem 3 cotações e sem prazo registrado.</li>
+   <li><b class="tg tg-i">Interno</b>Perda e desperdício sem controle de consumo.</li>
+   <li><b class="tg tg-o">Orçamento</b>Variação de preço esperada: entra na contingência pelo mapa de riscos.</li></ul></article>
+  <article class="card"><span class="n"><i>04</i> · Caixa</span><h3>O custo vem antes da receita</h3><ul>
+   <li><b class="tg tg-i">Interno</b>Material, locação e terceiros são pagos antes da primeira medição: a obra pede capital de giro.</li>
+   <li><b class="tg tg-c">Cliente</b>Medição atrasada ou glosada empurra o recebimento e aumenta o buraco.</li></ul></article>
  </div>
 </div></section>
 
@@ -420,137 +482,158 @@ footer a{color:var(--claro)}
   <div class="bts"><a class="b" data-wa href="https://wa.me/5531983298754?text=Ol%C3%A1!%20Vi%20no%20site%20a%20revis%C3%A3o%20de%20or%C3%A7amento.%20Tenho%20um%20or%C3%A7amento%20para%20fechar%20e%20quero%20saber%20se%20faz%20sentido%20revisar.">Revisar um orçamento</a></div>
  </div>
  <ul class="g4" data-rev>
-  <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V8l4-4h12v16H4Z M8 4v4H4 M8 12h8 M8 16h5"/></svg><h3>Quantitativos</h3><p>Conferidos contra o projeto: área, metro, peça e hora.</p></li>
+  <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V8l4-4h12v16H4Z M8 4v4H4 M8 12h8 M8 16h5"/></svg><h3>Quantitativos</h3><p>Conferidos contra o projeto: área, metro, ponto e hora.</p></li>
   <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21a8 8 0 1 0-8-8 M12 13l4-4 M3 21h6"/></svg><h3>Produtividade</h3><p>Horas por serviço da sua equipe, não de tabela genérica.</p></li>
-  <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12l9-9h8v8l-9 9-8-8Z M15.5 8.5h.01"/></svg><h3>Preços</h3><p>Material e terceiros com cotação, data e frete.</p></li>
-  <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h14v18H5Z M8 7h8 M8 11h2 M12 11h2 M16 11h0 M8 15h2 M12 15h2 M8 18h8"/></svg><h3>Memória de cálculo</h3><p>Cada número com fórmula, premissa e fonte, para defender o preço.</p></li>
+  <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12l9-9h8v8l-9 9-8-8Z M15.5 8.5h.01"/></svg><h3>Preços</h3><p>Material e terceiros com 3 cotações, data e prazo.</p></li>
+  <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h14v18H5Z M8 7h8 M8 11h2 M12 11h2 M8 15h2 M12 15h2 M8 18h8"/></svg><h3>Memória de cálculo</h3><p>Cada número com fórmula, premissa e fonte, para defender o preço.</p></li>
  </ul>
 </div></section>
 
 <section id="metodo" class="faixa f-papel"><div class="w">
- <div class="cab"><div><span class="ey">O método numa obra</span><h2>Do estudo de produtividade ao acompanhamento</h2></div><p>A mesma reforma de galpão do topo, passo a passo: como as horas viram orçamento, o orçamento vira preço e o preço vira uma obra acompanhada todo mês.</p></div>
- <div class="abas" role="tablist" aria-label="Etapas do método">
-  <button role="tab" id="ta-1" aria-controls="pa-1" aria-selected="true"><b>01</b>Produtividade</button>
-  <button role="tab" id="ta-2" aria-controls="pa-2" aria-selected="false" tabindex="-1"><b>02</b>Custo da hora</button>
-  <button role="tab" id="ta-3" aria-controls="pa-3" aria-selected="false" tabindex="-1"><b>03</b>Custo da obra</button>
-  <button role="tab" id="ta-4" aria-controls="pa-4" aria-selected="false" tabindex="-1"><b>04</b>BDI e preço</button>
-  <button role="tab" id="ta-5" aria-controls="pa-5" aria-selected="false" tabindex="-1"><b>05</b>Medição (BM)</button>
-  <button role="tab" id="ta-6" aria-controls="pa-6" aria-selected="false" tabindex="-1"><b>06</b>Acompanhamento</button>
- </div>
- <div class="painel" role="tabpanel" id="pa-1" aria-labelledby="ta-1">
-  <div class="card folha"><div class="t">Folha 01 · estudo de produtividade</div>
-   <table class="tab" id="f-prod"><thead><tr><th>Serviço</th><th>Quantidade</th><th>Índice (h/un)</th><th>Horas</th></tr></thead><tbody>
-    <tr><td>Demolição do piso</td><td>1.200 m²</td><td>0,40</td><td>480</td></tr>
-    <tr><td>Montagem da estrutura metálica</td><td>18 t</td><td>40,00</td><td>720</td></tr>
-    <tr><td>Cobertura com telha</td><td>1.500 m²</td><td>0,50</td><td>750</td></tr>
-    <tr><td>Piso de concreto</td><td>1.200 m²</td><td>0,60</td><td>720</td></tr>
-    <tr><td>Instalações elétricas</td><td>110 pontos</td><td>3,00</td><td>330</td></tr>
-    <tr class="tot"><td>Total</td><td></td><td></td><td>3.000</td></tr>
-   </tbody></table></div>
-  <div class="exp"><h3>Quantas horas a sua equipe leva por m², por tonelada, por ponto</h3><p>Parto do histórico das suas obras. Sem histórico, uso referência de mercado e ajusto na primeira obra acompanhada. É aqui que um orçamento de tabela genérica erra primeiro.</p></div>
- </div>
- <div class="painel" role="tabpanel" id="pa-2" aria-labelledby="ta-2">
-  <div class="card folha"><div class="t">Folha 02 · custo da hora da equipe</div>
-   <table class="tab" id="f-hora"><thead><tr><th>Item</th><th>R$ por hora</th></tr></thead><tbody>
-    <tr><td>Salário médio</td><td>13,00</td></tr>
-    <tr><td>Encargos sociais (70%)</td><td>9,10</td></tr>
-    <tr><td>Alimentação, transporte e EPI</td><td>2,90</td></tr>
-    <tr class="tot"><td>Custo da hora</td><td>25,00</td></tr>
-   </tbody></table>
-   <p class="conta">3.000 h × R$ 25,00 = <b>R$ 75.000</b> de mão de obra</p></div>
-  <div class="exp"><h3>A hora que você paga, não só o salário</h3><p>Encargos, alimentação, transporte e EPI entram no custo de cada hora. O percentual de encargos eu confirmo com o seu contador.</p></div>
- </div>
- <div class="painel" role="tabpanel" id="pa-3" aria-labelledby="ta-3">
-  <div class="card folha"><div class="t">Folha 03 · custo da obra</div>
-   <table class="tab" id="f-custo"><thead><tr><th>Grupo de custo</th><th>Unidade</th><th>Qtd.</th><th>Unitário</th><th>R$</th></tr></thead><tbody>
-    <tr><td>Material (com cotação)</td><td>diversos</td><td>lista</td><td>cotado</td><td>120.000</td></tr>
-    <tr><td>Mão de obra própria</td><td>hora</td><td>3.000</td><td>25,00</td><td>75.000</td></tr>
-    <tr><td>Terceiros (subcontratos)</td><td>contrato</td><td>2</td><td>15.000</td><td>30.000</td></tr>
-    <tr><td>Equipamentos (locação)</td><td>mês</td><td>2</td><td>6.000</td><td>12.000</td></tr>
-    <tr><td>Despesas de canteiro</td><td>mês</td><td>3</td><td>3.000</td><td>9.000</td></tr>
-    <tr class="tot"><td>Custo direto da obra</td><td></td><td></td><td></td><td>246.000</td></tr>
-   </tbody></table></div>
-  <div class="exp"><h3>Cada linha com unidade, quantidade e preço</h3><p>Material pela lista de cotação, mão de obra pelas horas da folha 01 e o custo da hora da folha 02, subcontratos pela proposta de cada um, locação e canteiro pelos meses de obra. Tudo fica na memória de cálculo para você defender o preço.</p></div>
- </div>
- <div class="painel" role="tabpanel" id="pa-4" aria-labelledby="ta-4">
-  <div class="card folha"><div class="t">Folha 04 · resumo do custo e BDI</div>
-   <table class="tab" id="f-res"><thead><tr><th>Resumo do custo (folha 03)</th><th>R$</th></tr></thead><tbody>
-    <tr><td>Material</td><td>120.000</td></tr>
-    <tr><td>Mão de obra própria</td><td>75.000</td></tr>
-    <tr><td>Terceiros</td><td>30.000</td></tr>
-    <tr><td>Equipamentos e locação</td><td>12.000</td></tr>
-    <tr><td>Despesas de canteiro</td><td>9.000</td></tr>
-    <tr class="tot"><td>Custo direto</td><td>246.000</td></tr>
-   </tbody></table>
-   <table class="tab" id="f-bdi"><thead><tr><th>BDI, sobre o preço</th><th>%</th><th>R$</th></tr></thead><tbody>
-    <tr><td>Administração central (escritório, veículos)</td><td>4%</td><td>12.000</td></tr>
-    <tr><td>Contingência (riscos da obra)</td><td>2%</td><td>6.000</td></tr>
-    <tr><td>Impostos (alíquota do seu contador)</td><td>6%</td><td>18.000</td></tr>
-    <tr><td>Lucro</td><td>6%</td><td>18.000</td></tr>
-    <tr class="tot"><td>BDI</td><td>18%</td><td>54.000</td></tr>
-    <tr class="tot"><td>Preço de venda</td><td>100%</td><td>300.000</td></tr>
-   </tbody></table>
-   <p class="conta">246.000 ÷ (1 − 0,18) = <b>R$ 300.000</b> · BDI de 21,95% sobre o custo</p></div>
-  <div class="exp"><h3>O preço que paga a obra, o escritório e o seu lucro</h3><p>No exemplo do topo, a obra fechou com R$ 18.000: o valor do imposto. O escritório e o lucro saíram do seu bolso. Por isso o BDI é calculado, não chutado.</p></div>
- </div>
- <div class="painel" role="tabpanel" id="pa-5" aria-labelledby="ta-5">
-  <div class="card folha"><div class="t">Folha 05 · boletim de medição nº 01</div>
-   <table class="tab" id="f-bm"><thead><tr><th>Item do contrato</th><th>Contratado</th><th>% no mês</th><th>Medido</th></tr></thead><tbody>
-    <tr><td>Mobilização e canteiro</td><td>12.000</td><td>100%</td><td>12.000</td></tr>
-    <tr><td>Demolição do piso</td><td>18.000</td><td>100%</td><td>18.000</td></tr>
-    <tr><td>Estrutura metálica</td><td>120.000</td><td>30%</td><td>36.000</td></tr>
-    <tr><td>Cobertura</td><td>60.000</td><td>0%</td><td>0</td></tr>
-    <tr><td>Piso de concreto</td><td>60.000</td><td>0%</td><td>0</td></tr>
-    <tr><td>Instalações elétricas</td><td>30.000</td><td>0%</td><td>0</td></tr>
-    <tr class="tot"><td>Total</td><td>300.000</td><td>22%</td><td>66.000</td></tr>
-   </tbody></table>
-   <p class="conta">66.000 − retenção de 5% (3.300) = <b>R$ 62.700</b> a faturar</p></div>
-  <div class="exp"><h3>Contrato assinado, a obra passa a ser medida</h3><p>O boletim de medição diz quanto da obra foi feito e quanto você pode faturar no mês. É dele que sai o avanço físico de 22% usado no acompanhamento.</p><p>Serviço extra que o cliente pediu não entra no boletim sem aditivo assinado: é aqui que os R$ 14.000 do topo se perdem.</p></div>
- </div>
- <div class="painel" role="tabpanel" id="pa-6" aria-labelledby="ta-6">
-  <div class="card folha"><div class="t">Folha 06 · acompanhamento do mês 1</div>
-   <table class="tab" id="f-med"><thead><tr><th>Indicador</th><th>Mês 1</th></tr></thead><tbody>
-    <tr><td>Avanço físico medido</td><td>22%</td></tr>
-    <tr><td>Valor agregado (orçado × avanço)</td><td>54.120</td></tr>
-    <tr><td>Custo real</td><td>63.000</td></tr>
-    <tr><td>Desempenho de custo</td><td>0,86</td></tr>
-    <tr><td>Produtividade da equipe</td><td>92%</td></tr>
-    <tr class="tot"><td>Desvio acumulado (contingência: 6.000)</td><td class="al">+8.880</td></tr>
-   </tbody></table></div>
-  <div class="exp"><h3>Previsto x realizado com valor agregado</h3><p>Todo mês: valor agregado contra custo real, produtividade, preço de compra e quanto da contingência já foi usado. No exemplo, o desvio do 1º mês já passou da contingência inteira; é a hora de cobrar o aditivo, renegociar a compra e recuperar a produtividade.</p><p><a href="#sinal">Ver a tabela do mês 1</a></p></div>
- </div>
-</div></section>
+ <div class="cab"><div><span class="ey">O método numa obra</span><h2>Do estudo de produtividade ao caixa da obra</h2></div><p>A reforma de clínica do topo, folha por folha. Cada etapa mostra em qual pacote ela entra: o que você vê aqui é o que recebe no trabalho.</p></div>
+ <p class="leg-pk"><b class="pkt pkt-o">Revisão de orçamento</b> folhas 01 a 04 · <b class="pkt pkt-a">Acompanhamento mensal</b> folhas 05 a 07 · <b class="pkt pkt-d">Piloto e diagnóstico</b> folha 08</p>
+ <ol class="etapas">
 
-<section id="sinal" class="faixa f-escura"><div class="w sinal">
- <div class="txt">
-  <span class="ey">Previsto x realizado</span>
-  <h2>O sinal aparece no primeiro mês</h2>
-  <div class="grande" data-rev><span data-conta="+R$ 8.880">+R$ 8.880</span><small>acima do previsto, com 22% da obra feita</small></div>
-  <p>Comparar o realizado com o avanço físico mostra o desvio enquanto ainda dá para cobrar o aditivo, renegociar a compra ou segurar o prazo.</p>
-  <dl class="va" id="va" data-rev>
-   <div><dt>Valor agregado</dt><dd>R$ 54.120</dd><span>orçado × 22% feito</span></div>
-   <div><dt>Custo real</dt><dd>R$ 63.000</dd><span>o que já foi gasto</span></div>
-   <div><dt>Desempenho de custo</dt><dd>0,86</dd><span>cada R$ 1,00 gasto entregou R$ 0,86</span></div>
-   <div class="al"><dt>Margem projetada</dt><dd>4,5%</dd><span>custo final de ≈ R$ 286 mil, se nada mudar</span></div>
-  </dl>
- </div>
- <div class="card tb-card" data-rev>
-  <div class="t">Mês 1 · avanço físico de 22%</div>
-  <table class="tab" id="pxr"><thead><tr><th>Grupo de custo</th><th>Previsto</th><th>Realizado</th><th>Desvio</th></tr></thead><tbody>
-   <tr><td>Material</td><td>26.400</td><td>40.000</td><td class="al">+13.600</td></tr>
-   <tr><td>Mão de obra própria</td><td>16.500</td><td>18.000</td><td class="al">+1.500</td></tr>
-   <tr><td>Terceiros</td><td>6.600</td><td>0</td><td>−6.600</td></tr>
-   <tr><td>Equipamentos e locação</td><td>2.640</td><td>3.000</td><td class="al">+360</td></tr>
-   <tr><td>Despesas de obra</td><td>1.980</td><td>2.000</td><td>+20</td></tr>
-   <tr class="tot"><td>Total</td><td>54.120</td><td>63.000</td><td>+8.880</td></tr>
-  </tbody></table>
-  <div class="leit" id="leitura">
-   <div><b>Material +13.600</b><span>R$ 5.600 em itens que não estavam no orçamento e R$ 8.000 de compra antecipada, que está no canteiro e ainda não virou serviço.</span></div>
-   <div><b>Mão de obra +1.500</b><span>Produtividade de 92% do previsto: a equipe entregou 22% da obra gastando 24% das horas.</span></div>
-   <div><b>Terceiros −6.600</b><span>Não é economia: o serviço ainda não foi medido.</span></div>
-  </div>
-  <p class="u">Valores em R$, fictícios. Marcado: desvio acima de 5%.</p>
- </div>
+  <li data-rev><div class="eh"><span class="t">Folha 01</span><h3>Estudo de produtividade</h3><b class="pkt pkt-o">Revisão de orçamento</b></div>
+  <div class="painel"><div class="card folha">
+   <table class="tab" id="f-prod"><thead><tr><th>Serviço</th><th>Quantidade</th><th>Índice (h/un)</th><th>Horas</th></tr></thead><tbody>
+    <tr><td>Demolição e retirada</td><td>250 m²</td><td>0,80</td><td>200</td></tr>
+    <tr><td>Alvenaria e drywall</td><td>180 m²</td><td>2,00</td><td>360</td></tr>
+    <tr><td>Instalações elétricas e de dados</td><td>120 pontos</td><td>3,00</td><td>360</td></tr>
+    <tr><td>Infraestrutura de climatização</td><td>6 aparelhos</td><td>30,00</td><td>180</td></tr>
+    <tr><td>Pisos e revestimentos</td><td>250 m²</td><td>1,60</td><td>400</td></tr>
+    <tr><td>Hidráulica e louças</td><td>40 pontos</td><td>5,00</td><td>200</td></tr>
+    <tr><td>Acabamentos e limpeza</td><td>250 m²</td><td>1,20</td><td>300</td></tr>
+    <tr class="tot"><td>Total</td><td></td><td></td><td>2.000</td></tr>
+   </tbody></table></div>
+   <div class="exp"><h3>Quantas horas a sua equipe leva por m², por ponto, por aparelho</h3><p>Parto do histórico das suas obras. Sem histórico, uso referência de mercado e ajusto na primeira obra acompanhada. É aqui que um orçamento de tabela genérica erra primeiro.</p></div></div></li>
+
+  <li data-rev><div class="eh"><span class="t">Folha 02</span><h3>Custo da hora por função</h3><b class="pkt pkt-o">Revisão de orçamento</b></div>
+  <div class="painel"><div class="card folha">
+   <table class="tab" id="f-hora"><thead><tr><th>Função</th><th>Salário</th><th>Hora base</th><th>Custo da hora</th><th>Horas</th><th>R$</th></tr></thead><tbody>
+    <tr><td>Encarregado</td><td>4.400</td><td>20,00</td><td>37,00</td><td>200</td><td>7.400</td></tr>
+    <tr><td>Oficial (pedreiro, eletricista, instalador)</td><td>2.640</td><td>12,00</td><td>23,40</td><td>1.000</td><td>23.400</td></tr>
+    <tr><td>Ajudante</td><td>1.760</td><td>8,00</td><td>16,60</td><td>800</td><td>13.280</td></tr>
+    <tr class="tot"><td>Total · média de R$ 22,04 por hora</td><td></td><td></td><td></td><td>2.000</td><td>44.080</td></tr>
+   </tbody></table>
+   <p class="conta">custo da hora = salário ÷ 220 h × 1,70 (encargos) + R$ 3,00 (alimentação, transporte e EPI)</p></div>
+   <div class="exp"><h3>As 2.000 horas distribuídas pela equipe que você tem</h3><p>Encarregado, oficial e ajudante custam diferente. A média ponderada é que entra no orçamento, não o salário de uma pessoa. O percentual de encargos eu confirmo com o seu contador.</p></div></div></li>
+
+  <li data-rev><div class="eh"><span class="t">Folha 03</span><h3>Custo da obra</h3><b class="pkt pkt-o">Revisão de orçamento</b></div>
+  <div class="painel"><div class="card folha">
+   <table class="tab" id="f-custo"><thead><tr><th>Grupo de custo</th><th>Unidade</th><th>Qtd.</th><th>Unitário</th><th>R$</th></tr></thead><tbody>
+    <tr><td>Material (3 cotações por item)</td><td>diversos</td><td>lista</td><td>cotado</td><td>72.520</td></tr>
+    <tr><td>Mão de obra própria</td><td>hora</td><td>2.000</td><td>22,04</td><td>44.080</td></tr>
+    <tr><td>Terceiros (forro e pintura)</td><td>contrato</td><td>2</td><td>8.000</td><td>16.000</td></tr>
+    <tr><td>Equipamentos (andaime e caçamba)</td><td>mês</td><td>3</td><td>2.000</td><td>6.000</td></tr>
+    <tr><td>Despesas de canteiro</td><td>mês</td><td>3</td><td>3.000</td><td>9.000</td></tr>
+    <tr class="tot"><td>Custo direto da obra</td><td></td><td></td><td></td><td>147.600</td></tr>
+   </tbody></table></div>
+   <div class="exp"><h3>Cada linha com unidade, quantidade e preço</h3><p>Material pela lista cotada, mão de obra pelas folhas 01 e 02, subcontratos pela proposta de cada um, locação e canteiro pelos meses de obra. Tudo fica na memória de cálculo para você defender o preço.</p></div></div></li>
+
+  <li data-rev><div class="eh"><span class="t">Folha 04</span><h3>Riscos, BDI e preço de venda</h3><b class="pkt pkt-o">Revisão de orçamento</b></div>
+  <div class="painel"><div class="card folha">
+   <table class="tab" id="f-risco"><thead><tr><th>Mapa de riscos (contingência)</th><th>R$</th></tr></thead><tbody>
+    <tr><td>Variação de preço de material entre cotação e compra</td><td>1.500</td></tr>
+    <tr><td>Sala liberada tarde pelo cliente (clínica funcionando)</td><td>1.200</td></tr>
+    <tr><td>Retrabalho de acabamento</td><td>900</td></tr>
+    <tr class="tot"><td>Contingência</td><td>3.600</td></tr>
+   </tbody></table>
+   <table class="tab" id="f-bdi"><thead><tr><th>Sobre o preço</th><th>%</th><th>R$</th></tr></thead><tbody>
+    <tr><td>Custo direto (folha 03)</td><td>82%</td><td>147.600</td></tr>
+    <tr><td>Administração central (escritório, veículos)</td><td>4%</td><td>7.200</td></tr>
+    <tr><td>Contingência (mapa de riscos)</td><td>2%</td><td>3.600</td></tr>
+    <tr><td>Impostos (alíquota do seu contador)</td><td>6%</td><td>10.800</td></tr>
+    <tr><td>Lucro</td><td>6%</td><td>10.800</td></tr>
+    <tr class="tot"><td>Preço de venda</td><td>100%</td><td>180.000</td></tr>
+   </tbody></table>
+   <p class="conta">147.600 ÷ (1 − 0,18) = <b>R$ 180.000</b> · BDI de 21,95% sobre o custo</p></div>
+   <div class="exp"><h3>Contingência calculada, não chutada</h3><p>Cada risco que pode custar dinheiro entra no mapa com um valor, e a soma vira a contingência do BDI. Em cima do custo direto entram ainda o escritório, os impostos e o lucro.</p><p>No exemplo do topo, a obra fechou com R$ 10.800: só o valor do imposto. O escritório e o lucro saíram do seu bolso.</p></div></div></li>
+
+  <li data-rev><div class="eh"><span class="t">Folha 05</span><h3>Boletim de medição nº 01</h3><b class="pkt pkt-a">Acompanhamento mensal</b></div>
+  <div class="painel"><div class="card folha">
+   <table class="tab" id="f-bm"><thead><tr><th>Item do contrato</th><th>Contratado</th><th>% feito</th><th>Medido</th><th>Sem BDI</th></tr></thead><tbody>
+    <tr><td>Mobilização, demolição e retirada</td><td>15.000</td><td>100%</td><td>15.000</td><td>12.300</td></tr>
+    <tr><td>Alvenaria e drywall</td><td>25.000</td><td>60%</td><td>15.000</td><td>12.300</td></tr>
+    <tr><td>Instalações elétricas e de dados</td><td>30.000</td><td>50%</td><td>15.000</td><td>12.300</td></tr>
+    <tr><td>Climatização</td><td>45.000</td><td>0%</td><td>0</td><td>0</td></tr>
+    <tr><td>Pisos e revestimentos</td><td>30.000</td><td>0%</td><td>0</td><td>0</td></tr>
+    <tr><td>Hidráulica e louças</td><td>15.000</td><td>0%</td><td>0</td><td>0</td></tr>
+    <tr><td>Acabamentos e limpeza</td><td>20.000</td><td>0%</td><td>0</td><td>0</td></tr>
+    <tr class="tot"><td>Total</td><td>180.000</td><td>25%</td><td>45.000</td><td>36.900</td></tr>
+   </tbody></table>
+   <p class="conta">45.000 − retenção de 5% (2.250) = <b>R$ 42.750</b> a faturar</p></div>
+   <div class="exp"><h3>O que foi feito vira receita e vira valor agregado</h3><p>O medido, a preço de venda, é o que você fatura no mês: 25% do contrato. Tirando o BDI, sobra o custo que estava previsto para o que foi feito: R$ 36.900. Esse é o valor agregado, a régua do previsto x realizado.</p><p>Serviço que o cliente pediu fora do contrato não entra no boletim sem aditivo assinado.</p></div></div></li>
+
+  <li class="esc"><div class="eh"><span class="t">Folha 06</span><h3>Previsto x realizado do mês 1</h3><b class="pkt pkt-a">Acompanhamento mensal</b></div>
+  <div class="sinal" id="sinal">
+   <div class="txt">
+    <div class="grande"><span data-conta="+R$ 11.352">+R$ 11.352</span><small>acima do previsto, com 25% da obra feita</small></div>
+    <p>Nem todo desvio é perda. Separar o que é antecipação do que é perda real mostra o que fazer enquanto a obra ainda está aberta.</p>
+    <dl class="va" id="va">
+     <div><dt>Valor agregado</dt><dd>R$ 36.900</dd><span>custo previsto do que foi feito</span></div>
+     <div><dt>Custo real</dt><dd>R$ 48.252</dd><span>o que já foi gasto</span></div>
+     <div><dt>Desempenho bruto</dt><dd>0,76</dd><span>com a compra antecipada dentro</span></div>
+     <div class="al"><dt>Sem a antecipação</dt><dd>0,94</dd><span>margem projetada de 12,8%, se nada mudar</span></div>
+    </dl>
+   </div>
+   <div class="card tb-card" data-rev>
+    <table class="tab" id="pxr"><thead><tr><th>Grupo de custo</th><th>Previsto</th><th>Realizado</th><th>Desvio</th></tr></thead><tbody>
+     <tr><td>Material</td><td>18.130</td><td>31.130</td><td class="al">+13.000</td></tr>
+     <tr><td>Mão de obra própria</td><td>11.020</td><td>12.122</td><td class="al">+1.102</td></tr>
+     <tr><td>Terceiros</td><td>4.000</td><td>0</td><td>−4.000</td></tr>
+     <tr><td>Equipamentos e locação</td><td>1.500</td><td>2.000</td><td class="al">+500</td></tr>
+     <tr><td>Despesas de canteiro</td><td>2.250</td><td>3.000</td><td class="al">+750</td></tr>
+     <tr class="tot"><td>Total</td><td>36.900</td><td>48.252</td><td>+11.352</td></tr>
+    </tbody></table>
+    <div class="leit" id="leitura">
+     <div><b>Material +13.000</b><span>R$ 9.000 são os aparelhos de climatização, comprados e guardados no canteiro: antecipação, não perda. R$ 4.000 são itens fora do orçamento: o cliente pediu? Então é aditivo.</span></div>
+     <div><b>Mão de obra +1.102</b><span>Produtividade de 91%: 500 horas de serviço entregue para 550 horas pagas. Das 50 horas perdidas, 30 foram esperando o cliente liberar a sala (registrar no diário de obra e pedir pleito) e 20 foram retrabalho no drywall (interno: corrigir a marcação). Faixa: 95% ou mais, normal; 90% a 95%, atenção; abaixo de 90%, ação.</span></div>
+     <div><b>Terceiros −4.000</b><span>Não é economia: o forro ainda não foi medido, e isso deixa o desempenho mais otimista do que é.</span></div>
+     <div><b>Locação e canteiro +1.250</b><span>Custo por tempo corre por mês, não por avanço: se a obra atrasa, ele cresce.</span></div>
+    </div>
+    <p class="u">Previsto = orçado × 25% feito. Valores em R$, fictícios. Marcado: desvio acima de 5%.</p>
+   </div>
+  </div></li>
+
+  <li data-rev><div class="eh"><span class="t">Folha 07</span><h3>Receita x custo: o caixa da obra</h3><b class="pkt pkt-a">Acompanhamento mensal</b></div>
+  <div class="painel"><div class="card folha">
+   <figure class="graf">
+    <svg viewBox="0 0 660 300" role="img" aria-labelledby="g-tit" class="g-caixa"><title id="g-tit">Custo acumulado e receita recebida acumulada da obra, por mês. O custo passa a receita até o mês 3; o pico de caixa a financiar é de R$ 65 mil no mês 2.</title>
+     <g class="gr"><line x1="60" x2="600" y1="260" y2="260"/><line x1="60" x2="600" y1="205" y2="205"/><line x1="60" x2="600" y1="150" y2="150"/><line x1="60" x2="600" y1="95" y2="95"/><line x1="60" x2="600" y1="40" y2="40"/></g>
+     <g class="ax"><text x="50" y="264">0</text><text x="50" y="209">50 mil</text><text x="50" y="154">100 mil</text><text x="50" y="99">150 mil</text><text x="50" y="44">200 mil</text></g>
+     <g class="mx"><text x="60" y="284">Início</text><text x="190" y="284">Mês 1</text><text x="320" y="284">Mês 2</text><text x="450" y="284">Mês 3</text><text x="580" y="284">Mês 4</text></g>
+     <polygon class="buraco" points="60,260 190,205 320,139 450,97.6 502,97.6 450,121.4 320,210.5 190,260 60,260" fill="#C98A12" fill-opacity=".14"/>
+     <polyline class="l-custo" points="60,260 190,205 320,139 450,97.6 580,97.6" fill="none" stroke="#C98A12"/>
+     <polyline class="l-rec" points="60,260 190,260 320,210.5 450,121.4 580,62" fill="none" stroke="#0C7A4C"/>
+     <g class="pt-c" fill="#C98A12"><circle cx="190" cy="205" r="4"><title>Mês 1: custo acumulado R$ 50.000</title></circle><circle cx="320" cy="139" r="4"><title>Mês 2: custo acumulado R$ 110.000</title></circle><circle cx="450" cy="97.6" r="4"><title>Mês 3: custo acumulado R$ 147.600</title></circle></g>
+     <g class="pt-r" fill="#0C7A4C"><circle cx="320" cy="210.5" r="4"><title>Mês 2: recebido acumulado R$ 45.000</title></circle><circle cx="450" cy="121.4" r="4"><title>Mês 3: recebido acumulado R$ 126.000</title></circle><circle cx="580" cy="62" r="4"><title>Mês 4: recebido acumulado R$ 180.000</title></circle></g>
+     <line class="pico" x1="320" x2="320" y1="143" y2="206"/>
+     <text class="pico-t" x="328" y="180">R$ 65 mil do seu caixa</text>
+     <text class="lb" x="586" y="101">Custo</text><text class="lb" x="586" y="58">Recebido</text>
+    </svg>
+   </figure>
+   <table class="tab" id="f-caixa"><thead><tr><th>Mês</th><th>Custo</th><th>Medido</th><th>Recebido</th><th>Caixa acumulado</th></tr></thead><tbody>
+    <tr><td>1</td><td>50.000</td><td>45.000</td><td>0</td><td>−50.000</td></tr>
+    <tr><td>2</td><td>60.000</td><td>81.000</td><td>45.000</td><td>−65.000</td></tr>
+    <tr><td>3</td><td>37.600</td><td>54.000</td><td>81.000</td><td>−21.600</td></tr>
+    <tr><td>4</td><td>0</td><td>0</td><td>54.000</td><td>+32.400</td></tr>
+   </tbody></table>
+   <p class="u">Planejado, sem retenção. Recebimento 30 dias depois da medição.</p></div>
+   <div class="exp"><h3>A receita anda com a medição; o custo anda na frente</h3><p>Material, aparelhos, locação e subcontratos são pagos antes de virar serviço medido. Só depois a mão de obra executa, mede e fatura, e o pagamento ainda leva 30 dias.</p><p>No exemplo, a obra que dá R$ 32.400 no fim pede R$ 65 mil do seu caixa no mês 2. Saber disso antes evita parar a obra ou pegar empréstimo caro.</p></div></div></li>
+
+  <li data-rev><div class="eh"><span class="t">Folha 08</span><h3>Obra encerrada: de quem foi cada perda</h3><b class="pkt pkt-d">Piloto e diagnóstico</b></div>
+  <div class="painel"><div class="card folha">
+   <table class="tab" id="f-diag"><thead><tr><th>Causa</th><th>R$</th><th>De quem</th><th>O que fazer</th></tr></thead><tbody>
+    <tr><td>Mudança de layout de 2 salas, feita sem aditivo</td><td>8.400</td><td>Cliente</td><td>Aditivo assinado antes de executar</td></tr>
+    <tr><td>2 semanas a mais: salas liberadas tarde</td><td>4.800</td><td>Cliente</td><td>Pleito com diário de obra</td></tr>
+    <tr><td>1 semana a mais: falta de material na obra</td><td>2.400</td><td>Interno</td><td>Programação de compras</td></tr>
+    <tr><td>Compras acima do orçado e perda</td><td>6.000</td><td>Interno</td><td>3 cotações e controle de consumo</td></tr>
+    <tr class="tot"><td>Total</td><td>21.600</td><td></td><td></td></tr>
+   </tbody></table></div>
+   <div class="exp"><h3>R$ 13.200 eram do cliente e não foram cobrados</h3><p>É o que o piloto e o diagnóstico mostram nas obras que já terminaram: quanto da diferença entre a margem orçada e a real era cobrável, quanto era seu e o que muda na próxima obra.</p></div></div></li>
+
+ </ol>
 </div></section>
 
 <section id="pacotes" class="faixa"><div class="w">
@@ -563,9 +646,10 @@ footer a{color:var(--claro)}
    <ul>
     <li>Quantitativos conferidos contra o projeto</li>
     <li>Produtividade e horas da sua equipe por serviço</li>
-    <li>Preços de material e terceiros com cotação</li>
+    <li>Preços de material e terceiros com 3 cotações</li>
     <li>Memória de cálculo com fórmulas e premissas</li>
-    <li>Riscos e itens que costumam ficar de fora</li>
+    <li>Mapa de riscos para dimensionar a contingência</li>
+    <li>BDI e preço de venda calculados, não chutados</li>
    </ul>
    <div class="rd"><b>5 dias úteis</b><span class="u">Orçamento revisado e reunião de 45 minutos. Valor sob consulta.</span></div>
    <a class="b pk-b" data-wa href="https://wa.me/5531983298754?text=Ol%C3%A1!%20Vi%20no%20site%20a%20Revis%C3%A3o%20de%20or%C3%A7amento%20e%20quero%20entender%20se%20faz%20sentido%20para%20a%20minha%20empresa%2C%20sem%20compromisso.">Quero revisar</a>
@@ -589,7 +673,7 @@ footer a{color:var(--claro)}
    <p>As 3 últimas obras encerradas e 1 obra em andamento.</p>
    <ul>
     <li>Margem real de cada obra e o tipo de obra que mais perde</li>
-    <li>Onde a margem vaza, em reais: aditivo, prazo, compras, equipe ou o próprio orçamento</li>
+    <li>Onde a margem vaza, em reais, e de quem é cada perda: cliente (aditivo ou pleito), interno ou orçamento</li>
     <li>Itens não previstos e produtividade real x orçada</li>
     <li>A margem que a obra em andamento deve fechar, se nada mudar</li>
     <li>O custo do escritório e dos veículos rateado nas obras</li>
@@ -605,7 +689,8 @@ footer a{color:var(--claro)}
    <p>Até 3 obras abertas, acompanhadas todo mês.</p>
    <ul>
     <li>Previsto x realizado de cada obra pelo avanço físico</li>
-    <li>Valor agregado e desempenho de custo de cada obra</li>
+    <li>Boletim de medição conferido e valor agregado de cada obra</li>
+    <li>Receita medida x custo: o caixa de cada obra</li>
     <li>Aviso quando um grupo de custo passa do limite combinado</li>
     <li>Margem final projetada de cada obra</li>
     <li>Reunião de 45 minutos por mês</li>
@@ -673,7 +758,7 @@ footer a{color:var(--claro)}
   <details><summary>Vale revisar um orçamento se eu já uso planilha ou inteligência artificial?</summary><p>Vale, porque a ferramenta acelera a conta, mas não conhece a sua equipe, a sua região nem as obras que você já fez. Eu confiro o que ela gerou e deixo cada número com memória de cálculo.</p></details>
   <details><summary>Preciso trocar de sistema ou comprar software?</summary><p>Não. O trabalho usa o que você já tem: orçamento, notas, folha, extratos e planilhas.</p></details>
   <details><summary>Que dados preciso separar?</summary><p>O orçamento das obras, os aditivos, as notas e os pagamentos de cada uma e a folha da equipe no período. Se estiver bagunçado, eu organizo como parte do trabalho.</p></details>
-  <details><summary>O trabalho é presencial?</summary><p>É online. Atendo o Vale do Aço e a Grande BH, e uma visita à obra, se for útil, é combinada à parte.</p></details>
+  <details><summary>O trabalho é presencial?</summary><p>É online, para empresas de qualquer cidade. Uma visita à obra, se for útil, é combinada à parte.</p></details>
   <details><summary>Meus números ficam em sigilo?</summary><p>Sim. Uso só no seu trabalho e nunca divulgo, e isso vai por escrito no contrato. Detalhes na <a href="privacidade.html">política de privacidade</a>.</p></details>
   <details><summary>Você garante que a margem vai melhorar?</summary><p>Não. O trabalho parte dos dados que você me passa e entrega análise, direcionamento e acompanhamento para as suas decisões de gestão. As decisões e a execução continuam com você; meu papel é mostrar o que os números dizem a tempo de agir.</p></details>
   <details><summary>Você faz contabilidade ou planejamento tributário?</summary><p>Não. Quando aparece tema fiscal, eu sinalizo e encaminho ao seu contador.</p></details>
@@ -690,7 +775,6 @@ footer a{color:var(--claro)}
 
 <footer><div class="w"><span class="u">ControlRR · Gestão e Controle. Exemplos com valores fictícios. O trabalho apoia as suas decisões de gestão com os dados que você fornece; não há garantia de resultado.</span><span class="u"><a href="privacidade.html">Privacidade</a> · <a href="https://www.instagram.com/controlrr.consultoria/" rel="noopener">Instagram</a></span></div></footer>
 <script src="assets/origem.js"></script>
-<script src="assets/abas.js"></script>
 <script src="assets/movimento.js"></script>
 </body>
 </html>

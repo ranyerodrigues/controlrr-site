@@ -36,11 +36,7 @@ ${JSON.stringify({
   image: SITE_URL + 'assets/og-image.png',
   description: 'Consultoria de custo e margem por obra para empresas de construção, reforma, instalação e manutenção: previsto x realizado, diagnóstico e acompanhamento mensal.',
   email: 'controlrr.consultoria@gmail.com',
-  areaServed: [
-    { '@type': 'AdministrativeArea', name: 'Vale do Aço, Minas Gerais' },
-    { '@type': 'City', name: 'Belo Horizonte' },
-    { '@type': 'Country', name: 'Brasil' }
-  ],
+  areaServed: { '@type': 'Country', name: 'Brasil' },
   serviceType: ['Revisão de orçamento de obra', 'Diagnóstico de margem por obra', 'Previsto x realizado de obras', 'Acompanhamento mensal de custos de obra'],
   sameAs: ['https://www.instagram.com/controlrr.consultoria/'].concat(LINKEDIN ? [LINKEDIN] : []),
   inLanguage: 'pt-BR'
