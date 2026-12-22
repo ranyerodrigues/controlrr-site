@@ -36,7 +36,7 @@ ${JSON.stringify({
     { '@type': 'City', name: 'Belo Horizonte' },
     { '@type': 'Country', name: 'Brasil' }
   ],
-  serviceType: ['Diagnóstico de margem por obra', 'Previsto x realizado de obras', 'Acompanhamento mensal de custos de obra'],
+  serviceType: ['Revisão de orçamento de obra', 'Diagnóstico de margem por obra', 'Previsto x realizado de obras', 'Acompanhamento mensal de custos de obra'],
   sameAs: ['https://www.instagram.com/controlrr.consultoria/'],
   inLanguage: 'pt-BR'
 }, null, 2)}
@@ -47,7 +47,9 @@ let html = ler('source', 'inicio.html')
   .replace('{{LDJSON}}', LDJSON)
   .split('{{SITE_URL}}').join(SITE_URL)
   .split('{{WA}}').join(WA)
-  .split('{{WA_TEXTO}}').join(WA_TEXTO);
+  .split('{{WA_TEXTO}}').join(WA_TEXTO)
+  // v77: mensagem pronta por pacote: {{WA_MSG:texto}} vira o texto codificado para o link do WhatsApp.
+  .replace(/\{\{WA_MSG:([^}]+)\}\}/g, (_, t) => encodeURIComponent(t));
 
 const sobra = html.match(/\{\{[A-Z_]+\}\}/);
 if (sobra) throw new Error('campo sem preencher: ' + sobra[0]);

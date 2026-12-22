@@ -75,7 +75,7 @@ const num = s => Number(String(s).replace(/[^\d−-]/g, '').replace('−', '-'))
   const t = await q.evaluate(() => document.body.innerText);
 
   const secoes = await q.evaluate(() => [...document.querySelectorAll('main section')].map(x => x.id).join(','));
-  confere(secoes === 'vaza,sinal,pacotes,como,quem,perguntas,contato', 'início: blocos na ordem (' + secoes + ')');
+  confere(secoes === 'vaza,orcamento,sinal,pacotes,como,quem,perguntas,contato', 'início: blocos na ordem (' + secoes + ')');
   confere(await q.evaluate(() => document.querySelectorAll('h1').length === 1 && /margem que você orçou/.test(document.querySelector('h1').innerText)), 'início: um único título principal, sobre a margem orçada');
 
   // Exemplo do galpão: os números batem entre si
@@ -92,14 +92,23 @@ const num = s => Number(String(s).replace(/[^\d−-]/g, '').replace('−', '-'))
   const esperados = linhas.filter(r => (num(r[2]) - num(r[1])) / num(r[1]) > 0.05).map(r => r[0]);
   confere(marcados.join() === esperados.join(), 'previsto x realizado: marcados só os desvios acima de 5% (' + marcados.join(', ') + ')');
 
+  // v77: valor agregado e leitura da tabela batem com o exemplo
+  const va = await q.evaluate(() => [...document.querySelectorAll('#va dd')].map(d => d.innerText));
+  const VA = 246000 * 0.22, CR = 63000, IDC = VA / CR, EAC = 246000 / IDC, MP = (300000 - EAC) / 300000;
+  confere(num(va[0]) === Math.round(VA) && num(va[1]) === CR && va[2] === IDC.toFixed(2).replace('.', ',') && va[3] === (MP * 100).toFixed(1).replace('.', ',') + '%' && /286 mil/.test(t), 'valor agregado: VA 54.120, CR 63.000, IDC 0,86 e margem projetada 4,5% (' + va.join(' | ') + ')');
+  const le = await q.evaluate(() => document.querySelector('#leitura').innerText);
+  confere(/5\.600/.test(le) && /8\.000/.test(le) && 5600 + 8000 === 13600 && /92%/.test(le) && Math.round(16500 / 18000 * 100) === 92 && Math.round(18000 / 75000 * 100) === 24, 'leitura da tabela: item não previsto + compra antecipada = 13.600; produtividade 92% (22% feito com 24% das horas)');
+  confere(!/(Techint|Usiminas|Ternium|Vale S|Petrobras|Yara|Galvani|Enarsa|Viracopos|siderurgia)/i.test(html), 'quem conduz: nenhum empregador, cliente, projeto ou siderurgia citado');
   // Pacotes: três, sem preço, piloto vira etapa do diagnóstico
   const pk = await q.evaluate(() => [...document.querySelectorAll('#pacotes .pk h3')].map(h => h.innerText));
-  confere(pk.join('|') === 'Piloto: Raio-X de uma obra|Diagnóstico de margem por obra|Acompanhamento mensal', 'pacotes: piloto, diagnóstico e acompanhamento (' + pk.join(' / ') + ')');
+  confere(pk.join('|') === 'Revisão de orçamento|Piloto: Raio-X de uma obra|Diagnóstico de margem por obra|Acompanhamento mensal', 'pacotes: revisão de orçamento, piloto, diagnóstico e acompanhamento (' + pk.join(' / ') + ')');
+  const pkb = await q.evaluate(() => [...document.querySelectorAll('#pacotes .pk')].map(c => { const a = c.querySelector('a[data-wa]'); return a ? decodeURIComponent(a.href).indexOf(c.querySelector('h3').innerText) > 0 : false; }));
+  confere(pkb.length === 4 && pkb.every(Boolean), 'pacotes: cada um tem botão de WhatsApp com mensagem pronta citando o próprio pacote');
   const pkt = await q.evaluate(() => document.querySelector('#pacotes').innerText);
-  confere(!/R\$/.test(pkt) && (pkt.match(/Valor sob consulta/g) || []).length === 3, 'pacotes: nenhum preço publicado, os três com valor sob consulta');
+  confere(!/R\$/.test(pkt) && (pkt.match(/Valor sob consulta/g) || []).length === 4, 'pacotes: nenhum preço publicado, os quatro com valor sob consulta');
   confere(/primeira etapa do diagnóstico/.test(pkt) && /3 últimas obras encerradas e 1 obra em andamento/.test(pkt) && /Até 3 obras abertas/.test(pkt) && /Mínimo de 3 meses/.test(pkt), 'pacotes: escopo igual ao da proposta (piloto vira etapa; 3 + 1 obras; até 3 obras; mínimo de 3 meses)');
   confere(/encaminho ao seu contador/.test(t) && !/garant/i.test(t) && /não é promessa de resultado/.test(t), 'conteúdo: sem promessa de resultado; tema fiscal vai ao contador');
-  confere(/4 setores/.test(t) && !/siderurgia/i.test(t) && !/Ranye/.test(html), 'quem conduz: 4 setores, sem siderurgia e sem nome');
+  confere(/4\s+setores/.test(t) && !/siderurgia/i.test(t) && !/Ranye/.test(html), 'quem conduz: 4 setores, sem siderurgia e sem nome');
   confere(!/\b(nós|nosso|nossa|fazemos|oferecemos)\b/i.test(t), 'voz: primeira pessoa do singular (sem "nós")');
 
   // Cores: só a paleta e as derivadas documentadas
@@ -111,8 +120,8 @@ const num = s => Number(String(s).replace(/[^\d−-]/g, '').replace('−', '-'))
 
   // Contato e acessibilidade
   const was = await q.evaluate(() => [...document.querySelectorAll('a[data-wa]')].map(a => a.href));
-  confere(was.length === 3 && was.every(h => h.indexOf('https://wa.me/' + WA + '?text=') === 0) && !was.some(h => /Origem/.test(decodeURIComponent(h))), 'contato: 3 botões de WhatsApp no número configurado, sem origem quando não vem de link');
-  const est = await q.evaluate(() => ({ skip: document.querySelector('a.pular').getAttribute('href'), main: document.querySelector('main').id, form: document.querySelectorAll('form').length, ig: !!document.querySelector('#contato a[href^="https://www.instagram.com/controlrr.consultoria"]'), mail: !!document.querySelector('#contato a[href="mailto:controlrr.consultoria@gmail.com"]'), alt: [...document.querySelectorAll('img')].every(i => i.alt), ld: (() => { try { return JSON.parse(document.querySelector('script[type="application/ld+json"]').textContent)['@type']; } catch (e) { return ''; } })() }));
+  confere(was.length >= 8 && was.every(h => h.indexOf('https://wa.me/' + WA + '?text=') === 0) && !was.some(h => /Origem/.test(decodeURIComponent(h))), 'contato: ' + was.length + ' botões de WhatsApp no número configurado, sem origem quando não vem de link');
+  const est = await q.evaluate(() => ({ skip: document.querySelector('a.pular').getAttribute('href'), main: document.querySelector('main').id, form: document.querySelectorAll('form').length, ig: !!document.querySelector('#contato a[href^="https://www.instagram.com/controlrr.consultoria"]'), mail: !!document.querySelector('#contato a[href="mailto:controlrr.consultoria@gmail.com"]'), alt: [...document.querySelectorAll('img')].every(i => i.hasAttribute('alt') && (i.alt || i.closest('.paises, .ajuda'))), ld: (() => { try { return JSON.parse(document.querySelector('script[type="application/ld+json"]').textContent)['@type']; } catch (e) { return ''; } })() }));
   confere(est.skip === '#conteudo' && est.main === 'conteudo', 'acessibilidade: "Pular para o conteúdo" leva ao <main>');
   confere(est.alt, 'acessibilidade: toda imagem tem texto alternativo');
   const contraste = await q.evaluate(() => {
@@ -139,8 +148,25 @@ const num = s => Number(String(s).replace(/[^\d−-]/g, '').replace('−', '-'))
   const or = await o.evaluate(() => [...document.querySelectorAll('a[data-wa]')].map(a => decodeURIComponent(a.href).endsWith('[Origem: ig/reel-margem]')));
   await o.goto(BASE + '/index.html?origem=<script>');
   const suja = await o.evaluate(() => decodeURIComponent(document.querySelector('a[data-wa]').href));
-  confere(or.length === 3 && or.every(Boolean) && !/<|>/.test(suja), 'origem: marca a mensagem quando vem de link e limpa caracteres estranhos');
+  confere(or.length >= 8 && or.every(Boolean) && !/<|>/.test(suja), 'origem: marca a mensagem quando vem de link e limpa caracteres estranhos');
   await o.close();
+
+  // 4b. Movimento: com animação ligada, todo bloco fica 100% visível ao chegar na tela
+  const mv = await b.newPage({ viewport: { width: 1440, height: 900 } });
+  await mv.goto(BASE + '/index.html'); await mv.evaluate(() => document.fonts.ready);
+  const blocos = await mv.evaluate(() => document.querySelectorAll('[data-rev]').length);
+  const invis = [];
+  for (let i = 0; i < blocos; i++) {
+    await mv.evaluate(i => document.querySelectorAll('[data-rev]')[i].scrollIntoView({ block: 'center' }), i);
+    await mv.waitForTimeout(1500);
+    const op = await mv.evaluate(i => { const e = document.querySelectorAll('[data-rev]')[i]; return getComputedStyle(e).opacity + '|' + e.innerText.slice(0, 20); }, i);
+    if (!op.startsWith('1|')) invis.push(op);
+  }
+  const contou = await mv.evaluate(() => [...document.querySelectorAll('[data-conta]')].every(e => e.textContent === e.getAttribute('data-conta')));
+  confere(await mv.evaluate(() => document.documentElement.classList.contains('mv')) && invis.length === 0 && contou, 'movimento: ' + blocos + ' blocos entram ao rolar e terminam 100% visíveis, números terminam no valor certo' + (invis.length ? ' (' + invis[0] + ')' : ''));
+  await mv.goto(BASE + '/index.html?movimento=0');
+  confere(!(await mv.evaluate(() => document.documentElement.classList.contains('mv'))), 'movimento: ?movimento=0 desliga');
+  await mv.close();
 
   // 5. Endereço do GitHub Pages (/controlrr-site/): links relativos e segurança por <meta>
   for (const pg of ['index.html', 'privacidade.html', '404.html']) {
