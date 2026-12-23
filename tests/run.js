@@ -133,6 +133,10 @@ const num = s => Number(String(s).replace(/[^\d−-]/g, '').replace('−', '-'))
   confere(/primeira etapa do diagnóstico/.test(pkt) && /3 últimas obras encerradas e 1 obra em andamento/.test(pkt) && /Até 3 obras abertas/.test(pkt) && /Mínimo de 3 meses/.test(pkt), 'pacotes: escopo igual ao da proposta (piloto vira etapa; 3 + 1 obras; até 3 obras; mínimo de 3 meses)');
   confere(/encaminho ao seu contador/.test(html) && (t.replace('Você garante que a margem vai melhorar?', '').match(/.{0,30}garant\w*/gi) || []).every(m => /\b(não|sem)\b/i.test(m)) && /garantia de resultado/.test(t) && /apoia as suas decisões/.test(t), 'conteúdo: sem promessa de resultado (garantia só negada), apoio à decisão; tema fiscal vai ao contador');
   confere(/5\s+setores/.test(t) && !/siderurgia/i.test(t) && !/Ranye/.test(html) && !/Primavera|Power BI|Six Sigma/.test(t), 'quem conduz: 5 setores, sem siderurgia, sem nome e sem certificação de ferramenta');
+  // v92: medição anônima (Umami): script no próprio site, só conta no domínio, CSP libera só o envio para gateway.umami.is
+  const um = await q.evaluate(() => { const e = document.querySelector('script[data-website-id]'); return e ? [e.getAttribute('src'), e.dataset.domains, e.dataset.hostUrl || ''] : []; });
+  const cspIdx = fs.readFileSync(path.join(SITE, '_headers'), 'utf8').match(/connect-src ([^;]*)/)[1];
+  confere(um[0] === 'assets/umami.js' && um[1] === 'controlrr.com.br' && um[2] === '' && cspIdx === "'self' https://gateway.umami.is" && fs.existsSync(path.join(SITE, 'assets/medicao.js')) && /Umami/.test(fs.readFileSync(path.join(SITE, 'privacidade.html'), 'utf8')), 'medição: Umami hospedado no site, só no domínio, CSP libera só o envio para gateway.umami.is e a política cita a medição');
   confere(!/\b(nós|nosso|nossa|fazemos|oferecemos)\b/i.test(t), 'voz: primeira pessoa do singular (sem "nós")');
 
   // Cores: só a paleta e as derivadas documentadas
