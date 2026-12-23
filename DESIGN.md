@@ -40,7 +40,7 @@ Sistema visual do controlrr.com.br. Ponto de partida: a análise de design da Da
 7. Contato em faixa escura centralizada, com WhatsApp (verde) e e-mail (contorno).
 
 ## Gráficos
-1. Caixa da obra: custo em âmbar #C98A12 (linha contínua), recebido em verde #0C7A4C (tracejada), área entre eles em âmbar a 14%; rótulos na ponta das linhas, tabela logo abaixo. Par validado para daltonismo.
+1. Receita x custo (v89): custo em âmbar #C98A12 (linha contínua), medido em verde #0C7A4C (tracejada), área entre eles em âmbar a 18%; rótulos na ponta das linhas, tabela logo abaixo. Par validado para daltonismo.
 
 ## Marca
 1. Logo e monograma (símbolo RR) mantidos; só as tintas antigas passaram a #12241E e #56655E. Versão negativa (logo-controlrr-negativo.svg) sobre #072B20.
