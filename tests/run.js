@@ -115,8 +115,10 @@ const num = s => Number(String(s).replace(/[^\d−-]/g, '').replace('−', '-'))
   confere(sx(dg, 1) === 21600 && ul(dg, 1) === 21600 && corpo(dg).filter(l => l[2] === 'Cliente').reduce((s, l) => s + n2(l[1]), 0) === 13200 && n2(dg[1][1]) + n2(dg[2][1]) === 7200, 'diagnóstico: 21.600 de perda; 13.200 eram do cliente (aditivo e pleito); prazo = 4.800 + 2.400');
   confere(!/(Techint|Usiminas|Ternium|Vale S|Petrobras|Yara|Galvani|Enarsa|Viracopos|siderurgia)/i.test(html), 'quem conduz: nenhum empregador, cliente, projeto ou siderurgia citado');
   confere(!/Vale do Aço|Grande BH|Belo Horizonte/.test(html) && /todo o Brasil/.test(t), 'região: atendimento online para todo o Brasil, sem citar a região');
-  const pkts = await q.evaluate(() => [...document.querySelectorAll('.met-lista .pkt')].map(x => x.innerText.toLowerCase()).join('|'));
-  confere(pkts === 'revisão de orçamento|revisão de orçamento|revisão de orçamento|revisão de orçamento|acompanhamento mensal|acompanhamento mensal|acompanhamento mensal|piloto e diagnóstico', 'método: 8 folhas em sequência, cada uma marcada com o pacote em que entra');
+  const pkts = await q.evaluate(() => [...document.querySelectorAll('.met-lista .mg')].map(g => g.querySelector('.pkt').innerText.toLowerCase() + ':' + g.querySelectorAll('[role=tab]').length).join('|'));
+  confere(pkts === 'revisão de orçamento:4|acompanhamento mensal:3|piloto e diagnóstico:1', 'método: 8 folhas agrupadas pelo pacote em que entram (' + pkts + ')');
+  const vt = await q.evaluate(() => [...document.querySelectorAll('.vzl .tt strong')].map(x => x.textContent));
+  confere(vt.map(x => Math.abs(num(x))).join() === '8400,7200,6000', 'onde vaza: total de cada causa bate com a cascata e com o topo (' + vt.join(' ') + ')');
   const ct = await q.evaluate(() => [...document.querySelectorAll('a[href^="mailto:"]')].map(a => a.href));
   confere(ct.length >= 2 && ct.every(h => /subject=/.test(h) && /WhatsApp%20para%20retorno/.test(h)) && !(await q.evaluate(() => /linkedin/i.test(document.body.innerHTML))) , 'contato: e-mail abre com roteiro (empresa, WhatsApp, mensagem); LinkedIn fica fora enquanto não houver endereço');
   // Pacotes: três, sem preço, piloto vira etapa do diagnóstico
