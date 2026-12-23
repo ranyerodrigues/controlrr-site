@@ -19,7 +19,7 @@ const CSP = ler('site', '_headers').match(/Content-Security-Policy: (.*)/)[1]
 const contato = JSON.parse(ler('config', 'contato.json'));
 const WA = String(contato.whatsapp || '').replace(/\D/g, '');
 if (!/^55\d{10,11}$/.test(WA)) throw new Error('config/contato.json: whatsapp precisa ter DDI 55, DDD e número');
-const WA_TEXTO = encodeURIComponent('Olá! Quero conversar sobre a margem de uma obra.');
+const WA_TEXTO = encodeURIComponent('Olá! Vim pelo site da ControlRR e quero marcar a conversa online de 30 minutos.\nEmpresa:\nTipo de obra:\nO que mais pesa hoje (orçamento, obra encerrada ou obra em andamento):');
 // v80: LinkedIn só aparece quando config/contato.json tiver o endereço; até lá, os blocos <!--li-->...<!--/li--> saem da página.
 const LINKEDIN = String(contato.linkedin || '').trim();
 if (LINKEDIN && !/^https:\/\/(www\.)?linkedin\.com\//.test(LINKEDIN)) throw new Error('config/contato.json: linkedin precisa ser um endereço https://www.linkedin.com/...');
