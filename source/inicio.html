@@ -544,6 +544,33 @@ footer a{color:var(--claro)}
 .vz-topo .vzl .exm .tg{grid-area:g;justify-self:start}
 .vz-topo .vzl .exm strong{grid-area:v;margin:0;white-space:nowrap}
 .vz-topo .vzl .tt strong{white-space:nowrap}
+
+/* v86: topo claro (papel) com a cascata numa folha branca suspensa; a faixa escura fica só no contato */
+.topo{background:var(--papel);color:var(--tinta)}
+.topo h1{color:var(--tinta)}
+.topo h1 em{color:var(--verde)}
+.topo .ey{color:var(--verde)}
+.topo .lead{color:var(--tinta-2)}
+.topo .u,.topo p{color:var(--tinta-2)}
+.topo a.b2{background:transparent;color:var(--tinta);border:1px solid var(--tinta)}
+.topo a.b2:hover{background:var(--canvas)}
+.cas.card{padding:26px 28px;color:var(--tinta)}
+.cas .t{color:var(--tinta-2)}
+.cas .kp{border-color:var(--linha)}
+.cas .k+.k{border-left-color:var(--linha)!important}
+.cas .k small{color:var(--tinta-2)}
+.cas .k .v{color:var(--verde)}.cas .k .r{color:var(--coral-t)}
+.cas .k span{color:var(--tinta-2)}
+.cas .g-cascata text{fill:#12241E}
+.cas .g-cascata text.c{fill:#56655E}
+.cas .g-cascata .base{stroke:#12241E}
+.cas .g-cascata .lg,.cas .g-cascata .chave{stroke:#56655E}
+.cas figcaption,.cas .u{color:var(--tinta-2)}
+.cas .u a{color:var(--verde)}
+.vzc{border-top-color:var(--linha)}
+.vzc .ey{color:var(--verde)}
+.vzc p{color:var(--tinta-2)}
+.vz-topo .vzl>li:target{box-shadow:var(--sh3),inset 3px 0 0 var(--verde)}
 </style>
 </head>
 <body>
@@ -554,7 +581,7 @@ footer a{color:var(--claro)}
 </div></header>
 
 <main id="conteudo">
-<div class="f-escura topo"><div class="w hero">
+<div class="f-papel topo"><div class="w hero">
  <div class="txt">
   <span class="ey">Orçamento, custo e margem por obra</span>
   <h1>Sua obra fechou com a margem que você <em>orçou?</em></h1>
@@ -562,10 +589,10 @@ footer a{color:var(--claro)}
   <div class="bts"><a class="b" data-wa href="https://wa.me/{{WA}}?text={{WA_TEXTO}}">Conversar 30 minutos sobre uma obra</a><a class="b2" href="#pacotes">Ver os pacotes</a></div>
   <p class="u">Atendimento online, para empresas de todo o Brasil. A conversa não tem custo.</p>
  </div>
- <div class="cas" id="exemplo" data-rev>
+ <div class="cas card" id="exemplo" data-rev>
   <div class="t">Exemplo · reforma de clínica · contrato R$ 180.000</div>
   <div class="kp"><div class="k"><small>Margem orçada</small><b class="v">R$ 32.400</b><span>18% do contrato</span></div><div class="k"><small>Margem realizada</small><b class="r">R$ 10.800</b><span>6% do contrato</span></div></div>
-  <figure class="graf cascata"><svg viewBox="0 0 520 304" role="img" aria-labelledby="cs-tit" class="g-cascata"><title id="cs-tit">Cascata da margem da reforma de clínica: orçada R$ 32.400; escopo menos 8.400; prazo menos 7.200; compras menos 8.000; forro mais 2.000; final R$ 10.800.</title><line class="base" x1="16" x2="512" y1="250" y2="250"/><path class="chave" d="M270 282v6h140v-6"/><text class="c" x="340" y="301">Compras: −6.000</text><rect x="24" y="40.0" width="58" height="210.0" fill="#1DA86A"><title>Orçada: 32.400</title></rect><text class="v" x="53" y="32.0">32.400</text><text class="c" x="53" y="272">Orçada</text><line class="lg" x1="82" x2="106" y1="40.0" y2="40.0"/><rect x="106" y="40.0" width="58" height="54.4" fill="#E8573A"><title>Escopo: −8.400</title></rect><text class="v" x="135" y="110.4">−8.400</text><text class="c" x="135" y="272">Escopo</text><line class="lg" x1="164" x2="188" y1="94.4" y2="94.4"/><rect x="188" y="94.4" width="58" height="46.7" fill="#E8573A"><title>Prazo: −7.200</title></rect><text class="v" x="217" y="157.1">−7.200</text><text class="c" x="217" y="272">Prazo</text><line class="lg" x1="246" x2="270" y1="141.1" y2="141.1"/><rect x="270" y="141.1" width="58" height="51.9" fill="#E8573A"><title>Compras: −8.000</title></rect><text class="v" x="299" y="209.0">−8.000</text><text class="c" x="299" y="272">Compras</text><line class="lg" x1="328" x2="352" y1="193.0" y2="193.0"/><rect x="352" y="180.0" width="58" height="13.0" fill="#7FBF9C"><title>Forro: +2.000</title></rect><text class="v" x="381" y="172.0">+2.000</text><text class="c" x="381" y="272">Forro</text><line class="lg" x1="410" x2="434" y1="180.0" y2="180.0"/><rect x="434" y="180.0" width="58" height="70.0" fill="#1DA86A"><title>Final: 10.800</title></rect><text class="v" x="463" y="172.0">10.800</text><text class="c" x="463" y="272">Final</text></svg><figcaption><i style="background:#E8573A"></i>piorou a margem <i style="background:#7FBF9C"></i>melhorou a margem</figcaption></figure>
+  <figure class="graf cascata"><svg viewBox="0 0 520 304" role="img" aria-labelledby="cs-tit" class="g-cascata"><title id="cs-tit">Cascata da margem da reforma de clínica: orçada R$ 32.400; escopo menos 8.400; prazo menos 7.200; compras menos 8.000; forro mais 2.000; final R$ 10.800.</title><line class="base" x1="16" x2="512" y1="250" y2="250"/><path class="chave" d="M270 282v6h140v-6"/><text class="c" x="340" y="301">Compras: −6.000</text><rect x="24" y="40.0" width="58" height="210.0" fill="#0C7A4C"><title>Orçada: 32.400</title></rect><text class="v" x="53" y="32.0">32.400</text><text class="c" x="53" y="272">Orçada</text><line class="lg" x1="82" x2="106" y1="40.0" y2="40.0"/><rect x="106" y="40.0" width="58" height="54.4" fill="#E8573A"><title>Escopo: −8.400</title></rect><text class="v" x="135" y="110.4">−8.400</text><text class="c" x="135" y="272">Escopo</text><line class="lg" x1="164" x2="188" y1="94.4" y2="94.4"/><rect x="188" y="94.4" width="58" height="46.7" fill="#E8573A"><title>Prazo: −7.200</title></rect><text class="v" x="217" y="157.1">−7.200</text><text class="c" x="217" y="272">Prazo</text><line class="lg" x1="246" x2="270" y1="141.1" y2="141.1"/><rect x="270" y="141.1" width="58" height="51.9" fill="#E8573A"><title>Compras: −8.000</title></rect><text class="v" x="299" y="209.0">−8.000</text><text class="c" x="299" y="272">Compras</text><line class="lg" x1="328" x2="352" y1="193.0" y2="193.0"/><rect x="352" y="180.0" width="58" height="13.0" fill="#1DA86A"><title>Forro: +2.000</title></rect><text class="v" x="381" y="172.0">+2.000</text><text class="c" x="381" y="272">Forro</text><line class="lg" x1="410" x2="434" y1="180.0" y2="180.0"/><rect x="434" y="180.0" width="58" height="70.0" fill="#0C7A4C"><title>Final: 10.800</title></rect><text class="v" x="463" y="172.0">10.800</text><text class="c" x="463" y="272">Final</text></svg><figcaption><i style="background:#E8573A"></i>piorou a margem <i style="background:#1DA86A"></i>melhorou a margem</figcaption></figure>
   <p class="u">Exemplo com valores fictícios. <a href="#metodo">Ver como essa obra foi orçada e acompanhada</a></p>
  </div>
 </div>
