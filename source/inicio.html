@@ -5,7 +5,7 @@
 <meta http-equiv="Content-Security-Policy" content="{{CSP}}">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Consultoria de custo, orçamento e margem de obra · ControlRR</title>
-<meta name="description" content="Para empresas de construção, reforma, instalação e manutenção: saiba quanto cada obra deixa de verdade, enquanto ela ainda está aberta. Revisão de orçamento, diagnóstico de margem e acompanhamento mensal por obra. Online, para todo o Brasil.">
+<meta name="description" content="Consultoria de custo e margem por obra para construção, reforma, instalação e manutenção: revisão de orçamento, diagnóstico e acompanhamento, online para todo o Brasil.">
 <link rel="canonical" href="{{SITE_URL}}">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="theme-color" content="#072B20">
@@ -785,6 +785,8 @@ p,li,summary{text-wrap:pretty}
  .folha .tab td:first-child{font-size:14px}
  .pk-nota{font-size:13px}
 }
+/* v94e: "Onde vaza" vira título de seção (h2) com o mesmo visual de rótulo, para a ordem de títulos não pular do h1 para o h3 */
+.vzc h2.ey{margin:0}
 </style>
 </head>
 <body>
@@ -810,7 +812,7 @@ p,li,summary{text-wrap:pretty}
  </div>
 </div>
 <section id="vaza" class="vz-topo"><div class="w">
- <div class="vzc"><span class="ey">Onde vaza</span><p>Nem toda perda é do cliente, e nem toda é sua. Separar a causa mostra a melhoria para o próximo orçamento e o que estava fora dele e poderia ser cobrado do cliente.</p></div>
+ <div class="vzc"><h2 class="ey">Onde vaza</h2><p>Nem toda perda é do cliente, e nem toda é sua. Separar a causa mostra a melhoria para o próximo orçamento e o que estava fora dele e poderia ser cobrado do cliente.</p></div>
  <ul class="vzl" data-rev>
   <li class="card" id="vz-escopo"><div><h3>Escopo e produtividade</h3><p class="exm"><span class="d">Layout de 2 salas mudado sem aditivo</span><span class="tg tg-c">Cliente</span><strong>−R$ 8.400</strong></p><p class="exm"><span class="d">Pisos feitos em menos horas que o orçado</span><span class="tg tg-i">Interno</span><strong class="mais">+R$ 2.000</strong></p><p class="tt">Total: Escopo e Pisos<strong>−R$ 6.400</strong></p></div></li>
   <li class="card" id="vz-prazo"><div><h3>Prazo</h3><p class="exm"><span class="d">2 semanas esperando salas</span><span class="tg tg-c">Cliente</span><strong>−R$ 4.800</strong></p><p class="exm"><span class="d">1 semana sem material na obra</span><span class="tg tg-i">Interno</span><strong>−R$ 2.400</strong></p><p class="tt">Total: Prazo<strong>−R$ 7.200</strong></p></div></li>
