@@ -699,6 +699,19 @@ p,li,summary{text-wrap:pretty}
  .como-l ol{gap:0}
  .como-l li.card{box-shadow:none;border:0;border-bottom:1px solid var(--linha);background:none;padding:12px 0}
 }
+/* v93: no computador, Como funciona vira uma linha numerada (sem cartões) e o Contato fica lado a lado: título e botões à esquerda, Monte a sua mensagem à direita */
+@media (min-width:901px){
+ .como-l ol{gap:0;border-top:1px solid var(--tinta)}
+ .como-l li.card{box-shadow:none;border:0;background:none;padding:16px 20px 4px 0}
+ .como-l li.card+li.card{border-left:1px solid var(--linha);padding-left:20px}
+}
+@media (min-width:1000px){
+ .fim{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,460px);column-gap:72px;row-gap:22px;align-items:start;text-align:left;justify-content:center}
+ .fim>*{grid-column:1}
+ .fim .bts{justify-content:flex-start}
+ .fim h2{font-size:clamp(36px,3.6vw,48px)}
+ .fim .monta{grid-column:2;grid-row:1/span 5;margin:0;max-width:none;border-top:0;border-left:1px solid var(--escuro-linha);padding:0 0 0 40px}
+}
 </style>
 </head>
 <body>
