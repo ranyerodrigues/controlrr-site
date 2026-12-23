@@ -44,7 +44,7 @@ Sistema visual do controlrr.com.br. Ponto de partida: a análise de design da Da
 
 ## Marca
 1. Logo e monograma (símbolo RR) mantidos; só as tintas antigas passaram a #12241E e #56655E. Versão negativa (logo-controlrr-negativo.svg) sobre #072B20.
-2. Mascote: o pote do método, único rosto da marca. Sem capacete para conteúdo geral; com capacete branco para obra e método. Redesenho no traço reto da v76 pendente.
+2. Mascote (v91): a Barra, barra do gráfico com óculos, único rosto da marca. Escritório (óculos e prancheta) para orçamento e análise; campo (capacete branco sem logo, faixa refletiva, trena) para obra e medição. Humor pela altura e pela cor: verde alta (deu bom), âmbar média (no limite), coral baixa (deu ruim). Contorno #12241E; sobre #072B20, contorno #C8D6CF. Avatar: rosto da Barra sobre #C8EDD7.
 3. Sem foto de banco de imagem, sem emoji, sem forma decorativa.
 
 ## Aplicação fora do site
