@@ -948,6 +948,21 @@ p,li,summary{text-wrap:pretty}
 .tempo .tx{gap:8px}
 .tempo-tot{justify-content:center}
 @media (max-width:999px){.tempo li{grid-template-rows:auto;align-items:center;padding-bottom:14px}.tempo li .tx,.tempo li:nth-child(odd) .tx,.tempo li:nth-child(even) .tx{align-self:center;padding:0}.tempo li:not(:last-child)::after{top:56px}.tempo-tot{justify-content:flex-start}}
+
+/* v94d: celular. Toques de 44 px no menu, no logo e no rodapé; perguntas antes da caixa de ajuda; respiro na nota dos prazos; tabelas do método mais compactas; rótulo "atual" com 12 px */
+.tempo .ano i{font-size:12px}
+.pk-nota{margin-top:16px}
+@media (max-width:640px){
+ header a[aria-label]{display:flex;align-items:center;min-height:44px}
+ header .cta{min-height:44px;display:inline-flex;align-items:center}
+ footer a{display:inline-flex;align-items:center;min-height:44px;padding:0 4px}
+ .perg>.lado{display:contents}
+ .perg .ajuda{order:3}
+ .perg>.faq,.perg>div:not(.lado){order:2}
+ .folha .tab th,.folha .tab td{padding:9px 6px;font-size:13px}
+ .folha .tab td:first-child{font-size:14px}
+ .pk-nota{font-size:13px}
+}
 </style>
 </head>
 <body>
