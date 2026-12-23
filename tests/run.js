@@ -115,6 +115,7 @@ const num = s => Number(String(s).replace(/[^\d−-]/g, '').replace('−', '-'))
   confere(!/Vale do Aço|Grande BH|Belo Horizonte/.test(html) && /todo o Brasil/.test(html) && /atendimento online/.test(t), 'região: atendimento online para todo o Brasil, sem citar a região');
   const pkts = await q.evaluate(() => [...document.querySelectorAll('.met-lista .mg')].map(g => g.querySelector('.pkt').innerText.toLowerCase() + ':' + g.querySelectorAll('[role=tab]').length).join('|'));
   confere(pkts === 'revisão de orçamento:4|acompanhamento mensal:3|piloto e diagnóstico:1', 'método: 8 folhas agrupadas pelo pacote em que entram (' + pkts + ')');
+  confere(!/Para onde foram|id="vazamentos"/.test(html) && await q.evaluate(() => document.querySelector('.topo').nextElementSibling.id === 'orcamento'), 'topo: sem sobra do cartão antigo entre o topo e o Orçamento');
   const vt = await q.evaluate(() => [...document.querySelectorAll('.vzl .tt strong')].map(x => x.textContent));
   confere(vt.map(x => Math.abs(num(x))).join() === '6400,7200,8000', 'onde vaza: total de cada causa bate com a cascata e com o topo (' + vt.join(' ') + ')');
   const ct = await q.evaluate(() => [...document.querySelectorAll('a[href^="mailto:"]')].map(a => a.href));
