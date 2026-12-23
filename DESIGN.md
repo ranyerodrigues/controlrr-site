@@ -59,3 +59,9 @@ Sistema visual do controlrr.com.br. Ponto de partida: a análise de design da Da
    4. Fórmula: texto #12241E, sem preenchimento; total com borda superior #12241E.
    5. Desvio acima do limite: preenchimento #FCE9E4, texto #B23E22. Atenção: texto #8A5A00.
    6. Linhas alternadas #F9F7F4; grades em #DCE0DE.
+
+## Celular primeiro (v93)
+1. A maior parte das visitas vem do celular: toda mudança é conferida em 390 px antes do computador.
+2. Sem ícones genéricos de linha nos cartões; no lugar, um número ou uma conta do exemplo.
+3. Listas longas recolhíveis no celular (abertas no computador e sem JavaScript).
+4. Área de toque mínima de 44 px; textos de gráfico legíveis no celular (mínimo de cerca de 10 px na tela).

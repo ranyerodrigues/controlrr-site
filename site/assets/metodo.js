@@ -27,3 +27,9 @@
   });
   abre(bs[0]);
 })();
+
+/* v93: no celular, a lista "O que inclui" de cada pacote começa fechada (no computador fica aberta; sem JavaScript, aberta). */
+(function () {
+  if (!matchMedia('(max-width: 640px)').matches) return;
+  document.querySelectorAll('#pacotes details.inc').forEach(function (d) { d.open = false; });
+})();

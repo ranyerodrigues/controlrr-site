@@ -165,7 +165,9 @@ const num = s => Number(String(s).replace(/[^\d−-]/g, '').replace('−', '-'))
     return ruins;
   });
   confere(contraste.length === 0, 'acessibilidade: contraste de texto de pelo menos 4,5 (' + (contraste.slice(0, 3).join(' | ') || 'ok') + ')');
-  confere(est.form === 0 && est.ig && est.mail, 'contato: sem formulário, com Instagram e e-mail');
+  confere(est.form === 1 && est.ig && est.mail, 'contato: com Instagram e e-mail; um só formulário, o Monte a sua mensagem');
+  const mt = await q.evaluate(() => { const f = document.getElementById('monta'); return { act: f.getAttribute('action'), met: f.getAttribute('method'), base: f.dataset.waBase, labels: [...f.querySelectorAll('input,select')].every(i => i.closest('label')) }; });
+  confere(mt.act === null && mt.met === null && mt.base === 'https://wa.me/' + WA && mt.labels && fs.readFileSync(path.join(SITE, 'assets/contato.js'), 'utf8').includes('preventDefault'), 'contato (v93): Monte a sua mensagem só abre o WhatsApp, sem envio ao site, cada campo com rótulo');
   confere(est.ld === 'ProfessionalService' && /<link rel="canonical" href="https:\/\/controlrr\.com\.br\/">/.test(html), 'busca: canonical no domínio e dados estruturados válidos');
   await q.screenshot({ path: path.join(OUT, 'computador.png'), fullPage: true });
   await q.close();
