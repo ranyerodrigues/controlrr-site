@@ -23,6 +23,7 @@ Sistema visual do controlrr.com.br. Ponto de partida: a análise de design da Da
 ## Tipografia
 1. DM Sans (variável) em tudo; títulos em 500, h1 em clamp(36px, 5.2vw, 60px), h2 em clamp(28px, 3.4vw, 40px), corpo 16/1.6, lead 20.
 2. DM Mono (400 e 500) para números, valores em R$, tabelas, rótulos de seção em maiúsculas (14px, espaçamento .04em) e numeração 01 a 04.
+3. (v91) Escala fechada: rótulos e etiquetas 12 (nunca menos), texto 14 / 15 / 16 / 18, títulos pequenos 20 e 23, seção 40, topo 60. Nenhum título em 600 ou negrito; perguntas do FAQ em 500. Linha de texto com até ~65 caracteres. Títulos com `text-wrap: balance` e parágrafos com `text-wrap: pretty`, para não sobrar palavra sozinha na última linha.
 
 ## Forma e espaço
 1. Cantos retos em botões, cartões e tabelas. Botões com 52px de altura.
