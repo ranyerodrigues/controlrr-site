@@ -596,13 +596,26 @@ footer a{color:var(--claro)}
 .vzc .ey{color:var(--verde)}
 .vzc p{color:var(--tinta-2)}
 .vz-topo .vzl>li:target{box-shadow:var(--sh3),inset 3px 0 0 var(--verde)}
+
+/* v87: botão do atendimento online e link direto para o método; parágrafo do topo mais curto; Como funciona em uma linha dentro de Pacotes */
+.topo .bts{align-items:center}
+.topo a.lk{color:var(--verde);font-weight:500;text-decoration:underline;text-underline-offset:4px;text-decoration-color:var(--menta)}
+.topo a.lk:hover{color:var(--verde-esc)}
+.como-l{margin-top:44px}
+.como-l .ey{display:block;margin-bottom:14px}
+.como-l ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.como-l li.card{background:var(--papel);padding:18px 20px;display:flex;gap:12px;align-items:baseline}
+.como-l b{font:500 14px var(--mono);color:var(--verde)}
+.como-l span{font-size:15px;line-height:1.45}
+@media (max-width:900px){.como-l ol{grid-template-columns:1fr 1fr}.topo a.lk{display:block;text-align:center;padding:6px 0}}
+@media (max-width:640px){.como-l ol{grid-template-columns:1fr}.topo .bts .b{justify-content:center;text-align:center}.cas .k b{font-size:23px}.cas.card{padding:20px}.topo .hero{gap:32px}}
 </style>
 </head>
 <body>
 <a class="pular" href="#conteudo">Pular para o conteúdo</a>
 <header><div class="w">
  <a href="./" aria-label="Página inicial da ControlRR"><img src="assets/logo-controlrr.svg" alt="ControlRR · Gestão e Controle" width="144" height="36"></a>
- <nav aria-label="Seções"><a href="#orcamento">Orçamento</a><a href="#metodo">Método</a><a href="#pacotes">Pacotes</a><a href="#como">Como funciona</a><a href="#quem">Quem conduz</a><a href="#perguntas">Perguntas</a><a class="cta" data-wa href="https://wa.me/5531983298754?text=Ol%C3%A1!%20Quero%20conversar%20sobre%20a%20margem%20de%20uma%20obra.">Falar sobre uma obra</a></nav>
+ <nav aria-label="Seções"><a href="#orcamento">Orçamento</a><a href="#metodo">Método</a><a href="#pacotes">Pacotes</a><a href="#quem">Quem conduz</a><a href="#perguntas">Perguntas</a><a class="cta" data-wa href="https://wa.me/5531983298754?text=Ol%C3%A1!%20Quero%20conversar%20sobre%20a%20margem%20de%20uma%20obra.">Falar sobre uma obra</a></nav>
 </div></header>
 
 <main id="conteudo">
@@ -610,29 +623,29 @@ footer a{color:var(--claro)}
  <div class="txt">
   <span class="ey">Orçamento, custo e margem por obra</span>
   <h1>Sua obra fechou com a margem que você <em>orçou?</em></h1>
-  <p class="lead">Para empresas de construção, reforma, instalação e manutenção: reviso o orçamento antes de você fechar o preço, analiso as obras que já terminaram e acompanho as que estão em andamento, mês a mês, a partir das suas planilhas.</p>
-  <div class="bts"><a class="b" data-wa href="https://wa.me/5531983298754?text=Ol%C3%A1!%20Quero%20conversar%20sobre%20a%20margem%20de%20uma%20obra.">Conversar 30 minutos sobre uma obra</a><a class="b2" href="#pacotes">Ver os pacotes</a></div>
-  <p class="u">Atendimento online, para empresas de todo o Brasil. A conversa não tem custo.</p>
+  <p class="lead">Para empresas de construção, reforma, instalação e manutenção: reviso o orçamento, analiso as obras encerradas e acompanho as que estão em andamento, a partir das suas planilhas.</p>
+  <div class="bts"><a class="b" data-wa href="https://wa.me/5531983298754?text=Ol%C3%A1!%20Quero%20conversar%20sobre%20a%20margem%20de%20uma%20obra.">Conversar 30 minutos no atendimento online</a><a class="lk" href="#metodo">Ver como essa obra foi orçada e acompanhada</a></div>
+  <p class="u">A conversa não tem custo.</p>
  </div>
  <div class="cas card" id="exemplo" data-rev>
   <div class="t">Exemplo · reforma de clínica · contrato R$ 180.000</div>
   <div class="kp"><div class="k"><small>Margem orçada</small><b class="v">R$ 32.400</b><span>18% do contrato</span></div><div class="k"><small>Margem realizada</small><b class="r">R$ 10.800</b><span>6% do contrato</span></div></div>
-  <figure class="graf cascata"><svg viewBox="0 0 520 304" role="img" aria-labelledby="cs-tit" class="g-cascata"><title id="cs-tit">Cascata da margem da reforma de clínica: orçada R$ 32.400; escopo menos 8.400; prazo menos 7.200; compras menos 8.000; forro mais 2.000; final R$ 10.800.</title><line class="base" x1="16" x2="512" y1="250" y2="250"/><path class="chave" d="M270 282v6h140v-6"/><text class="c" x="340" y="301">Compras: −6.000</text><rect x="24" y="40.0" width="58" height="210.0" fill="#0C7A4C"><title>Orçada: 32.400</title></rect><text class="v" x="53" y="32.0">32.400</text><text class="c" x="53" y="272">Orçada</text><line class="lg" x1="82" x2="106" y1="40.0" y2="40.0"/><rect x="106" y="40.0" width="58" height="54.4" fill="#E8573A"><title>Escopo: −8.400</title></rect><text class="v" x="135" y="110.4">−8.400</text><text class="c" x="135" y="272">Escopo</text><line class="lg" x1="164" x2="188" y1="94.4" y2="94.4"/><rect x="188" y="94.4" width="58" height="46.7" fill="#E8573A"><title>Prazo: −7.200</title></rect><text class="v" x="217" y="157.1">−7.200</text><text class="c" x="217" y="272">Prazo</text><line class="lg" x1="246" x2="270" y1="141.1" y2="141.1"/><rect x="270" y="141.1" width="58" height="51.9" fill="#E8573A"><title>Compras: −8.000</title></rect><text class="v" x="299" y="209.0">−8.000</text><text class="c" x="299" y="272">Compras</text><line class="lg" x1="328" x2="352" y1="193.0" y2="193.0"/><rect x="352" y="180.0" width="58" height="13.0" fill="#1DA86A"><title>Forro: +2.000</title></rect><text class="v" x="381" y="172.0">+2.000</text><text class="c" x="381" y="272">Forro</text><line class="lg" x1="410" x2="434" y1="180.0" y2="180.0"/><rect x="434" y="180.0" width="58" height="70.0" fill="#0C7A4C"><title>Final: 10.800</title></rect><text class="v" x="463" y="172.0">10.800</text><text class="c" x="463" y="272">Final</text></svg><figcaption><i style="background:#E8573A"></i>piorou a margem <i style="background:#1DA86A"></i>melhorou a margem</figcaption></figure>
-  <p class="u">Exemplo com valores fictícios. <a href="#metodo">Ver como essa obra foi orçada e acompanhada</a></p>
+  <figure class="graf cascata"><svg viewBox="0 0 520 304" role="img" aria-labelledby="cs-tit" class="g-cascata"><title id="cs-tit">Cascata da margem da reforma de clínica: orçada R$ 32.400; escopo menos 8.400; pisos com produtividade melhor mais 2.000; prazo menos 7.200; compras menos 8.000; final R$ 10.800.</title><line class="base" x1="16" x2="512" y1="250" y2="250"/><path class="chave" d="M106 282v6h140v-6"/><text class="c" x="176" y="301">Escopo e produtividade: −6.400</text><rect x="24" y="40.0" width="58" height="210.0" fill="#0C7A4C"><title>Orçada: 32.400</title></rect><text class="v" x="53" y="32.0">32.400</text><text class="c" x="53" y="272">Orçada</text><line class="lg" x1="82" x2="106" y1="40.0" y2="40.0"/><rect x="106" y="40.0" width="58" height="54.4" fill="#E8573A"><title>Escopo: −8.400</title></rect><text class="v" x="135" y="110.4">−8.400</text><text class="c" x="135" y="272">Escopo</text><line class="lg" x1="164" x2="188" y1="94.4" y2="94.4"/><rect x="188" y="81.5" width="58" height="12.9" fill="#1DA86A"><title>Pisos: +2.000</title></rect><text class="v" x="217" y="73.5">+2.000</text><text class="c" x="217" y="272">Pisos</text><line class="lg" x1="246" x2="270" y1="81.5" y2="81.5"/><rect x="270" y="81.5" width="58" height="46.6" fill="#E8573A"><title>Prazo: −7.200</title></rect><text class="v" x="299" y="144.1">−7.200</text><text class="c" x="299" y="272">Prazo</text><line class="lg" x1="328" x2="352" y1="128.1" y2="128.1"/><rect x="352" y="128.1" width="58" height="51.9" fill="#E8573A"><title>Compras: −8.000</title></rect><text class="v" x="381" y="196.0">−8.000</text><text class="c" x="381" y="272">Compras</text><line class="lg" x1="410" x2="434" y1="180.0" y2="180.0"/><rect x="434" y="180.0" width="58" height="70.0" fill="#0C7A4C"><title>Final: 10.800</title></rect><text class="v" x="463" y="172.0">10.800</text><text class="c" x="463" y="272">Final</text></svg><figcaption><i style="background:#E8573A"></i>piorou a margem <i style="background:#1DA86A"></i>melhorou a margem</figcaption></figure>
+  <p class="u">Exemplo com valores fictícios.</p>
  </div>
 </div>
 <section id="vaza" class="vz-topo"><div class="w">
  <div class="vzc"><span class="ey">Onde vaza</span><p>Nem toda perda é do cliente, e nem toda é sua. Separar a causa diz se cabe aditivo ou o que melhorar no próximo orçamento.</p></div>
  <ul class="vzl" data-rev>
-  <li class="card" id="vz-escopo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h10l4 4v14H5Z M15 3v4h4 M8 12h8 M8 16h5"/></svg><div><h3>Escopo e produtividade</h3><p class="exm"><span class="d">Layout de 2 salas mudado sem aditivo</span><span class="tg tg-c">Cliente</span><strong>−R$ 8.400</strong></p><p class="tt">Total: Escopo<strong>−R$ 8.400</strong></p></div></li>
+  <li class="card" id="vz-escopo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h10l4 4v14H5Z M15 3v4h4 M8 12h8 M8 16h5"/></svg><div><h3>Escopo e produtividade</h3><p class="exm"><span class="d">Layout de 2 salas mudado sem aditivo</span><span class="tg tg-c">Cliente</span><strong>−R$ 8.400</strong></p><p class="exm"><span class="d">Pisos feitos em menos horas que o orçado</span><span class="tg tg-i">Interno</span><strong class="mais">+R$ 2.000</strong></p><p class="tt">Total: Escopo e Pisos<strong>−R$ 6.400</strong></p></div></li>
   <li class="card" id="vz-prazo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18Z M12 7v5l3 2"/></svg><div><h3>Prazo</h3><p class="exm"><span class="d">2 semanas esperando salas</span><span class="tg tg-c">Cliente</span><strong>−R$ 4.800</strong></p><p class="exm"><span class="d">1 semana sem material na obra</span><span class="tg tg-i">Interno</span><strong>−R$ 2.400</strong></p><p class="tt">Total: Prazo<strong>−R$ 7.200</strong></p></div></li>
-  <li class="card" id="vz-compras"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12l9-9h8v8l-9 9-8-8Z M15.5 8.5h.01"/></svg><div><h3>Compras</h3><p class="exm"><span class="d">Material acima do orçado e perda</span><span class="tg tg-i">Interno</span><strong>−R$ 8.000</strong></p><p class="exm"><span class="d">Forro contratado abaixo do orçado</span><span class="tg tg-i">Interno</span><strong class="mais">+R$ 2.000</strong></p><p class="tt">Total: Compras e Forro<strong>−R$ 6.000</strong></p></div></li>
+  <li class="card" id="vz-compras"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12l9-9h8v8l-9 9-8-8Z M15.5 8.5h.01"/></svg><div><h3>Compras</h3><p class="exm"><span class="d">Material acima do orçado e perda</span><span class="tg tg-i">Interno</span><strong>−R$ 8.000</strong></p><p class="tt">Total: Compras<strong>−R$ 8.000</strong></p></div></li>
  </ul>
 </div></section></div>
   <div><div style="font-size:15px;font-weight:600">Para onde foram os R$ 21.600 <span class="dica">clique em cada causa</span></div>
   <div class="bar" role="img" aria-label="R$ 8.400 de serviço fora do escopo sem aditivo, R$ 7.200 de prazo maior e R$ 6.000 de compras acima do orçado"><span style="width:38.9%;background:#E8573A"></span><span style="width:33.3%;background:#C98A12"></span><span style="width:27.8%;background:#7FBF9C"></span></div></div>
   <div class="leg" id="vazamentos"><i style="background:#E8573A"></i><span><a href="#vz-escopo">Mudança pedida pelo cliente, feita sem aditivo</a></span><b>R$ 8.400</b><i style="background:#C98A12"></i><span><a href="#vz-prazo">Três semanas a mais de equipe, locação e canteiro</a></span><b>R$ 7.200</b><i style="background:#7FBF9C"></i><span><a href="#vz-compras">Compras acima do orçado e perda de material</a></span><b>R$ 6.000</b></div>
-  <p class="u">Exemplo com valores fictícios. <a href="#metodo">Ver como essa obra foi orçada e acompanhada</a></p>
+  <p class="u">Exemplo com valores fictícios.</p>
  </div>
 </div></div>
 
@@ -793,7 +806,8 @@ footer a{color:var(--claro)}
     <tr><td>Mudança de layout de 2 salas, feita sem aditivo</td><td>8.400</td><td>Cliente</td><td>Aditivo assinado antes de executar</td></tr>
     <tr><td>2 semanas a mais: salas liberadas tarde</td><td>4.800</td><td>Cliente</td><td>Pleito com diário de obra</td></tr>
     <tr><td>1 semana a mais: falta de material na obra</td><td>2.400</td><td>Interno</td><td>Programação de compras</td></tr>
-    <tr><td>Compras: 8.000 acima do orçado e perda, 2.000 a menos no forro</td><td>6.000</td><td>Interno</td><td>3 cotações e controle de consumo</td></tr>
+    <tr><td>Compras acima do orçado e perda de material</td><td>8.000</td><td>Interno</td><td>3 cotações e controle de consumo</td></tr>
+    <tr><td>Pisos feitos em menos horas que o orçado</td><td>−2.000</td><td>Interno</td><td>Levar o índice real para o próximo orçamento</td></tr>
     <tr class="tot"><td>Total</td><td>21.600</td><td></td><td></td></tr>
    </tbody></table></div>
   <p class="obs"><b>Comentário</b>R$ 13.200 eram do cliente e não foram cobrados. No mês 1 a obra ainda projetava 12,8%; sem acompanhamento, fechou em 6%. É a lição aprendida com os dados da sua própria empresa, para orçar e conduzir a próxima obra.</p></div>
@@ -867,16 +881,16 @@ footer a{color:var(--claro)}
    <a class="b pk-b" data-wa href="https://wa.me/5531983298754?text=Ol%C3%A1!%20Vi%20no%20site%20o%20Acompanhamento%20mensal%20e%20quero%20entender%20se%20faz%20sentido%20para%20a%20minha%20empresa%2C%20sem%20compromisso.">Quero acompanhar</a>
   </article>
  </div>
- </div></section>
-
-<section id="como" class="faixa f-pedra"><div class="w">
- <div class="cab"><div><span class="ey">Como funciona</span><h2>Da conversa ao acompanhamento</h2></div><p>Sem sistema novo: o trabalho usa o orçamento, as notas e as planilhas que você já tem.</p></div>
- <ol class="passos" data-rev>
-  <li class="card"><span class="t">Etapa 01 · dia 1</span><h3>Conversa de 30 minutos</h3><ul><li>Você conta uma obra ou um orçamento</li><li>Eu digo se o trabalho faz sentido</li><li>Sem custo e sem compromisso</li></ul></li>
-  <li class="card"><span class="t">Etapa 02 · até 3 dias úteis</span><h3>Proposta por escrito</h3><ul><li>Escopo, prazo e valor por e-mail</li><li>Você aprova e assina</li><li>Sigilo dos seus números em contrato</li></ul></li>
-  <li class="card"><span class="t">Etapa 03 · 7 dias a 6 semanas</span><h3>Revisão, piloto ou diagnóstico</h3><ul><li>Você envia os dados que já tem</li><li>Eu organizo, calculo e comparo</li><li>Reunião com o resultado</li></ul></li>
-  <li class="card"><span class="t">Etapa 04 · todo mês</span><h3>Acompanhamento</h3><ul><li>Medição e valor agregado de cada obra</li><li>Aviso de desvio antes de fechar o mês</li><li>Margem projetada até o fim</li></ul></li>
- </ol>
+ 
+ <div class="como-l" data-rev>
+  <span class="ey">Como funciona</span>
+  <ol>
+   <li class="card"><b>01</b><span>Conversa de 30 minutos, online e sem custo</span></li>
+   <li class="card"><b>02</b><span>Proposta por escrito em até 3 dias úteis</span></li>
+   <li class="card"><b>03</b><span>Você envia os dados; eu organizo, calculo e comparo</span></li>
+   <li class="card"><b>04</b><span>Reunião com o resultado e, se fizer sentido, acompanhamento mensal</span></li>
+  </ol>
+ </div>
 </div></section>
 
 <section id="quem" class="faixa"><div class="w quem">
@@ -925,7 +939,7 @@ footer a{color:var(--claro)}
   <details><summary>Vale revisar um orçamento se eu já uso planilha ou inteligência artificial?</summary><p>Vale, porque a ferramenta acelera a conta, mas não conhece a sua equipe, a sua região nem as obras que você já fez. Eu confiro o que ela gerou e deixo cada número com memória de cálculo.</p></details>
   <details><summary>Preciso trocar de sistema ou comprar software?</summary><p>Não. O trabalho usa o que você já tem: orçamento, notas, folha, extratos e planilhas.</p></details>
   <details><summary>Que dados preciso separar?</summary><p>O orçamento das obras, os aditivos, as notas e os pagamentos de cada uma e a folha da equipe no período. Se estiver bagunçado, eu organizo como parte do trabalho.</p></details>
-  <details><summary>O trabalho é presencial?</summary><p>É online, para empresas de qualquer cidade. Uma visita à obra, se for útil, é combinada à parte.</p></details>
+  <details><summary>O trabalho é presencial?</summary><p>É online, para empresas de todo o Brasil. Uma visita à obra, se for útil, é combinada à parte.</p></details>
   <details><summary>Meus números ficam em sigilo?</summary><p>Sim. Uso só no seu trabalho e nunca divulgo, e isso vai por escrito no contrato. Detalhes na <a href="privacidade.html">política de privacidade</a>.</p></details>
   <details><summary>Você garante que a margem vai melhorar?</summary><p>Não. O trabalho parte dos dados que você me passa e entrega análise, direcionamento e acompanhamento para as suas decisões de gestão. As decisões e a execução continuam com você; meu papel é mostrar o que os números dizem a tempo de agir.</p></details>
   <details><summary>Você faz contabilidade ou planejamento tributário?</summary><p>Não. Quando aparece tema fiscal, eu sinalizo e encaminho ao seu contador.</p></details>

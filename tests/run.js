@@ -75,14 +75,14 @@ const num = s => Number(String(s).replace(/[^\d−-]/g, '').replace('−', '-'))
   const t = await q.evaluate(() => document.body.innerText + ' ' + [...document.querySelectorAll('[role=tabpanel][hidden]')].map(e => e.textContent).join(' '));
 
   const secoes = await q.evaluate(() => [...document.querySelectorAll('main section')].map(x => x.id).join(','));
-  confere(secoes === 'vaza,orcamento,metodo,pacotes,como,quem,perguntas,contato', 'início: blocos na ordem (' + secoes + ')');
+  confere(secoes === 'vaza,orcamento,metodo,pacotes,quem,perguntas,contato', 'início: blocos na ordem (' + secoes + ')');
   confere(await q.evaluate(() => document.querySelectorAll('h1').length === 1 && /margem que você orçou/.test(document.querySelector('h1').innerText)), 'início: um único título principal, sobre a margem orçada');
 
   // v81: exemplo da reforma de clínica: os números batem entre si e com as folhas do método
   const n2 = x => parseFloat(String(x).replace(/[^\d,−-]/g, '').replace('−', '-').replace(',', '.'));
   const ex = await q.evaluate(() => [...document.querySelectorAll('#exemplo .k b')].map(x => x.innerText).concat([...document.querySelectorAll('.vzl .tt strong')].map(x => x.innerText)));
   const [orc, real, a, pz, cp] = ex.map(x => Math.abs(num(x)));
-  confere(orc === 32400 && real === 10800 && orc - real === a + pz + cp && a === 8400 && pz === 7200 && cp === 6000 && orc / 180000 === 0.18 && real / 180000 === 0.06, 'exemplo: R$ 32.400 (18%) − R$ 10.800 (6%) = 8.400 + 7.200 + 6.000 (' + ex.join(' | ') + ')');
+  confere(orc === 32400 && real === 10800 && orc - real === a + pz + cp && a === 6400 && pz === 7200 && cp === 8000 && orc / 180000 === 0.18 && real / 180000 === 0.06, 'exemplo: R$ 32.400 (18%) − R$ 10.800 (6%) = 6.400 + 7.200 + 8.000 (' + ex.join(' | ') + ')');
   const tb = id => q.evaluate(id => [...document.querySelectorAll('#' + id + ' tbody tr')].map(r => [...r.cells].map(c => c.textContent.trim())), id);
   const [fp, fh, fc, fr, fb, bm, pxr, cx, dg] = await Promise.all(['f-prod', 'f-hora', 'f-custo', 'f-risco', 'f-bdi', 'f-bm', 'pxr', 'f-caixa', 'f-diag'].map(tb));
   const corpo = r => r.slice(0, -1), sx = (r, i) => corpo(r).reduce((s, l) => s + n2(l[i]), 0), ul = (r, i) => n2(r[r.length - 1][i]);
@@ -109,14 +109,14 @@ const num = s => Number(String(s).replace(/[^\d−-]/g, '').replace('−', '-'))
   confere(cxOk && /R\$ 65 mil/.test(t), 'caixa: % acumulado de custo e medido bate com os valores; custo 147.600, medido 180.000, recebido 30 dias depois; pico de R$ 65 mil no mês 2; fecha em +32.400');
   const cas = await q.evaluate(() => [...document.querySelectorAll('.g-cascata text.v')].map(x => x.textContent));
   const cv = cas.map(n2);
-  confere(cv.length === 6 && cv[0] === 32400 && cv[0] + cv[1] + cv[2] + cv[3] + cv[4] === cv[5] && cv[5] === 10800 && cv[1] === -8400 && cv[2] === -7200 && cv[3] + cv[4] === -6000, 'onde vaza: cascata 32.400 − 8.400 − 7.200 − 8.000 + 2.000 = 10.800 (' + cas.join(' ') + ')');
+  confere(cv.length === 6 && cv[0] === 32400 && cv[0] + cv[1] + cv[2] + cv[3] + cv[4] === cv[5] && cv[5] === 10800 && cv[1] + cv[2] === -6400 && cv[3] === -7200 && cv[4] === -8000, 'onde vaza: cascata 32.400 − 8.400 + 2.000 − 7.200 − 8.000 = 10.800 (' + cas.join(' ') + ')');
   confere(sx(dg, 1) === 21600 && ul(dg, 1) === 21600 && corpo(dg).filter(l => l[2] === 'Cliente').reduce((s, l) => s + n2(l[1]), 0) === 13200 && n2(dg[1][1]) + n2(dg[2][1]) === 7200, 'diagnóstico: 21.600 de perda; 13.200 eram do cliente (aditivo e pleito); prazo = 4.800 + 2.400');
   confere(!/(Techint|Usiminas|Ternium|Vale S|Petrobras|Yara|Galvani|Enarsa|Viracopos|siderurgia)/i.test(html), 'quem conduz: nenhum empregador, cliente, projeto ou siderurgia citado');
-  confere(!/Vale do Aço|Grande BH|Belo Horizonte/.test(html) && /todo o Brasil/.test(t), 'região: atendimento online para todo o Brasil, sem citar a região');
+  confere(!/Vale do Aço|Grande BH|Belo Horizonte/.test(html) && /todo o Brasil/.test(html) && /atendimento online/.test(t), 'região: atendimento online para todo o Brasil, sem citar a região');
   const pkts = await q.evaluate(() => [...document.querySelectorAll('.met-lista .mg')].map(g => g.querySelector('.pkt').innerText.toLowerCase() + ':' + g.querySelectorAll('[role=tab]').length).join('|'));
   confere(pkts === 'revisão de orçamento:4|acompanhamento mensal:3|piloto e diagnóstico:1', 'método: 8 folhas agrupadas pelo pacote em que entram (' + pkts + ')');
   const vt = await q.evaluate(() => [...document.querySelectorAll('.vzl .tt strong')].map(x => x.textContent));
-  confere(vt.map(x => Math.abs(num(x))).join() === '8400,7200,6000', 'onde vaza: total de cada causa bate com a cascata e com o topo (' + vt.join(' ') + ')');
+  confere(vt.map(x => Math.abs(num(x))).join() === '6400,7200,8000', 'onde vaza: total de cada causa bate com a cascata e com o topo (' + vt.join(' ') + ')');
   const ct = await q.evaluate(() => [...document.querySelectorAll('a[href^="mailto:"]')].map(a => a.href));
   confere(ct.length >= 2 && ct.every(h => /subject=/.test(h) && /WhatsApp%20para%20retorno/.test(h)) && !(await q.evaluate(() => /linkedin/i.test(document.body.innerHTML))) , 'contato: e-mail abre com roteiro (empresa, WhatsApp, mensagem); LinkedIn fica fora enquanto não houver endereço');
   // Pacotes: três, sem preço, piloto vira etapa do diagnóstico
