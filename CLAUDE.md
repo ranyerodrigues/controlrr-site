@@ -50,7 +50,7 @@ Site de uma página da ControlRR, consultoria de gestão de custos para pequenas
 3. O repositório é público: nada de dado pessoal, de cliente ou do empregador em arquivo versionado.
 
 ## Pendências
-0. (v84 no ar em 23/12; v85 na branch, esperando aprovação) Falta: reenviar o sitemap no Search Console; trocar a bio do Instagram; atualizar proposta e contrato com os 4 pacotes e os prazos novos.
+0. (v92 no ar em 23/12/2026, igual à main; o site entra em manutenção: só muda com motivo concreto vindo dos dados do Umami ou dos clientes) Falta: desligar o Netlify Drawer no painel do Netlify (o script que ele injeta é bloqueado pela CSP e gera 2 erros no console); reenviar o sitemap no Search Console; trocar a bio do Instagram; atualizar proposta e contrato com os 4 pacotes e os prazos novos.
 1. (v91) A política de privacidade identifica o controlador pelo nome civil, pessoa física, por decisão do Ranye em 23/12/2026; o nome continua fora da página principal (o teste confere). A retenção de 12 meses já está na política (seção 6) e é a mesma da proposta comercial (confirmada em 22/12/2026).
 2. (v68) Domínio no ar pelo Netlify, sem noindex, verificado no Search Console. Falta: Perfil da Empresa no Google; apagar o Worker do Cloudflare.
 3. Apagar a branch antiga `v29-nova-direcao`.
