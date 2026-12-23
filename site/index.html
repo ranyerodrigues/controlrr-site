@@ -527,6 +527,48 @@ footer a{color:var(--claro)}
 .obs b{color:var(--tinta-2)}
 @media (max-width:900px){.met-lista{display:flex}.met-lista .mg{display:grid;grid-template-columns:1fr 1fr;gap:0}.met-lista .mg>.pkt{grid-column:1/-1;justify-self:start;margin-bottom:8px}.met-lista button{border:0;border-top:1px solid var(--linha);background:transparent}}
 @media (max-width:640px){.g4{grid-template-columns:1fr}}
+
+/* v85: topo e onde vaza numa seção só: cascata no lugar do cartão branco, os 3 grupos logo abaixo */
+.topo .hero{padding-bottom:40px}
+.cas{display:flex;flex-direction:column;gap:16px;color:#FFFFFF}
+.cas .t{font:500 13px/1.3 var(--mono);text-transform:uppercase;letter-spacing:.03em;color:var(--claro)}
+.cas .kp{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--escuro-linha);border-bottom:1px solid var(--escuro-linha)}
+.cas .k{padding:14px 0;display:flex;flex-direction:column;gap:2px;border:0!important}
+.cas .k+.k{padding-left:20px;border-left:1px solid var(--escuro-linha)!important}
+.cas .k small{font-size:14px;color:var(--claro)}
+.cas .k b{font:400 34px/1.15 var(--mono);letter-spacing:-.02em}
+.cas .k .v{color:var(--menta)}.cas .k .r{color:var(--coral)}
+.cas .k span{font:400 12px var(--mono);color:var(--sutil)}
+.cas .cascata{margin:0}
+.cas .g-cascata text{fill:#FFFFFF}
+.cas .g-cascata text.c{fill:#C8D6CF}
+.cas .g-cascata .base{stroke:#C8D6CF}
+.cas .g-cascata .lg,.cas .g-cascata .chave{stroke:#9FB5AB}
+.cas figcaption{color:var(--claro)}
+.cas .u{color:var(--claro)}
+.cas .u a{color:var(--menta);font-weight:500}
+.vz-topo{padding:0 0 88px}
+.vzc{display:flex;align-items:baseline;gap:20px;flex-wrap:wrap;border-top:1px solid var(--escuro-linha);padding-top:28px;margin-bottom:20px}
+.vzc .ey{margin:0;color:var(--menta)}
+.vzc p{color:var(--claro);font-size:17px}
+.vz-topo .vzl{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;align-items:stretch}
+.vz-topo .vzl>li.card{display:grid;grid-template-columns:28px 1fr;color:var(--tinta)}
+.vz-topo .vzl h3{color:var(--tinta)}
+.vz-topo .vzl>li.card>div{display:flex;flex-direction:column}
+.vz-topo .vzl .tt{margin-top:auto}
+.vz-topo .vzl .exm{margin-bottom:4px}
+.vz-topo .vzl .exm+.tt,.vz-topo .vzl .tt{margin-top:auto;padding-top:10px}
+.vz-topo .vzl>li:target{box-shadow:var(--sh3),inset 3px 0 0 var(--verde-viv)}
+@media (max-width:1060px){.vz-topo .vzl{grid-template-columns:1fr}}
+@media (max-width:900px){.cas .k b{font-size:26px}.vz-topo{padding-bottom:56px}}
+.vz-topo .vzl>li.card{grid-template-columns:28px 1fr;gap:14px;align-items:stretch}
+.vz-topo .vzl>li.card>div{height:100%}
+.vz-topo .vzl h3{margin:0}
+.vz-topo .vzl .exm{display:grid;grid-template-columns:1fr auto;grid-template-areas:"d v" "g v";gap:4px 12px;align-items:start;margin:6px 0 0;padding-top:10px;border-top:1px solid var(--linha)}
+.vz-topo .vzl .exm .d{grid-area:d;font-size:15px}
+.vz-topo .vzl .exm .tg{grid-area:g;justify-self:start}
+.vz-topo .vzl .exm strong{grid-area:v;margin:0;white-space:nowrap}
+.vz-topo .vzl .tt strong{white-space:nowrap}
 </style>
 </head>
 <body>
@@ -545,29 +587,27 @@ footer a{color:var(--claro)}
   <div class="bts"><a class="b" data-wa href="https://wa.me/5531983298754?text=Ol%C3%A1!%20Quero%20conversar%20sobre%20a%20margem%20de%20uma%20obra.">Conversar 30 minutos sobre uma obra</a><a class="b2" href="#pacotes">Ver os pacotes</a></div>
   <p class="u">Atendimento online, para empresas de todo o Brasil. A conversa não tem custo.</p>
  </div>
- <div class="card ex" id="exemplo" data-rev>
+ <div class="cas" id="exemplo" data-rev>
   <div class="t">Exemplo · reforma de clínica · contrato R$ 180.000</div>
-  <div class="kp"><div class="k"><small>Margem orçada</small><b class="v">R$ 32.400</b><div class="u">18% do contrato</div></div><div class="k"><small>Margem realizada</small><b class="r">R$ 10.800</b><div class="u">6% do contrato</div></div></div>
+  <div class="kp"><div class="k"><small>Margem orçada</small><b class="v">R$ 32.400</b><span>18% do contrato</span></div><div class="k"><small>Margem realizada</small><b class="r">R$ 10.800</b><span>6% do contrato</span></div></div>
+  <figure class="graf cascata"><svg viewBox="0 0 520 304" role="img" aria-labelledby="cs-tit" class="g-cascata"><title id="cs-tit">Cascata da margem da reforma de clínica: orçada R$ 32.400; escopo menos 8.400; prazo menos 7.200; compras menos 8.000; forro mais 2.000; final R$ 10.800.</title><line class="base" x1="16" x2="512" y1="250" y2="250"/><path class="chave" d="M270 282v6h140v-6"/><text class="c" x="340" y="301">Compras: −6.000</text><rect x="24" y="40.0" width="58" height="210.0" fill="#1DA86A"><title>Orçada: 32.400</title></rect><text class="v" x="53" y="32.0">32.400</text><text class="c" x="53" y="272">Orçada</text><line class="lg" x1="82" x2="106" y1="40.0" y2="40.0"/><rect x="106" y="40.0" width="58" height="54.4" fill="#E8573A"><title>Escopo: −8.400</title></rect><text class="v" x="135" y="110.4">−8.400</text><text class="c" x="135" y="272">Escopo</text><line class="lg" x1="164" x2="188" y1="94.4" y2="94.4"/><rect x="188" y="94.4" width="58" height="46.7" fill="#E8573A"><title>Prazo: −7.200</title></rect><text class="v" x="217" y="157.1">−7.200</text><text class="c" x="217" y="272">Prazo</text><line class="lg" x1="246" x2="270" y1="141.1" y2="141.1"/><rect x="270" y="141.1" width="58" height="51.9" fill="#E8573A"><title>Compras: −8.000</title></rect><text class="v" x="299" y="209.0">−8.000</text><text class="c" x="299" y="272">Compras</text><line class="lg" x1="328" x2="352" y1="193.0" y2="193.0"/><rect x="352" y="180.0" width="58" height="13.0" fill="#7FBF9C"><title>Forro: +2.000</title></rect><text class="v" x="381" y="172.0">+2.000</text><text class="c" x="381" y="272">Forro</text><line class="lg" x1="410" x2="434" y1="180.0" y2="180.0"/><rect x="434" y="180.0" width="58" height="70.0" fill="#1DA86A"><title>Final: 10.800</title></rect><text class="v" x="463" y="172.0">10.800</text><text class="c" x="463" y="272">Final</text></svg><figcaption><i style="background:#E8573A"></i>piorou a margem <i style="background:#7FBF9C"></i>melhorou a margem</figcaption></figure>
+  <p class="u">Exemplo com valores fictícios. <a href="#metodo">Ver como essa obra foi orçada e acompanhada</a></p>
+ </div>
+</div>
+<section id="vaza" class="vz-topo"><div class="w">
+ <div class="vzc"><span class="ey">Onde vaza</span><p>Nem toda perda é do cliente, e nem toda é sua. Separar a causa diz se cabe aditivo ou o que melhorar no próximo orçamento.</p></div>
+ <ul class="vzl" data-rev>
+  <li class="card" id="vz-escopo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h10l4 4v14H5Z M15 3v4h4 M8 12h8 M8 16h5"/></svg><div><h3>Escopo e produtividade</h3><p class="exm"><span class="d">Layout de 2 salas mudado sem aditivo</span><span class="tg tg-c">Cliente</span><strong>−R$ 8.400</strong></p><p class="tt">Total: Escopo<strong>−R$ 8.400</strong></p></div></li>
+  <li class="card" id="vz-prazo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18Z M12 7v5l3 2"/></svg><div><h3>Prazo</h3><p class="exm"><span class="d">2 semanas esperando salas</span><span class="tg tg-c">Cliente</span><strong>−R$ 4.800</strong></p><p class="exm"><span class="d">1 semana sem material na obra</span><span class="tg tg-i">Interno</span><strong>−R$ 2.400</strong></p><p class="tt">Total: Prazo<strong>−R$ 7.200</strong></p></div></li>
+  <li class="card" id="vz-compras"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12l9-9h8v8l-9 9-8-8Z M15.5 8.5h.01"/></svg><div><h3>Compras</h3><p class="exm"><span class="d">Material acima do orçado e perda</span><span class="tg tg-i">Interno</span><strong>−R$ 8.000</strong></p><p class="exm"><span class="d">Forro contratado abaixo do orçado</span><span class="tg tg-i">Interno</span><strong class="mais">+R$ 2.000</strong></p><p class="tt">Total: Compras e Forro<strong>−R$ 6.000</strong></p></div></li>
+ </ul>
+</div></section></div>
   <div><div style="font-size:15px;font-weight:600">Para onde foram os R$ 21.600 <span class="dica">clique em cada causa</span></div>
   <div class="bar" role="img" aria-label="R$ 8.400 de serviço fora do escopo sem aditivo, R$ 7.200 de prazo maior e R$ 6.000 de compras acima do orçado"><span style="width:38.9%;background:#E8573A"></span><span style="width:33.3%;background:#C98A12"></span><span style="width:27.8%;background:#7FBF9C"></span></div></div>
   <div class="leg" id="vazamentos"><i style="background:#E8573A"></i><span><a href="#vz-escopo">Mudança pedida pelo cliente, feita sem aditivo</a></span><b>R$ 8.400</b><i style="background:#C98A12"></i><span><a href="#vz-prazo">Três semanas a mais de equipe, locação e canteiro</a></span><b>R$ 7.200</b><i style="background:#7FBF9C"></i><span><a href="#vz-compras">Compras acima do orçado e perda de material</a></span><b>R$ 6.000</b></div>
   <p class="u">Exemplo com valores fictícios. <a href="#metodo">Ver como essa obra foi orçada e acompanhada</a></p>
  </div>
 </div></div>
-
-<section id="vaza" class="faixa f-papel"><div class="w orc vz2">
- <div class="txt">
-  <span class="ey">Onde vaza</span>
-  <h2>Da margem orçada à margem final</h2>
-  <p>Nem toda perda é do cliente, e nem toda é sua. Separar a causa diz se cabe aditivo ou o que melhorar no próximo orçamento.</p>
-  <figure class="graf cascata"><svg viewBox="0 0 520 304" role="img" aria-labelledby="cs-tit" class="g-cascata"><title id="cs-tit">Cascata da margem da reforma de clínica: orçada R$ 32.400; escopo menos 8.400; prazo menos 7.200; compras menos 8.000; forro mais 2.000; final R$ 10.800.</title><line class="base" x1="16" x2="512" y1="250" y2="250"/><path class="chave" d="M270 282v6h140v-6"/><text class="c" x="340" y="301">Compras: −6.000</text><rect x="24" y="40.0" width="58" height="210.0" fill="#0C7A4C"><title>Orçada: 32.400</title></rect><text class="v" x="53" y="32.0">32.400</text><text class="c" x="53" y="272">Orçada</text><line class="lg" x1="82" x2="106" y1="40.0" y2="40.0"/><rect x="106" y="40.0" width="58" height="54.4" fill="#E8573A"><title>Escopo: −8.400</title></rect><text class="v" x="135" y="110.4">−8.400</text><text class="c" x="135" y="272">Escopo</text><line class="lg" x1="164" x2="188" y1="94.4" y2="94.4"/><rect x="188" y="94.4" width="58" height="46.7" fill="#E8573A"><title>Prazo: −7.200</title></rect><text class="v" x="217" y="157.1">−7.200</text><text class="c" x="217" y="272">Prazo</text><line class="lg" x1="246" x2="270" y1="141.1" y2="141.1"/><rect x="270" y="141.1" width="58" height="51.9" fill="#E8573A"><title>Compras: −8.000</title></rect><text class="v" x="299" y="209.0">−8.000</text><text class="c" x="299" y="272">Compras</text><line class="lg" x1="328" x2="352" y1="193.0" y2="193.0"/><rect x="352" y="180.0" width="58" height="13.0" fill="#1DA86A"><title>Forro: +2.000</title></rect><text class="v" x="381" y="172.0">+2.000</text><text class="c" x="381" y="272">Forro</text><line class="lg" x1="410" x2="434" y1="180.0" y2="180.0"/><rect x="434" y="180.0" width="58" height="70.0" fill="#0C7A4C"><title>Final: 10.800</title></rect><text class="v" x="463" y="172.0">10.800</text><text class="c" x="463" y="272">Final</text></svg><figcaption><i style="background:#E8573A"></i>piorou a margem <i style="background:#1DA86A"></i>melhorou a margem</figcaption></figure>
- </div>
- <ul class="vzl" data-rev>
-  <li class="card" id="vz-escopo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h10l4 4v14H5Z M15 3v4h4 M8 12h8 M8 16h5"/></svg><div><h3>Escopo e produtividade</h3><p class="exm"><b>Exemplo</b>Layout de 2 salas mudado sem aditivo <span class="tg tg-c">Cliente</span><strong>−R$ 8.400</strong></p><p class="tt">Total na cascata: Escopo<strong>−R$ 8.400</strong></p></div></li>
-  <li class="card" id="vz-prazo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18Z M12 7v5l3 2"/></svg><div><h3>Prazo</h3><p class="exm"><b>Exemplo</b>2 semanas esperando salas <span class="tg tg-c">Cliente</span><strong>−R$ 4.800</strong></p><p class="exm"><b>Exemplo</b>1 semana sem material na obra <span class="tg tg-i">Interno</span><strong>−R$ 2.400</strong></p><p class="tt">Total na cascata: Prazo<strong>−R$ 7.200</strong></p></div></li>
-  <li class="card" id="vz-compras"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12l9-9h8v8l-9 9-8-8Z M15.5 8.5h.01"/></svg><div><h3>Compras</h3><p class="exm"><b>Exemplo</b>Material acima do orçado e perda <span class="tg tg-i">Interno</span><strong>−R$ 8.000</strong></p><p class="exm"><b>Exemplo</b>Forro contratado abaixo do orçado <span class="tg tg-i">Interno</span><strong class="mais">+R$ 2.000</strong></p><p class="tt">Total na cascata: Compras e Forro<strong>−R$ 6.000</strong></p></div></li>
- </ul>
-</div></section>
 
 <section id="orcamento" class="faixa"><div class="w orc">
  <div class="txt">

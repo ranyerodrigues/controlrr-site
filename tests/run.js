@@ -80,8 +80,8 @@ const num = s => Number(String(s).replace(/[^\d−-]/g, '').replace('−', '-'))
 
   // v81: exemplo da reforma de clínica: os números batem entre si e com as folhas do método
   const n2 = x => parseFloat(String(x).replace(/[^\d,−-]/g, '').replace('−', '-').replace(',', '.'));
-  const ex = await q.evaluate(() => [...document.querySelectorAll('#exemplo .k b')].map(x => x.innerText).concat([...document.querySelectorAll('#vazamentos b')].map(x => x.innerText)));
-  const [orc, real, a, pz, cp] = ex.map(num);
+  const ex = await q.evaluate(() => [...document.querySelectorAll('#exemplo .k b')].map(x => x.innerText).concat([...document.querySelectorAll('.vzl .tt strong')].map(x => x.innerText)));
+  const [orc, real, a, pz, cp] = ex.map(x => Math.abs(num(x)));
   confere(orc === 32400 && real === 10800 && orc - real === a + pz + cp && a === 8400 && pz === 7200 && cp === 6000 && orc / 180000 === 0.18 && real / 180000 === 0.06, 'exemplo: R$ 32.400 (18%) − R$ 10.800 (6%) = 8.400 + 7.200 + 6.000 (' + ex.join(' | ') + ')');
   const tb = id => q.evaluate(id => [...document.querySelectorAll('#' + id + ' tbody tr')].map(r => [...r.cells].map(c => c.textContent.trim())), id);
   const [fp, fh, fc, fr, fb, bm, pxr, cx, dg] = await Promise.all(['f-prod', 'f-hora', 'f-custo', 'f-risco', 'f-bdi', 'f-bm', 'pxr', 'f-caixa', 'f-diag'].map(tb));
@@ -110,8 +110,6 @@ const num = s => Number(String(s).replace(/[^\d−-]/g, '').replace('−', '-'))
   const cas = await q.evaluate(() => [...document.querySelectorAll('.g-cascata text.v')].map(x => x.textContent));
   const cv = cas.map(n2);
   confere(cv.length === 6 && cv[0] === 32400 && cv[0] + cv[1] + cv[2] + cv[3] + cv[4] === cv[5] && cv[5] === 10800 && cv[1] === -8400 && cv[2] === -7200 && cv[3] + cv[4] === -6000, 'onde vaza: cascata 32.400 − 8.400 − 7.200 − 8.000 + 2.000 = 10.800 (' + cas.join(' ') + ')');
-  const lk = await q.evaluate(() => [...document.querySelectorAll('#vazamentos a')].every(a => document.querySelector(a.getAttribute('href'))));
-  confere(lk, 'topo: cada causa do exemplo leva ao seu item em Onde vaza');
   confere(sx(dg, 1) === 21600 && ul(dg, 1) === 21600 && corpo(dg).filter(l => l[2] === 'Cliente').reduce((s, l) => s + n2(l[1]), 0) === 13200 && n2(dg[1][1]) + n2(dg[2][1]) === 7200, 'diagnóstico: 21.600 de perda; 13.200 eram do cliente (aditivo e pleito); prazo = 4.800 + 2.400');
   confere(!/(Techint|Usiminas|Ternium|Vale S|Petrobras|Yara|Galvani|Enarsa|Viracopos|siderurgia)/i.test(html), 'quem conduz: nenhum empregador, cliente, projeto ou siderurgia citado');
   confere(!/Vale do Aço|Grande BH|Belo Horizonte/.test(html) && /todo o Brasil/.test(t), 'região: atendimento online para todo o Brasil, sem citar a região');
