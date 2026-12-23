@@ -84,7 +84,7 @@ const num = s => Number(String(s).replace(/[^\d−-]/g, '').replace('−', '-'))
   const [orc, real, a, pz, cp] = ex.map(x => Math.abs(num(x)));
   confere(orc === 32400 && real === 10800 && orc - real === a + pz + cp && a === 6400 && pz === 7200 && cp === 8000 && orc / 180000 === 0.18 && real / 180000 === 0.06, 'exemplo: R$ 32.400 (18%) − R$ 10.800 (6%) = 6.400 + 7.200 + 8.000 (' + ex.join(' | ') + ')');
   const tb = id => q.evaluate(id => [...document.querySelectorAll('#' + id + ' tbody tr')].map(r => [...r.cells].map(c => c.textContent.trim())), id);
-  const [fp, fh, fc, fr, fb, bm, pxr, cx, dg] = await Promise.all(['f-prod', 'f-hora', 'f-custo', 'f-risco', 'f-bdi', 'f-bm', 'pxr', 'f-margem', 'f-diag'].map(tb));
+  const [fp, fh, fc, fr, fb, bm, pxr, cx] = await Promise.all(['f-prod', 'f-hora', 'f-custo', 'f-risco', 'f-bdi', 'f-bm', 'pxr', 'f-margem'].map(tb));
   const corpo = r => r.slice(0, -1), sx = (r, i) => corpo(r).reduce((s, l) => s + n2(l[i]), 0), ul = (r, i) => n2(r[r.length - 1][i]);
   const okProd = corpo(fp).every(l => Math.round(n2(l[1]) * n2(l[2])) === n2(l[3])) && sx(fp, 3) === 2000 && ul(fp, 3) === 2000;
   const okHora = corpo(fh).every(l => Math.abs(n2(l[1]) / 220 - n2(l[2])) < 1e-9 && Math.abs(n2(l[2]) * 1.7 + 3 - n2(l[3])) < 1e-9 && Math.round(n2(l[3]) * n2(l[4])) === n2(l[5])) && sx(fh, 4) === 2000 && sx(fh, 5) === 44080 && ul(fh, 5) === 44080 && /22,04/.test(fh[3][0]);
@@ -111,13 +111,10 @@ const num = s => Number(String(s).replace(/[^\d−-]/g, '').replace('−', '-'))
   const cas = await q.evaluate(() => [...document.querySelectorAll('.g-cascata text.v')].map(x => x.textContent));
   const cv = cas.map(n2);
   confere(cv.length === 6 && cv[0] === 32400 && cv[0] + cv[1] + cv[2] + cv[3] + cv[4] === cv[5] && cv[5] === 10800 && cv[1] + cv[2] === -6400 && cv[3] === -7200 && cv[4] === -8000, 'onde vaza: cascata 32.400 − 8.400 + 2.000 − 7.200 − 8.000 = 10.800 (' + cas.join(' ') + ')');
-  const dgv = await q.evaluate(() => [...document.querySelectorAll('#f-diag tr[data-v]')].map(r => [r.dataset.v, r.cells[1].textContent.trim(), r.cells[2].textContent.trim()]));
-  const dgn = dgv.map(r => n2(r[1]));
-  confere(dgn.reduce((x, y) => x + y, 0) === -21600 && n2(ul(dg, 1)) === -21600 && dgv.every(r => (r[0] === 'up') === (n2(r[1]) > 0)) && dgv.filter(r => r[2] === 'Cliente').reduce((x, r) => x + n2(r[1]), 0) === -13200 && dgn[0] === 2000 && dgn[1] === -8400 && dgn[2] + dgn[3] === -7200 && dgn[4] === -8000, 'lições: ganhos (+2.000) e oportunidades com os sinais da cascata; total −21.600; −13.200 do cliente');
   confere(!/(Techint|Usiminas|Ternium|Vale S|Petrobras|Yara|Galvani|Enarsa|Viracopos|siderurgia)/i.test(html), 'quem conduz: nenhum empregador, cliente, projeto ou siderurgia citado');
   confere(!/Vale do Aço|Grande BH|Belo Horizonte/.test(html) && /todo o Brasil/.test(html) && /30 minutos online/.test(t), 'região: atendimento online para todo o Brasil, sem citar a região');
   const pkts = await q.evaluate(() => [...document.querySelectorAll('.met-lista .mg')].map(g => g.querySelector('.pkt').innerText.toLowerCase() + ':' + g.querySelectorAll('[role=tab]').length).join('|'));
-  confere(pkts === 'revisão de orçamento:5|acompanhamento mensal:3|piloto e diagnóstico:1', 'método: 9 folhas agrupadas pelo pacote em que entram (' + pkts + ')');
+  confere(pkts === 'revisão de orçamento:5|diagnóstico e acompanhamento:3', 'método (v94): 8 folhas agrupadas pelo pacote em que entram (' + pkts + ')');
   confere(!/Para onde foram|id="vazamentos"/.test(html) && await q.evaluate(() => document.querySelector('.topo').nextElementSibling.id === 'orcamento'), 'topo: sem sobra do cartão antigo entre o topo e o Orçamento');
   const vt = await q.evaluate(() => [...document.querySelectorAll('.vzl .tt strong')].map(x => x.textContent));
   confere(vt.map(x => Math.abs(num(x))).join() === '6400,7200,8000', 'onde vaza: total de cada causa bate com a cascata e com o topo (' + vt.join(' ') + ')');
@@ -125,12 +122,12 @@ const num = s => Number(String(s).replace(/[^\d−-]/g, '').replace('−', '-'))
   confere(ct.length >= 2 && ct.every(h => /subject=/.test(h) && /WhatsApp%20para%20retorno/.test(h)) && !(await q.evaluate(() => /linkedin/i.test(document.body.innerHTML))) , 'contato: e-mail abre com roteiro (empresa, WhatsApp, mensagem); LinkedIn fica fora enquanto não houver endereço');
   // Pacotes: três, sem preço, piloto vira etapa do diagnóstico
   const pk = await q.evaluate(() => [...document.querySelectorAll('#pacotes .pk h3')].map(h => h.innerText));
-  confere(pk.join('|') === 'Revisão de orçamento|Piloto: Raio-X de uma obra|Diagnóstico de margem por obra|Acompanhamento mensal', 'pacotes: revisão de orçamento, piloto, diagnóstico e acompanhamento (' + pk.join(' / ') + ')');
+  confere(pk.join('|') === 'Revisão de orçamento|Diagnóstico de margem por obra|Acompanhamento mensal', 'pacotes (v94): revisão de orçamento, diagnóstico e acompanhamento (' + pk.join(' / ') + ')');
   const pkb = await q.evaluate(() => [...document.querySelectorAll('#pacotes .pk')].map(c => { const a = c.querySelector('a[data-wa]'); return a ? decodeURIComponent(a.href).indexOf(c.querySelector('h3').innerText) > 0 : false; }));
-  confere(pkb.length === 4 && pkb.every(Boolean), 'pacotes: cada um tem botão de WhatsApp com mensagem pronta citando o próprio pacote');
+  confere(pkb.length === 3 && pkb.every(Boolean), 'pacotes: cada um tem botão de WhatsApp com mensagem pronta citando o próprio pacote');
   const pkt = await q.evaluate(() => document.querySelector('#pacotes').innerText);
-  confere(!/R\$/.test(pkt) && (pkt.match(/Valor sob consulta/g) || []).length === 4, 'pacotes: nenhum preço publicado, os quatro com valor sob consulta');
-  confere(/primeira etapa do diagnóstico/.test(pkt) && /3 últimas obras encerradas e 1 obra em andamento/.test(pkt) && /Até 3 obras abertas/.test(pkt) && /Mínimo de 3 meses/.test(pkt), 'pacotes: escopo igual ao da proposta (piloto vira etapa; 3 + 1 obras; até 3 obras; mínimo de 3 meses)');
+  confere(!/R\$/.test(pkt) && (pkt.match(/Valor sob consulta/g) || []).length === 3, 'pacotes: nenhum preço publicado, os três com valor sob consulta');
+  confere(/1 obra encerrada/.test(pkt) && /1 em andamento/.test(pkt) && /3 semanas/.test(pkt) && !/Piloto|3 últimas obras/.test(pkt) && /Até 3 obras abertas/.test(pkt) && /Mínimo de 3 meses/.test(pkt), 'pacotes: escopo igual ao da proposta (diagnóstico com 1 encerrada + 1 em andamento em 3 semanas; até 3 obras; mínimo de 3 meses)');
   confere(/encaminho ao seu contador/.test(html) && (t.replace('Você garante que a margem vai melhorar?', '').match(/.{0,30}garant\w*/gi) || []).every(m => /\b(não|sem)\b/i.test(m)) && /garantia de resultado/.test(t) && /apoia as suas decisões/.test(t), 'conteúdo: sem promessa de resultado (garantia só negada), apoio à decisão; tema fiscal vai ao contador');
   confere(/5\s+setores/.test(t) && !/siderurgia/i.test(t) && !/Ranye/.test(html) && !/Primavera|Power BI|Six Sigma/.test(t), 'quem conduz: 5 setores, sem siderurgia, sem nome e sem certificação de ferramenta');
   // v92: medição anônima (Umami): script no próprio site, só conta no domínio, CSP libera só o envio para gateway.umami.is

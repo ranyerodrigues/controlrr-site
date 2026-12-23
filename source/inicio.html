@@ -687,6 +687,28 @@ p,li,summary{text-wrap:pretty}
  .fim h2{font-size:clamp(36px,3.6vw,48px)}
  .fim .monta{grid-column:2;grid-row:1/span 5;margin:0;max-width:none;border-top:0;border-left:1px solid var(--escuro-linha);padding:0 0 0 40px}
 }
+
+/* v94: trajetória como linha do tempo (trilho com marcos, da primeira à mais recente); 3 pacotes (piloto e diagnóstico juntos: 1 obra encerrada + 1 em andamento) */
+.pks{grid-template-columns:repeat(3,minmax(0,1fr))}
+.tempo{list-style:none;margin:8px 0 0;padding:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:0 20px}
+.tempo li{position:relative;border-top:2px solid var(--verde);padding-top:22px;display:flex;flex-direction:column;gap:8px}
+.tempo li::before{content:"";position:absolute;top:-7px;left:0;width:12px;height:12px;background:var(--canvas);border:2px solid var(--verde)}
+.tempo li:last-child::before{background:var(--verde)}
+.tempo .ano{font:500 15px var(--mono);color:var(--verde)}
+.tempo strong{font-weight:500;font-size:16px;line-height:1.3}
+.quem .tempo p{color:var(--tinta-2);font-size:14px;line-height:1.5;margin:0;max-width:none}
+.tempo .foco{align-self:flex-start;font:500 11px/1.2 var(--mono);text-transform:uppercase;letter-spacing:.04em;color:var(--verde-esc);background:var(--menta-cl);padding:6px 8px;margin-top:auto}
+.quem .tempo-tot{max-width:none;color:var(--claro);font-size:15px}
+.tempo-tot{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 16px;margin:12px 0 0;padding:16px 20px;background:var(--escuro);color:var(--claro);font-size:15px}
+.tempo-tot b{font:500 15px var(--mono);color:var(--menta)}
+.tempo-tot strong{font-weight:500;color:#FFFFFF}
+@media (max-width:1180px){.pks{grid-template-columns:1fr}.tempo{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:28px}}
+@media (max-width:640px){
+ .tempo{grid-template-columns:1fr;row-gap:0;border-left:2px solid var(--verde);margin-left:6px}
+ .tempo li{border-top:0;padding:0 0 20px 20px;gap:4px}
+ .tempo li::before{top:4px;left:-8px}
+ .tempo .foco{display:none}
+}
 </style>
 </head>
 <body>
@@ -737,12 +759,12 @@ p,li,summary{text-wrap:pretty}
    <div><dt>Custo da hora</dt><dd>× R$ 22,04</dd><dd class="o">média da equipe, com encargos</dd></div>
    <div class="tot"><dt>Mão de obra</dt><dd>= R$ 8.816</dd></div>
   </dl>
-  <p class="nota">Material e terceiros com 3 cotações. Cada número com fórmula, premissa e fonte, para você defender o preço.</p>
+  <p class="nota">Material e terceiros: oriento como cotar, com 3 cotações nos itens que mais pesam. Cada número com fórmula, premissa e fonte, para você defender o preço.</p>
  </div>
 </div></section>
 
 <section id="metodo" class="faixa f-papel"><div class="w">
- <div class="cab"><div><span class="ey">O método numa obra</span><h2>Do estudo de produtividade à margem da obra</h2></div><p>Exemplo fictício · reforma de clínica · contrato R$ 180.000</p></div>
+ <div class="cab"><div><span class="ey">O método numa obra</span><h2>Da produtividade ao resultado da obra</h2></div><p>Exemplo fictício · reforma de clínica · contrato R$ 180.000</p></div>
  <div class="met">
  <div class="met-lista" role="tablist" aria-label="Folhas do método" aria-orientation="vertical">
   <div class="mg card" role="presentation"><b class="pkt pkt-o">Revisão de orçamento</b>
@@ -752,13 +774,10 @@ p,li,summary{text-wrap:pretty}
     <button type="button" role="tab" id="mt-4" aria-controls="mp-4" aria-selected="false"><span class="t">04</span><span class="nm">Mapa de riscos</span></button>
     <button type="button" role="tab" id="mt-5" aria-controls="mp-5" aria-selected="false"><span class="t">05</span><span class="nm">BDI e preço de venda</span></button>
   </div>
-  <div class="mg card" role="presentation"><b class="pkt pkt-a">Acompanhamento mensal</b>
+  <div class="mg card" role="presentation"><b class="pkt pkt-a">Diagnóstico e acompanhamento</b>
     <button type="button" role="tab" id="mt-6" aria-controls="mp-6" aria-selected="false"><span class="t">06</span><span class="nm">Boletim de medição mês a mês</span></button>
     <button type="button" role="tab" id="mt-7" aria-controls="mp-7" aria-selected="false"><span class="t">07</span><span class="nm">Previsto x realizado do mês 1</span></button>
     <button type="button" role="tab" id="mt-8" aria-controls="mp-8" aria-selected="false"><span class="t">08</span><span class="nm">Receita x custo: a margem mês a mês</span></button>
-  </div>
-  <div class="mg card" role="presentation"><b class="pkt pkt-d">Piloto e diagnóstico</b>
-    <button type="button" role="tab" id="mt-9" aria-controls="mp-9" aria-selected="false"><span class="t">09</span><span class="nm">Lições aprendidas: ganhos e oportunidades</span></button>
   </div>
  </div>
  <div class="met-folhas">
@@ -817,7 +836,7 @@ p,li,summary{text-wrap:pretty}
    </tbody></table>
    <p class="conta">147.600 ÷ (1 − 0,18) = <b>R$ 180.000</b> · BDI de 21,95% sobre o custo</p></div>
   <p class="obs"><b>Comentário</b>Na obra do topo, a margem final de R$ 10.800 pagou só o imposto: o escritório e o lucro saíram do seu bolso.</p></div>
-  <div class="mp" role="tabpanel" id="mp-6" aria-labelledby="mt-6"><div class="mh"><span class="t">Folha 06</span><h3>Boletim de medição mês a mês</h3><b class="pkt pkt-a">Acompanhamento mensal</b></div>
+  <div class="mp" role="tabpanel" id="mp-6" aria-labelledby="mt-6"><div class="mh"><span class="t">Folha 06</span><h3>Boletim de medição mês a mês</h3><b class="pkt pkt-a">Diagnóstico e acompanhamento</b></div>
   <div class="card folha">
    <table class="tab" id="f-bm"><thead><tr><th>Item do contrato</th><th>Contratado</th><th>Mês 1</th><th>Mês 2</th><th>Mês 3</th></tr></thead><tbody>
     <tr><td>Mobilização, demolição e retirada</td><td>15.000</td><td>15.000</td><td>0</td><td>0</td></tr>
@@ -834,7 +853,7 @@ p,li,summary{text-wrap:pretty}
    </tfoot></table>
    <p class="conta">Mês 1: 45.000 medidos; sem o BDI, <b>R$ 36.900</b> de valor agregado. Retenção de 5% (2.250): <b>R$ 42.750</b> a faturar.</p></div>
   <p class="obs"><b>Comentário</b>A medição soma mês a mês até o contrato: 45.000, 81.000 e 54.000, a mesma receita da folha 08. A mudança de layout foi executada no mês 2 e não entrou no boletim: sem aditivo, não se cobra.</p></div>
-  <div class="mp" role="tabpanel" id="mp-7" aria-labelledby="mt-7"><div class="mh"><span class="t">Folha 07</span><h3>Previsto x realizado do mês 1</h3><b class="pkt pkt-a">Acompanhamento mensal</b></div>
+  <div class="mp" role="tabpanel" id="mp-7" aria-labelledby="mt-7"><div class="mh"><span class="t">Folha 07</span><h3>Previsto x realizado do mês 1</h3><b class="pkt pkt-a">Diagnóstico e acompanhamento</b></div>
   <div class="card folha">
    <p class="res">Desvio do mês: <b>+R$ 11.352</b> acima do previsto, com 25% da obra feita</p>
    <table class="tab" id="pxr"><thead><tr><th>Grupo de custo</th><th>Previsto</th><th>Realizado</th><th>Desvio</th></tr></thead><tbody>
@@ -854,9 +873,9 @@ p,li,summary{text-wrap:pretty}
    <p class="u">Previsto = orçado × 25%. Marcado: desvio acima de 5%. Sem a antecipação, a margem projetada é de 12,8%, se nada mudar.</p>
   </div>
   <p class="obs" id="leitura"><b>Comentário</b>Dos +13.000 de material, R$ 9.000 são aparelhos comprados antes (antecipação, não perda) e R$ 4.000 são itens fora do orçamento (aditivo). Produtividade de 91%: 30 das 50 horas perdidas foram esperando o cliente e viram pleito, se estiverem no diário de obra.</p></div>
-  <div class="mp" role="tabpanel" id="mp-8" aria-labelledby="mt-8"><div class="mh"><span class="t">Folha 08</span><h3>Receita x custo planejado: a margem mês a mês</h3><b class="pkt pkt-a">Acompanhamento mensal</b></div>
+  <div class="mp" role="tabpanel" id="mp-8" aria-labelledby="mt-8"><div class="mh"><span class="t">Folha 08</span><h3>Receita x custo planejado: a margem mês a mês</h3><b class="pkt pkt-a">Diagnóstico e acompanhamento</b></div>
   <div class="card folha">
-   <p class="res">Planejado: fecha com margem de <b>R$ 32.400 (18%)</b>. Realizado: <b class="r">R$ 10.800 (6%)</b>, explicado na folha 09.</p>
+   <p class="res">Planejado: fecha com margem de <b>R$ 32.400 (18%)</b>. Realizado: <b class="r">R$ 10.800 (6%)</b>, explicado na cascata do topo.</p>
    <figure class="graf"><svg viewBox="0 0 660 300" role="img" aria-labelledby="g-tit" class="g-caixa"><title id="g-tit">Custo acumulado e receita medida acumulada da obra, por mês. No mês 1 o custo passa a receita em R$ 5 mil; depois a medição alcança o custo e a margem fecha em 18%.</title>
      <g class="gr"><line x1="60" x2="600" y1="260" y2="260"/><line x1="60" x2="600" y1="205" y2="205"/><line x1="60" x2="600" y1="150" y2="150"/><line x1="60" x2="600" y1="95" y2="95"/><line x1="60" x2="600" y1="40" y2="40"/></g>
      <g class="ax"><text x="50" y="264">0</text><text x="50" y="209">50 mil</text><text x="50" y="154">100 mil</text><text x="50" y="99">150 mil</text><text x="50" y="44">200 mil</text></g>
@@ -882,19 +901,6 @@ p,li,summary{text-wrap:pretty}
    </table>
    <p class="u">Planejado. Custo sobre o custo orçado; medido e margem sobre o contrato.</p></div>
   <p class="obs"><b>Comentário</b>O material é comprado antes e só é medido quando instalado: no mês 1 saiu 33,9% do custo e foi medido 25%, e a margem do mês ficou em −11,1%. No plano, ela se recupera com a medição e fecha em 18%. É contra essa linha que cada mês real é comparado.</p></div>
-  <div class="mp" role="tabpanel" id="mp-9" aria-labelledby="mt-9"><div class="mh"><span class="t">Folha 09</span><h3>Lições aprendidas: ganhos e oportunidades</h3><b class="pkt pkt-d">Piloto e diagnóstico</b></div>
-  <div class="card folha">
-   <table class="tab" id="f-diag"><thead><tr><th>Item</th><th>R$</th><th>De quem</th><th>O que fazer</th></tr></thead><tbody>
-    <tr class="grp"><td colspan="4">Ganhos</td></tr>
-    <tr data-v="up"><td>Pisos feitos em menos horas que o orçado</td><td class="up">+2.000</td><td>Interno</td><td>Levar o índice real para o próximo orçamento</td></tr>
-    <tr class="grp"><td colspan="4">Oportunidades de melhoria</td></tr>
-    <tr data-v="down"><td>Mudança de layout de 2 salas, feita sem aditivo</td><td class="al">−8.400</td><td>Cliente</td><td>Aditivo assinado antes de executar</td></tr>
-    <tr data-v="down"><td>2 semanas a mais: salas liberadas tarde</td><td class="al">−4.800</td><td>Cliente</td><td>Pleito com diário de obra</td></tr>
-    <tr data-v="down"><td>1 semana a mais: falta de material na obra</td><td class="al">−2.400</td><td>Interno</td><td>Programação de compras</td></tr>
-    <tr data-v="down"><td>Compras acima do orçado e perda de material</td><td class="al">−8.000</td><td>Interno</td><td>3 cotações e controle de consumo</td></tr>
-    <tr class="tot"><td>Da margem orçada (32.400) à final (10.800)</td><td>−21.600</td><td></td><td></td></tr>
-   </tbody></table></div>
-  <p class="obs"><b>Comentário</b>Os sinais são os da cascata do topo. O ganho dos pisos vai para o índice do próximo orçamento. Das oportunidades, R$ 13.200 eram do cliente e não foram cobrados; os outros R$ 10.400 se corrigem com programação e compras. No mês 1 a obra ainda projetava 12,8%; sem acompanhamento, fechou em 6%.</p></div>
  </div>
 </div></section>
 
@@ -908,7 +914,7 @@ p,li,summary{text-wrap:pretty}
    <details class="inc" open><summary>O que inclui</summary><ul>
     <li>Quantitativos conferidos contra o projeto</li>
     <li>Produtividade e custo da hora por função</li>
-    <li>Material e terceiros com 3 cotações</li>
+    <li>Orientação para cotar material e terceiros</li>
     <li>Riscos da obra e a reserva para cobri-los</li>
     <li>BDI (administração, impostos e lucro) e preço de venda, com memória de cálculo</li>
    </ul></details>
@@ -918,33 +924,17 @@ p,li,summary{text-wrap:pretty}
   </article>
   <article class="pk pr">
    <span class="selo">Por onde começar</span>
-   <h3>Piloto: <span class="nw">Raio-X</span> de uma obra</h3>
-   <p>Uma obra encerrada nos últimos 12 meses, escolhida por você. O jeito mais rápido de ver o método nos seus números.</p>
-   <details class="inc" open><summary>O que inclui</summary><ul>
-    <li>Margem orçada x margem real, em reais e em %</li>
-    <li>Onde a diferença apareceu: material, mão de obra, terceiros</li>
-    <li>De quem é cada perda: cliente, interno ou orçamento</li>
-    <li>O que dava para cobrar do cliente por aditivo</li>
-    <li>Três recomendações para a próxima obra</li>
-   </ul></details>
-   <p class="env"><b>Você envia</b>orçamento, aditivos, notas, folha e medições da obra</p>
-   <div class="rd"><b>15 dias</b><span class="u">Relatório de 2 páginas e reunião de 45 minutos. Vira a primeira etapa do diagnóstico. Valor sob consulta.</span></div>
-   <a class="b pk-b" data-wa href="https://wa.me/{{WA}}?text={{WA_MSG:Olá! Vi no site o Piloto: Raio-X de uma obra e quero entender se faz sentido para a minha empresa, sem compromisso.}}">Quero o piloto</a>
-  </article>
-  <article class="pk">
-   <span class="q">O trabalho completo</span>
    <h3>Diagnóstico de margem por obra</h3>
-   <p>As 3 últimas obras encerradas e 1 obra em andamento.</p>
+   <p>1 obra encerrada, para validar o método nos seus números, e 1 em andamento, para direcionar o que ainda dá tempo de corrigir.</p>
    <details class="inc" open><summary>O que inclui</summary><ul>
-    <li class="mais">Tudo do piloto, nas 3 obras, e mais:</li>
-    <li>O tipo de obra que mais perde margem</li>
-    <li>Produtividade real x orçada, por serviço</li>
-    <li>A margem que a obra em andamento deve fechar</li>
-    <li>Escritório e veículos rateados nas obras</li>
-    <li>Planilha de previsto x realizado pronta para usar</li>
+    <li>Margem orçada x margem real da obra encerrada, em reais e em %</li>
+    <li>Onde a diferença apareceu e de quem é cada perda: cliente, interno ou orçamento</li>
+    <li>O que dava para cobrar do cliente por aditivo</li>
+    <li>A margem que a obra em andamento deve fechar e o que ainda dá para corrigir</li>
+    <li>Três recomendações para as próximas obras</li>
    </ul></details>
-   <p class="env"><b>Você envia</b>o mesmo do piloto, das 4 obras, e o custo do escritório</p>
-   <div class="rd"><b>6 semanas</b><span class="u">Relatório final e reunião de apresentação. Valor sob consulta.</span></div>
+   <p class="env"><b>Você envia</b>orçamento, aditivos, notas, folha e medições das 2 obras</p>
+   <div class="rd"><b>3 semanas</b><span class="u">Relatório curto e reunião de 45 minutos. Valor sob consulta.</span></div>
    <a class="b pk-b" data-wa href="https://wa.me/{{WA}}?text={{WA_MSG:Olá! Vi no site o Diagnóstico de margem por obra e quero entender se faz sentido para a minha empresa, sem compromisso.}}">Quero o diagnóstico</a>
   </article>
   <article class="pk">
@@ -990,15 +980,15 @@ p,li,summary{text-wrap:pretty}
  </div>
  <div class="trajw">
   <h3 class="sub">Trajetória, da primeira à mais recente</h3>
-  <ol class="traj" data-rev>
-   <li class="card"><div class="qd"><b>2 anos</b></div><div class="sg"><strong>Construção civil e terraplenagem</strong></div><p>Medição do que cada equipe produziu por dia: é onde a produtividade nasce.</p><span class="foco">Produtividade</span></li>
-   <li class="card"><div class="qd"><b>2 anos</b></div><div class="sg"><strong>Montagem industrial em mineração</strong></div><p>Produção da equipe comparada com o planejado, revisada toda semana com os encarregados.</p><span class="foco">Controle de produção</span></li>
-   <li class="card"><div class="qd"><b>2 anos</b></div><div class="sg"><strong>Petróleo e gás</strong></div><p>Custo da mão de obra: quantas pessoas, quantas horas e quanto isso pesa no preço.</p><span class="foco">Orçamento</span></li>
-   <li class="card"><div class="qd"><b>2 anos</b></div><div class="sg"><strong>Indústria de fertilizantes</strong></div><p>Custo real comparado ao orçado e a previsão de como cada contrato ia fechar: com lucro ou prejuízo.</p><span class="foco">Previsão de margem</span></li>
-   <li class="card"><div class="qd"><b>1 ano</b></div><div class="sg"><strong>Contratos de infraestrutura</strong></div><p>Acompanhamento de custos e relatórios para a direção decidir a tempo.</p><span class="foco">Controle de custos</span></li>
-   <li class="card"><div class="qd"><b>3 anos</b></div><div class="sg"><strong>Manutenção industrial</strong></div><p>Pequenas obras e manutenções: orçamento, custo, produtividade e desvio de cada serviço. É o foco da ControlRR.</p><span class="foco">Custos e orçamentos</span></li>
-   <li class="card tot-traj" data-rev><div class="qd"><b>12 anos</b></div><div class="sg"><strong>5 setores</strong></div><p>Construção civil, mineração, petróleo e gás, fertilizantes e manutenção industrial.</p><span class="foco">6 frentes</span></li>
+  <ol class="tempo" data-rev>
+   <li><b class="ano">2 anos</b><strong>Construção civil e terraplenagem</strong><p>Medição do que cada equipe produziu por dia: é onde a produtividade nasce.</p><span class="foco">Produtividade</span></li>
+   <li><b class="ano">2 anos</b><strong>Montagem industrial em mineração</strong><p>Produção da equipe comparada com o planejado, revisada toda semana com os encarregados.</p><span class="foco">Controle de produção</span></li>
+   <li><b class="ano">2 anos</b><strong>Petróleo e gás</strong><p>Custo da mão de obra: quantas pessoas, quantas horas e quanto isso pesa no preço.</p><span class="foco">Orçamento</span></li>
+   <li><b class="ano">2 anos</b><strong>Indústria de fertilizantes</strong><p>Custo real comparado ao orçado e a previsão de como cada contrato ia fechar: com lucro ou prejuízo.</p><span class="foco">Previsão de margem</span></li>
+   <li><b class="ano">1 ano</b><strong>Contratos de infraestrutura</strong><p>Acompanhamento de custos e relatórios para a direção decidir a tempo.</p><span class="foco">Controle de custos</span></li>
+   <li><b class="ano">3 anos</b><strong>Manutenção industrial</strong><p>Pequenas obras e manutenções: orçamento, custo, produtividade e desvio de cada serviço. É o foco da ControlRR.</p><span class="foco">Custos e orçamentos</span></li>
   </ol>
+  <p class="tempo-tot"><b>12 anos</b><strong>5 setores</strong><span>Construção civil, mineração, petróleo e gás, fertilizantes e manutenção industrial.</span></p>
  </div>
 </div></section>
 
