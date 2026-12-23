@@ -65,3 +65,4 @@ Sistema visual do controlrr.com.br. Ponto de partida: a análise de design da Da
 2. Sem ícones genéricos de linha nos cartões; no lugar, um número ou uma conta do exemplo.
 3. Listas longas recolhíveis no celular (abertas no computador e sem JavaScript).
 4. Área de toque mínima de 44 px; textos de gráfico legíveis no celular (mínimo de cerca de 10 px na tela).
+5. (v94) Desenho próprio no lugar de ícone de biblioteca: formas cheias, retas, no tamanho em que vai aparecer, e específicas do assunto (escavadeira, cavalo de pau, silo, guindaste, ponte, válvula; orçamento, duas obras, calendário). Nada de ícone de contorno fino.

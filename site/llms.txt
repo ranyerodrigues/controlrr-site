@@ -1,0 +1,18 @@
+# ControlRR
+
+> Consultoria de custo, orçamento e margem por obra para empresas que vendem por obra ou por contrato: construção, reforma, instalação elétrica, climatização, energia solar e manutenção. Atendimento online para todo o Brasil, com os dados do próprio cliente (orçamento, notas, folha e medições). Apoio à decisão, sem garantia de resultado; tema fiscal vai para o contador do cliente.
+
+## Serviços
+- Revisão de orçamento: quantidades, produtividade, riscos, BDI e preço de venda conferidos antes de o preço ir ao cliente. Prazo de referência de 7 dias úteis.
+- Diagnóstico de margem por obra: 1 obra encerrada para validar o método e 1 em andamento para direcionar. Margem orçada x real, de quem é cada perda (cliente, interno ou orçamento) e a margem que a obra aberta deve fechar. Prazo de referência de 3 semanas. É por onde começar.
+- Acompanhamento mensal: até 3 obras abertas, previsto x realizado com a causa de cada desvio e a margem de cada obra, mês a mês. Mínimo de 3 meses.
+
+Preço sob consulta, por proposta escrita depois de uma conversa online de 30 minutos, sem custo.
+
+## Páginas
+- [Página principal](https://controlrr.com.br/): método com um exemplo fictício completo (reforma de clínica, contrato de R$ 180.000, margem orçada de 18% e realizada de 6%), pacotes e perguntas frequentes.
+- [Política de privacidade](https://controlrr.com.br/privacidade.html)
+
+## Contato
+- E-mail: controlrr.consultoria@gmail.com
+- Instagram: https://www.instagram.com/controlrr.consultoria/

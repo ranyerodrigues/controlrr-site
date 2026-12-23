@@ -84,24 +84,18 @@ const num = s => Number(String(s).replace(/[^\d−-]/g, '').replace('−', '-'))
   const [orc, real, a, pz, cp] = ex.map(x => Math.abs(num(x)));
   confere(orc === 32400 && real === 10800 && orc - real === a + pz + cp && a === 6400 && pz === 7200 && cp === 8000 && orc / 180000 === 0.18 && real / 180000 === 0.06, 'exemplo: R$ 32.400 (18%) − R$ 10.800 (6%) = 6.400 + 7.200 + 8.000 (' + ex.join(' | ') + ')');
   const tb = id => q.evaluate(id => [...document.querySelectorAll('#' + id + ' tbody tr')].map(r => [...r.cells].map(c => c.textContent.trim())), id);
-  const [fp, fh, fc, fr, fb, bm, pxr, cx] = await Promise.all(['f-prod', 'f-hora', 'f-custo', 'f-risco', 'f-bdi', 'f-bm', 'pxr', 'f-margem'].map(tb));
+  const [fp, fc, fb, pxr, cx] = await Promise.all(['f-prod', 'f-custo', 'f-bdi', 'pxr', 'f-margem'].map(tb));
   const corpo = r => r.slice(0, -1), sx = (r, i) => corpo(r).reduce((s, l) => s + n2(l[i]), 0), ul = (r, i) => n2(r[r.length - 1][i]);
   const okProd = corpo(fp).every(l => Math.round(n2(l[1]) * n2(l[2])) === n2(l[3])) && sx(fp, 3) === 2000 && ul(fp, 3) === 2000;
-  const okHora = corpo(fh).every(l => Math.abs(n2(l[1]) / 220 - n2(l[2])) < 1e-9 && Math.abs(n2(l[2]) * 1.7 + 3 - n2(l[3])) < 1e-9 && Math.round(n2(l[3]) * n2(l[4])) === n2(l[5])) && sx(fh, 4) === 2000 && sx(fh, 5) === 44080 && ul(fh, 5) === 44080 && /22,04/.test(fh[3][0]);
   const okCusto = corpo(fc).slice(1).every(l => Math.round(n2(l[2]) * n2(l[3])) === n2(l[4])) && n2(fc[1][4]) === 44080 && sx(fc, 4) === 147600 && ul(fc, 4) === 147600;
-  const okBdi = sx(fr, 1) === 3600 && n2(fb[2][2]) === 3600 && n2(fb[0][2]) === 147600 && sx(fb, 2) === 180000 && ul(fb, 2) === 180000 && Math.round(147600 / 0.82) === 180000 && corpo(fb).reduce((s, l) => s + n2(l[1]), 0) === 100;
-  confere(okProd && okHora && okCusto && okBdi, 'método: 2.000 h; custo da hora por função (média 22,04) = 44.080; custo 147.600; contingência 3.600 pelo mapa de riscos; preço 180.000');
-  const okBm = corpo(bm).every(l => n2(l[2]) + n2(l[3]) + n2(l[4]) === n2(l[1])) && sx(bm, 1) === 180000 && sx(bm, 2) === 45000 && sx(bm, 3) === 81000 && sx(bm, 4) === 54000 && ul(bm, 2) === 45000 && ul(bm, 3) === 81000 && ul(bm, 4) === 54000 && Math.round(45000 * 0.82) === 36900 && /42\.750/.test(t) && /36\.900/.test(t);
-  confere(okBm, 'medição: cada item soma até o contratado; mês a mês 45.000 + 81.000 + 54.000 = 180.000; mês 1 sem BDI = 36.900; 42.750 a faturar');
+  const okBdi = n2(fb[2][2]) === 3600 && n2(fb[0][2]) === 147600 && sx(fb, 2) === 180000 && ul(fb, 2) === 180000 && Math.round(147600 / 0.82) === 180000 && corpo(fb).reduce((s, l) => s + n2(l[1]), 0) === 100;
+  confere(okProd && okCusto && okBdi && /2\.000 h × R\$ 22,04/.test(t) && Math.round(2000 * 22.04) === 44080, 'método: 2.000 h × 22,04 = 44.080; custo 147.600; contingência 3.600; preço 180.000');
   const grupos = [72520, 44080, 16000, 6000, 9000];
   const okPxr = corpo(pxr).every((l, i) => n2(l[1]) === grupos[i] * 0.25 && n2(l[2]) - n2(l[1]) === n2(l[3])) && sx(pxr, 1) === 36900 && sx(pxr, 2) === 48252 && ul(pxr, 3) === 11352 && /R\$ 11\.352/.test(t);
   confere(okPxr, 'previsto x realizado do mês 1: orçado × 25%, total previsto = valor agregado 36.900, desvio de R$ 11.352');
   const marcados = await q.evaluate(() => [...document.querySelectorAll('#pxr tbody tr')].filter(r => r.cells[3].classList.contains('al')).map(r => r.cells[0].innerText));
   const esperados = corpo(pxr).filter(r => (n2(r[2]) - n2(r[1])) / n2(r[1]) > 0.05).map(r => r[0]);
   confere(marcados.join() === esperados.join(), 'previsto x realizado: marcados só os desvios acima de 5% (' + marcados.join(', ') + ')');
-  const va = await q.evaluate(() => [...document.querySelectorAll('#va dd')].map(d => d.innerText));
-  const VA = 36900, CR = 48252, ANT = 9000, IDC = VA / (CR - ANT), MP = (180000 - 147600 / IDC) / 180000;
-  confere(num(va[0]) === VA && num(va[1]) === CR && va[2] === (VA / CR).toFixed(2).replace('.', ',') && va[3] === IDC.toFixed(2).replace('.', ',') && new RegExp((MP * 100).toFixed(1).replace('.', ',') + '%').test(t), 'valor agregado: VA 36.900, CR 48.252, desempenho 0,76 bruto e 0,94 sem a compra antecipada, margem projetada 12,8% (' + va.join(' | ') + ')');
   const le = await q.evaluate(() => document.querySelector('#leitura').textContent);
   confere(9000 + 4000 === 13000 && /9\.000/.test(le) && /4\.000/.test(le) && /91%/.test(le) && Math.round(500 / 550 * 100) === 91 && 2000 * 0.25 === 500 && Math.round(550 * 22.04) === 12122 && 30 + 20 === 50 && /pleito/.test(le), 'leitura: material = 9.000 antecipado + 4.000 fora do orçamento; produtividade 91% (500 h entregues, 550 pagas; 30 h do cliente, 20 h internas)');
   const cxr = await q.evaluate(() => { const o = {}; document.querySelectorAll('#f-margem tr[data-l]').forEach(r => { o[r.dataset.l] = [...r.cells].slice(1).map(c => c.textContent.trim()); }); return o; });
@@ -114,7 +108,7 @@ const num = s => Number(String(s).replace(/[^\d−-]/g, '').replace('−', '-'))
   confere(!/(Techint|Usiminas|Ternium|Vale S|Petrobras|Yara|Galvani|Enarsa|Viracopos|siderurgia)/i.test(html), 'quem conduz: nenhum empregador, cliente, projeto ou siderurgia citado');
   confere(!/Vale do Aço|Grande BH|Belo Horizonte/.test(html) && /todo o Brasil/.test(html) && /30 minutos online/.test(t), 'região: atendimento online para todo o Brasil, sem citar a região');
   const pkts = await q.evaluate(() => [...document.querySelectorAll('.met-lista .mg')].map(g => g.querySelector('.pkt').innerText.toLowerCase() + ':' + g.querySelectorAll('[role=tab]').length).join('|'));
-  confere(pkts === 'revisão de orçamento:5|diagnóstico e acompanhamento:3', 'método (v94): 8 folhas agrupadas pelo pacote em que entram (' + pkts + ')');
+  confere(pkts === 'revisão de orçamento:3|diagnóstico e acompanhamento:2', 'método (v94): 5 folhas agrupadas pelo pacote em que entram (' + pkts + ')');
   confere(!/Para onde foram|id="vazamentos"/.test(html) && await q.evaluate(() => document.querySelector('.topo').nextElementSibling.id === 'orcamento'), 'topo: sem sobra do cartão antigo entre o topo e o Orçamento');
   const vt = await q.evaluate(() => [...document.querySelectorAll('.vzl .tt strong')].map(x => x.textContent));
   confere(vt.map(x => Math.abs(num(x))).join() === '6400,7200,8000', 'onde vaza: total de cada causa bate com a cascata e com o topo (' + vt.join(' ') + ')');
@@ -146,7 +140,7 @@ const num = s => Number(String(s).replace(/[^\d−-]/g, '').replace('−', '-'))
   // Contato e acessibilidade
   const was = await q.evaluate(() => [...document.querySelectorAll('a[data-wa]')].map(a => a.href));
   confere(was.length >= 8 && was.every(h => h.indexOf('https://wa.me/' + WA + '?text=') === 0) && !was.some(h => /Origem/.test(decodeURIComponent(h))), 'contato: ' + was.length + ' botões de WhatsApp no número configurado, sem origem quando não vem de link');
-  const est = await q.evaluate(() => ({ skip: document.querySelector('a.pular').getAttribute('href'), main: document.querySelector('main').id, form: document.querySelectorAll('form').length, ig: !!document.querySelector('#contato a[href^="https://www.instagram.com/controlrr.consultoria"]'), mail: !!document.querySelector('#contato a[href^="mailto:controlrr.consultoria@gmail.com"]'), alt: [...document.querySelectorAll('img')].every(i => i.hasAttribute('alt') && (i.alt || i.closest('.paises, .ajuda'))), ld: (() => { try { return JSON.parse(document.querySelector('script[type="application/ld+json"]').textContent)['@type']; } catch (e) { return ''; } })() }));
+  const est = await q.evaluate(() => ({ skip: document.querySelector('a.pular').getAttribute('href'), main: document.querySelector('main').id, form: document.querySelectorAll('form').length, ig: !!document.querySelector('#contato a[href^="https://www.instagram.com/controlrr.consultoria"]'), mail: !!document.querySelector('#contato a[href^="mailto:controlrr.consultoria@gmail.com"]'), alt: [...document.querySelectorAll('img')].every(i => i.hasAttribute('alt') && (i.alt || i.closest('.paises, .ajuda'))), ld: (() => { try { return (g => g['@graph'].map(x => x['@type']).join('+') + ':' + g['@graph'][0].hasOfferCatalog.itemListElement.length + ':' + g['@graph'][1].mainEntity.length)(JSON.parse(document.querySelector('script[type="application/ld+json"]').textContent)); } catch (e) { return ''; } })() }));
   confere(est.skip === '#conteudo' && est.main === 'conteudo', 'acessibilidade: "Pular para o conteúdo" leva ao <main>');
   confere(est.alt, 'acessibilidade: toda imagem tem texto alternativo');
   const contraste = await q.evaluate(() => {
@@ -165,7 +159,7 @@ const num = s => Number(String(s).replace(/[^\d−-]/g, '').replace('−', '-'))
   confere(est.form === 1 && est.ig && est.mail, 'contato: com Instagram e e-mail; um só formulário, o Monte a sua mensagem');
   const mt = await q.evaluate(() => { const f = document.getElementById('monta'); return { act: f.getAttribute('action'), met: f.getAttribute('method'), base: f.dataset.waBase, labels: [...f.querySelectorAll('input,select')].every(i => i.closest('label')) }; });
   confere(mt.act === null && mt.met === null && mt.base === 'https://wa.me/' + WA && mt.labels && fs.readFileSync(path.join(SITE, 'assets/contato.js'), 'utf8').includes('preventDefault'), 'contato (v93): Monte a sua mensagem só abre o WhatsApp, sem envio ao site, cada campo com rótulo');
-  confere(est.ld === 'ProfessionalService' && /<link rel="canonical" href="https:\/\/controlrr\.com\.br\/">/.test(html), 'busca: canonical no domínio e dados estruturados válidos');
+  confere(est.ld === 'ProfessionalService+FAQPage:3:' + (await q.evaluate(() => document.querySelectorAll('#perguntas details').length)) && /<link rel="canonical" href="https:\/\/controlrr\.com\.br\/">/.test(html), 'busca (v94): canonical no domínio; dados estruturados com a empresa, os 3 serviços e todas as perguntas da página (' + est.ld + ')');
   await q.screenshot({ path: path.join(OUT, 'computador.png'), fullPage: true });
   await q.close();
 

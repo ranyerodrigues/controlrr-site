@@ -26,24 +26,38 @@ if (LINKEDIN && !/^https:\/\/(www\.)?linkedin\.com\//.test(LINKEDIN)) throw new 
 // v80: e-mail já abre com o roteiro de contato (empresa, WhatsApp, mensagem). Nada passa por servidor.
 const MAILTO = 'mailto:controlrr.consultoria@gmail.com?subject=' + encodeURIComponent('Conversa sobre uma obra') + '&body=' + encodeURIComponent('Empresa:\nCidade:\nWhatsApp para retorno:\nTipo de obra:\nMensagem:\n');
 
+// v94: dados estruturados para busca e assistentes (SEO, AEO, GEO): a empresa, os 3 serviços (sem preço) e as perguntas da página.
+const FONTE = ler('source', 'inicio.html');
+const limpa = x => x.replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
+const FAQ = [...FONTE.matchAll(/<details><summary>([\s\S]*?)<\/summary><p>([\s\S]*?)<\/p><\/details>/g)].map(m => ({ '@type': 'Question', name: limpa(m[1]), acceptedAnswer: { '@type': 'Answer', text: limpa(m[2]) } }));
+if (FAQ.length < 8) throw new Error('perguntas não encontradas para os dados estruturados');
+const SERVICOS = [
+  ['Revisão de orçamento de obra', 'Quantidades, produtividade, riscos, BDI e preço de venda conferidos antes de o preço ir ao cliente. Prazo de referência de 7 dias úteis.'],
+  ['Diagnóstico de margem por obra', '1 obra encerrada para validar o método e 1 em andamento para direcionar: margem orçada x real, de quem é cada perda e a margem que a obra aberta deve fechar. Prazo de referência de 3 semanas.'],
+  ['Acompanhamento mensal de custos de obra', 'Até 3 obras abertas: previsto x realizado com a causa de cada desvio e a margem de cada obra, mês a mês. Mínimo de 3 meses.']
+];
 const LDJSON = `<script type="application/ld+json">
 ${JSON.stringify({
   '@context': 'https://schema.org',
-  '@type': 'ProfessionalService',
-  name: 'ControlRR',
-  url: SITE_URL,
-  logo: SITE_URL + 'assets/apple-touch-icon.png',
-  image: SITE_URL + 'assets/og-image.png',
-  description: 'Consultoria de custo e margem por obra para empresas de construção, reforma, instalação e manutenção: previsto x realizado, diagnóstico e acompanhamento mensal.',
-  email: 'controlrr.consultoria@gmail.com',
-  areaServed: { '@type': 'Country', name: 'Brasil' },
-  serviceType: ['Revisão de orçamento de obra', 'Diagnóstico de margem por obra', 'Previsto x realizado de obras', 'Acompanhamento mensal de custos de obra'],
-  sameAs: ['https://www.instagram.com/controlrr.consultoria/'].concat(LINKEDIN ? [LINKEDIN] : []),
-  inLanguage: 'pt-BR'
+  '@graph': [{
+    '@type': 'ProfessionalService',
+    '@id': SITE_URL + '#empresa',
+    name: 'ControlRR',
+    url: SITE_URL,
+    logo: SITE_URL + 'assets/apple-touch-icon.png',
+    image: SITE_URL + 'assets/og-image.png',
+    description: 'Consultoria de custo, orçamento e margem por obra para empresas de construção, reforma, instalação e manutenção: revisão de orçamento, diagnóstico de margem e acompanhamento mensal.',
+    email: 'controlrr.consultoria@gmail.com',
+    areaServed: { '@type': 'Country', name: 'Brasil' },
+    knowsAbout: ['orçamento de obra', 'BDI', 'produtividade de mão de obra', 'previsto x realizado', 'margem por obra', 'custo de obra'],
+    hasOfferCatalog: { '@type': 'OfferCatalog', name: 'Serviços', itemListElement: SERVICOS.map(([n, d]) => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name: n, description: d, provider: { '@id': SITE_URL + '#empresa' }, areaServed: { '@type': 'Country', name: 'Brasil' } } })) },
+    sameAs: ['https://www.instagram.com/controlrr.consultoria/'].concat(LINKEDIN ? [LINKEDIN] : []),
+    inLanguage: 'pt-BR'
+  }, { '@type': 'FAQPage', '@id': SITE_URL + '#perguntas', inLanguage: 'pt-BR', mainEntity: FAQ }]
 }, null, 2)}
 </script>`;
 
-let html = ler('source', 'inicio.html')
+let html = FONTE
   .replace(/<!--li-->([\s\S]*?)<!--\/li-->/g, (_, x) => LINKEDIN ? x : '')
   .split('{{LINKEDIN}}').join(LINKEDIN)
   .split('{{MAILTO}}').join(MAILTO)
