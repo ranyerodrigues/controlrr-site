@@ -190,7 +190,7 @@
           "name": "Você garante que a margem vai melhorar?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Não. O trabalho parte dos dados que você me passa e entrega análise, direcionamento e acompanhamento para as suas decisões de gestão. As decisões e a execução continuam com você; meu papel é mostrar o que os números dizem a tempo de agir."
+            "text": "Não. Eu trabalho com os dados que você me passa e mostro o que eles dizem a tempo de agir. As decisões e a execução continuam com você."
           }
         },
         {
@@ -866,6 +866,7 @@ p,li,summary{text-wrap:pretty}
  .fim .monta{grid-column:2;grid-row:1/span 5;margin:0;max-width:none;border-top:0;border-left:1px solid var(--escuro-linha);padding:0 0 0 40px}
 }
 
+/* v95: hora do exemplo com referência SINAPI 2026 (1.520 h × R$ 29,00, valores em reais iguais) e revisão de texto com a skill escrita-natural */
 /* v94: trajetória como linha do tempo (trilho com marcos, da primeira à mais recente); 3 pacotes (piloto e diagnóstico juntos: 1 obra encerrada + 1 em andamento) */
 .pks{grid-template-columns:repeat(3,minmax(0,1fr))}
 .tempo{list-style:none;margin:8px 0 0;padding:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:0 20px}
@@ -990,7 +991,7 @@ p,li,summary{text-wrap:pretty}
  </div>
 </div>
 <section id="vaza" class="vz-topo"><div class="w">
- <div class="vzc"><h2 class="ey">Onde vaza</h2><p>Nem toda perda é do cliente, e nem toda é sua. Separar a causa mostra a melhoria para o próximo orçamento e o que estava fora dele e poderia ser cobrado do cliente.</p></div>
+ <div class="vzc"><h2 class="ey">Onde vaza</h2><p>Uma parte da perda é do cliente e pode ser cobrada. Outra é interna e vira ajuste no próximo orçamento. Separar a causa mostra qual é qual.</p></div>
  <ul class="vzl" data-rev>
   <li class="card" id="vz-escopo"><div><h3>Escopo e produtividade</h3><p class="exm"><span class="d">Layout de 2 salas mudado sem aditivo</span><span class="tg tg-c">Cliente</span><strong>−R$ 8.400</strong></p><p class="exm"><span class="d">Pisos feitos em menos horas que o orçado</span><span class="tg tg-i">Interno</span><strong class="mais">+R$ 2.000</strong></p><p class="tt">Total: Escopo e Pisos<strong>−R$ 6.400</strong></p></div></li>
   <li class="card" id="vz-prazo"><div><h3>Prazo</h3><p class="exm"><span class="d">2 semanas esperando salas</span><span class="tg tg-c">Cliente</span><strong>−R$ 4.800</strong></p><p class="exm"><span class="d">1 semana sem material na obra</span><span class="tg tg-i">Interno</span><strong>−R$ 2.400</strong></p><p class="tt">Total: Prazo<strong>−R$ 7.200</strong></p></div></li>
@@ -1010,10 +1011,10 @@ p,li,summary{text-wrap:pretty}
   <h3>Pisos e revestimentos</h3>
   <dl>
    <div><dt>Quantidade</dt><dd>250 m²</dd><dd class="o">conferida contra o projeto</dd></div>
-   <div><dt>Produtividade</dt><dd>× 1,60 h/m²</dd><dd class="o">da sua equipe, não de tabela genérica</dd></div>
-   <div><dt>Horas</dt><dd>= 400 h</dd></div>
-   <div><dt>Custo da hora</dt><dd>× R$ 22,04</dd><dd class="o">média da equipe, com encargos</dd></div>
-   <div class="tot"><dt>Mão de obra</dt><dd>= R$ 8.816</dd></div>
+   <div><dt>Produtividade</dt><dd>× 1,00 h/m²</dd><dd class="o">da sua equipe ou SINAPI</dd></div>
+   <div><dt>Horas</dt><dd>= 250 h</dd></div>
+   <div><dt>Custo da hora</dt><dd>× R$ 29,00</dd><dd class="o">média da equipe, com encargos</dd></div>
+   <div class="tot"><dt>Mão de obra</dt><dd>= R$ 7.250</dd></div>
   </dl>
   <p class="nota">Material e terceiros: oriento como cotar, com 3 cotações nos itens que mais pesam. Cada número com fórmula, premissa e fonte, para você defender o preço.</p>
  </div>
@@ -1030,28 +1031,28 @@ p,li,summary{text-wrap:pretty}
   <div class="mp" role="tabpanel" id="mp-1" aria-labelledby="mt-1"><div class="mh"><span class="t">Folha 01</span><h3>Produtividade</h3></div>
   <div class="card folha">
    <table class="tab" id="f-prod"><thead><tr><th>Serviço</th><th>Quantidade</th><th>Índice (h/un)</th><th>Horas</th></tr></thead><tbody>
-    <tr><td>Demolição e retirada</td><td>250 m²</td><td>0,80</td><td>200</td></tr>
-    <tr><td>Alvenaria e drywall</td><td>180 m²</td><td>2,00</td><td>360</td></tr>
-    <tr><td>Instalações elétricas e de dados</td><td>120 pontos</td><td>3,00</td><td>360</td></tr>
-    <tr><td>Infraestrutura de climatização</td><td>6 aparelhos</td><td>30,00</td><td>180</td></tr>
-    <tr><td>Pisos e revestimentos</td><td>250 m²</td><td>1,60</td><td>400</td></tr>
-    <tr><td>Hidráulica e louças</td><td>40 pontos</td><td>5,00</td><td>200</td></tr>
-    <tr><td>Acabamentos e limpeza</td><td>250 m²</td><td>1,20</td><td>300</td></tr>
-    <tr class="tot"><td>Total</td><td></td><td></td><td>2.000</td></tr>
+    <tr><td>Demolição e retirada</td><td>250 m²</td><td>0,60</td><td>150</td></tr>
+    <tr><td>Alvenaria e drywall</td><td>180 m²</td><td>1,50</td><td>270</td></tr>
+    <tr><td>Instalações elétricas e de dados</td><td>120 pontos</td><td>2,80</td><td>336</td></tr>
+    <tr><td>Infraestrutura de climatização</td><td>6 aparelhos</td><td>22,00</td><td>132</td></tr>
+    <tr><td>Pisos e revestimentos</td><td>250 m²</td><td>1,00</td><td>250</td></tr>
+    <tr><td>Hidráulica e louças</td><td>40 pontos</td><td>4,55</td><td>182</td></tr>
+    <tr><td>Acabamentos e limpeza</td><td>250 m²</td><td>0,80</td><td>200</td></tr>
+    <tr class="tot"><td>Total</td><td></td><td></td><td>1.520</td></tr>
    </tbody></table></div>
   <p class="obs"><b>Comentário</b>Do histórico das suas obras. Sem histórico, referência de mercado, ajustada na primeira obra.</p></div>
   <div class="mp" role="tabpanel" id="mp-2" aria-labelledby="mt-2"><div class="mh"><span class="t">Folha 02</span><h3>Custo da obra</h3></div>
   <div class="card folha">
    <table class="tab" id="f-custo"><thead><tr><th>Grupo de custo</th><th>Unidade</th><th>Qtd.</th><th>Unitário</th><th>R$</th></tr></thead><tbody>
     <tr><td>Material</td><td>diversos</td><td>lista</td><td>cotado</td><td>72.520</td></tr>
-    <tr><td>Mão de obra própria</td><td>hora</td><td>2.000</td><td>22,04</td><td>44.080</td></tr>
+    <tr><td>Mão de obra própria</td><td>hora</td><td>1.520</td><td>29,00</td><td>44.080</td></tr>
     <tr><td>Terceiros (forro e pintura)</td><td>contrato</td><td>2</td><td>8.000</td><td>16.000</td></tr>
     <tr><td>Equipamentos (andaime e caçamba)</td><td>mês</td><td>3</td><td>2.000</td><td>6.000</td></tr>
     <tr><td>Despesas de canteiro</td><td>mês</td><td>3</td><td>3.000</td><td>9.000</td></tr>
     <tr class="tot"><td>Custo direto da obra</td><td></td><td></td><td></td><td>147.600</td></tr>
    </tbody></table>
-   <p class="conta">mão de obra = 2.000 h × R$ 22,04, a média da equipe (salário ÷ 220 h × 1,70 de encargos + R$ 3,00)</p></div>
-  <p class="obs"><b>Comentário</b>Cada linha com unidade, quantidade e preço, para você defender o preço.</p></div>
+   <p class="conta">mão de obra = 1.520 h × R$ 29,00, a média da equipe com encargos (encarregado 120 h a R$ 39,60, oficial 680 h a R$ 32,00, servente 720 h a R$ 24,40; oficial e servente com referência SINAPI 2026)</p></div>
+  <p class="obs"><b>Comentário</b>Cada linha tem unidade, quantidade e unitário: qualquer valor pode ser refeito na frente do cliente.</p></div>
   <div class="mp" role="tabpanel" id="mp-3" aria-labelledby="mt-3"><div class="mh"><span class="t">Folha 03</span><h3>Preço de venda (BDI)</h3></div>
   <div class="card folha">
    <table class="tab" id="f-bdi"><thead><tr><th>Sobre o preço</th><th>%</th><th>R$</th></tr></thead><tbody>
@@ -1077,7 +1078,7 @@ p,li,summary{text-wrap:pretty}
    </tbody></table>
    <p class="u">Previsto = orçado × 25%. Marcado: desvio acima de 5%.</p>
   </div>
-  <p class="obs" id="leitura"><b>Comentário</b>Dos +13.000 de material, R$ 9.000 são compra antecipada e R$ 4.000 ficaram fora do orçamento (aditivo). Produtividade de 91%: 30 das 50 horas perdidas foram do cliente e viram pleito.</p></div>
+  <p class="obs" id="leitura"><b>Comentário</b>Dos +13.000 de material, R$ 9.000 são compra antecipada e R$ 4.000 ficaram fora do orçamento (aditivo). Produtividade de 91%: 23 das 38 horas perdidas foram do cliente e viram pleito.</p></div>
   <div class="mp" role="tabpanel" id="mp-5" aria-labelledby="mt-5"><div class="mh"><span class="t">Folha 05</span><h3>Margem mês a mês</h3></div>
   <div class="card folha">
    <p class="res">Planejado: fecha com margem de <b>R$ 32.400 (18%)</b>. Realizado: <b class="r">R$ 10.800 (6%)</b>, explicado na cascata do topo.</p>
@@ -1128,7 +1129,7 @@ p,li,summary{text-wrap:pretty}
   <article class="pk pr">
    <div class="pk-top"><svg viewBox="0 0 48 48" aria-hidden="true" fill="currentColor" class="pk-ic"><rect x="3" y="20" width="18" height="24"/><polygon points="3,20 12,11 21,20"/><rect x="9" y="32" width="6" height="12" fill-opacity=".35"/><rect x="26" y="28" width="18" height="16" fill-opacity=".45"/><rect x="26" y="20" width="18" height="2.5"/><rect x="26" y="20" width="2.5" height="24"/><rect x="41.5" y="20" width="2.5" height="24"/><rect x="26" y="31" width="18" height="2.5"/><rect x="33" y="4" width="2.5" height="16"/><rect x="33" y="4" width="13" height="2.5"/></svg><span class="selo">Por onde começar</span></div>
    <h3>Diagnóstico de margem por obra</h3>
-   <p>1 obra encerrada para validar o método e 1 em andamento para direcionar.</p>
+   <p>1 obra encerrada para validar o método e 1 em andamento para corrigir a rota.</p>
    <ul>
     <li>Margem orçada x real e onde ela se perdeu</li>
     <li>O que dava para cobrar do cliente</li>
@@ -1169,7 +1170,7 @@ p,li,summary{text-wrap:pretty}
  <div class="c">
   <span class="ey" style="margin-bottom:0">Quem conduz</span>
   <h2>O método dos grandes projetos, <em>no tamanho da sua obra</em></h2>
-  <p>Eu analiso e valido o que a sua obra realmente executou: quanto foi gasto, quanto foi medido e onde dá para melhorar. Começo pelo seu próprio Excel e pelos controles que você já usa. Não vendo sistema.</p>
+  <p>Eu confiro o que a sua obra executou: quanto foi gasto, quanto foi medido e onde dá para melhorar. Começo pelo seu próprio Excel e pelos controles que você já usa. Não vendo sistema.</p>
   <ul class="formacao" aria-label="Formação" data-rev>
    <li class="card"><span>Graduação</span><strong>Engenharia de<br>Produção</strong></li>
    <li class="card"><span>Especialização</span><strong>Engenharia de Planejamento</strong></li>
@@ -1214,7 +1215,7 @@ p,li,summary{text-wrap:pretty}
   <details><summary>Que dados preciso separar?</summary><p>O orçamento das obras, os aditivos, as notas e os pagamentos de cada uma e a folha da equipe no período. Se estiver bagunçado, eu organizo como parte do trabalho.</p></details>
   <details><summary>O trabalho é presencial?</summary><p>É online, para empresas de todo o Brasil. Uma visita à obra, se for útil, é combinada à parte.</p></details>
   <details><summary>Meus números ficam em sigilo?</summary><p>Sim. Uso só no seu trabalho e nunca divulgo, e isso vai por escrito no contrato. Detalhes na <a href="privacidade.html">política de privacidade</a>.</p></details>
-  <details><summary>Você garante que a margem vai melhorar?</summary><p>Não. O trabalho parte dos dados que você me passa e entrega análise, direcionamento e acompanhamento para as suas decisões de gestão. As decisões e a execução continuam com você; meu papel é mostrar o que os números dizem a tempo de agir.</p></details>
+  <details><summary>Você garante que a margem vai melhorar?</summary><p>Não. Eu trabalho com os dados que você me passa e mostro o que eles dizem a tempo de agir. As decisões e a execução continuam com você.</p></details>
   <details><summary>Você faz contabilidade ou planejamento tributário?</summary><p>Não. Quando aparece tema fiscal, eu sinalizo e encaminho ao seu contador.</p></details>
  </div>
 </div></section>

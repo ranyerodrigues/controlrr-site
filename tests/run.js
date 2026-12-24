@@ -86,10 +86,10 @@ const num = s => Number(String(s).replace(/[^\d−-]/g, '').replace('−', '-'))
   const tb = id => q.evaluate(id => [...document.querySelectorAll('#' + id + ' tbody tr')].map(r => [...r.cells].map(c => c.textContent.trim())), id);
   const [fp, fc, fb, pxr, cx] = await Promise.all(['f-prod', 'f-custo', 'f-bdi', 'pxr', 'f-margem'].map(tb));
   const corpo = r => r.slice(0, -1), sx = (r, i) => corpo(r).reduce((s, l) => s + n2(l[i]), 0), ul = (r, i) => n2(r[r.length - 1][i]);
-  const okProd = corpo(fp).every(l => Math.round(n2(l[1]) * n2(l[2])) === n2(l[3])) && sx(fp, 3) === 2000 && ul(fp, 3) === 2000;
+  const okProd = corpo(fp).every(l => Math.round(n2(l[1]) * n2(l[2])) === n2(l[3])) && sx(fp, 3) === 1520 && ul(fp, 3) === 1520;
   const okCusto = corpo(fc).slice(1).every(l => Math.round(n2(l[2]) * n2(l[3])) === n2(l[4])) && n2(fc[1][4]) === 44080 && sx(fc, 4) === 147600 && ul(fc, 4) === 147600;
   const okBdi = n2(fb[2][2]) === 3600 && n2(fb[0][2]) === 147600 && sx(fb, 2) === 180000 && ul(fb, 2) === 180000 && Math.round(147600 / 0.82) === 180000 && corpo(fb).reduce((s, l) => s + n2(l[1]), 0) === 100;
-  confere(okProd && okCusto && okBdi && /2\.000 h × R\$ 22,04/.test(t) && Math.round(2000 * 22.04) === 44080, 'método: 2.000 h × 22,04 = 44.080; custo 147.600; contingência 3.600; preço 180.000');
+  confere(okProd && okCusto && okBdi && /1\.520 h × R\$ 29,00/.test(t) && 1520 * 29 === 44080 && 120 * 39.6 + 680 * 32 + 720 * 24.4 === 44080, 'método: 1.520 h × 29,00 = 44.080 (120 × 39,60 + 680 × 32,00 + 720 × 24,40); custo 147.600; contingência 3.600; preço 180.000');
   const grupos = [72520, 44080, 16000, 6000, 9000];
   const okPxr = corpo(pxr).every((l, i) => n2(l[1]) === grupos[i] * 0.25 && n2(l[2]) - n2(l[1]) === n2(l[3])) && sx(pxr, 1) === 36900 && sx(pxr, 2) === 48252 && ul(pxr, 3) === 11352 && /R\$ 11\.352/.test(t);
   confere(okPxr, 'previsto x realizado do mês 1: orçado × 25%, total previsto = valor agregado 36.900, desvio de R$ 11.352');
@@ -97,7 +97,7 @@ const num = s => Number(String(s).replace(/[^\d−-]/g, '').replace('−', '-'))
   const esperados = corpo(pxr).filter(r => (n2(r[2]) - n2(r[1])) / n2(r[1]) > 0.05).map(r => r[0]);
   confere(marcados.join() === esperados.join(), 'previsto x realizado: marcados só os desvios acima de 5% (' + marcados.join(', ') + ')');
   const le = await q.evaluate(() => document.querySelector('#leitura').textContent);
-  confere(9000 + 4000 === 13000 && /9\.000/.test(le) && /4\.000/.test(le) && /91%/.test(le) && Math.round(500 / 550 * 100) === 91 && 2000 * 0.25 === 500 && Math.round(550 * 22.04) === 12122 && 30 + 20 === 50 && /pleito/.test(le), 'leitura: material = 9.000 antecipado + 4.000 fora do orçamento; produtividade 91% (500 h entregues, 550 pagas; 30 h do cliente, 20 h internas)');
+  confere(9000 + 4000 === 13000 && /9\.000/.test(le) && /4\.000/.test(le) && /91%/.test(le) && Math.round(380 / 418 * 100) === 91 && 1520 * 0.25 === 380 && 418 * 29 === 12122 && 380 * 29 === 11020 && 23 + 15 === 38 && /23 das 38 horas/.test(le) && /pleito/.test(le), 'leitura: material = 9.000 antecipado + 4.000 fora do orçamento; produtividade 91% (380 h entregues, 418 pagas; 23 h do cliente, 15 h internas)');
   const cxr = await q.evaluate(() => { const o = {}; document.querySelectorAll('#f-margem tr[data-l]').forEach(r => { o[r.dataset.l] = [...r.cells].slice(1).map(c => c.textContent.trim()); }); return o; });
   const bmMes = [45000, 81000, 54000];
   const cxOk = (() => { let c = 0, m = 0, a = 0, ok = true; for (let i = 0; i < 3; i++) { const ci = n2(cxr.c[i]), mi = n2(cxr.m[i]); c += ci; m += mi; a += mi - ci; ok = ok && mi === bmMes[i] && n2(cxr.mr[i]) === mi - ci && n2(cxr.ma[i]) === a && Math.abs(n2(cxr.mp[i]) - Math.round(a / m * 1000) / 10) < 0.051 && Math.abs(n2(cxr.cpc[i]) - Math.round(c / 147.6) / 10) < 0.051 && n2(cxr.mpc[i]) === Math.round(m / 1800); } return ok && c === 147600 && m === 180000 && a === 32400; })();
